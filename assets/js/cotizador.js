@@ -92,7 +92,7 @@
         row(t('sContact'), contactText(), 4) +
         (state.info ? row(t('moreInfo'), state.info, 4) : '') +
         '</dl><div class="summary-actions">' +
-        '<a class="btn magnetic" id="q-send" href="' + esc(I.waUrl(summaryText())) + '" target="_blank" rel="noopener noreferrer">' + esc(t('sendWa')) + ' <span class="arrow" aria-hidden="true">↗</span></a>' +
+        '<a class="btn" id="q-send" href="' + esc(I.waUrl(summaryText())) + '" target="_blank" rel="noopener noreferrer">' + esc(t('sendWa')) + ' <span class="arrow" aria-hidden="true">↗</span></a>' +
         (I.correo ? '<a class="btn btn-ghost" id="q-mail" href="' + esc(I.mailUrl(t('mailSubjectQuote') + (state.marca ? ' · ' + state.marca : ''), I.plain(summaryText()))) + '">' + esc(t('sendMail')) + ' <span class="arrow" aria-hidden="true">✉</span></a>' : '') +
         '<button class="btn-line" type="button" id="q-copy">' + esc(t('copyRequest')) + '</button>' +
         '<button class="btn-line" type="button" id="q-reset">' + esc(t('startOver')) + '</button>' +

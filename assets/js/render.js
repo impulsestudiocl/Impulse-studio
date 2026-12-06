@@ -84,24 +84,21 @@
     var box = $('#servicesBento'); if (!box) return;
     var html = I.serviciosActivos().map(function (s, i) {
       var cls = ['video', 'grilla', 'paleta'].indexOf(s.visual) > -1 && i < 3 ? 'svc-' + s.visual : 'svc-extra';
+      /* V2.2 minimalista: nombre y una línea a la vista; el resto, plegado */
       return '<article class="svc ' + cls + '" id="servicio-' + esc(s.id) + '" data-reveal>' +
         (cls === 'svc-extra' ? '' : visualFor(s)) +
         '<div class="svc-body">' +
-          '<div class="svc-top"><span>' + esc(s.numero) + ' — ' + esc(L(s.etiqueta)) + '</span></div>' +
-          '<h3>' + esc(L(s.nombre)) + '</h3>' +
+          '<h3><span class="svc-n">' + esc(s.numero) + '</span>' + esc(L(s.nombre)) + '</h3>' +
           '<p class="svc-sum">' + esc(L(s.resumen)) + '</p>' +
-          '<ul class="svc-tags" aria-label="' + esc(t('includes')) + '">' + (s.entregables || []).map(function (e) { return '<li>' + esc(L(e)) + '</li>'; }).join('') + '</ul>' +
           '<details data-service="' + esc(s.id) + '"><summary>' + esc(t('seeDetail')) + '</summary><div class="svc-detail">' +
+            '<div><b>' + esc(t('includes')) + '</b><ul>' + (s.entregables || []).map(function (e) { return '<li>' + esc(L(e)) + '</li>'; }).join('') + '</ul></div>' +
             '<div><b>' + esc(t('solves')) + '</b>' + esc(L(s.problema)) + '</div>' +
             '<div><b>' + esc(t('benefits')) + '</b><ul>' + (s.beneficios || []).map(function (b) { return '<li>' + esc(L(b)) + '</li>'; }).join('') + '</ul></div>' +
             '<div><b>' + esc(t('forWhom')) + '</b>' + esc(L(s.paraQuien)) + '</div>' +
           '</div></details>' +
-          '<button class="btn btn-sm magnetic" type="button" data-quote-service="' + esc(s.id) + '">' + esc(t('quoteThis')) + ' <span class="arrow" aria-hidden="true">↗</span></button>' +
+          '<button class="btn-line svc-quote" type="button" data-quote-service="' + esc(s.id) + '">' + esc(t('quoteThis')) + ' <span aria-hidden="true">↗</span></button>' +
         '</div></article>';
     }).join('');
-    html += '<article class="svc svc-cta" data-reveal><p>' + esc(t('notSure')) + '</p>' +
-      '<div class="svc-cta-actions"><a class="btn btn-sm magnetic" href="#diagnostico" data-track="cta_click" data-label="bento_diagnostico">' + esc(t('doDiagnosis')) + ' <span class="arrow" aria-hidden="true">↗</span></a>' +
-      '<a class="btn-line" href="#cotizar" data-track="cta_click" data-label="bento_cotizar">' + esc(t('orQuote')) + '</a></div></article>';
     box.innerHTML = html;
   }
 
@@ -115,7 +112,7 @@
       return '<li class="project" data-cats="' + esc((p.categorias || []).join('|')) + '" data-index="' + i + '" aria-roledescription="' + esc(t('slide')) + '" aria-label="' + (i + 1) + ' ' + esc(t('of')) + ' ' + list.length + ': ' + esc(p.titulo) + '">' +
         '<div class="project-visual" style="--c:' + esc(p.color || '#171a15') + '">' + (p.conceptual ? '<span class="p-badge">' + esc(t('conceptualProject')) + '</span>' : '') + projectVisual(p) + reel + '</div>' +
         '<div class="project-info"><div><span class="project-num">' + pad(i + 1) + ' /</span><h3>' + esc(p.titulo) + '</h3>' +
-        '<p>' + esc(L(p.subtitulo)) + ' · ' + (p.servicios || []).map(function (id) { var s = I.servicio(id); return s ? esc(L(s.nombre)) : ''; }).filter(Boolean).join(' · ') + '</p></div>' +
+        '<p>' + esc(L(p.subtitulo)) + '</p></div>' +
         '<a class="btn-line project-open" href="' + esc(I.urlProyecto(p.id)) + '" data-track="proyecto_visto" data-label="carrusel_' + esc(p.id) + '">' + esc(t('viewProject')) + ' <span aria-hidden="true">↗</span></a></div></li>';
     }).join('');
     var current = (filters.querySelector('[aria-pressed="true"]') || {}).getAttribute ? filters.querySelector('[aria-pressed="true"]').getAttribute('data-filter') : 'all';
@@ -123,6 +120,8 @@
     filters.innerHTML = cats.map(function (c) {
       return '<button class="filter" type="button" data-filter="' + esc(c.id) + '" aria-pressed="' + (c.id === (current || 'all')) + '">' + esc(L(c.nombre)) + '</button>';
     }).join('');
+    /* con pocos proyectos los filtros solo agregan ruido: aparecen solos desde 6 */
+    filters.hidden = list.length < ((I.sitio && I.sitio.portada && I.sitio.portada.filtrosDesde) || 6);
     if (current && current !== 'all') $$('.project', track).forEach(function (c) { c.classList.toggle('is-hidden', c.getAttribute('data-cats').split('|').indexOf(current) < 0); });
   }
 
@@ -143,6 +142,7 @@
   /* ---------- planes ---------- */
   function renderPlans() {
     var box = $('#plansGrid'); if (!box) return;
+    var psec = $('#planes'); if (psec) psec.hidden = !((sitio.portada || {}).planes);
     box.innerHTML = (I.planes || []).map(function (p, i) {
       return '<article class="plan' + (p.destacado ? ' featured' : '') + '" data-reveal>' +
         '<span class="plan-num">' + pad(i + 1) + '</span>' +
@@ -151,7 +151,7 @@
         '<ul class="plan-list">' + (p.incluye || []).map(function (x) { return '<li>' + esc(L(x)) + '</li>'; }).join('') + '</ul>' +
         '<div class="plan-meta"><span><b>' + esc(t('content')) + ':</b> ' + esc(L(p.contenido)) + '</span><span><b>' + esc(t('mode')) + ':</b> ' + esc(L(p.modalidad)) + '</span></div>' +
         (L(p.precio) ? '<p class="plan-price">' + esc(L(p.precio)) + '</p>' : '') +
-        '<button class="btn btn-sm magnetic" type="button" data-quote-plan="' + esc(p.colaboracion) + '">' + esc(t('requestQuote')) + ' <span class="arrow" aria-hidden="true">↗</span></button>' +
+        '<button class="btn btn-sm" type="button" data-quote-plan="' + esc(p.colaboracion) + '">' + esc(t('requestQuote')) + ' <span class="arrow" aria-hidden="true">↗</span></button>' +
       '</article>';
     }).join('');
   }
@@ -178,6 +178,9 @@
       }).join('');
       tw.hidden = !team.length;
     }
+    /* V2.2: la sección aparece sola cuando hay equipo real (o si portada.nosotros = true) */
+    var asec = $('#nosotros'), pc = (sitio.portada || {});
+    if (asec) asec.hidden = !(team.length || pc.nosotros === true);
 
     var testi = (I.testimonios || []).filter(function (x) { return x && L(x.texto) && x.nombre; });
     var tsec = $('#testimonios');
@@ -200,6 +203,21 @@
         '<span>' + esc(L(f.pregunta)) + '</span><span class="acc-icon" aria-hidden="true"></span></button></h3>' +
         '<div class="acc-a" id="faq-a-' + i + '" role="region" aria-labelledby="faq-q-' + i + '"><div><p>' + esc(L(f.respuesta)) + '</p></div></div></div>';
     }).join('');
+    var max = (sitio.portada || {}).faqVisibles || 4;
+    var extra = box.querySelectorAll('.acc-item');
+    var old = document.getElementById('faqMore'); if (old) old.remove();
+    if (extra.length > max) {
+      for (var k = max; k < extra.length; k++) extra[k].hidden = true;
+      var more = document.createElement('button');
+      more.type = 'button'; more.className = 'btn-line faq-more'; more.id = 'faqMore';
+      more.textContent = t('faqMore', { n: extra.length - max });
+      more.addEventListener('click', function () {
+        for (var j = max; j < extra.length; j++) extra[j].hidden = false;
+        var q = extra[max].querySelector('.acc-q'); if (q) q.focus();
+        more.remove();
+      });
+      box.appendChild(more);
+    }
     var ld = { '@context': 'https://schema.org', '@type': 'FAQPage', inLanguage: I.lang, mainEntity: items.map(function (f) {
       return { '@type': 'Question', name: L(f.pregunta), acceptedAnswer: { '@type': 'Answer', text: L(f.respuesta) } };
     }) };

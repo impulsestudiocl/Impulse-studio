@@ -1,5 +1,33 @@
 # Registro de cambios
 
+## V2.2 · 2026-12-06 · Versión minimalista
+
+Pedido: «la página está demasiado sobrecargada; más minimalista». La portada pasa de unos 15.900 px a unos 9.900 px de alto en escritorio (−38 %). **No se eliminó ninguna función**: lo que dejó de verse quedó plegado, movido o se reactiva desde `config/sitio.js → portada`.
+
+### Se quitó de la vista (decoración y repeticiones)
+- Cinta animada de servicios bajo la portada.
+- Fila de contacto de la portada (WhatsApp y correo siguen en el encabezado móvil, el botón flotante, Contacto y el pie).
+- Indicador «Desliza», etiqueta «Showreel», marca «9:16», contorno girado tras el video, grano y luz ambiental de fondo.
+- Efecto de botones «magnéticos», parallax, resaltado palabra por palabra del manifiesto, contador animado de la metodología y resplandor del cierre.
+- Etiquetas pequeñas sobre casi todos los títulos y textos de introducción repetidos.
+- Botones duplicados de cotización en el cierre (la sección Cotizar está justo arriba).
+- Lista de servicios bajo cada proyecto del carrusel (sigue en la página del proyecto).
+
+### Se movió o se plegó
+- **Reels por capítulos:** la franja salió de la portada. El reproductor sigue intacto y se abre desde el botón circular del video, «Ver reel» en el proyecto y en el servicio de video.
+- **Antes y después:** la lista de mejoras y la nota quedan dentro de «Qué cambió».
+- **Servicios:** tres columnas iguales con nombre y una línea. Entregables, beneficios y «para quién» quedan en «Ver en detalle». Se quitó la tarjeta extra de «¿No sabes por dónde empezar?» (el diagnóstico viene a continuación).
+- **Metodología:** de 7 pasos a 4 (Conversamos, Proponemos, Creamos, Entregamos), en una fila.
+- **Planes / modalidades:** fuera de la portada; las modalidades siguen como paso 2 de la cotización detallada. Se reactiva con `portada.planes: true`.
+- **El estudio:** la sección aparece sola cuando haya equipo real (`portada.nosotros`).
+- **Preguntas frecuentes:** 4 visibles y «Ver 5 preguntas más».
+- **Filtros del portafolio:** aparecen solos desde 6 proyectos (`portada.filtrosDesde`).
+- **Menú:** de 6 a 4 enlaces (Proyectos, Servicios, Diagnóstico, Contacto) más «Cotizar».
+- **Fondos:** una sola base crema; solo Proyectos, Contacto y el pie van en negro.
+
+### Se mantiene igual
+Identidad, logo, paleta, «Ideas que se hacen notar», video 9:16, modo claro/oscuro, ES/EN, cotización rápida y detallada (WhatsApp o correo), diagnóstico, comparadores de imagen y video, galería, reuniones, compartir, páginas de proyecto y analítica.
+
 ## V2.1 · 2026-12-06 · Perfeccionamiento visual, audiovisual y comercial
 
 Se perfeccionó la V2.0 corregida, sin reconstruirla: se conservan la identidad, el logo, la paleta verde/crema/negro, «Ideas que se hacen notar», el modo claro/oscuro y la compatibilidad con GitHub Pages.

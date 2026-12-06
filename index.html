@@ -105,9 +105,7 @@ if(seen||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matc
           <button class="mega-toggle" type="button" aria-expanded="false" aria-controls="megaServicios" aria-label="Ver vista previa de servicios" data-i18n-attr="aria-label:megaServicesToggle"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5"/></svg></button>
           <div class="mega" id="megaServicios" hidden><div class="mega-inner" id="megaServiciosBody"></div></div>
         </li>
-        <li><a href="#proceso" data-nav data-i18n="navProcess">Proceso</a></li>
         <li><a href="#diagnostico" data-nav data-i18n="navDiagnosis">Diagnóstico</a></li>
-        <li><a href="#planes" data-nav data-i18n="navPlans">Planes</a></li>
         <li><a href="#contacto" data-nav data-i18n="navContact">Contacto</a></li>
       </ul>
       <span class="nav-ink" id="navInk" aria-hidden="true"></span>
@@ -118,7 +116,7 @@ if(seen||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matc
         <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
         <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
       </button>
-      <a class="btn btn-sm magnetic header-cta" href="#cotizar" data-track="cta_click" data-label="header_cotizar"><span data-i18n="ctaQuote">Cotizar</span> <span class="arrow" aria-hidden="true">↗</span></a>
+      <a class="btn btn-sm header-cta" href="#cotizar" data-track="cta_click" data-label="header_cotizar"><span data-i18n="ctaQuote">Cotizar</span> <span class="arrow" aria-hidden="true">↗</span></a>
       <button class="menu-toggle" id="menuToggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobileMenu">
         <span></span><span></span>
       </button>
@@ -135,10 +133,9 @@ if(seen||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matc
     <ol class="mm-list">
       <li><a href="#trabajo"><span>01</span><b data-i18n="navWork">Proyectos</b></a></li>
       <li><a href="#servicios"><span>02</span><b data-i18n="navServices">Servicios</b></a></li>
-      <li><a href="#proceso"><span>03</span><b data-i18n="navProcess">Proceso</b></a></li>
-      <li><a href="#diagnostico"><span>04</span><b data-i18n="navDiagnosis">Diagnóstico</b></a></li>
-      <li><a href="#planes"><span>05</span><b data-i18n="navPlans">Planes</b></a></li>
-      <li><a href="#cotizar" class="mm-accent"><span>06</span><b data-i18n="ctaQuote">Cotizar</b> ↗</a></li>
+      <li><a href="#diagnostico"><span>03</span><b data-i18n="navDiagnosis">Diagnóstico</b></a></li>
+      <li><a href="#contacto"><span>04</span><b data-i18n="navContact">Contacto</b></a></li>
+      <li><a href="#cotizar" class="mm-accent"><span>05</span><b data-i18n="ctaQuote">Cotizar</b> ↗</a></li>
     </ol>
     <div class="mm-previews" id="mmPreviews" aria-label="Proyectos destacados" data-i18n-attr="aria-label:featuredProjects"></div>
     <div class="mm-foot">
@@ -153,8 +150,6 @@ if(seen||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matc
 
   <!-- ============ 1. PORTADA ============ -->
   <section class="hero" id="inicio" data-tone="light" aria-labelledby="heroTitle">
-    <div class="hero-grain" aria-hidden="true"></div>
-    <div class="hero-ambient" aria-hidden="true"></div>
     <div class="wrap hero-grid">
       <p class="kicker hero-kicker" data-hero="1" data-i18n="heroKicker">Estudio creativo independiente · Chile</p>
 
@@ -164,58 +159,40 @@ if(seen||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matc
         <span class="ht-line"><span class="accent" data-hero="4" data-i18n="heroL3">notar.</span></span>
       </h1>
 
-      <div class="hero-media" data-parallax="-0.05">
+      <div class="hero-media">
         <div class="hero-glow" id="heroGlow" aria-hidden="true"></div>
         <div class="hero-frame" data-hero="media" id="heroFrame">
           <video class="hero-video" id="heroVideo" muted loop playsinline preload="none"
                  poster="assets/img/portada-9x16-poster.webp" width="594" height="1056"
                  aria-label="Fragmento del showreel de Impulse Studio: perfil rediseñado de una cafetería (proyecto conceptual)"></video>
           <div class="hero-media-ui">
-            <span class="rec"><i aria-hidden="true"></i><span data-i18n="heroRec">Showreel</span></span>
             <button class="chip-btn" id="heroPause" type="button" aria-label="Pausar video de portada" data-i18n="pause">Pausar</button>
           </div>
-          <span class="hero-format" aria-hidden="true">9:16</span>
         </div>
-        <button class="reel-badge magnetic" id="openReel" type="button" aria-label="Ver showreel completo con sonido" data-i18n-attr="aria-label:showreelOpen" data-track="video_reproducido" data-label="badge_portada">
+        <button class="reel-badge" id="openReel" type="button" aria-label="Ver showreel · con sonido · 0:41" data-i18n-attr="aria-label:showreelOpen" data-track="video_reproducido" data-label="badge_portada">
           <svg viewBox="0 0 120 120" aria-hidden="true"><defs><path id="badgeCircle" d="M60,60 m-45,0 a45,45 0 1,1 90,0 a45,45 0 1,1 -90,0"/></defs><text><textPath href="#badgeCircle" data-i18n="badgeText">Ver showreel · con sonido · 0:41 · </textPath></text></svg>
           <span class="play" aria-hidden="true">▶</span>
         </button>
       </div>
 
       <div class="hero-copy" data-hero="5">
-        <p class="lead" data-i18n="heroLead">Damos forma a marcas con personalidad: <strong>editamos videos que atrapan</strong>, ordenamos tu contenido con intención y diseñamos una identidad visual que se reconoce.</p>
+        <p class="lead" data-i18n="heroLead">Edición de video, contenido digital e imagen de marca para negocios que quieren destacar.</p>
         <div class="actions">
-          <a class="btn magnetic" href="#cotizar" data-track="cta_click" data-label="hero_cotizar"><span data-i18n="heroCta">Cotiza tu proyecto</span> <span class="arrow" aria-hidden="true">↗</span></a>
+          <a class="btn" href="#cotizar" data-track="cta_click" data-label="hero_cotizar"><span data-i18n="heroCta">Cotiza tu proyecto</span> <span class="arrow" aria-hidden="true">↗</span></a>
           <a class="btn-line" href="#trabajo" data-track="cta_click" data-label="hero_trabajo" data-i18n="heroWork">Ver proyectos</a>
         </div>
-        <ul class="hero-contact" aria-label="Contacto directo" data-i18n-attr="aria-label:directContact">
-          <li><a href="#" data-wa data-track="whatsapp_click" data-label="portada"><span class="dot" aria-hidden="true"></span>WhatsApp</a></li>
-          <li data-email-row="portada" data-compact></li>
-        </ul>
       </div>
 
-      <a class="scroll-cue" href="#estudio" aria-label="Desplázate para conocer el estudio" data-i18n-attr="aria-label:scrollCue" data-hero="5">
-        <span class="sc-track" aria-hidden="true"><span></span></span>
-        <span class="sc-text" data-i18n="scroll">Desliza</span>
-      </a>
     </div>
   </section>
 
-  <div class="ribbon" aria-hidden="true">
-    <div class="ribbon-track" data-i18n="ribbon">
-      <span>Edición de video</span><span>Contenido digital</span><span>Imagen de marca</span><span>Reels &amp; Shorts</span><span>Línea visual</span><span>Identidad</span>
-      <span>Edición de video</span><span>Contenido digital</span><span>Imagen de marca</span><span>Reels &amp; Shorts</span><span>Línea visual</span><span>Identidad</span>
-    </div>
-  </div>
 
   <!-- ============ 2. EL ESTUDIO EN BREVE ============ -->
   <section class="manifesto" id="estudio" data-tone="light" aria-labelledby="manifestoTitle">
     <div class="wrap manifesto-grid">
-      <p class="kicker" data-reveal data-i18n="manKicker">Nuestra mirada</p>
-      <h2 class="manifesto-text" id="manifestoTitle" data-words data-i18n="manTitle">No se trata de publicar más. Se trata de <em>decir algo mejor.</em></h2>
+      <h2 class="manifesto-text" id="manifestoTitle" data-reveal data-i18n="manTitle">No se trata de publicar más. Se trata de <em>decir algo mejor.</em></h2>
       <div class="manifesto-side" data-reveal>
-        <p data-i18n="manBody">Unimos criterio visual y estrategia para que tu negocio no solo se vea bien: que se sienta propio, conecte con las personas correctas y permanezca en su memoria.</p>
-        <ul class="mini-index" id="miniIndex"></ul>
+        <p data-i18n="manBody">Criterio visual y estrategia para que tu marca se vea, se sienta propia y se recuerde.</p>
       </div>
     </div>
   </section>
@@ -225,11 +202,10 @@ if(seen||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matc
     <div class="wrap">
       <div class="work-head">
         <div>
-          <p class="kicker" data-reveal data-i18n="workKicker">Portafolio</p>
-          <h2 class="display h2" id="workTitle" data-split data-i18n="workTitle">Nuestros <span class="outline">proyectos.</span></h2>
+          <h2 class="display h2" id="workTitle" data-split data-i18n="workTitle">Proyectos<span class="accent">.</span></h2>
         </div>
         <div class="work-tools" data-reveal>
-          <div class="filters" role="group" aria-label="Filtrar proyectos por categoría" data-i18n-attr="aria-label:filterLabel" id="workFilters"></div>
+          <div class="filters" hidden role="group" aria-label="Filtrar proyectos por categoría" data-i18n-attr="aria-label:filterLabel" id="workFilters"></div>
           <div class="carousel-nav">
             <button class="round-btn" id="workPrev" type="button" aria-label="Proyecto anterior" data-i18n-attr="aria-label:prevProject">←</button>
             <span class="counter" id="workCounter" aria-live="polite">01 / 03</span>
@@ -243,17 +219,7 @@ if(seen||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matc
     </div>
     <div class="wrap work-foot">
       <div class="carousel-progress" aria-hidden="true"><span id="workProgress"></span></div>
-      <p class="note" data-i18n="workNote">Los proyectos marcados como <strong>conceptuales</strong> son exploraciones del estudio y no trabajos encargados por clientes.</p>
-    </div>
-
-    <!-- Reels por capítulos -->
-    <div class="wrap reels-strip">
-      <div class="reels-head">
-        <p class="kicker" data-reveal data-i18n="reelsKicker">Reels</p>
-        <h3 class="display reels-title" data-reveal data-i18n="reelsTitle">El showreel, por capítulos</h3>
-        <p class="note" data-reveal data-i18n="reelsNote">Tres partes del mismo video vertical. Se reproduce solo cuando lo eliges.</p>
-      </div>
-      <ul class="reels-list" id="reelsList"></ul>
+      <p class="note" data-i18n="workNote"><strong>Conceptual</strong>: exploración del estudio, no un encargo de cliente.</p>
     </div>
   </section>
 
@@ -261,20 +227,20 @@ if(seen||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matc
   <section class="compare" id="antes-despues" data-tone="light" aria-labelledby="compareTitle">
     <div class="wrap compare-grid">
       <div class="compare-copy">
-        <p class="kicker" data-reveal data-i18n="cmpKicker">Antes y después</p>
-        <h2 class="display h2" id="compareTitle" data-split data-i18n="cmpTitle">Del feed improvisado a una marca <span class="accent">que se reconoce.</span></h2>
+        <h2 class="display h2" id="compareTitle" data-split data-i18n="cmpTitle">Antes y <span class="accent">después.</span></h2>
         <div class="seg" role="tablist" aria-label="Tipo de comparación" data-i18n-attr="aria-label:cmpMode" data-reveal>
           <button class="seg-btn" type="button" role="tab" id="cmpTabImg" aria-selected="true" aria-controls="cmpPanelImg" data-i18n="cmpImage">Imagen</button>
           <button class="seg-btn" type="button" role="tab" id="cmpTabVid" aria-selected="false" aria-controls="cmpPanelVid" tabindex="-1" data-i18n="cmpVideo">Video</button>
         </div>
-        <p class="compare-hint" data-reveal data-i18n="cmpHint">Arrastra el control para comparar el mismo perfil antes y después de trabajar su identidad.</p>
-        <ol class="improvements" data-reveal data-i18n="cmpList">
+        <details class="more" data-reveal><summary data-i18n="cmpMore">Qué cambió</summary>
+          <ol class="improvements" data-i18n="cmpList">
           <li><span><b>Paleta definida.</b> Verde oliva, café y crema en lugar de colores al azar.</span></li>
           <li><span><b>Destacados con sistema.</b> Iconos propios y categorías claras.</span></li>
           <li><span><b>Biografía ordenada.</b> Qué es, qué ofrece, dónde y cuándo.</span></li>
           <li><span><b>Grilla coherente.</b> Cada publicación suma a un todo reconocible.</span></li>
         </ol>
-        <p class="note" data-reveal data-i18n="cmpNote">Ejemplo conceptual tomado de nuestro showreel. Las cifras visibles en el mockup son parte de la simulación y no se presentan como resultados medidos.</p>
+          <p class="note" data-i18n="cmpNote">Ejemplo conceptual tomado de nuestro showreel. Las cifras visibles en el mockup son parte de la simulación, no resultados medidos.</p>
+        </details>
       </div>
       <div class="compare-stage" data-reveal="mask">
         <div id="cmpPanelImg" role="tabpanel" aria-labelledby="cmpTabImg">
@@ -312,7 +278,7 @@ if(seen||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matc
             <button class="chip-btn solid" type="button" id="vcRestart" data-i18n="restart">Reiniciar</button>
             <span class="vc-time" id="vcTime" aria-hidden="true">0:00 / 0:08</span>
           </div>
-          <p class="note" data-i18n="vcNote">Dos fragmentos de 8 segundos del showreel conceptual, reproducidos en sincronía y sin sonido.</p>
+          
         </div>
       </div>
     </div>
@@ -323,36 +289,22 @@ if(seen||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matc
     <div class="wrap">
       <div class="section-head">
         <div>
-          <p class="kicker" data-reveal data-i18n="svcKicker">Soluciones para tu marca</p>
-          <h2 class="display h2" id="servicesTitle" data-split data-i18n="svcTitle">Descubre nuestros <span class="accent">servicios.</span></h2>
+          <h2 class="display h2" id="servicesTitle" data-split data-i18n="svcTitle">Servicios<span class="accent">.</span></h2>
         </div>
-        <p class="section-intro" data-reveal data-i18n="svcIntro">Tres disciplinas que se potencian entre sí. Elige una o combínalas: cada servicio te lleva directo al cotizador.</p>
       </div>
       <div class="bento" id="servicesBento"></div>
     </div>
   </section>
 
   <!-- ============ 6. METODOLOGÍA ============ -->
-  <section class="process" id="proceso" data-tone="dark" aria-labelledby="processTitle">
-    <div class="wrap process-grid">
-      <div class="process-head">
-        <p class="kicker" data-reveal data-i18n="procKicker">Metodología</p>
-        <h2 class="display h2" id="processTitle" data-split data-i18n="procTitle">Cómo <span class="accent">trabajamos.</span></h2>
-        <p class="section-intro" data-reveal data-i18n="procIntro">Un recorrido colaborativo y transparente, adaptado a los objetivos reales de tu proyecto. Así sabes qué esperar en cada etapa.</p>
-        <div class="journey" aria-hidden="true">
-          <span class="journey-num" id="journeyNum">01</span>
-          <span class="journey-of">/ 07</span>
-          <span class="journey-name" id="journeyName"></span>
-        </div>
-      </div>
-      <ol class="timeline" id="timeline" data-i18n="procSteps">
-        <li class="tl-step" data-reveal><span class="tl-num">01</span><div><h3>Nos conocemos</h3><p>Entendemos tu negocio, tus clientes y qué quieres conseguir.</p></div></li>
-        <li class="tl-step" data-reveal><span class="tl-num">02</span><div><h3>Analizamos tus necesidades</h3><p>Revisamos lo que ya tienes y detectamos qué está frenando tu comunicación.</p></div></li>
-        <li class="tl-step" data-reveal><span class="tl-num">03</span><div><h3>Definimos la dirección</h3><p>Proponemos un enfoque creativo y visual alineado con tu marca.</p></div></li>
-        <li class="tl-step" data-reveal><span class="tl-num">04</span><div><h3>Creamos</h3><p>Producimos las piezas: videos, publicaciones o recursos de identidad.</p></div></li>
-        <li class="tl-step" data-reveal><span class="tl-num">05</span><div><h3>Pulimos contigo</h3><p>Revisamos los detalles y ajustamos con tus comentarios.</p></div></li>
-        <li class="tl-step" data-reveal><span class="tl-num">06</span><div><h3>Entregamos</h3><p>Dejamos todo listo para publicar.</p></div></li>
-        <li class="tl-step" data-reveal><span class="tl-num">07</span><div><h3>Seguimiento</h3><p>En colaboraciones continuas, revisamos qué funciona y lo mejoramos.</p></div></li>
+  <section class="process" id="proceso" data-tone="light" aria-labelledby="processTitle">
+    <div class="wrap">
+      <h2 class="display h2" id="processTitle" data-split data-i18n="procTitle">Cómo <span class="accent">trabajamos.</span></h2>
+      <ol class="steps" id="steps" data-i18n="procSteps">
+        <li data-reveal><span>01</span><h3>Conversamos</h3><p>Tu negocio, tu público y lo que quieres lograr.</p></li>
+        <li data-reveal><span>02</span><h3>Proponemos</h3><p>Una dirección creativa clara, antes de producir.</p></li>
+        <li data-reveal><span>03</span><h3>Creamos</h3><p>Videos, publicaciones o identidad, con tus comentarios.</p></li>
+        <li data-reveal><span>04</span><h3>Entregamos</h3><p>Todo listo para publicar y, si sigues, lo mejoramos.</p></li>
       </ol>
     </div>
   </section>
@@ -361,10 +313,9 @@ if(seen||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matc
   <section class="diag" id="diagnostico" data-tone="light" aria-labelledby="diagTitle">
     <div class="wrap diag-grid">
       <div class="diag-head">
-        <p class="kicker" data-reveal data-i18n="diagKicker">Herramienta gratuita · 2 minutos</p>
+        <p class="kicker" data-reveal data-i18n="diagKicker">Gratis · 2 minutos</p>
         <h2 class="display h2" id="diagTitle" data-split data-i18n="diagTitle">Diagnóstico <span class="outline">de marca.</span></h2>
-        <p class="section-intro" data-reveal data-i18n="diagIntro">Responde unas preguntas breves y te sugerimos por dónde empezar, con las razones a la vista.</p>
-        <p class="note" data-reveal data-i18n="diagNote">Orientativo: usa reglas simples, no es una auditoría profesional ni inteligencia artificial. No pide datos personales.</p>
+        <p class="section-intro" data-reveal data-i18n="diagIntro">Unas preguntas breves y te decimos por dónde empezar.</p>
       </div>
       <div class="diag-card" id="diagApp" data-reveal>
         <noscript><p>El diagnóstico necesita JavaScript.</p></noscript>
@@ -373,7 +324,7 @@ if(seen||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matc
   </section>
 
   <!-- ============ 8. PLANES ============ -->
-  <section class="plans" id="planes" data-tone="light" aria-labelledby="plansTitle">
+  <section class="plans" id="planes" hidden data-tone="light" aria-labelledby="plansTitle">
     <div class="wrap">
       <div class="section-head">
         <div>
@@ -387,9 +338,9 @@ if(seen||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matc
   </section>
 
   <!-- ============ 9. EL ESTUDIO ============ -->
-  <section class="about" id="nosotros" data-tone="light" aria-labelledby="aboutTitle">
+  <section class="about" id="nosotros" hidden data-tone="light" aria-labelledby="aboutTitle">
     <div class="wrap about-grid">
-      <div class="about-mark" aria-hidden="true" data-parallax="0.05"><span>Impulse</span><span>Studio</span></div>
+      <div class="about-mark" aria-hidden="true"><span>Impulse</span><span>Studio</span></div>
       <div class="about-body">
         <p class="kicker" data-reveal data-i18n="aboutKicker">El estudio</p>
         <h2 class="display h2" id="aboutTitle" data-split data-i18n="aboutTitle">Un estudio creativo <span class="accent">independiente.</span></h2>
@@ -416,7 +367,6 @@ if(seen||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matc
   <section class="faq" id="faq" data-tone="light" aria-labelledby="faqTitle">
     <div class="wrap faq-grid">
       <div>
-        <p class="kicker" data-reveal data-i18n="faqKicker">Antes de empezar</p>
         <h2 class="display h2" id="faqTitle" data-split data-i18n="faqTitle">Preguntas <span class="outline">frecuentes.</span></h2>
         <p class="section-intro" data-reveal><span data-i18n="faqAsk">¿No encuentras tu respuesta?</span> <a class="link" href="#" data-wa data-track="whatsapp_click" data-label="faq" data-i18n="faqWa">Escríbenos por WhatsApp</a><span data-email-or="faq"></span>.</p>
       </div>
@@ -428,9 +378,8 @@ if(seen||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matc
   <section class="quote" id="cotizar" data-tone="light" aria-labelledby="quoteTitle">
     <div class="wrap">
       <div class="quote-head">
-        <p class="kicker" data-reveal data-i18n="quoteKicker">Cotizador</p>
-        <h2 class="display h2" id="quoteTitle" data-split data-i18n="quoteTitle">Diseñemos tu <span class="accent">próximo proyecto.</span></h2>
-        <p class="section-intro" data-reveal data-i18n="quoteIntro">Elige cómo quieres cotizar. Al final verás un resumen que puedes enviarnos por WhatsApp o por correo. No se envía nada sin tu confirmación.</p>
+        <h2 class="display h2" id="quoteTitle" data-split data-i18n="quoteTitle">Cotiza tu <span class="accent">proyecto.</span></h2>
+        <p class="section-intro" data-reveal data-i18n="quoteIntro">Envíalo por WhatsApp o correo. Nada se envía sin tu confirmación.</p>
       </div>
       <div class="mode-pick" role="tablist" aria-label="Tipo de cotización" data-i18n-attr="aria-label:quoteMode" data-reveal>
         <button class="mode-card" type="button" role="tab" id="tabRapida" aria-selected="true" aria-controls="panelRapida" data-quote-mode="rapida">
@@ -469,7 +418,7 @@ if(seen||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matc
             </div>
           </div>
           <div class="send-row">
-            <button class="btn magnetic" type="submit" data-send="whatsapp"><span data-i18n="sendWa">Enviar por WhatsApp</span> <span class="arrow" aria-hidden="true">↗</span></button>
+            <button class="btn" type="submit" data-send="whatsapp"><span data-i18n="sendWa">Enviar por WhatsApp</span> <span class="arrow" aria-hidden="true">↗</span></button>
             <button class="btn btn-ghost" type="submit" data-send="email" data-needs-email><span data-i18n="sendMail">Preparar correo</span> <span class="arrow" aria-hidden="true">✉</span></button>
             <button class="btn-line" type="button" id="qfCopy" data-i18n="copyRequest">Copiar solicitud</button>
           </div>
@@ -487,18 +436,11 @@ if(seen||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matc
 
   <!-- ============ 13. CIERRE / CONTACTO ============ -->
   <section class="closing" id="contacto" data-tone="dark" aria-labelledby="closingTitle">
-    <div class="closing-glow" aria-hidden="true"></div>
     <div class="wrap closing-grid">
       <div>
-        <p class="kicker" data-reveal data-i18n="closeKicker">Contacto</p>
-        <h2 class="closing-title" id="closingTitle" data-split data-i18n="closeTitle">Tu próximo proyecto <span class="accent">empieza aquí.</span></h2>
-        <div class="actions" data-reveal>
-          <a class="btn btn-light magnetic" href="#cotizar" data-quote-mode-link="rapida" data-track="cta_click" data-label="cierre_rapida"><span data-i18n="quickName">Cotización rápida</span> <span class="arrow" aria-hidden="true">↗</span></a>
-          <a class="btn-line on-dark" href="#cotizar" data-quote-mode-link="detallada" data-track="cta_click" data-label="cierre_detallada" data-i18n="fullName">Cotización detallada</a>
-        </div>
+        <h2 class="closing-title" id="closingTitle" data-split data-i18n="closeTitle">Hablemos<span class="accent">.</span></h2>
       </div>
       <div class="contact-card" data-reveal>
-        <p class="cc-label" data-i18n="ccTitle">Escríbenos directamente</p>
         <a class="cc-row" href="#" data-wa data-track="whatsapp_click" data-label="cierre">
           <span class="cc-k">WhatsApp</span><span class="cc-v" data-wa-visible></span><span class="cc-go" aria-hidden="true">↗</span>
         </a>
@@ -526,9 +468,7 @@ if(seen||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matc
         <ul id="footerNav">
           <li><a href="#trabajo" data-i18n="navWork">Proyectos</a></li>
           <li><a href="#servicios" data-i18n="navServices">Servicios</a></li>
-          <li><a href="#proceso" data-i18n="navProcess">Proceso</a></li>
           <li><a href="#diagnostico" data-i18n="navDiagnosis">Diagnóstico</a></li>
-          <li><a href="#planes" data-i18n="navPlans">Planes</a></li>
           <li><a href="#faq" data-i18n="faqTitlePlain">Preguntas frecuentes</a></li>
         </ul>
       </nav>

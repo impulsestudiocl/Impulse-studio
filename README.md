@@ -1,10 +1,10 @@
-# Impulse Studio · Sitio web V2.1
+# Impulse Studio · Sitio web V2.2 (minimalista)
 
 Sitio estático (HTML, CSS y JavaScript sin frameworks ni dependencias), bilingüe ES/EN, listo para GitHub Pages o cualquier hosting estático. También funciona abriendo `index.html` directamente desde la carpeta (file://), salvo lo que el navegador bloquea en ese modo (por ejemplo, copiar al portapapeles en algunos navegadores).
 
 Documentos que acompañan esta versión:
 
-- `CHANGELOG.md`: qué cambió respecto de la V2.0.
+- `CHANGELOG.md`: qué cambió en cada versión (la V2.2 detalla qué se quitó o se movió).
 - `PENDIENTES.md`: información real que falta para completar el sitio.
 - `INFORME-PRUEBAS.md`: pruebas ejecutadas y pruebas pendientes.
 
@@ -53,6 +53,7 @@ El video original (`github.mp4`, 810×1080) y los archivos que ya no se usan est
 | Correo, WhatsApp                           | `config/sitio.js` → `correo`, `whatsapp` |
 | Redes sociales (vacío = oculto)            | `config/sitio.js` → `redes` |
 | Enlace de agenda (Calendly, Cal.com…)      | `config/sitio.js` → `calendario.url` (vacío = se coordina por WhatsApp o correo) |
+| Qué secciones muestra la portada (planes, estudio, FAQ visibles, filtros) | `config/sitio.js` → `portada` |
 | Dominio definitivo                         | `config/sitio.js` → `dominio`, y luego ejecutar el generador |
 | Google Analytics 4                         | `config/sitio.js` → `analitica.ga4Id` |
 | Textos de la interfaz o traducciones       | `config/textos.js` (`en` = textos fijos, `ui` = textos de los componentes) |

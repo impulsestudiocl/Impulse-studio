@@ -1086,3 +1086,68 @@ a.cc-row:hover,.cc-meet:hover{padding-left:.5rem}
   .pj-block{grid-template-columns:1fr;gap:.75rem}
   .pj-nav{grid-template-columns:1fr}
 }
+
+/* =====================================================================
+   V2.2 · MINIMALISTA
+   Menos elementos a la vista, más aire y una sola idea por sección.
+   ===================================================================== */
+:root{--section:clamp(6rem,12vw,11rem)}
+/* Fondos: una sola base crema; solo Proyectos y Contacto van en negro */
+.services,.diag,.quote{background:transparent}
+.faq{border-top:0}
+section+section:not([data-tone="dark"]):not(.work+section){border-top:1px solid var(--line)}
+/* Portada más limpia */
+.hero-media::before{display:none}
+.hero-glow{opacity:.18}
+[data-theme="dark"] .hero-glow{opacity:.3}
+.hero-copy .lead{max-width:30ch}
+.hero-media-ui{justify-content:flex-end}
+/* Manifiesto: una frase y una línea */
+.manifesto-side{align-content:end}
+.manifesto-side p{max-width:34ch}
+/* Proyectos */
+/* Antes y después: la lista de mejoras queda plegada */
+.more{border-top:1px solid var(--line);padding-top:1rem;margin-top:1.5rem}
+.more summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:1rem}
+.more summary::-webkit-details-marker{display:none}
+.more summary::after{content:'+';font-size:1.25rem;line-height:1;transition:transform .35s var(--ease)}
+.more[open] summary::after{transform:rotate(45deg)}
+.more .improvements{margin:1rem 0 1rem}
+.compare .seg{margin-top:1.5rem}
+/* Servicios: tres columnas iguales, sin etiquetas visibles */
+.bento{grid-template-columns:repeat(3,minmax(0,1fr))}
+.bento .svc{grid-column:auto;grid-row:auto;background:transparent}
+.bento .svc-visual{aspect-ratio:4/3!important;min-height:0}
+.svc-paleta .svc-visual{align-content:center}
+.svc-video .svc-visual video{object-position:center 55%}
+.svc-body{gap:.75rem}
+.svc h3{display:flex;align-items:baseline;gap:.6rem;font-size:clamp(1.8rem,1.3rem + 1.2vw,2.6rem)}
+.svc-n{font-family:var(--body);font-size:.75rem;font-weight:700;letter-spacing:.14em;color:var(--accent)}
+.svc .svc-quote{align-self:flex-start;margin-top:auto}
+/* Metodología: cuatro pasos en una fila */
+.process .h2{margin-bottom:clamp(2.5rem,5vw,4rem)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(1.5rem,3vw,3rem);counter-reset:none}
+.steps li{display:grid;gap:.5rem;padding-top:1.25rem;border-top:1px solid var(--line-strong)}
+.steps li>span{font-size:.75rem;font-weight:700;letter-spacing:.14em;color:var(--accent)}
+.steps h3{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(1.6rem,1.2rem + 1vw,2.2rem);line-height:1}
+.steps p{color:var(--muted);font-size:.95rem;max-width:26ch}
+/* Diagnóstico */
+.diag-head .section-intro{max-width:32ch}
+/* FAQ */
+.faq-more{margin-top:1.5rem}
+.acc-item[hidden]{display:none}
+/* Cotizador: selector compacto */
+.mode-card small{display:none}
+.mode-card{padding:1rem 1.25rem}
+.mode-card b{font-size:clamp(1.3rem,1rem + .8vw,1.7rem)}
+/* Contacto */
+.closing-title{margin-bottom:0}
+.closing-grid{align-items:center}
+@media (max-width:1024px){
+  .bento{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:760px){
+  .bento,.steps{grid-template-columns:minmax(0,1fr)}
+  .bento .svc-visual{aspect-ratio:4/3!important}
+}

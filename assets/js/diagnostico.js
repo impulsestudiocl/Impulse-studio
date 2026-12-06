@@ -57,7 +57,7 @@
   function intro() {
     return '<div class="dg-intro"><p class="dg-big">' + esc(t('dgIntroBig')) + '</p>' +
       '<ul class="dg-points"><li>' + esc(t('dgP1', { n: D.preguntas.length })) + '</li><li>' + esc(t('dgP2')) + '</li><li>' + esc(t('dgP3')) + '</li></ul>' +
-      '<button class="btn magnetic" type="button" data-dg="start">' + esc(t('dgStart')) + ' <span class="arrow" aria-hidden="true">→</span></button></div>';
+      '<button class="btn" type="button" data-dg="start">' + esc(t('dgStart')) + ' <span class="arrow" aria-hidden="true">→</span></button></div>';
   }
   function question(i) {
     var qs = visible(), q = qs[i], v = st.r[q.id], multi = q.tipo === 'multiple';
@@ -91,7 +91,7 @@
       '<details class="dg-how"><summary>' + esc(t('dgHow')) + '</summary><p>' + esc(t('dgHowText', { u: D.umbral || 3 })) + '</p><table><thead><tr><th>' + esc(t('dgQ')) + '</th><th>' + esc(t('dgA')) + '</th><th>' + esc(t('dgPts')) + '</th></tr></thead><tbody>' +
         res.trail.map(function (r) { return '<tr><td>' + esc(r.q) + '</td><td>' + esc(r.a) + '</td><td>' + esc(r.pts || '—') + '</td></tr>'; }).join('') + '</tbody></table></details>' +
       '<div class="dg-actions">' +
-        '<button class="btn magnetic" type="button" data-dg="quote">' + esc(none ? t('dgTalk') : t('dgQuote')) + ' <span class="arrow" aria-hidden="true">↗</span></button>' +
+        '<button class="btn" type="button" data-dg="quote">' + esc(none ? t('dgTalk') : t('dgQuote')) + ' <span class="arrow" aria-hidden="true">↗</span></button>' +
         '<a class="btn-line" href="' + esc(I.waUrl(shareText(res, true))) + '" target="_blank" rel="noopener noreferrer" data-dg="wa">' + esc(t('dgSendWa')) + '</a>' +
         (I.correo ? '<a class="btn-line" href="' + esc(I.mailUrl(t('mailSubjectDiag'), shareText(res, true))) + '" data-dg="mail">' + esc(t('dgSendMail')) + '</a>' : '') +
         '<button class="btn-line" type="button" data-dg="share">' + esc(t('share')) + '</button>' +

@@ -63,7 +63,7 @@
             '<p class="pj-sub">' + esc(L(p.subtitulo)) + '</p>' +
             '<ul class="case-tags">' + services.map(function (s) { return '<li>' + esc(L(s.nombre)) + '</li>'; }).join('') + (p.anio ? '<li>' + esc(p.anio) + '</li>' : '') + '</ul>' +
             '<div class="actions pj-actions">' +
-              '<a class="btn magnetic" href="' + esc(quoteUrl) + '" data-track="cta_click" data-label="proyecto_' + esc(p.id) + '">' + esc(t('pQuoteSimilar')) + ' <span class="arrow" aria-hidden="true">↗</span></a>' +
+              '<a class="btn" href="' + esc(quoteUrl) + '" data-track="cta_click" data-label="proyecto_' + esc(p.id) + '">' + esc(t('pQuoteSimilar')) + ' <span class="arrow" aria-hidden="true">↗</span></a>' +
               '<button class="btn-line" type="button" data-share-project>' + esc(t('share')) + '</button>' +
               '<button class="btn-line" type="button" data-copy-link>' + esc(t('pCopyLink')) + '</button>' +
             '</div>' +
@@ -85,7 +85,7 @@
         block('servicios', t('pServices'), svc) +
         (p.conceptual ? '<p class="note pj-note">' + esc(t('pConceptNote')) + '</p>' : '') +
         '<div class="case-cta pj-cta" data-reveal><p><strong>' + esc(t('pWantThis')) + '</strong></p><div class="actions">' +
-          '<a class="btn magnetic" href="' + esc(quoteUrl) + '" data-track="cta_click" data-label="proyecto_cta_' + esc(p.id) + '">' + esc(t('pQuoteSimilar')) + ' <span class="arrow" aria-hidden="true">↗</span></a>' +
+          '<a class="btn" href="' + esc(quoteUrl) + '" data-track="cta_click" data-label="proyecto_cta_' + esc(p.id) + '">' + esc(t('pQuoteSimilar')) + ' <span class="arrow" aria-hidden="true">↗</span></a>' +
           '<button class="btn-line" type="button" data-meet data-label="proyecto_' + esc(p.id) + '">' + esc(t('meetCtaUi')) + '</button></div></div>' +
       '</div>' +
       (list.length > 1 ? '<nav class="pj-nav wrap" aria-label="' + esc(t('pMore')) + '">' +

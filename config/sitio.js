@@ -55,6 +55,15 @@ IMPULSE.sitio = {
     ]
   },
 
+  /* Portada (V2.2 minimalista): qué se muestra en la página principal.
+     Nada se borra: cambia a true para volver a mostrarlo. */
+  portada: {
+    planes: false,        // sección «Modalidades» (las modalidades siguen dentro de la cotización detallada)
+    nosotros: 'auto',     // 'auto' = aparece sola cuando config/contenido.js tenga equipo real; true = siempre
+    faqVisibles: 4,       // preguntas frecuentes visibles antes de «Ver más»
+    filtrosDesde: 6       // los filtros del portafolio aparecen desde esta cantidad de proyectos
+  },
+
   /* Idiomas. El primero es el principal. La preferencia se guarda en el
      navegador y también se puede forzar con ?lang=en en la dirección. */
   idiomas: ['es', 'en'],

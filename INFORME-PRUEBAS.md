@@ -1,4 +1,25 @@
-# Informe de pruebas · V2.1 (2026-12-06)
+# Informe de pruebas
+
+## V2.2 minimalista (2026-12-06)
+
+Mismo entorno que la V2.1 (Chromium con Playwright, servidor local con rangos HTTP). Nada probado aún en el sitio publicado.
+
+- Interacción: **21 de 21** pruebas pasan (las mismas de la V2.1: correo, copiar, idioma, tema, menú desplegable, reels, galería, comparador de video, cotización rápida por WhatsApp y correo, cotización detallada, diagnóstico completo, reunión, preselección por URL y sin errores de consola).
+- Anchos 320, 375, 390, 430, 768, 1024, 1440 y 1920 px en la portada y las tres páginas de proyecto: sin desplazamiento horizontal ni errores.
+- Alto de la portada a 1440 px: ~9.900 px (V2.1: ~15.900 px).
+- Lighthouse local, portada:
+
+| Página | Rendimiento | Accesibilidad | Buenas prácticas | SEO | FCP | LCP | CLS | TBT |
+|---|---|---|---|---|---|---|---|---|
+| Inicio, móvil | 86 | 100 | 100 | 100 | 1,4 s | 3,9 s | 0 | 30 ms |
+| Inicio, escritorio | 99 | 100 | 100 | 100 | 0,3 s | 0,8 s | 0 | 0 ms |
+
+- Corregido en esta ronda: el nombre accesible del botón circular del showreel ahora incluye su texto visible (WCAG 2.5.3).
+- Pendientes: los mismos de la V2.1 (Safari y Firefox, teléfonos reales, lectores de pantalla, sitio publicado).
+
+---
+
+## V2.1 (2026-12-06)
 
 Entorno: Chromium (Playwright) en Linux, servidor local con soporte de rangos HTTP (como GitHub Pages). Lighthouse 12 con su simulación estándar de red y CPU. **Nada de esto se probó todavía sobre el sitio publicado.**
 
