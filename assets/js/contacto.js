@@ -1,0 +1,135 @@
+/* =====================================================================
+   CONTACTO · cotización rápida (amplía el «mensaje rápido» original)
+   y solicitud de reunión. Sin envíos simulados: se abre WhatsApp o la
+   aplicación de correo con el mensaje listo.
+   ===================================================================== */
+(function () {
+  'use strict';
+  var I = window.IMPULSE = window.IMPULSE || {};
+  var esc = I.util.esc, L = I.L, t = I.t, $ = I.util.$, $$ = I.util.$$;
+  var C = I.cotizador || {};
+
+  /* ---------- Cotización rápida ---------- */
+  var form = $('#contactForm');
+  var lastSend = 'whatsapp';
+  function fillSelects() {
+    var sv = $('#qfService'), bg = $('#qfBudget');
+    if (!sv) return;
+    var cur = sv.value, curB = bg.value;
+    sv.innerHTML = I.serviciosActivos().map(function (s) { return '<option value="' + esc(s.id) + '">' + esc(L(s.nombre)) + '</option>'; }).join('') +
+      '<option value="varios">' + esc(t('severalServices')) + '</option><option value="nose">' + esc(t('notSureYet')) + '</option>';
+    bg.innerHTML = '<option value="">' + esc(t('noBudget')) + '</option>' + (C.presupuestos || []).map(function (p, i) { return '<option value="' + i + '">' + esc(L(p)) + '</option>'; }).join('');
+    if (cur) sv.value = cur;
+    if (curB) bg.value = curB;
+  }
+  function quickText(name, message) {
+    var sv = $('#qfService'), bg = $('#qfBudget');
+    var sName = sv.value === 'varios' ? t('severalServices') : sv.value === 'nose' ? t('notSureYet') : L((I.servicio(sv.value) || {}).nombre);
+    var lines = [t('quickHello', { name: name }), '', message, '', t('service') + ': ' + sName];
+    if (bg.value !== '') lines.push(t('budgetRef') + ': ' + L(C.presupuestos[+bg.value]));
+    lines.push('', '(' + t('generatedQuick') + ')');
+    return lines.join('\n');
+  }
+  function validQuick() {
+    var name = $('#name').value.trim(), message = $('#message').value.trim();
+    var okN = name.length > 0, okM = message.length > 0;
+    $('#name').setAttribute('aria-invalid', String(!okN)); $('#nameError').hidden = okN;
+    $('#message').setAttribute('aria-invalid', String(!okM)); $('#messageError').hidden = okM;
+    if (!okN || !okM) { (okN ? $('#message') : $('#name')).focus(); return null; }
+    return { name: name, message: message };
+  }
+  if (form) {
+    fillSelects();
+    var started = false;
+    form.addEventListener('focusin', function () { if (!started) { started = true; I.track('cotizacion_rapida_abierta', { origen: 'formulario' }); } });
+    form.addEventListener('click', function (e) { var b = e.target.closest('[data-send]'); if (b) lastSend = b.getAttribute('data-send'); });
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var send = (e.submitter && e.submitter.getAttribute('data-send')) || lastSend;
+      var v = validQuick(); if (!v) return;
+      var text = quickText(v.name, v.message);
+      if (send === 'email' && I.correo) {
+        location.href = I.mailUrl(t('mailSubjectQuick', { name: v.name }), text);
+        $('#formNote').textContent = t('mailOpened', { mail: I.correo });
+        I.track('email_click', { ubicacion: 'cotizacion_rapida' });
+      } else {
+        window.open(I.waUrl(text), '_blank', 'noopener,noreferrer');
+        $('#formNote').textContent = t('waOpenedShort');
+        I.track('whatsapp_click', { ubicacion: 'cotizacion_rapida' });
+      }
+      I.track('cotizacion_solicitada', { tipo: 'rapida', canal: send === 'email' ? 'correo' : 'whatsapp', servicio: $('#qfService').value, verificada: false });
+    });
+    $('#qfCopy').addEventListener('click', function () {
+      var v = validQuick(); if (!v) return;
+      I.copy(quickText(v.name, v.message)).then(function (ok) {
+        $('#formNote').textContent = ok ? t('requestCopied') : t('copyFail');
+        if (ok) I.track('cotizacion_copiada', { tipo: 'rapida' });
+      });
+    });
+    I.onLang(fillSelects);
+  }
+  /* Preselección del servicio en la cotización rápida */
+  I.quickPreselect = function (id) { var sv = $('#qfService'); if (sv && id) sv.value = id; };
+
+  /* ---------- Solicitud de reunión ---------- */
+  var cal = (I.sitio || {}).calendario || {};
+  var dlg = $('#meetDialog'), mf = $('#meetForm'), meetOrigin = '';
+  function meetHTML() {
+    var mods = cal.modalidades || [];
+    return '<p>' + esc(cal.url ? t('meetIntroCal') : t('meetIntro')) + '</p>' +
+      '<fieldset class="field"><legend class="label">' + esc(t('meetMode')) + '</legend><div class="options">' +
+        mods.map(function (m, i) { return '<label class="opt"><input type="radio" name="modalidad" value="' + esc(m.id) + '"' + (i === 0 ? ' checked' : '') + '><span>' + esc(L(m.nombre)) + '</span></label>'; }).join('') +
+      '</div></fieldset>' +
+      '<div class="field"><label for="m-nombre">' + esc(t('yourName')) + '</label><input id="m-nombre" name="nombre" autocomplete="name" required aria-describedby="err-m-nombre"><p class="field-error" id="err-m-nombre" hidden>' + esc(t('nameErr')) + '</p></div>' +
+      '<div class="field"><label for="m-marca">' + esc(t('brand')) + ' <small>' + esc(t('optional')) + '</small></label><input id="m-marca" name="marca" autocomplete="organization"></div>' +
+      '<fieldset class="field"><legend class="label">' + esc(t('meetWhen')) + '</legend><div class="options">' +
+        (cal.franjas || []).map(function (f, i) { return '<label class="opt"><input type="radio" name="franja" value="' + i + '"' + (i === (cal.franjas.length - 1) ? ' checked' : '') + '><span>' + esc(L(f)) + '</span></label>'; }).join('') +
+      '</div></fieldset>' +
+      '<div class="field"><label for="m-tema">' + esc(t('meetTopic')) + ' <small>' + esc(t('optional')) + '</small></label><textarea id="m-tema" name="tema" rows="3" placeholder="' + esc(t('meetTopicPh')) + '"></textarea></div>' +
+      '<div class="send-row">' +
+        (cal.url ? '<a class="btn" href="' + esc(cal.url) + '" target="_blank" rel="noopener noreferrer" data-meet-send="calendario">' + esc(t('meetOpenCal', { p: cal.proveedor || t('calendar') })) + ' <span class="arrow" aria-hidden="true">↗</span></a>' : '') +
+        '<button class="' + (cal.url ? 'btn-line' : 'btn') + '" type="button" data-meet-send="whatsapp">' + esc(t('sendWa')) + (cal.url ? '' : ' <span class="arrow" aria-hidden="true">↗</span>') + '</button>' +
+        (I.correo ? '<button class="btn-line" type="button" data-meet-send="correo">' + esc(t('sendMail')) + '</button>' : '') +
+      '</div><p class="form-note" id="meetNote" role="status">' + esc(t('meetNote')) + '</p>';
+  }
+  function meetText() {
+    var f = mf, mod = f.querySelector('input[name="modalidad"]:checked'), fr = f.querySelector('input[name="franja"]:checked');
+    var modName = mod ? L(((cal.modalidades || []).filter(function (m) { return m.id === mod.value; })[0] || {}).nombre) : '';
+    var lines = [t('meetHello', { name: f.nombre.value.trim() }), '',
+      t('meetMode') + ': ' + modName,
+      t('meetWhen') + ': ' + (fr ? L(cal.franjas[+fr.value]) : '')];
+    if (f.marca.value.trim()) lines.push(t('brand') + ': ' + f.marca.value.trim());
+    if (f.tema.value.trim()) lines.push(t('meetTopic') + ': ' + f.tema.value.trim());
+    lines.push('', '(' + t('generatedMeet') + ')');
+    return lines.join('\n');
+  }
+  function openMeet(origin) {
+    meetOrigin = origin || '';
+    mf.innerHTML = meetHTML();
+    if (typeof dlg.showModal === 'function') dlg.showModal(); else dlg.setAttribute('open', '');
+    document.body.style.overflow = 'hidden';
+    I.track('reunion_abierta', { origen: meetOrigin });
+    setTimeout(function () { var i = mf.querySelector('input'); if (i) i.focus(); }, 60);
+  }
+  if (dlg && mf) {
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-meet]');
+      if (b) { e.preventDefault(); if (document.body.classList.contains('menu-open') && I.closeMenu) I.closeMenu(false); openMeet(b.getAttribute('data-label')); }
+    });
+    mf.addEventListener('submit', function (e) { e.preventDefault(); });
+    mf.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-meet-send]');
+      if (!b) return;
+      var canal = b.getAttribute('data-meet-send');
+      if (canal === 'calendario') { I.track('reunion_solicitada', { canal: 'calendario', origen: meetOrigin, verificada: false }); return; }
+      var name = mf.nombre.value.trim(), ok = name.length > 1;
+      mf.nombre.setAttribute('aria-invalid', String(!ok)); $('#err-m-nombre').hidden = ok;
+      if (!ok) { mf.nombre.focus(); return; }
+      if (canal === 'whatsapp') window.open(I.waUrl(meetText()), '_blank', 'noopener,noreferrer');
+      else location.href = I.mailUrl(t('mailSubjectMeet', { name: name }), meetText());
+      $('#meetNote').textContent = canal === 'whatsapp' ? t('waOpenedShort') : t('mailOpened', { mail: I.correo });
+      I.track('reunion_solicitada', { canal: canal, origen: meetOrigin, verificada: false });
+    });
+  }
+  I.openMeet = openMeet;
+})();

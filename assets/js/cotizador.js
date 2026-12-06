@@ -1,49 +1,54 @@
 /* =====================================================================
-   COTIZADOR GUIADO · 6 etapas → resumen → WhatsApp
-   - Las respuestas se guardan en sessionStorage (solo esta pestaña/sesión).
-   - Nada se envía sin que la persona presione «Enviar por WhatsApp».
+   COTIZADOR DETALLADO · 6 etapas → resumen → WhatsApp o correo
+   - Respuestas en sessionStorage (solo esta pestaña).
+   - Nada se envía: se abre WhatsApp o la aplicación de correo de la
+     persona con el mensaje listo, y ella decide si lo envía.
+   - También gestiona el selector «rápida / detallada».
    ===================================================================== */
 (function () {
   'use strict';
   var I = window.IMPULSE = window.IMPULSE || {};
   var C = I.cotizador || {};
-  var esc = I.util.esc;
+  var esc = I.util.esc, L = I.L, t = I.t, $ = I.util.$, $$ = I.util.$$;
   var app = document.getElementById('quoteApp');
   if (!app) return;
 
-  var KEY = 'impulse-cotizacion';
-  var STEPS = ['Servicios', 'Modalidad', 'Detalles', 'Presupuesto', 'Contacto', 'Resumen'];
+  var KEY = 'impulse-cotizacion-v21';
+  var STEP_KEYS = ['stServices', 'stMode', 'stDetails', 'stBudget', 'stContact', 'stSummary'];
   var state = load() || fresh();
   var opened = false;
 
   function fresh() {
-    return { step: 0, servicios: [], colaboracion: '', respuestas: {}, presupuesto: '', nombre: '', marca: '', fecha: '', medio: 'WhatsApp', correo: '', telefono: '', info: '' };
+    return { step: 0, servicios: [], colaboracion: '', respuestas: {}, presupuesto: -1, nombre: '', marca: '', fecha: -1, medio: 'whatsapp', correo: '', telefono: '', info: '', nota: '' };
   }
   function load() { try { var s = JSON.parse(sessionStorage.getItem(KEY)); return s && typeof s.step === 'number' ? s : null; } catch (e) { return null; } }
   function save() { try { sessionStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
 
   function services() { return I.serviciosActivos(); }
-  function serviceName(id) { var s = services().filter(function (x) { return x.id === id; })[0]; return s ? s.nombre : id; }
-  function colabName(id) { var c = (C.colaboracion || []).filter(function (x) { return x.id === id; })[0]; return c ? c.nombre : ''; }
+  function serviceName(id) { var s = I.servicio(id); return s ? L(s.nombre) : id; }
+  function colabName(id) { var c = (C.colaboracion || []).filter(function (x) { return x.id === id; })[0]; return c ? L(c.nombre) : ''; }
+  function medioName(id) { var m = (C.mediosContacto || []).filter(function (x) { return x.id === id; })[0]; return m ? L(m.nombre) : ''; }
+  function budgetName() { return state.presupuesto > -1 && C.presupuestos[state.presupuesto] ? L(C.presupuestos[state.presupuesto]) : ''; }
+  function fechaName() { return state.fecha > -1 && C.fechas[state.fecha] ? L(C.fechas[state.fecha]) : t('notGiven'); }
 
   /* ---------- plantillas ---------- */
   function opt(type, name, value, checked, label, small, big) {
     return '<label class="opt' + (big ? ' big' : '') + '"><input type="' + type + '" name="' + esc(name) + '" value="' + esc(value) + '"' + (checked ? ' checked' : '') + '>' +
       '<span>' + (big ? '<b>' + esc(label) + '</b>' : esc(label)) + (small ? '<small>' + esc(small) + '</small>' : '') + '</span></label>';
   }
-
   function stepHTML(n) {
     var h = '';
     if (n === 0) {
-      h = '<fieldset><legend tabindex="-1">¿Qué necesitas?</legend><p class="q-help">Elige uno o varios servicios.</p><div class="options big">' +
-        services().map(function (s) { return opt('checkbox', 'servicios', s.id, state.servicios.indexOf(s.id) > -1, s.nombre, s.entregables.join(' · '), true); }).join('') +
+      h = '<fieldset><legend tabindex="-1">' + esc(t('qWhat')) + '</legend><p class="q-help">' + esc(t('qWhatHelp')) + '</p>' +
+        (state.nota ? '<p class="q-from">' + esc(state.nota) + '</p>' : '') + '<div class="options big">' +
+        services().map(function (s) { return opt('checkbox', 'servicios', s.id, state.servicios.indexOf(s.id) > -1, L(s.nombre), (s.entregables || []).map(L).join(' · '), true); }).join('') +
         '</div></fieldset>';
     } else if (n === 1) {
-      h = '<fieldset><legend tabindex="-1">¿Cómo quieres trabajar?</legend><p class="q-help">Elige la modalidad que más se acerque. Si no lo sabes, no hay problema.</p><div class="options big">' +
-        (C.colaboracion || []).map(function (c) { return opt('radio', 'colaboracion', c.id, state.colaboracion === c.id, c.nombre, c.detalle, true); }).join('') +
+      h = '<fieldset><legend tabindex="-1">' + esc(t('qHow')) + '</legend><p class="q-help">' + esc(t('qHowHelp')) + '</p><div class="options big">' +
+        (C.colaboracion || []).map(function (c) { return opt('radio', 'colaboracion', c.id, state.colaboracion === c.id, L(c.nombre), L(c.detalle), true); }).join('') +
         '</div></fieldset>';
     } else if (n === 2) {
-      h = '<div><h3 tabindex="-1">Cuéntanos un poco más</h3><p class="q-help">Responde solo lo que sepas: todo es opcional y nos ayuda a preparar una propuesta más precisa.</p>';
+      h = '<div><h3 tabindex="-1">' + esc(t('qMore')) + '</h3><p class="q-help">' + esc(t('qMoreHelp')) + '</p>';
       state.servicios.forEach(function (sid) {
         var qs = (C.preguntas || {})[sid] || [];
         if (!qs.length) return;
@@ -51,46 +56,47 @@
         h += '<p class="q-group-title">' + esc(serviceName(sid)) + '</p>';
         qs.forEach(function (q) {
           var name = sid + '__' + q.id, cur = ans[q.id];
-          h += '<fieldset class="q-group"><legend class="q-sub">' + esc(q.texto) + (q.tipo === 'multiple' ? ' <small>(puedes elegir varias)</small>' : '') + '</legend><div class="options">' +
-            q.opciones.map(function (o) {
-              var on = q.tipo === 'multiple' ? (cur || []).indexOf(o) > -1 : cur === o;
-              return opt(q.tipo === 'multiple' ? 'checkbox' : 'radio', name, o, on, o);
+          h += '<fieldset class="q-group"><legend class="q-sub">' + esc(L(q.texto)) + (q.tipo === 'multiple' ? ' <small>' + esc(t('chooseSeveral')) + '</small>' : '') + '</legend><div class="options">' +
+            q.opciones.map(function (o, oi) {
+              var on = q.tipo === 'multiple' ? (cur || []).indexOf(oi) > -1 : cur === oi;
+              return opt(q.tipo === 'multiple' ? 'checkbox' : 'radio', name, oi, on, L(o));
             }).join('') + '</div></fieldset>';
         });
       });
       h += '</div>';
     } else if (n === 3) {
-      h = '<fieldset><legend tabindex="-1">Presupuesto orientativo</legend><p class="q-help">Es solo una referencia para proponerte algo realista. No es un precio oficial ni una cotización definitiva.</p><div class="options big">' +
-        (C.presupuestos || []).map(function (p) { return opt('radio', 'presupuesto', p, state.presupuesto === p, p, '', true); }).join('') +
+      h = '<fieldset><legend tabindex="-1">' + esc(t('qBudget')) + '</legend><p class="q-help">' + esc(t('qBudgetHelp')) + '</p><div class="options big">' +
+        (C.presupuestos || []).map(function (p, i) { return opt('radio', 'presupuesto', i, state.presupuesto === i, L(p), '', true); }).join('') +
         '</div></fieldset>';
     } else if (n === 4) {
-      h = '<div><h3 tabindex="-1">Plazos y contacto</h3><p class="q-help">Solo lo necesario para responderte.</p><div class="fields">' +
-        field('q-nombre', 'Tu nombre', '<input id="q-nombre" name="nombre" autocomplete="name" required value="' + esc(state.nombre) + '">', 'Escribe tu nombre (mínimo 2 letras).') +
-        field('q-marca', 'Marca o empresa <small>(opcional)</small>', '<input id="q-marca" name="marca" autocomplete="organization" value="' + esc(state.marca) + '">') +
-        field('q-fecha', 'Fecha estimada', '<select id="q-fecha" name="fecha"><option value="">Selecciona una opción</option>' +
-          (C.fechas || []).map(function (f) { return '<option' + (state.fecha === f ? ' selected' : '') + '>' + esc(f) + '</option>'; }).join('') + '</select>') +
-        '<fieldset class="field"><legend class="label">Medio de contacto preferido</legend><div class="options">' +
-          (C.mediosContacto || []).map(function (m) { return opt('radio', 'medio', m, state.medio === m, m); }).join('') + '</div></fieldset>' +
-        '<div class="field full" id="wrap-correo"' + (state.medio === 'Correo electrónico' ? '' : ' hidden') + '>' +
-          '<label for="q-correo">Correo electrónico</label><input id="q-correo" name="correo" type="email" autocomplete="email" value="' + esc(state.correo) + '" aria-describedby="err-q-correo"><p class="field-error" id="err-q-correo" hidden>Escribe un correo válido.</p></div>' +
-        '<div class="field full" id="wrap-telefono"' + (state.medio === 'Llamada telefónica' ? '' : ' hidden') + '>' +
-          '<label for="q-telefono">Teléfono de contacto</label><input id="q-telefono" name="telefono" type="tel" autocomplete="tel" inputmode="tel" value="' + esc(state.telefono) + '" aria-describedby="err-q-telefono"><p class="field-error" id="err-q-telefono" hidden>Escribe un teléfono válido (al menos 8 dígitos).</p></div>' +
-        field('q-info', 'Información adicional <small>(opcional)</small>', '<textarea id="q-info" name="info" rows="4" placeholder="Referencias, objetivos, enlaces a tus redes…">' + esc(state.info) + '</textarea>', '', true) +
+      h = '<div><h3 tabindex="-1">' + esc(t('qContact')) + '</h3><p class="q-help">' + esc(t('qContactHelp')) + '</p><div class="fields">' +
+        field('q-nombre', t('yourName'), '<input id="q-nombre" name="nombre" autocomplete="name" required value="' + esc(state.nombre) + '">', t('nameErr')) +
+        field('q-marca', t('brand') + ' <small>' + esc(t('optional')) + '</small>', '<input id="q-marca" name="marca" autocomplete="organization" value="' + esc(state.marca) + '">') +
+        field('q-fecha', t('date'), '<select id="q-fecha" name="fecha"><option value="-1">' + esc(t('selectOption')) + '</option>' +
+          (C.fechas || []).map(function (f, i) { return '<option value="' + i + '"' + (state.fecha === i ? ' selected' : '') + '>' + esc(L(f)) + '</option>'; }).join('') + '</select>') +
+        '<fieldset class="field"><legend class="label">' + esc(t('prefContact')) + '</legend><div class="options">' +
+          (C.mediosContacto || []).map(function (m) { return opt('radio', 'medio', m.id, state.medio === m.id, L(m.nombre)); }).join('') + '</div></fieldset>' +
+        '<div class="field full" id="wrap-correo"' + (state.medio === 'correo' ? '' : ' hidden') + '>' +
+          '<label for="q-correo">' + esc(t('yourEmail')) + '</label><input id="q-correo" name="correo" type="email" autocomplete="email" value="' + esc(state.correo) + '" aria-describedby="err-q-correo"><p class="field-error" id="err-q-correo" hidden>' + esc(t('emailErr')) + '</p></div>' +
+        '<div class="field full" id="wrap-telefono"' + (state.medio === 'llamada' ? '' : ' hidden') + '>' +
+          '<label for="q-telefono">' + esc(t('phone')) + '</label><input id="q-telefono" name="telefono" type="tel" autocomplete="tel" inputmode="tel" value="' + esc(state.telefono) + '" aria-describedby="err-q-telefono"><p class="field-error" id="err-q-telefono" hidden>' + esc(t('phoneErr')) + '</p></div>' +
+        field('q-info', t('moreInfo') + ' <small>' + esc(t('optional')) + '</small>', '<textarea id="q-info" name="info" rows="4" placeholder="' + esc(t('moreInfoPh')) + '">' + esc(state.info) + '</textarea>', '', true) +
         '</div></div>';
     } else {
-      h = '<div><h3 tabindex="-1">Tu solicitud está lista</h3><p class="q-help">Revisa el resumen. Puedes editar cualquier respuesta antes de enviarla.</p><dl class="summary">' +
-        row('Servicios', state.servicios.map(serviceName).join(', '), 0) +
-        row('Modalidad', colabName(state.colaboracion), 1) +
-        row('Detalles', detailsText() || 'Sin detalles adicionales', 2) +
-        row('Presupuesto', state.presupuesto, 3) +
-        row('Fecha estimada', state.fecha || 'No indicada', 4) +
-        row('Contacto', contactText(), 4) +
-        (state.info ? row('Información adicional', state.info, 4) : '') +
+      h = '<div><h3 tabindex="-1">' + esc(t('qReady')) + '</h3><p class="q-help">' + esc(t('qReadyHelp')) + '</p><dl class="summary">' +
+        row(t('sServices'), state.servicios.map(serviceName).join(', '), 0) +
+        row(t('sMode'), colabName(state.colaboracion), 1) +
+        row(t('sDetails'), detailsText() || t('noDetails'), 2) +
+        row(t('sBudget'), budgetName(), 3) +
+        row(t('date'), fechaName(), 4) +
+        row(t('sContact'), contactText(), 4) +
+        (state.info ? row(t('moreInfo'), state.info, 4) : '') +
         '</dl><div class="summary-actions">' +
-        '<a class="btn magnetic" id="q-send" href="' + esc(I.waUrl(summaryText())) + '" target="_blank" rel="noopener noreferrer">Enviar por WhatsApp <span class="arrow" aria-hidden="true">↗</span></a>' +
-        '<button class="btn-line" type="button" id="q-copy">Copiar solicitud</button>' +
-        '<button class="btn-line" type="button" id="q-reset">Empezar de nuevo</button>' +
-        '</div><p class="q-disclaimer" id="q-status" role="status">Se abrirá WhatsApp con este resumen listo para enviar al ' + esc((I.sitio.whatsapp || {}).visible || '') + '. Los rangos de presupuesto son orientativos.</p></div>';
+        '<a class="btn magnetic" id="q-send" href="' + esc(I.waUrl(summaryText())) + '" target="_blank" rel="noopener noreferrer">' + esc(t('sendWa')) + ' <span class="arrow" aria-hidden="true">↗</span></a>' +
+        (I.correo ? '<a class="btn btn-ghost" id="q-mail" href="' + esc(I.mailUrl(t('mailSubjectQuote') + (state.marca ? ' · ' + state.marca : ''), I.plain(summaryText()))) + '">' + esc(t('sendMail')) + ' <span class="arrow" aria-hidden="true">✉</span></a>' : '') +
+        '<button class="btn-line" type="button" id="q-copy">' + esc(t('copyRequest')) + '</button>' +
+        '<button class="btn-line" type="button" id="q-reset">' + esc(t('startOver')) + '</button>' +
+        '</div><p class="q-disclaimer" id="q-status" role="status">' + esc(t('qSendNote', { wa: (I.sitio.whatsapp || {}).visible || '', mail: I.correo || '' })) + '</p></div>';
     }
     return h;
   }
@@ -99,7 +105,7 @@
       (error ? '<p class="field-error" id="err-' + id + '" hidden>' + esc(error) + '</p>' : '') + '</div>';
   }
   function row(label, value, step) {
-    return '<div><dt>' + esc(label) + '</dt><dd>' + esc(value) + '</dd><button class="edit" type="button" data-goto="' + step + '">Editar<span class="sr-only"> ' + esc(label) + '</span></button></div>';
+    return '<div><dt>' + esc(label) + '</dt><dd>' + esc(value) + '</dd><button class="edit" type="button" data-goto="' + step + '">' + esc(t('edit')) + '<span class="sr-only"> ' + esc(label) + '</span></button></div>';
   }
 
   function detailsText() {
@@ -108,43 +114,47 @@
       var ans = state.respuestas[sid] || {}, qs = (C.preguntas || {})[sid] || [], parts = [];
       qs.forEach(function (q) {
         var v = ans[q.id];
-        if (v && (!Array.isArray(v) || v.length)) parts.push(q.texto.replace(/[¿?]/g, '') + ': ' + (Array.isArray(v) ? v.join(', ') : v));
+        if (v == null || (Array.isArray(v) && !v.length)) return;
+        var txt = Array.isArray(v) ? v.map(function (i) { return L(q.opciones[i]); }).join(', ') : L(q.opciones[v]);
+        parts.push(L(q.texto).replace(/[¿?]/g, '') + ': ' + txt);
       });
       if (parts.length) out.push(serviceName(sid) + '\n  - ' + parts.join('\n  - '));
     });
     return out.join('\n');
   }
   function contactText() {
-    var t = state.nombre + (state.marca ? ' · ' + state.marca : '') + '\nPrefiere: ' + state.medio;
-    if (state.medio === 'Correo electrónico' && state.correo) t += ' (' + state.correo + ')';
-    if (state.medio === 'Llamada telefónica' && state.telefono) t += ' (' + state.telefono + ')';
-    return t;
+    var m = medioName(state.medio);
+    if (state.medio === 'correo' && state.correo) m += ' (' + state.correo + ')';
+    if (state.medio === 'llamada' && state.telefono) m += ' (' + state.telefono + ')';
+    return state.nombre + (state.marca ? ' · ' + state.marca : '') + '\n' + t('prefers') + ': ' + m;
   }
   function summaryText() {
-    var L = [];
-    L.push('Hola, Impulse Studio. Quiero solicitar una cotización.');
-    L.push('');
-    L.push('*Servicios:* ' + state.servicios.map(serviceName).join(', '));
-    L.push('*Modalidad:* ' + colabName(state.colaboracion));
+    var Lx = [];
+    Lx.push(t('waQuoteHello'));
+    Lx.push('');
+    Lx.push('*' + t('sServices') + ':* ' + state.servicios.map(serviceName).join(', '));
+    Lx.push('*' + t('sMode') + ':* ' + colabName(state.colaboracion));
     var d = detailsText();
-    if (d) { L.push('*Detalles:*'); L.push(d); }
-    L.push('*Presupuesto orientativo:* ' + state.presupuesto);
-    L.push('*Fecha estimada:* ' + (state.fecha || 'No indicada'));
-    L.push('*Nombre:* ' + state.nombre);
-    if (state.marca) L.push('*Marca o empresa:* ' + state.marca);
-    var medio = state.medio;
-    if (medio === 'Correo electrónico' && state.correo) medio += ' (' + state.correo + ')';
-    if (medio === 'Llamada telefónica' && state.telefono) medio += ' (' + state.telefono + ')';
-    L.push('*Contacto preferido:* ' + medio);
-    if (state.info) { L.push('*Información adicional:* ' + state.info); }
-    L.push('');
-    L.push('(Solicitud generada con el cotizador del sitio web)');
-    return L.join('\n');
+    if (d) { Lx.push('*' + t('sDetails') + ':*'); Lx.push(d); }
+    Lx.push('*' + t('sBudget') + ':* ' + budgetName());
+    Lx.push('*' + t('date') + ':* ' + fechaName());
+    Lx.push('*' + t('yourName') + ':* ' + state.nombre);
+    if (state.marca) Lx.push('*' + t('brand') + ':* ' + state.marca);
+    var m = medioName(state.medio);
+    if (state.medio === 'correo' && state.correo) m += ' (' + state.correo + ')';
+    if (state.medio === 'llamada' && state.telefono) m += ' (' + state.telefono + ')';
+    Lx.push('*' + t('prefContact') + ':* ' + m);
+    if (state.info) Lx.push('*' + t('moreInfo') + ':* ' + state.info);
+    if (state.nota) Lx.push('*' + t('origin') + ':* ' + state.nota);
+    Lx.push('');
+    Lx.push('(' + t('generatedFull') + ')');
+    return Lx.join('\n');
   }
 
   /* ---------- lectura y validación ---------- */
   function readStep(n) {
     var form = app.querySelector('.q-body');
+    if (!form) return;
     if (n === 0) state.servicios = [].map.call(form.querySelectorAll('input[name="servicios"]:checked'), function (i) { return i.value; });
     if (n === 1) { var c = form.querySelector('input[name="colaboracion"]:checked'); state.colaboracion = c ? c.value : ''; }
     if (n === 2) {
@@ -152,21 +162,20 @@
         var qs = (C.preguntas || {})[sid] || [], ans = {};
         qs.forEach(function (q) {
           var ins = form.querySelectorAll('input[name="' + sid + '__' + q.id + '"]:checked');
-          if (q.tipo === 'multiple') ans[q.id] = [].map.call(ins, function (i) { return i.value; });
-          else if (ins[0]) ans[q.id] = ins[0].value;
+          if (q.tipo === 'multiple') ans[q.id] = [].map.call(ins, function (i) { return +i.value; });
+          else if (ins[0]) ans[q.id] = +ins[0].value;
         });
         state.respuestas[sid] = ans;
       });
     }
-    if (n === 3) { var p = form.querySelector('input[name="presupuesto"]:checked'); state.presupuesto = p ? p.value : ''; }
+    if (n === 3) { var p = form.querySelector('input[name="presupuesto"]:checked'); state.presupuesto = p ? +p.value : -1; }
     if (n === 4) {
       ['nombre', 'marca', 'correo', 'telefono', 'info'].forEach(function (k) { var el = form.querySelector('[name="' + k + '"]'); if (el) state[k] = el.value.trim(); });
-      var f = form.querySelector('[name="fecha"]'); state.fecha = f ? f.value : '';
-      var m = form.querySelector('input[name="medio"]:checked'); state.medio = m ? m.value : 'WhatsApp';
+      var f = form.querySelector('[name="fecha"]'); state.fecha = f ? +f.value : -1;
+      var m = form.querySelector('input[name="medio"]:checked'); state.medio = m ? m.value : 'whatsapp';
     }
     save();
   }
-
   function fail(msg, el) {
     var box = app.querySelector('.q-error');
     box.textContent = msg; box.hidden = false;
@@ -182,15 +191,15 @@
   }
   function validate(n) {
     app.querySelector('.q-error').hidden = true;
-    if (n === 0 && !state.servicios.length) return fail('Elige al menos un servicio para continuar.', app.querySelector('input[name="servicios"]'));
-    if (n === 1 && !state.colaboracion) return fail('Elige una modalidad (puedes marcar «Todavía no lo tengo definido»).', app.querySelector('input[name="colaboracion"]'));
-    if (n === 3 && !state.presupuesto) return fail('Elige un rango orientativo o «Presupuesto por definir».', app.querySelector('input[name="presupuesto"]'));
+    if (n === 0 && !state.servicios.length) return fail(t('errService'), app.querySelector('input[name="servicios"]'));
+    if (n === 1 && !state.colaboracion) return fail(t('errMode'), app.querySelector('input[name="colaboracion"]'));
+    if (n === 3 && state.presupuesto < 0) return fail(t('errBudget'), app.querySelector('input[name="presupuesto"]'));
     if (n === 4) {
       var ok = true, first = null;
       if (!fieldError('q-nombre', state.nombre.length < 2)) { ok = false; first = first || 'q-nombre'; }
-      if (state.medio === 'Correo electrónico' && !fieldError('q-correo', !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(state.correo))) { ok = false; first = first || 'q-correo'; }
-      if (state.medio === 'Llamada telefónica' && !fieldError('q-telefono', (state.telefono.replace(/\D/g, '').length < 8))) { ok = false; first = first || 'q-telefono'; }
-      if (!ok) return fail('Revisa los campos marcados.', document.getElementById(first));
+      if (state.medio === 'correo' && !fieldError('q-correo', !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(state.correo))) { ok = false; first = first || 'q-correo'; }
+      if (state.medio === 'llamada' && !fieldError('q-telefono', (state.telefono.replace(/\D/g, '').length < 8))) { ok = false; first = first || 'q-telefono'; }
+      if (!ok) return fail(t('errFields'), document.getElementById(first));
     }
     return true;
   }
@@ -198,16 +207,16 @@
   /* ---------- navegación ---------- */
   function render(dir) {
     var n = state.step;
-    var progress = STEPS.map(function (s, i) {
+    var progress = STEP_KEYS.map(function (k, i) {
       var cls = i < n ? 'done' : (i === n ? 'current' : '');
-      return '<li class="' + cls + '"' + (i === n ? ' aria-current="step"' : '') + '><span>' + I.util.pad(i + 1) + '</span><em>' + s + '</em></li>';
+      return '<li class="' + cls + '"' + (i === n ? ' aria-current="step"' : '') + '><span>' + I.util.pad(i + 1) + '</span><em>' + esc(t(k)) + '</em></li>';
     }).join('');
     app.innerHTML =
-      '<ol class="q-progress" aria-label="Progreso del cotizador">' + progress + '</ol>' +
+      '<ol class="q-progress" aria-label="' + esc(t('qProgress')) + '">' + progress + '</ol>' +
       '<form class="q-body" novalidate><div class="q-step' + (dir < 0 ? ' back' : '') + '">' + stepHTML(n) + '</div><p class="q-error" role="alert" hidden></p></form>' +
-      (n < 5 ? '<div class="q-nav"><button class="q-back" type="button" data-q="back"' + (n === 0 ? ' disabled' : '') + '>← Atrás</button>' +
-        '<span class="q-count">Paso ' + (n + 1) + ' de ' + STEPS.length + ' · ' + STEPS[n] + '</span>' +
-        '<button class="btn btn-sm" type="button" data-q="next">' + (n === 4 ? 'Ver resumen' : 'Continuar') + ' <span class="arrow" aria-hidden="true">→</span></button></div>' : '');
+      (n < 5 ? '<div class="q-nav"><button class="q-back" type="button" data-q="back"' + (n === 0 ? ' disabled' : '') + '>← ' + esc(t('back')) + '</button>' +
+        '<span class="q-count">' + esc(t('stepOf', { n: n + 1, total: STEP_KEYS.length })) + ' · ' + esc(t(STEP_KEYS[n])) + '</span>' +
+        '<button class="btn btn-sm" type="button" data-q="next">' + esc(n === 4 ? t('seeSummary') : t('continue')) + ' <span class="arrow" aria-hidden="true">→</span></button></div>' : '');
   }
   function go(to, focus) {
     var dir = to < state.step ? -1 : 1;
@@ -218,23 +227,23 @@
       var h = app.querySelector('legend[tabindex], h3[tabindex]');
       if (h) h.focus({ preventScroll: true });
       var top = app.getBoundingClientRect().top;
-      if (top < 0 || top > window.innerHeight * .5) app.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+      if (top < 0 || top > window.innerHeight * .5) app.scrollIntoView({ behavior: I.reduce ? 'auto' : 'smooth', block: 'start' });
     }
   }
+  function hasDetails() { return state.servicios.some(function (s) { return ((C.preguntas || {})[s] || []).length; }); }
   function next() {
     readStep(state.step);
     if (!validate(state.step)) return;
     var to = state.step + 1;
-    if (to === 2 && !state.servicios.some(function (s) { return ((C.preguntas || {})[s] || []).length; })) to = 3;
+    if (to === 2 && !hasDetails()) to = 3;
     go(to);
   }
   function back() {
     readStep(state.step);
     var to = state.step - 1;
-    if (to === 2 && !state.servicios.some(function (s) { return ((C.preguntas || {})[s] || []).length; })) to = 1;
+    if (to === 2 && !hasDetails()) to = 1;
     go(to);
   }
-
   function markOpened(origin) {
     if (opened) return;
     opened = true;
@@ -242,35 +251,31 @@
   }
 
   app.addEventListener('click', function (e) {
-    var t = e.target.closest('[data-q], [data-goto], #q-copy, #q-reset, #q-send');
-    if (!t) return;
+    var el = e.target.closest('[data-q], [data-goto], #q-copy, #q-reset, #q-send, #q-mail');
+    if (!el) return;
     markOpened('interaccion');
-    if (t.getAttribute('data-q') === 'next') next();
-    else if (t.getAttribute('data-q') === 'back') back();
-    else if (t.hasAttribute('data-goto')) go(+t.getAttribute('data-goto'));
-    else if (t.id === 'q-send') {
-      I.track('cotizacion_completada', { servicios: state.servicios.join(','), presupuesto: state.presupuesto, modalidad: state.colaboracion });
-      document.getElementById('q-status').textContent = 'WhatsApp se abrió con tu solicitud. Si no se abrió, usa «Copiar solicitud» y envíala al ' + ((I.sitio.whatsapp || {}).visible || '') + '.';
-    } else if (t.id === 'q-copy') {
-      var txt = summaryText(), status = document.getElementById('q-status');
-      var done = function () { status.textContent = 'Solicitud copiada al portapapeles.'; I.track('cotizacion_copiada', {}); };
-      if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(txt).then(done, fallback);
-      else fallback();
-      function fallback() {
-        var ta = document.createElement('textarea'); ta.value = txt; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
-        document.body.appendChild(ta); ta.select();
-        try { document.execCommand('copy'); done(); } catch (err) { status.textContent = 'No se pudo copiar automáticamente. Selecciona y copia el texto del resumen.'; }
-        ta.remove();
-      }
-    } else if (t.id === 'q-reset') {
+    if (el.getAttribute('data-q') === 'next') next();
+    else if (el.getAttribute('data-q') === 'back') back();
+    else if (el.hasAttribute('data-goto')) go(+el.getAttribute('data-goto'));
+    else if (el.id === 'q-send' || el.id === 'q-mail') {
+      var canal = el.id === 'q-send' ? 'whatsapp' : 'correo';
+      I.track('cotizacion_solicitada', { tipo: 'detallada', canal: canal, servicios: state.servicios.join(','), modalidad: state.colaboracion, verificada: false });
+      if (canal === 'whatsapp') I.track('whatsapp_click', { ubicacion: 'cotizador_detallado' }); else I.track('email_click', { ubicacion: 'cotizador_detallado' });
+      document.getElementById('q-status').textContent = canal === 'whatsapp' ? t('waOpened', { wa: (I.sitio.whatsapp || {}).visible || '' }) : t('mailOpened', { mail: I.correo });
+    } else if (el.id === 'q-copy') {
+      I.copy(summaryText()).then(function (ok) {
+        document.getElementById('q-status').textContent = ok ? t('requestCopied') : t('copyFail');
+        if (ok) I.track('cotizacion_copiada', { tipo: 'detallada' });
+      });
+    } else if (el.id === 'q-reset') {
       state = fresh(); save(); go(0);
     }
   });
   app.addEventListener('change', function (e) {
     markOpened('interaccion');
     if (e.target.name === 'medio') {
-      document.getElementById('wrap-correo').hidden = e.target.value !== 'Correo electrónico';
-      document.getElementById('wrap-telefono').hidden = e.target.value !== 'Llamada telefónica';
+      document.getElementById('wrap-correo').hidden = e.target.value !== 'correo';
+      document.getElementById('wrap-telefono').hidden = e.target.value !== 'llamada';
     }
     if (state.step < 5) readStep(state.step);
   });
@@ -279,23 +284,71 @@
   });
   app.addEventListener('submit', function (e) { e.preventDefault(); next(); });
 
-  /* ---------- API pública: preselección desde servicios y planes ---------- */
+  /* ---------- selector rápida / detallada ---------- */
+  var tabs = $$('[data-quote-mode]');
+  function setMode(mode, focusTab) {
+    tabs.forEach(function (b) {
+      var on = b.getAttribute('data-quote-mode') === mode;
+      b.setAttribute('aria-selected', String(on));
+      b.tabIndex = on ? 0 : -1;
+      document.getElementById(b.getAttribute('aria-controls')).hidden = !on;
+      if (on && focusTab) b.focus();
+    });
+    I.track(mode === 'rapida' ? 'cotizacion_rapida_abierta' : 'cotizador_abierto', { origen: 'selector' });
+    if (mode === 'detallada') opened = true;
+  }
+  tabs.forEach(function (b) {
+    b.addEventListener('click', function () { setMode(b.getAttribute('data-quote-mode')); });
+    b.addEventListener('keydown', function (e) {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      e.preventDefault();
+      var i = tabs.indexOf(b), nx = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+      setMode(nx.getAttribute('data-quote-mode'), true);
+    });
+  });
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('[data-quote-mode-link]');
+    if (a) setMode(a.getAttribute('data-quote-mode-link'));
+  });
+
+  function scrollToQuote() {
+    var sec = document.getElementById('cotizar');
+    sec.scrollIntoView({ behavior: I.reduce ? 'auto' : 'smooth', block: 'start' });
+    setTimeout(function () { var h = app.querySelector('legend[tabindex], h3[tabindex]'); if (h) h.focus({ preventScroll: true }); }, 700);
+  }
+
+  /* ---------- API pública: preselección (servicios, planes, diagnóstico, proyectos) ---------- */
   I.quote = {
+    setMode: setMode,
+    /* opts: { servicio | servicios[], colaboracion, origen, nota } */
     preselect: function (opts) {
       opts = opts || {};
-      if (opts.servicio && state.servicios.indexOf(opts.servicio) < 0) state.servicios.push(opts.servicio);
+      var list = opts.servicios || (opts.servicio ? [opts.servicio] : []);
+      if (opts.reemplazar) state.servicios = [];
+      list.forEach(function (id) { if (I.servicio(id) && I.servicio(id).activo && state.servicios.indexOf(id) < 0) state.servicios.push(id); });
       if (opts.colaboracion) state.colaboracion = opts.colaboracion;
+      if (opts.nota) state.nota = opts.nota;
       markOpened(opts.origen || 'boton');
-      var target = opts.servicio ? (state.colaboracion ? 2 : 1) : (opts.colaboracion ? 0 : state.step);
-      if (opts.colaboracion && !opts.servicio && state.servicios.length) target = 2;
+      var target = list.length ? (state.colaboracion ? (hasDetails() ? 2 : 3) : 1) : (opts.colaboracion ? 0 : state.step);
+      if (opts.colaboracion && !list.length && state.servicios.length) target = hasDetails() ? 2 : 3;
       state.step = target;
       save();
+      setMode('detallada');
       render(1);
-      var sec = document.getElementById('cotizar');
-      sec.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
-      setTimeout(function () { var h = app.querySelector('legend[tabindex], h3[tabindex]'); if (h) h.focus({ preventScroll: true }); }, 700);
+      scrollToQuote();
     }
   };
 
+  /* Preselección desde la dirección: ?servicios=video,marca#cotizar (páginas de proyectos) */
+  var qs = /[?&]servicios=([a-z0-9,-]+)/.exec(location.search);
+  var qp = /[?&]proyecto=([a-z0-9-]+)/.exec(location.search);
   render(1);
+  if (qs) {
+    var p = qp && I.proyecto(qp[1]);
+    setTimeout(function () {
+      I.quote.preselect({ servicios: qs[1].split(','), reemplazar: true, origen: 'url', nota: p ? t('similarTo', { p: p.titulo }) : '' });
+      if (history.replaceState) history.replaceState(null, '', location.pathname + '#cotizar');
+    }, 400);
+  }
+  I.onLang(function () { render(0); });
 })();

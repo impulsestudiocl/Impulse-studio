@@ -3,9 +3,16 @@
    - Sin ID configurado en config/sitio.js → no se carga nada externo.
    - Con ID → se pide consentimiento; GA4 solo se carga si la persona acepta.
    - Todos los eventos pasan por IMPULSE.track(nombre, parametros).
-   Eventos emitidos: whatsapp_click, cta_click, cotizador_abierto,
-   cotizacion_completada, cotizacion_copiada, servicio_consultado,
-   portafolio_interaccion, showreel_reproducido.
+   Eventos (ver README, sección «Medición»):
+   whatsapp_click, email_click, email_copiado, cta_click,
+   cotizacion_rapida_abierta, cotizador_abierto,
+   cotizacion_solicitada (canal: whatsapp|correo · es un CLIC de intención,
+   no una conversión verificada), cotizacion_copiada,
+   diagnostico_iniciado, diagnostico_completado, servicio_recomendado,
+   proyecto_visto, video_reproducido, contenido_compartido,
+   reunion_solicitada, comparador_interaccion, idioma_cambiado,
+   servicio_consultado, portafolio_interaccion.
+   Para depurar: document.addEventListener('impulse:track', e => console.log(e.detail))
    ===================================================================== */
 (function () {
   'use strict';
@@ -30,9 +37,13 @@
     document.head.appendChild(s);
   }
 
+  var INTENT = ['whatsapp_click', 'email_click', 'cotizacion_solicitada', 'reunion_solicitada'];
+
   /* API pública: siempre segura de llamar */
   IMPULSE.track = function (name, params) {
     params = params || {};
+    /* Clics hacia canales externos: intención, nunca conversión verificada */
+    if (INTENT.indexOf(name) > -1 && params.verificada === undefined) params.verificada = false;
     try { document.dispatchEvent(new CustomEvent('impulse:track', { detail: { name: name, params: params } })); } catch (e) {}
     if (gaLoaded && window.gtag) window.gtag('event', name, params);
   };
@@ -41,10 +52,11 @@
     var box = document.createElement('div');
     box.className = 'consent';
     box.setAttribute('role', 'region');
-    box.setAttribute('aria-label', 'Preferencias de medición');
-    box.innerHTML = '<p>¿Nos permites medir de forma anónima cómo se usa la página? Nos ayuda a mejorarla. No usamos publicidad.</p>' +
-      '<div><button class="btn btn-sm" type="button" data-c="granted">Aceptar</button>' +
-      '<button class="btn-line" type="button" data-c="denied">Rechazar</button></div>';
+    box.setAttribute('aria-label', IMPULSE.lang === 'en' ? 'Measurement preferences' : 'Preferencias de medición');
+    var en = IMPULSE.lang === 'en';
+    box.innerHTML = '<p>' + (en ? 'May we measure anonymously how this page is used? It helps us improve it. We don\'t use advertising.' : '¿Nos permites medir de forma anónima cómo se usa la página? Nos ayuda a mejorarla. No usamos publicidad.') + '</p>' +
+      '<div><button class="btn btn-sm" type="button" data-c="granted">' + (en ? 'Accept' : 'Aceptar') + '</button>' +
+      '<button class="btn-line" type="button" data-c="denied">' + (en ? 'Decline' : 'Rechazar') + '</button></div>';
     box.addEventListener('click', function (e) {
       var b = e.target.closest('[data-c]');
       if (!b) return;
@@ -72,6 +84,6 @@
   /* Delegación: cualquier elemento con data-track emite un evento al hacer clic */
   document.addEventListener('click', function (e) {
     var el = e.target.closest('[data-track]');
-    if (el) IMPULSE.track(el.getAttribute('data-track'), { ubicacion: el.getAttribute('data-label') || '' });
+    if (el) IMPULSE.track(el.getAttribute('data-track'), { ubicacion: el.getAttribute('data-label') || '', tipo: 'clic' });
   });
 })();

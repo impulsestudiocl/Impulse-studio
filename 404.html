@@ -17,6 +17,16 @@ a:focus-visible{outline:2px solid #efede5;outline-offset:3px}
 </style>
 </head>
 <body>
-<main><h1>Error <span>404</span></h1><p>Esta página no se hizo notar. Volvamos al inicio.</p><a href="./">Ir a Impulse Studio</a></main>
+<main><h1>Error <span>404</span></h1><p id="m">Esta página no se hizo notar. Volvamos al inicio.</p><a id="home" href="./">Ir a Impulse Studio</a></main>
+<script>
+/* GitHub Pages sirve este archivo en cualquier ruta inexistente: se calcula la raíz del sitio
+   (en *.github.io la primera carpeta es el nombre del repositorio) para que el enlace funcione. */
+(function(){var base='/';if(/\.github\.io$/.test(location.hostname)){var seg=location.pathname.split('/')[1];if(seg)base='/'+seg+'/';}
+document.getElementById('home').href=base;
+var en=false;try{en=localStorage.getItem('impulse-lang')==='en'}catch(e){}
+if(en){document.documentElement.lang='en';document.title='Page not found · Impulse Studio';
+document.getElementById('m').textContent="This page didn't make itself noticed. Let's go back home.";
+document.getElementById('home').textContent='Go to Impulse Studio';}})();
+</script>
 </body>
 </html>

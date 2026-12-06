@@ -1,53 +1,75 @@
 /* =====================================================================
-   COTIZADOR
+   COTIZADORES (rápido y detallado)
    - preguntas: preguntas condicionales por servicio (clave = id del servicio).
-     tipo: 'unica' (una opción) | 'multiple' (varias opciones)
+     tipo: 'unica' | 'multiple'. Cada opción es { es, en }.
    - presupuestos: rangos orientativos. NO son precios oficiales.
    ===================================================================== */
 window.IMPULSE = window.IMPULSE || {};
 
-IMPULSE.cotizador = {
-  colaboracion: [
-    { id: 'puntual',    nombre: 'Proyecto puntual',            detalle: 'Una necesidad concreta' },
-    { id: 'mensual',    nombre: 'Colaboración mensual',        detalle: 'Contenido constante' },
-    { id: 'largo',      nombre: 'Colaboración a largo plazo',  detalle: 'Crecer juntos' },
-    { id: 'indefinido', nombre: 'Todavía no lo tengo definido', detalle: 'Lo vemos juntos' }
-  ],
+(function () {
+  function o(es, en) { return { es: es, en: en }; }
+  var NOSE = o('No lo sé aún', 'Not sure yet');
+  var SINO = [o('Sí', 'Yes'), o('No', 'No'), o('No lo sé', 'Not sure')];
 
-  preguntas: {
-    video: [
-      { id: 'cantidad',    texto: '¿Cuántos videos necesitas?', tipo: 'unica',    opciones: ['1 video', '2 a 4', '5 a 10', 'Más de 10', 'No lo sé aún'] },
-      { id: 'duracion',    texto: 'Duración aproximada',        tipo: 'unica',    opciones: ['Menos de 30 s', '30 a 60 s', '1 a 3 min', 'Más de 3 min'] },
-      { id: 'plataforma',  texto: '¿Dónde se publicarán?',      tipo: 'multiple', opciones: ['Instagram', 'TikTok', 'YouTube', 'Otra'] },
-      { id: 'formato',     texto: 'Formato',                    tipo: 'unica',    opciones: ['Vertical 9:16', 'Horizontal 16:9', 'Cuadrado', 'No lo sé'] },
-      { id: 'subtitulos',  texto: '¿Necesitas subtítulos?',     tipo: 'unica',    opciones: ['Sí', 'No', 'No lo sé'] },
-      { id: 'animaciones', texto: '¿Textos o gráficos animados?', tipo: 'unica',  opciones: ['Sí', 'No', 'No lo sé'] },
-      { id: 'material',    texto: '¿Tienes el material grabado?', tipo: 'unica',  opciones: ['Sí, todo', 'Una parte', 'Aún no'] }
+  IMPULSE.cotizador = {
+    colaboracion: [
+      { id: 'puntual',    nombre: o('Proyecto puntual', 'One-off project'),               detalle: o('Una necesidad concreta', 'One specific need') },
+      { id: 'mensual',    nombre: o('Colaboración mensual', 'Monthly collaboration'),     detalle: o('Contenido constante', 'Steady content') },
+      { id: 'largo',      nombre: o('Colaboración a largo plazo', 'Long-term collaboration'), detalle: o('Crecer juntos', 'Grow together') },
+      { id: 'indefinido', nombre: o('Todavía no lo tengo definido', 'I haven\'t decided yet'), detalle: o('Lo vemos juntos', 'Let\'s figure it out together') }
     ],
-    contenido: [
-      { id: 'redes',      texto: '¿En qué redes?',              tipo: 'multiple', opciones: ['Instagram', 'TikTok', 'Facebook', 'LinkedIn', 'Otra'] },
-      { id: 'estado',     texto: '¿Cómo está tu perfil hoy?',   tipo: 'unica',    opciones: ['Es nuevo', 'Activo, pero desordenado', 'Activo y quiero mejorarlo'] },
-      { id: 'necesidad',  texto: '¿Qué necesitas?',             tipo: 'multiple', opciones: ['Línea visual', 'Ordenar ideas y publicaciones', 'Diseño de publicaciones'] },
-      { id: 'frecuencia', texto: 'Frecuencia de publicación deseada', tipo: 'unica', opciones: ['Algunas veces al mes', 'Semanal', 'Varias veces por semana', 'Por definir'] }
+
+    preguntas: {
+      video: [
+        { id: 'cantidad',    texto: o('¿Cuántos videos necesitas?', 'How many videos do you need?'), tipo: 'unica',
+          opciones: [o('1 video', '1 video'), o('2 a 4', '2 to 4'), o('5 a 10', '5 to 10'), o('Más de 10', 'More than 10'), NOSE] },
+        { id: 'duracion',    texto: o('Duración aproximada', 'Approximate length'), tipo: 'unica',
+          opciones: [o('Menos de 30 s', 'Under 30 s'), o('30 a 60 s', '30 to 60 s'), o('1 a 3 min', '1 to 3 min'), o('Más de 3 min', 'Over 3 min')] },
+        { id: 'plataforma',  texto: o('¿Dónde se publicarán?', 'Where will they be posted?'), tipo: 'multiple',
+          opciones: [o('Instagram', 'Instagram'), o('TikTok', 'TikTok'), o('YouTube', 'YouTube'), o('Otra', 'Other')] },
+        { id: 'formato',     texto: o('Formato', 'Format'), tipo: 'unica',
+          opciones: [o('Vertical 9:16', 'Vertical 9:16'), o('Horizontal 16:9', 'Horizontal 16:9'), o('Cuadrado', 'Square'), o('No lo sé', 'Not sure')] },
+        { id: 'subtitulos',  texto: o('¿Necesitas subtítulos?', 'Do you need subtitles?'), tipo: 'unica', opciones: SINO },
+        { id: 'animaciones', texto: o('¿Textos o gráficos animados?', 'Animated text or graphics?'), tipo: 'unica', opciones: SINO },
+        { id: 'material',    texto: o('¿Tienes el material grabado?', 'Do you already have the footage?'), tipo: 'unica',
+          opciones: [o('Sí, todo', 'Yes, all of it'), o('Una parte', 'Some of it'), o('Aún no', 'Not yet')] }
+      ],
+      contenido: [
+        { id: 'redes',      texto: o('¿En qué redes?', 'Which platforms?'), tipo: 'multiple',
+          opciones: [o('Instagram', 'Instagram'), o('TikTok', 'TikTok'), o('Facebook', 'Facebook'), o('LinkedIn', 'LinkedIn'), o('Otra', 'Other')] },
+        { id: 'estado',     texto: o('¿Cómo está tu perfil hoy?', 'What does your profile look like today?'), tipo: 'unica',
+          opciones: [o('Es nuevo', 'It\'s new'), o('Activo, pero desordenado', 'Active, but messy'), o('Activo y quiero mejorarlo', 'Active, and I want to improve it')] },
+        { id: 'necesidad',  texto: o('¿Qué necesitas?', 'What do you need?'), tipo: 'multiple',
+          opciones: [o('Línea visual', 'Visual line'), o('Ordenar ideas y publicaciones', 'Organise ideas and posts'), o('Diseño de publicaciones', 'Post design')] },
+        { id: 'frecuencia', texto: o('Frecuencia de publicación deseada', 'Desired posting frequency'), tipo: 'unica',
+          opciones: [o('Algunas veces al mes', 'A few times a month'), o('Semanal', 'Weekly'), o('Varias veces por semana', 'Several times a week'), o('Por definir', 'To be defined')] }
+      ],
+      marca: [
+        { id: 'tipo',   texto: o('¿Qué tipo de proyecto es?', 'What kind of project is it?'), tipo: 'unica',
+          opciones: [o('Marca nueva', 'New brand'), o('Rediseño de una marca existente', 'Redesign of an existing brand')] },
+        { id: 'piezas', texto: o('¿Qué necesitas?', 'What do you need?'), tipo: 'multiple',
+          opciones: [o('Logotipo', 'Logo'), o('Paleta de colores', 'Colour palette'), o('Tipografías', 'Typography'), o('Recursos gráficos', 'Graphic assets'), o('Manual de identidad', 'Brand guidelines'), o('Aplicaciones gráficas', 'Graphic applications')] }
+      ],
+      estrategia: [
+        { id: 'objetivo', texto: o('Objetivo principal', 'Main goal'), tipo: 'unica',
+          opciones: [o('Más visibilidad', 'More visibility'), o('Más consultas', 'More enquiries'), o('Ordenar la comunicación', 'Organise communication'), o('Otro', 'Other')] }
+      ]
+    },
+
+    presupuestos: [
+      o('Menos de $100.000 CLP', 'Under CLP 100,000'),
+      o('Entre $100.000 y $250.000 CLP', 'CLP 100,000 to 250,000'),
+      o('Entre $250.000 y $500.000 CLP', 'CLP 250,000 to 500,000'),
+      o('Más de $500.000 CLP', 'Over CLP 500,000'),
+      o('Presupuesto por definir', 'Budget to be defined')
     ],
-    marca: [
-      { id: 'tipo',       texto: '¿Qué tipo de proyecto es?',   tipo: 'unica',    opciones: ['Marca nueva', 'Rediseño de una marca existente'] },
-      { id: 'piezas',     texto: '¿Qué necesitas?',             tipo: 'multiple', opciones: ['Logotipo', 'Paleta de colores', 'Tipografías', 'Recursos gráficos', 'Manual de identidad', 'Aplicaciones gráficas'] }
-    ],
-    estrategia: [
-      { id: 'objetivo',   texto: 'Objetivo principal',          tipo: 'unica',    opciones: ['Más visibilidad', 'Más consultas', 'Ordenar la comunicación', 'Otro'] }
+
+    fechas: [o('Lo antes posible', 'As soon as possible'), o('Durante este mes', 'This month'), o('En 1 a 3 meses', 'In 1 to 3 months'), o('Sin fecha definida', 'No set date')],
+
+    mediosContacto: [
+      { id: 'whatsapp', nombre: o('WhatsApp', 'WhatsApp') },
+      { id: 'correo',   nombre: o('Correo electrónico', 'Email') },
+      { id: 'llamada',  nombre: o('Llamada telefónica', 'Phone call') }
     ]
-  },
-
-  presupuestos: [
-    'Menos de $100.000 CLP',
-    'Entre $100.000 y $250.000 CLP',
-    'Entre $250.000 y $500.000 CLP',
-    'Más de $500.000 CLP',
-    'Presupuesto por definir'
-  ],
-
-  fechas: ['Lo antes posible', 'Durante este mes', 'En 1 a 3 meses', 'Sin fecha definida'],
-
-  mediosContacto: ['WhatsApp', 'Correo electrónico', 'Llamada telefónica']
-};
+  };
+})();

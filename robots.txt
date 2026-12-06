@@ -1,5 +1,5 @@
 User-agent: *
 Allow: /
 
-# Actualiza esta URL si publicas con un dominio propio
+# Generado por herramientas/generar.js
 Sitemap: https://impulsestudiocl.github.io/impulse-studio-web/sitemap.xml
