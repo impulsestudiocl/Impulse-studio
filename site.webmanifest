@@ -1,0 +1,14 @@
+{
+  "name": "Impulse Studio",
+  "short_name": "Impulse",
+  "description": "Estudio creativo en Chile: edición de video, contenido digital e imagen de marca.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0b0d0a",
+  "theme_color": "#0b0d0a",
+  "lang": "es-CL",
+  "icons": [
+    { "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
+  ]
+}
