@@ -1,5 +1,14 @@
 # Registro de cambios
 
+## V2.4 · 2026-12-07 · Envío directo con correos automáticos (Supabase)
+
+- Nuevo botón **«Enviar solicitud»** en la cotización rápida y en el resumen de la cotización detallada. Pide el correo de la persona y su autorización.
+- La solicitud va a la Edge Function `enviar-solicitud` de Supabase, que la guarda en `impulse_solicitudes` y envía dos correos reales: aviso al equipo y confirmación al cliente. Detalles y configuración: `supabase/README-CORREOS.md`.
+- WhatsApp, «Preparar correo» y «Copiar solicitud» siguen disponibles. Si el envío falla, el sitio lo dice y ofrece esos caminos (no simula envíos).
+- Texto de privacidad actualizado (ES/EN) para explicar el envío directo.
+- Se desactiva con `config/sitio.js → envioDirecto.activo: false`.
+- Archivos: `assets/js/envio.js` (nuevo), `assets/js/contacto.js`, `assets/js/cotizador.js`, `config/sitio.js`, `config/textos.js`, `assets/css/styles.css`, `index.html`, `herramientas/plantilla-proyecto.html` y páginas de `proyectos/` regeneradas.
+
 ## V2.3 · 2026-12-06 · Video nuevo en 16:9 e interfaces más completas
 
 ### Video

@@ -188,7 +188,8 @@ if(l==='en'){r.lang='en';r.classList.add('i18n-wait');setTimeout(function(){r.cl
 <dialog class="modal modal-small" id="privacyDialog" aria-labelledby="privacyTitle">
   <div class="modal-bar"><h2 id="privacyTitle" data-i18n="privacy">Privacidad</h2><button class="round-btn" type="button" data-close aria-label="Cerrar" data-i18n-attr="aria-label:close">✕</button></div>
   <div class="modal-text">
-    <p data-i18n="privacy1">Este sitio no utiliza cookies publicitarias ni envía formularios a un servidor. Las respuestas de los cotizadores y del diagnóstico se guardan solo en tu navegador mientras dura la sesión, y se envían únicamente cuando tú presionas «Enviar por WhatsApp» o envías el correo desde tu aplicación.</p>
+    <p data-i18n="privacy1">Este sitio no utiliza cookies publicitarias. Las respuestas de los cotizadores y del diagnóstico se guardan solo en tu navegador mientras dura la sesión. Si eliges WhatsApp o tu aplicación de correo, el mensaje se envía únicamente cuando tú lo confirmas.</p>
+    <p id="privacyDirect" hidden data-i18n="privacyDirect">Si usas «Enviar solicitud», tu nombre, tu correo y el contenido de la solicitud se guardan en nuestra base de datos (Supabase) y se envían por correo (Gmail) para responderte y mandarte una copia. Solo los usamos para responder tu solicitud, no los compartimos con fines publicitarios y puedes pedir que los eliminemos escribiendo a impulse.studio.cl@gmail.com.</p>
     <p id="privacyAnalytics" hidden data-i18n="privacy2">Si aceptas la medición, usamos Google Analytics 4 para conocer de forma agregada cómo se usa la página. Puedes cambiar tu decisión en cualquier momento.</p>
     <button class="btn-line" type="button" id="resetConsent" hidden data-i18n="privacyReset">Cambiar mi decisión sobre la medición</button>
     <p data-i18n="privacy3">Tus preferencias de tema e idioma se guardan en tu navegador.</p>
@@ -207,6 +208,7 @@ if(l==='en'){r.lang='en';r.classList.add('i18n-wait');setTimeout(function(){r.cl
 <script src="assets/js/vistas.js" defer></script>
 <script src="assets/js/analitica.js" defer></script>
 <script src="assets/js/proyecto.js" defer></script>
+<script src="assets/js/envio.js" defer></script>
 <script src="assets/js/contacto.js" defer></script>
 <script src="assets/js/medios.js" defer></script>
 <script src="assets/js/main.js" defer></script>

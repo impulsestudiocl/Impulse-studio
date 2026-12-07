@@ -61,7 +61,8 @@ IMPULSE.textos = {
     waFloat: 'Message us on WhatsApp', playPause: 'Play or pause', closePlayer: 'Close player', fullscreen: 'Full screen',
     requestSimilar: 'Request something similar', viewProject: 'View project', prevReel: 'Previous reel', nextReel: 'Next reel', reelsKeys: 'Use ↑ ↓ or swipe',
     gallery: 'Gallery', zoomIn: 'Zoom in', closeGallery: 'Close gallery', prevImage: 'Previous image', nextImage: 'Next image', close: 'Close',
-    privacy1: 'This site doesn\'t use advertising cookies or send forms to a server. Answers to the quote forms and the check-up are stored only in your browser for the session, and are sent only when you press “Send via WhatsApp” or send the email from your own app.',
+    privacy1: 'This site doesn\'t use advertising cookies. Answers to the quote forms and the check-up are stored only in your browser for the session. If you choose WhatsApp or your email app, the message is sent only when you confirm it.',
+    privacyDirect: 'If you use “Send request”, your name, email and the content of your request are stored in our database (Supabase) and sent by email (Gmail) so we can reply and send you a copy. We only use them to answer your request, we don\'t share them for advertising, and you can ask us to delete them by writing to impulse.studio.cl@gmail.com.',
     privacy2: 'If you accept measurement, we use Google Analytics 4 to understand, in aggregate, how the page is used. You can change your decision at any time.',
     privacyReset: 'Change my measurement choice', privacy3: 'Your theme and language preferences are stored in your browser.',
     /* páginas de proyectos */
@@ -204,6 +205,24 @@ IMPULSE.textos = {
     pOpenImage: { es: 'Abrir imagen en pantalla completa', en: 'Open image full screen' },
     pAllProjects: { es: 'Todos los proyectos', en: 'All projects' }, pCopyLink: { es: 'Copiar enlace', en: 'Copy link' },
     pPrev: { es: 'Proyecto anterior', en: 'Previous project' }, pNext: { es: 'Siguiente proyecto', en: 'Next project' },
-    pMore: { es: 'Más proyectos', en: 'More projects' }, meetCtaUi: { es: 'Agendar una reunión', en: 'Book a meeting' }
+    pMore: { es: 'Más proyectos', en: 'More projects' }, meetCtaUi: { es: 'Agendar una reunión', en: 'Book a meeting' },
+    /* Envío directo (assets/js/envio.js) */
+    dSend: { es: 'Enviar solicitud', en: 'Send request' },
+    dSending: { es: 'Enviando…', en: 'Sending…' },
+    dSentBtn: { es: 'Solicitud enviada', en: 'Request sent' },
+    dEmail: { es: 'Tu correo', en: 'Your email' },
+    dEmailHint: { es: '(te enviamos una copia)', en: '(we\'ll send you a copy)' },
+    dEmailPh: { es: 'nombre@correo.com', en: 'name@email.com' },
+    dConsent: { es: 'Acepto que Impulse Studio guarde estos datos para responder mi solicitud.', en: 'I agree that Impulse Studio may store this information to answer my request.' },
+    dConsentLink: { es: 'Ver privacidad', en: 'See privacy' },
+    dConsentErr: { es: 'Marca la casilla para poder enviar la solicitud.', en: 'Tick the box so we can send your request.' },
+    dIntroFull: { es: 'Envíala directo desde aquí: te llega una copia por correo y nosotros recibimos el aviso al instante.', en: 'Send it straight from here: you get a copy by email and we\'re notified right away.' },
+    dNoteQuick: { es: '«Enviar solicitud» la envía desde el sitio y te manda una copia por correo. También puedes usar WhatsApp o tu aplicación de correo.', en: '“Send request” sends it from the site and emails you a copy. You can also use WhatsApp or your email app.' },
+    dNoteFull: { es: 'También puedes enviarla por WhatsApp o desde tu aplicación de correo. Los rangos de presupuesto son orientativos.', en: 'You can also send it via WhatsApp or from your email app. Budget ranges are indicative.' },
+    dOk: { es: 'Listo. Recibimos tu solicitud y te enviamos una copia a {mail}. Si no la ves, revisa la carpeta de spam.', en: 'Done. We received your request and sent a copy to {mail}. If you can\'t see it, check your spam folder.' },
+    dOkNoCopy: { es: 'Recibimos tu solicitud, pero no pudimos enviarte la copia por correo. Te responderemos igual.', en: 'We received your request, but couldn\'t email you a copy. We\'ll still get back to you.' },
+    dErrLimit: { es: 'Recibimos varias solicitudes seguidas desde aquí. Espera un rato o escríbenos por WhatsApp.', en: 'We received several requests in a row from here. Please wait a while or write to us on WhatsApp.' },
+    dErrData: { es: 'Revisa tu nombre, tu correo y el mensaje, y vuelve a intentarlo.', en: 'Check your name, email and message, and try again.' },
+    dErrGeneric: { es: 'No pudimos enviar la solicitud desde el sitio. Envíala por WhatsApp ({wa}) o con «Preparar correo»; tus datos siguen aquí.', en: 'We couldn\'t send the request from the site. Send it via WhatsApp ({wa}) or with “Prepare email”; your details are still here.' }
   }
 };

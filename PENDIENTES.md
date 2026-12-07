@@ -25,4 +25,4 @@ El sitio funciona sin estos datos, porque lo que falta queda oculto. Completarlo
 ## Técnico
 - [ ] Generar las imágenes OG de nuevos proyectos (`herramientas/og.js`) o subir imágenes propias.
 - [ ] Ejecutar Lighthouse y las pruebas de lector de pantalla sobre el sitio **publicado** (ver `INFORME-PRUEBAS.md`).
-- [ ] Envío directo de formularios sin abrir WhatsApp o correo: requiere un servicio externo (Formspree, Web3Forms o backend propio). No está configurado y el sitio no lo simula.
+- [ ] **Correos automáticos (V2.4):** la función de Supabase ya está publicada, pero falta configurar el proveedor de correo (contraseña de aplicación de Gmail) antes de publicar el sitio. Ver `supabase/README-CORREOS.md`.

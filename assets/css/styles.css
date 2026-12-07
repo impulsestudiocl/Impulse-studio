@@ -1244,3 +1244,24 @@ section+section:not([data-tone="dark"]):not(.work+section){border-top:1px solid 
   .reels.is-wide .reels-info{position:relative;padding-right:7rem}
   .reels.is-wide .reels-nav{position:absolute;right:1rem;top:1rem;flex-direction:row;transform:none}
 }
+
+/* ---------- Envío directo (assets/js/envio.js) ---------- */
+.direct-box{display:grid;gap:.9rem;padding:1.1rem 1.15rem;border:1px dashed var(--line-strong);border-radius:var(--r-md);background:color-mix(in srgb,var(--accent) 5%,transparent)}
+.summary + .direct-box{margin-top:1.75rem}
+.direct-intro{font-size:.92rem;color:var(--text);max-width:52ch}
+.direct-box .field input{background:var(--bg);border-color:var(--line-strong)}
+.direct-check{display:flex;gap:.7rem;align-items:flex-start;font-size:.9rem;line-height:1.45;color:var(--text);cursor:pointer}
+.direct-check input{flex:none;width:1.15rem;height:1.15rem;margin-top:.12rem;accent-color:var(--accent);cursor:pointer}
+.direct-check input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.direct-check .link-btn{font-size:inherit;color:var(--muted)}
+.direct-check .link-btn:hover{color:var(--text)}
+.direct-check input[aria-invalid="true"]{outline:2px solid #c2361f;outline-offset:2px}
+.hp-field{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}
+.form-note.is-ok,.q-disclaimer.is-ok{color:var(--accent);font-weight:600}
+.form-note.is-error,.q-disclaimer.is-error{color:#b3301b;font-weight:600}
+[data-theme="dark"] .form-note.is-error,[data-theme="dark"] .q-disclaimer.is-error{color:#ff8f7a}
+.btn[disabled]{opacity:.65;cursor:progress}
+@media (max-width:480px){.direct-box{padding:.95rem}.send-row .btn,.summary-actions .btn{width:100%;justify-content:space-between}}
+#panelRapida .form-note.is-ok{color:var(--accent);font-weight:600}
+#panelRapida .form-note.is-error{color:#b3301b;font-weight:600}
+[data-theme="dark"] #panelRapida .form-note.is-error{color:#ff8f7a}

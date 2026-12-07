@@ -28,6 +28,18 @@ IMPULSE.sitio = {
      diagnóstico y datos estructurados). Vacío = se oculta en todo el sitio. */
   correo: 'impulse.studio.cl@gmail.com',
 
+  /* Envío directo de solicitudes (cotización rápida y detallada).
+     Usa la Edge Function «enviar-solicitud» de Supabase: guarda la
+     solicitud, avisa al equipo y envía una confirmación a la persona.
+     - activo: false = el sitio vuelve a funcionar solo con WhatsApp y correo.
+     - url: dirección pública de la función (no es una clave secreta).
+     Antes de publicar con activo: true, configura el proveedor de correo
+     en Supabase (ver supabase/README-CORREOS.md). */
+  envioDirecto: {
+    activo: true,
+    url: 'https://dgugjibnqyubtoczsgqb.supabase.co/functions/v1/enviar-solicitud'
+  },
+
   /* Redes sociales. Completa la URL para que aparezca el enlace.
      No se muestran perfiles sin URL confirmada. */
   redes: [

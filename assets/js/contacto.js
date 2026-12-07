@@ -1,7 +1,8 @@
 /* =====================================================================
    CONTACTO · cotización rápida (amplía el «mensaje rápido» original)
    y solicitud de reunión. Sin envíos simulados: se abre WhatsApp o la
-   aplicación de correo con el mensaje listo.
+   aplicación de correo con el mensaje listo. Si está activo el envío
+   directo (assets/js/envio.js), también se puede enviar sin salir del sitio.
    ===================================================================== */
 (function () {
   'use strict';
@@ -38,8 +39,49 @@
     if (!okN || !okM) { (okN ? $('#message') : $('#name')).focus(); return null; }
     return { name: name, message: message };
   }
+  /* Envío directo (config/sitio.js → envioDirecto): agrega correo + autorización
+     y el botón «Enviar solicitud». WhatsApp y correo siguen disponibles. */
+  var E = I.envio || {};
+  function directBlock() {
+    if (!E.activo || !form) return;
+    var prev = $('#qf-email'), mail = prev ? prev.value : '', ok = $('#qf-ok') ? $('#qf-ok').checked : false;
+    var old = form.querySelector('[data-direct-box]'); if (old) old.remove();
+    form.querySelector('.send-row').insertAdjacentHTML('beforebegin', E.bloqueHTML('qf', mail));
+    if (ok) $('#qf-ok').checked = true;
+    var row = form.querySelector('.send-row'), direct = row.querySelector('[data-send="direct"]');
+    if (!direct) {
+      row.insertAdjacentHTML('afterbegin', '<button class="btn" type="submit" data-send="direct"><span>' + esc(t('dSend')) + '</span> <span class="arrow" aria-hidden="true">→</span></button>');
+      var wa = row.querySelector('[data-send="whatsapp"]'), em = row.querySelector('[data-send="email"]');
+      if (wa) wa.className = 'btn btn-ghost';
+      if (em) em.className = 'btn-line';
+    } else direct.firstElementChild.textContent = t('dSend');
+    $('#formNote').textContent = t('dNoteQuick');
+    $('#formNote').classList.remove('is-ok', 'is-error');
+    lastSend = 'direct';
+  }
+  function sendDirect(v, btn) {
+    var d = E.leer('qf'); if (!d) return;
+    var sv = $('#qfService'), bg = $('#qfBudget');
+    var sName = sv.value === 'varios' ? t('severalServices') : sv.value === 'nose' ? t('notSureYet') : L((I.servicio(sv.value) || {}).nombre);
+    E.ocupado(btn, true);
+    $('#formNote').textContent = t('dSending');
+    E.enviar({
+      tipo: 'rapida', nombre: v.name, correo: d.correo, sitio_web: d.sitio_web,
+      servicio: sName, presupuesto: bg.value !== '' ? L(C.presupuestos[+bg.value]) : '',
+      resumen: I.plain(quickText(v.name, v.message))
+    }).then(function (res) {
+      E.ocupado(btn, false);
+      $('#formNote').textContent = E.mensaje(res, d.correo);
+      $('#formNote').classList.toggle('is-ok', res.ok);
+      $('#formNote').classList.toggle('is-error', !res.ok);
+      I.track('cotizacion_solicitada', { tipo: 'rapida', canal: 'envio_directo', servicio: sv.value, verificada: res.ok });
+      if (res.ok) { $('#message').value = ''; $('#qf-ok').checked = false; }
+    });
+  }
+
   if (form) {
     fillSelects();
+    directBlock();
     var started = false;
     form.addEventListener('focusin', function () { if (!started) { started = true; I.track('cotizacion_rapida_abierta', { origen: 'formulario' }); } });
     form.addEventListener('click', function (e) { var b = e.target.closest('[data-send]'); if (b) lastSend = b.getAttribute('data-send'); });
@@ -47,6 +89,7 @@
       e.preventDefault();
       var send = (e.submitter && e.submitter.getAttribute('data-send')) || lastSend;
       var v = validQuick(); if (!v) return;
+      if (send === 'direct') { sendDirect(v, e.submitter || form.querySelector('[data-send="direct"]')); return; }
       var text = quickText(v.name, v.message);
       if (send === 'email' && I.correo) {
         location.href = I.mailUrl(t('mailSubjectQuick', { name: v.name }), text);
@@ -66,7 +109,7 @@
         if (ok) I.track('cotizacion_copiada', { tipo: 'rapida' });
       });
     });
-    I.onLang(fillSelects);
+    I.onLang(function () { fillSelects(); directBlock(); });
   }
   /* Preselección del servicio en la cotización rápida */
   I.quickPreselect = function (id) { var sv = $('#qfService'); if (sv && id) sv.value = id; };

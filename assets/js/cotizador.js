@@ -1,8 +1,10 @@
 /* =====================================================================
    COTIZADOR DETALLADO · 6 etapas → resumen → WhatsApp o correo
    - Respuestas en sessionStorage (solo esta pestaña).
-   - Nada se envía: se abre WhatsApp o la aplicación de correo de la
-     persona con el mensaje listo, y ella decide si lo envía.
+   - Por defecto nada se envía: se abre WhatsApp o la aplicación de correo
+     de la persona con el mensaje listo, y ella decide si lo envía.
+   - Si config/sitio.js → envioDirecto está activo, el resumen también
+     puede enviarse directo (guarda + correo al equipo + confirmación).
    - También gestiona el selector «rápida / detallada».
    ===================================================================== */
 (function () {
@@ -10,6 +12,7 @@
   var I = window.IMPULSE = window.IMPULSE || {};
   var C = I.cotizador || {};
   var esc = I.util.esc, L = I.L, t = I.t, $ = I.util.$, $$ = I.util.$$;
+  var E = I.envio || {};
   var app = document.getElementById('quoteApp');
   if (!app) return;
 
@@ -91,12 +94,15 @@
         row(t('date'), fechaName(), 4) +
         row(t('sContact'), contactText(), 4) +
         (state.info ? row(t('moreInfo'), state.info, 4) : '') +
-        '</dl><div class="summary-actions">' +
-        '<a class="btn" id="q-send" href="' + esc(I.waUrl(summaryText())) + '" target="_blank" rel="noopener noreferrer">' + esc(t('sendWa')) + ' <span class="arrow" aria-hidden="true">↗</span></a>' +
-        (I.correo ? '<a class="btn btn-ghost" id="q-mail" href="' + esc(I.mailUrl(t('mailSubjectQuote') + (state.marca ? ' · ' + state.marca : ''), I.plain(summaryText()))) + '">' + esc(t('sendMail')) + ' <span class="arrow" aria-hidden="true">✉</span></a>' : '') +
+        '</dl>' +
+        (E.activo ? E.bloqueHTML('qd', state.correo, t('dIntroFull')) : '') +
+        '<div class="summary-actions">' +
+        (E.activo ? '<button class="btn" type="button" id="q-direct">' + esc(t('dSend')) + ' <span class="arrow" aria-hidden="true">→</span></button>' : '') +
+        '<a class="' + (E.activo ? 'btn btn-ghost' : 'btn') + '" id="q-send" href="' + esc(I.waUrl(summaryText())) + '" target="_blank" rel="noopener noreferrer">' + esc(t('sendWa')) + ' <span class="arrow" aria-hidden="true">↗</span></a>' +
+        (I.correo ? '<a class="' + (E.activo ? 'btn-line' : 'btn btn-ghost') + '" id="q-mail" href="' + esc(I.mailUrl(t('mailSubjectQuote') + (state.marca ? ' · ' + state.marca : ''), I.plain(summaryText()))) + '">' + esc(t('sendMail')) + ' <span class="arrow" aria-hidden="true">✉</span></a>' : '') +
         '<button class="btn-line" type="button" id="q-copy">' + esc(t('copyRequest')) + '</button>' +
         '<button class="btn-line" type="button" id="q-reset">' + esc(t('startOver')) + '</button>' +
-        '</div><p class="q-disclaimer" id="q-status" role="status">' + esc(t('qSendNote', { wa: (I.sitio.whatsapp || {}).visible || '', mail: I.correo || '' })) + '</p></div>';
+        '</div><p class="q-disclaimer" id="q-status" role="status">' + esc(E.activo ? t('dNoteFull') : t('qSendNote', { wa: (I.sitio.whatsapp || {}).visible || '', mail: I.correo || '' })) + '</p></div>';
     }
     return h;
   }
@@ -149,6 +155,28 @@
     Lx.push('');
     Lx.push('(' + t('generatedFull') + ')');
     return Lx.join('\n');
+  }
+
+  /* ---------- envío directo (assets/js/envio.js) ---------- */
+  function sendDirect(btn) {
+    if (!E.activo || !btn) return;
+    var d = E.leer('qd'); if (!d) return;
+    var st = document.getElementById('q-status');
+    E.ocupado(btn, true);
+    st.textContent = t('dSending');
+    E.enviar({
+      tipo: 'detallada', nombre: state.nombre, correo: d.correo, sitio_web: d.sitio_web,
+      telefono: state.telefono, marca: state.marca,
+      servicio: state.servicios.map(serviceName).join(', '), presupuesto: budgetName(),
+      resumen: I.plain(summaryText())
+    }).then(function (res) {
+      E.ocupado(btn, false);
+      st.textContent = E.mensaje(res, d.correo);
+      st.classList.toggle('is-ok', res.ok);
+      st.classList.toggle('is-error', !res.ok);
+      I.track('cotizacion_solicitada', { tipo: 'detallada', canal: 'envio_directo', servicios: state.servicios.join(','), modalidad: state.colaboracion, verificada: res.ok });
+      if (res.ok) { btn.disabled = true; btn.textContent = t('dSentBtn'); }
+    });
   }
 
   /* ---------- lectura y validación ---------- */
@@ -251,12 +279,13 @@
   }
 
   app.addEventListener('click', function (e) {
-    var el = e.target.closest('[data-q], [data-goto], #q-copy, #q-reset, #q-send, #q-mail');
+    var el = e.target.closest('[data-q], [data-goto], #q-copy, #q-reset, #q-send, #q-mail, #q-direct');
     if (!el) return;
     markOpened('interaccion');
     if (el.getAttribute('data-q') === 'next') next();
     else if (el.getAttribute('data-q') === 'back') back();
     else if (el.hasAttribute('data-goto')) go(+el.getAttribute('data-goto'));
+    else if (el.id === 'q-direct') sendDirect(el);
     else if (el.id === 'q-send' || el.id === 'q-mail') {
       var canal = el.id === 'q-send' ? 'whatsapp' : 'correo';
       I.track('cotizacion_solicitada', { tipo: 'detallada', canal: canal, servicios: state.servicios.join(','), modalidad: state.colaboracion, verificada: false });
@@ -281,6 +310,7 @@
   });
   app.addEventListener('keydown', function (e) {
     if (e.key === 'Enter' && e.target.tagName === 'INPUT' && state.step < 5) { e.preventDefault(); next(); }
+    else if (e.key === 'Enter' && e.target.tagName === 'INPUT' && state.step === 5) { e.preventDefault(); if (e.target.name === 'd_email') sendDirect(document.getElementById('q-direct')); }
   });
   app.addEventListener('submit', function (e) { e.preventDefault(); next(); });
 
