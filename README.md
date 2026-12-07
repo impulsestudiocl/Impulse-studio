@@ -1,4 +1,4 @@
-# Impulse Studio · Sitio web V2.2 (minimalista)
+# Impulse Studio · Sitio web V2.3
 
 Sitio estático (HTML, CSS y JavaScript sin frameworks ni dependencias), bilingüe ES/EN, listo para GitHub Pages o cualquier hosting estático. También funciona abriendo `index.html` directamente desde la carpeta (file://), salvo lo que el navegador bloquea en ese modo (por ejemplo, copiar al portapapeles en algunos navegadores).
 
@@ -23,6 +23,7 @@ config/                       ← AQUÍ se edita el contenido
   planes.js                   Planes y modalidades (sin precios)
   cotizador.js                Preguntas, presupuestos orientativos, medios de contacto
   diagnostico.js              Preguntas, puntajes y reglas del diagnóstico de marca
+  impulsadas.js               Páginas que hemos impulsado (vacío = sección oculta)
   contenido.js                FAQ, estudio, equipo (vacío), testimonios (vacío)
 assets/
   css/styles.css              Sistema visual (variables en :root)
@@ -60,6 +61,7 @@ El video original (`github.mp4`, 810×1080) y los archivos que ya no se usan est
 | Servicios                                  | `config/servicios.js` |
 | Proyectos y casos                          | `config/proyectos.js`, y luego ejecutar el generador |
 | Video de portada, reels, comparador        | `config/videos.js` |
+| Páginas que hemos impulsado               | `config/impulsadas.js` (instrucciones dentro del archivo) |
 | Preguntas y puntajes del diagnóstico       | `config/diagnostico.js` |
 | Presupuestos orientativos                  | `config/cotizador.js` → `presupuestos` |
 | FAQ, equipo, testimonios                   | `config/contenido.js` |
@@ -114,5 +116,5 @@ Eventos: `whatsapp_click`, `email_click`, `email_copiado`, `cta_click`, `cotizac
 ## Decisiones técnicas
 
 - **Sin GSAP, Lenis ni sonidos de interfaz.** Las animaciones usan CSS e IntersectionObserver (0 KB extra, sin licencias, y respetan «reducir movimiento»). El desplazamiento suave artificial (Lenis) interfiere con teclado, lectores de pantalla y el desplazamiento nativo del móvil. Los sonidos de interfaz no aportan valor comercial y suelen molestar; el único audio es el del showreel, siempre a pedido de la persona.
-- **Video 9:16 sin reescalar.** El original mide 810×1080 y su contenido es más ancho que 9:16, así que se encuadra completo sobre un fondo desenfocado del mismo video. Un 1080×1920 real no es posible sin agrandar la imagen (inventar píxeles), por eso se usa la resolución nativa.
+- **Video 16:9 sin deformar.** El showreel original es vertical (9:16). Para mostrarlo en 16:9 se centra completo sobre un fondo liso del mismo negro del video, con bordes fundidos; no se recorta ni se agranda. Si en el futuro graban en horizontal, basta reemplazar los archivos de `assets/video/`.
 - **Rendimiento:** el video de portada se carga de forma diferida, se pausa fuera de pantalla o con la pestaña oculta, y no se reproduce con «ahorro de datos» o «reducir movimiento» (queda el póster).

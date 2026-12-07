@@ -13,6 +13,7 @@ El sitio funciona sin estos datos, porque lo que falta queda oculto. Completarlo
 - [ ] ID de Google Analytics 4, si se quiere medir. Considerar también una política de privacidad revisada.
 
 ## Contenido real
+- [ ] **Páginas que hemos impulsado**: por cada una, nombre, rubro, enlace, una captura (perfil vertical o portada del sitio), servicios realizados, período, una frase de qué se hizo y la confirmación de que el cliente autoriza mostrarla. Se cargan en `config/impulsadas.js`.
 - [ ] **Proyectos reales** con autorización del cliente. Los tres actuales están marcados como conceptuales.
 - [ ] Resultados medidos de esos proyectos (solo cifras verificables).
 - [ ] **Equipo:** nombres, roles, fotos y enlaces (la sección está oculta hasta completarla).

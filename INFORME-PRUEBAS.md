@@ -1,5 +1,16 @@
 # Informe de pruebas
 
+## V2.3 (2026-12-06)
+
+- Video revisado con ffprobe y fotogramas extraídos con ffmpeg: no se puede escuchar ni ver el video completo; el encuadre se verificó con capturas fijas cada 1 s. Audio: volumen medio −13,5 dB, pico 0 dB.
+- Interacción: **21 de 21** pruebas pasan (incluye reproductor con capítulos en 16:9).
+- Anchos 320 a 1920 px en la portada y las tres páginas de proyecto: sin desplazamiento horizontal ni errores. Marco 16:9 de la portada: 280×158 (320 px), 350×197 (390 px), 942×530 (1024 px), 650×365 (1440 px).
+- Sección «Páginas impulsadas»: probada con datos de ejemplo solo en el navegador de pruebas (captura de demostración); en el sitio queda oculta.
+- Lighthouse local, portada: móvil 85 / 100 / 100 / 100 (LCP 4,1 s, CLS 0,013); escritorio 98 / 100 / 100 / 100 (LCP 0,8 s).
+- Pendiente: lo mismo que antes (Safari, teléfonos reales, sitio publicado) y revisar el audio en dispositivos reales.
+
+---
+
 ## V2.2 minimalista (2026-12-06)
 
 Mismo entorno que la V2.1 (Chromium con Playwright, servidor local con rangos HTTP). Nada probado aún en el sitio publicado.

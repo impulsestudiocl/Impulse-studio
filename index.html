@@ -35,8 +35,8 @@
 
 <link rel="preload" href="assets/fonts/anton-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/img/portada-9x16-poster.webp" as="image" type="image/webp" media="(min-width: 761px)" fetchpriority="high">
-<link rel="preload" href="assets/img/portada-9x16-poster-movil.webp" as="image" type="image/webp" media="(max-width: 760px)" fetchpriority="high">
+<link rel="preload" href="assets/img/showreel-16x9-poster.webp" as="image" type="image/webp" media="(min-width: 761px)" fetchpriority="high">
+<link rel="preload" href="assets/img/portada-16x9-poster-movil.webp" as="image" type="image/webp" media="(max-width: 760px)" fetchpriority="high">
 
 <script>
 /* Tema, idioma y pantalla de carga: se resuelven antes de pintar. */
@@ -105,6 +105,7 @@ if(seen||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matc
           <button class="mega-toggle" type="button" aria-expanded="false" aria-controls="megaServicios" aria-label="Ver vista previa de servicios" data-i18n-attr="aria-label:megaServicesToggle"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5"/></svg></button>
           <div class="mega" id="megaServicios" hidden><div class="mega-inner" id="megaServiciosBody"></div></div>
         </li>
+        <li data-needs-impulsadas hidden><a href="#impulsadas" data-nav data-i18n="navImp">Impulsadas</a></li>
         <li><a href="#diagnostico" data-nav data-i18n="navDiagnosis">Diagnóstico</a></li>
         <li><a href="#contacto" data-nav data-i18n="navContact">Contacto</a></li>
       </ul>
@@ -133,6 +134,7 @@ if(seen||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matc
     <ol class="mm-list">
       <li><a href="#trabajo"><span>01</span><b data-i18n="navWork">Proyectos</b></a></li>
       <li><a href="#servicios"><span>02</span><b data-i18n="navServices">Servicios</b></a></li>
+      <li data-needs-impulsadas hidden><a href="#impulsadas"><span>+</span><b data-i18n="navImp">Impulsadas</b></a></li>
       <li><a href="#diagnostico"><span>03</span><b data-i18n="navDiagnosis">Diagnóstico</b></a></li>
       <li><a href="#contacto"><span>04</span><b data-i18n="navContact">Contacto</b></a></li>
       <li><a href="#cotizar" class="mm-accent"><span>05</span><b data-i18n="ctaQuote">Cotizar</b> ↗</a></li>
@@ -163,20 +165,24 @@ if(seen||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matc
         <div class="hero-glow" id="heroGlow" aria-hidden="true"></div>
         <div class="hero-frame" data-hero="media" id="heroFrame">
           <video class="hero-video" id="heroVideo" muted loop playsinline preload="none"
-                 poster="assets/img/portada-9x16-poster.webp" width="594" height="1056"
-                 aria-label="Fragmento del showreel de Impulse Studio: perfil rediseñado de una cafetería (proyecto conceptual)"></video>
+                 poster="assets/img/showreel-16x9-poster.webp" width="1280" height="720"
+                 aria-label="Showreel de Impulse Studio: rediseño del perfil de Instagram de una cafetería (proyecto conceptual)"></video>
           <div class="hero-media-ui">
+            <span class="rec"><i aria-hidden="true"></i><span data-i18n="heroRec">Showreel</span></span>
             <button class="chip-btn" id="heroPause" type="button" aria-label="Pausar video de portada" data-i18n="pause">Pausar</button>
           </div>
+          <div class="hero-progress" id="heroProgress" aria-hidden="true"></div>
         </div>
-        <button class="reel-badge" id="openReel" type="button" aria-label="Ver showreel · con sonido · 0:41" data-i18n-attr="aria-label:showreelOpen" data-track="video_reproducido" data-label="badge_portada">
-          <svg viewBox="0 0 120 120" aria-hidden="true"><defs><path id="badgeCircle" d="M60,60 m-45,0 a45,45 0 1,1 90,0 a45,45 0 1,1 -90,0"/></defs><text><textPath href="#badgeCircle" data-i18n="badgeText">Ver showreel · con sonido · 0:41 · </textPath></text></svg>
+        <ol class="hero-chapters" id="heroChapters" aria-label="Capítulos del showreel" data-i18n-attr="aria-label:heroChapters" hidden></ol>
+        <button class="reel-badge" id="openReel" type="button" aria-label="Ver showreel · con sonido · 0:40" data-i18n-attr="aria-label:showreelOpen" data-track="video_reproducido" data-label="badge_portada">
+          <svg viewBox="0 0 120 120" aria-hidden="true"><defs><path id="badgeCircle" d="M60,60 m-45,0 a45,45 0 1,1 90,0 a45,45 0 1,1 -90,0"/></defs><text><textPath href="#badgeCircle" data-i18n="badgeText">Ver showreel · con sonido · 0:40 · </textPath></text></svg>
           <span class="play" aria-hidden="true">▶</span>
         </button>
       </div>
 
       <div class="hero-copy" data-hero="5">
         <p class="lead" data-i18n="heroLead">Edición de video, contenido digital e imagen de marca para negocios que quieren destacar.</p>
+        <ul class="hero-pills" id="heroPills" aria-label="Servicios" data-i18n-attr="aria-label:navServices"></ul>
         <div class="actions">
           <a class="btn" href="#cotizar" data-track="cta_click" data-label="hero_cotizar"><span data-i18n="heroCta">Cotiza tu proyecto</span> <span class="arrow" aria-hidden="true">↗</span></a>
           <a class="btn-line" href="#trabajo" data-track="cta_click" data-label="hero_trabajo" data-i18n="heroWork">Ver proyectos</a>
@@ -220,6 +226,17 @@ if(seen||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matc
     <div class="wrap work-foot">
       <div class="carousel-progress" aria-hidden="true"><span id="workProgress"></span></div>
       <p class="note" data-i18n="workNote"><strong>Conceptual</strong>: exploración del estudio, no un encargo de cliente.</p>
+    </div>
+  </section>
+
+  <!-- ============ 3b. PÁGINAS IMPULSADAS (aparece sola con datos en config/impulsadas.js) ============ -->
+  <section class="impulsadas" id="impulsadas" data-tone="light" aria-labelledby="impTitle" hidden>
+    <div class="wrap">
+      <div class="section-head">
+        <h2 class="display h2" id="impTitle" data-split data-i18n="impTitle">Páginas que hemos <span class="accent">impulsado.</span></h2>
+        <p class="section-intro" data-reveal data-i18n="impIntro">Perfiles y sitios reales, publicados con autorización de cada marca.</p>
+      </div>
+      <div class="imp-grid" id="impulsadasGrid"></div>
     </div>
   </section>
 
@@ -301,10 +318,10 @@ if(seen||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matc
     <div class="wrap">
       <h2 class="display h2" id="processTitle" data-split data-i18n="procTitle">Cómo <span class="accent">trabajamos.</span></h2>
       <ol class="steps" id="steps" data-i18n="procSteps">
-        <li data-reveal><span>01</span><h3>Conversamos</h3><p>Tu negocio, tu público y lo que quieres lograr.</p></li>
-        <li data-reveal><span>02</span><h3>Proponemos</h3><p>Una dirección creativa clara, antes de producir.</p></li>
-        <li data-reveal><span>03</span><h3>Creamos</h3><p>Videos, publicaciones o identidad, con tus comentarios.</p></li>
-        <li data-reveal><span>04</span><h3>Entregamos</h3><p>Todo listo para publicar y, si sigues, lo mejoramos.</p></li>
+        <li data-reveal><svg class="st-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v10H9l-5 4z"/></svg><span>01</span><h3>Conversamos</h3><p>Tu negocio, tu público y lo que quieres lograr.</p></li>
+        <li data-reveal><svg class="st-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg><span>02</span><h3>Proponemos</h3><p>Una dirección creativa clara, antes de producir.</p></li>
+        <li data-reveal><svg class="st-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/></svg><span>03</span><h3>Creamos</h3><p>Videos, publicaciones o identidad, con tus comentarios.</p></li>
+        <li data-reveal><svg class="st-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg><span>04</span><h3>Entregamos</h3><p>Todo listo para publicar y, si sigues, lo mejoramos.</p></li>
       </ol>
     </div>
   </section>
@@ -468,6 +485,7 @@ if(seen||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matc
         <ul id="footerNav">
           <li><a href="#trabajo" data-i18n="navWork">Proyectos</a></li>
           <li><a href="#servicios" data-i18n="navServices">Servicios</a></li>
+          <li data-needs-impulsadas hidden><a href="#impulsadas" data-i18n="navImp">Impulsadas</a></li>
           <li><a href="#diagnostico" data-i18n="navDiagnosis">Diagnóstico</a></li>
           <li><a href="#faq" data-i18n="faqTitlePlain">Preguntas frecuentes</a></li>
         </ul>
@@ -581,6 +599,7 @@ if(seen||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matc
 <script src="config/planes.js" defer></script>
 <script src="config/cotizador.js" defer></script>
 <script src="config/diagnostico.js" defer></script>
+<script src="config/impulsadas.js" defer></script>
 <script src="config/contenido.js" defer></script>
 <!-- Lógica -->
 <script src="assets/js/nucleo.js" defer></script>

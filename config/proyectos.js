@@ -40,7 +40,7 @@ IMPULSE.proyectos = [
     media: {
       tipo: 'video',
       poster: 'assets/img/showreel-9x16-poster.webp',
-      video: 'assets/video/showreel-9x16.mp4',
+      video: 'assets/video/showreel-16x9.mp4',
       alt: { es: 'Perfil de Instagram de La Casa del Café rediseñado con una paleta verde oliva y café', en: 'La Casa del Café Instagram profile redesigned with an olive green and coffee palette' }
     },
     reel: 'cap-1', /* capítulo del reproductor de reels asociado (config/videos.js) */

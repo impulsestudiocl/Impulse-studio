@@ -1,5 +1,5 @@
 /* =====================================================================
-   MEDIOS · video de portada 9:16, reproductor de reels, galería
+   MEDIOS · video de portada 16:9, reproductor de reels, galería
    inmersiva y comparador de video. Un solo video con sonido a la vez;
    todo se carga bajo demanda.
    ===================================================================== */
@@ -75,7 +75,38 @@
     }
     document.addEventListener('visibilitychange', function () { if (document.hidden) hv.pause(); else if (loaded && !userPaused) playSafe(hv); });
     paintBtn();
-    I.onLang(function () { paintBtn(); setItem(idx); });
+    I.onLang(function () { paintBtn(); setItem(idx); renderChapters(); });
+
+    /* Capítulos bajo la portada + barra de progreso (V2.3).
+       La portada y el showreel comparten la misma línea de tiempo. */
+    var hc = $('#heroChapters'), hp = $('#heroProgress'), chap = V.reels || [];
+    function renderChapters() {
+      if (!hc || !chap.length) return;
+      hc.innerHTML = chap.map(function (r, i) {
+        return '<li><button class="hc" type="button" data-reel-open="' + esc(r.id) + '" data-label="portada_capitulo">' +
+          '<span class="hc-bar" aria-hidden="true"><i></i></span>' +
+          '<span class="hc-n" aria-hidden="true">' + pad(i + 1) + '</span>' +
+          '<span class="hc-t">' + esc(L(r.titulo)) + '</span>' +
+          '<span class="hc-d">' + fmt(r.inicio) + '–' + fmt(r.fin) + '</span></button></li>';
+      }).join('');
+      hc.hidden = false;
+      if (hp) hp.innerHTML = '<span class="hp-fill"></span>' + chap.slice(1).map(function (r) {
+        return '<span class="hp-mark" style="left:' + (r.inicio / chap[chap.length - 1].fin * 100).toFixed(2) + '%"></span>';
+      }).join('');
+    }
+    renderChapters();
+    hv.addEventListener('timeupdate', function () {
+      if (!chap.length) return;
+      var now = hv.currentTime, end = chap[chap.length - 1].fin || hv.duration || 1;
+      var fill = hp && hp.querySelector('.hp-fill');
+      if (fill) fill.style.transform = 'scaleX(' + Math.min(1, now / end).toFixed(4) + ')';
+      if (!hc) return;
+      $$('li', hc).forEach(function (li, i) {
+        var r = chap[i], p = Math.min(1, Math.max(0, (now - r.inicio) / (r.fin - r.inicio)));
+        li.classList.toggle('on', now >= r.inicio && now < r.fin);
+        var bar = li.querySelector('.hc-bar i'); if (bar) bar.style.transform = 'scaleX(' + p.toFixed(3) + ')';
+      });
+    });
   }
 
   /* =================== 2 · Reproductor de reels =================== */
@@ -114,6 +145,7 @@
       if (i < 0 || i >= reels.length) return;
       var r = reels[i], same = rv.getAttribute('src') === r.video;
       cur = i;
+      dlg.classList.toggle('is-wide', (r.formato || V.formato) === '16:9');
       shell.classList.add('switching');
       paintInfo();
       var startAt = function () {
@@ -205,7 +237,7 @@
 
     document.addEventListener('click', function (e) {
       var b = e.target.closest('[data-reel-open]');
-      if (b) { e.preventDefault(); open(b.getAttribute('data-reel-open'), { origen: b.closest('#trabajo') ? 'portafolio' : (b.closest('#servicios') ? 'servicios' : 'pagina') }); }
+      if (b) { e.preventDefault(); open(b.getAttribute('data-reel-open'), { origen: b.closest('#trabajo') ? 'portafolio' : (b.closest('#servicios') ? 'servicios' : (b.closest('#inicio') ? 'portada' : 'pagina')) }); }
     });
     var badge = $('#openReel');
     if (badge) badge.addEventListener('click', function () { mutedPref = false; open(reels[0].id, { origen: 'portada', continuo: true }); });

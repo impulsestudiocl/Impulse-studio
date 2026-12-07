@@ -246,10 +246,65 @@
     }
   }
 
+  /* ---------- V2.3 · servicios bajo la portada ---------- */
+  function renderHeroPills() {
+    var ul = $('#heroPills'); if (!ul) return;
+    ul.innerHTML = I.serviciosActivos().map(function (s) {
+      return '<li><a href="#servicio-' + esc(s.id) + '" data-track="servicio_consultado" data-label="portada_' + esc(s.id) + '">' +
+        '<span class="hp-ico" aria-hidden="true">' + icon(s.id) + '</span>' + esc(L(s.nombre)) + '</a></li>';
+    }).join('');
+  }
+  function icon(id) {
+    var paths = {
+      video: '<rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3"/>',
+      contenido: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
+      marca: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/>',
+      estrategia: '<path d="M4 19 10 13l4 4 6-8"/><path d="M15 9h5v5"/>'
+    };
+    return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">' + (paths[id] || paths.marca) + '</svg>';
+  }
+  I.iconoServicio = icon;
+
+  /* ---------- V2.3 · páginas impulsadas (aparece sola con datos reales) ---------- */
+  var RED = { instagram: 'Instagram', tiktok: 'TikTok', facebook: 'Facebook', youtube: 'YouTube', linkedin: 'LinkedIn', web: 'Web' };
+  function renderImpulsadas() {
+    var sec = $('#impulsadas'), grid = $('#impulsadasGrid');
+    var items = (I.impulsadas || []).filter(function (x) { return x && x.autorizado === true && x.nombre; });
+    $$('[data-needs-impulsadas]').forEach(function (el) { el.hidden = !items.length; });
+    if (!sec || !grid) return;
+    sec.hidden = !items.length;
+    if (!items.length) { grid.innerHTML = ''; return; }
+    grid.innerHTML = items.map(function (x, i) {
+      var web = x.tipo === 'web';
+      var shot = x.captura ? '<img src="' + esc(x.captura) + '" alt="' + esc(L(x.alt) || x.nombre) + '" loading="lazy" decoding="async">' : '<span class="imp-empty" aria-hidden="true">' + esc(x.nombre.charAt(0)) + '</span>';
+      var device = web
+        ? '<div class="imp-browser"><span class="imp-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="imp-url">' + esc((x.url || '').replace(/^https?:\/\//, '').replace(/\/$/, '')) + '</span><div class="imp-shot">' + shot + '</div></div>'
+        : '<div class="imp-phone"><div class="imp-shot">' + shot + '</div></div>';
+      var res = (x.resultados || []).filter(function (r) { return r && r.dato; });
+      var svcs = (x.servicios || []).map(function (id) { var sv = I.servicio(id); return sv ? '<li>' + esc(L(sv.nombre)) + '</li>' : ''; }).join('');
+      return '<article class="imp' + (web ? ' imp-web' : '') + '" data-reveal>' +
+        '<div class="imp-visual">' + device + '</div>' +
+        '<div class="imp-body">' +
+          '<p class="imp-top"><span class="imp-n">' + pad(i + 1) + '</span><span class="imp-red">' + esc(RED[x.tipo] || x.tipo || '') + '</span>' + (L(x.periodo) ? '<span>' + esc(L(x.periodo)) + '</span>' : '') + '</p>' +
+          '<h3>' + esc(x.nombre) + '</h3>' +
+          (L(x.rubro) ? '<p class="imp-rubro">' + esc(L(x.rubro)) + '</p>' : '') +
+          (L(x.resumen) ? '<p class="imp-sum">' + esc(L(x.resumen)) + '</p>' : '') +
+          (svcs ? '<ul class="imp-svcs">' + svcs + '</ul>' : '') +
+          (res.length ? '<dl class="imp-res">' + res.map(function (r) { return '<div><dt>' + esc(r.dato) + '</dt><dd>' + esc(L(r.texto)) + '</dd></div>'; }).join('') + '</dl>' : '') +
+          '<div class="imp-actions">' +
+            (x.url ? '<a class="btn-line" href="' + esc(x.url) + '" target="_blank" rel="noopener noreferrer" data-track="cta_click" data-label="impulsada_' + esc(x.id || i) + '">' + esc(t(web ? 'impVisit' : 'impProfile')) + ' <span aria-hidden="true">↗</span></a>' : '') +
+            (x.proyecto && I.proyecto(x.proyecto) ? '<a class="btn-line" href="' + esc(I.urlProyecto(x.proyecto)) + '">' + esc(t('viewProject')) + '</a>' : '') +
+          '</div>' +
+        '</div></article>';
+    }).join('');
+  }
+  I.renderImpulsadas = renderImpulsadas;
+
+
   function renderAll(again) {
-    renderMiniIndex(); renderMega(); renderServices(); renderProjects(); renderReels();
+    renderMiniIndex(); renderMega(); renderHeroPills(); renderServices(); renderProjects(); renderReels(); renderImpulsadas();
     renderPlans(); renderAbout(); renderFaq(); renderSocialsAndLd();
-    if (again) ['#servicesBento', '#plansGrid', '#aboutList', '#teamGrid', '#faqList', '#reelsList', '#testiGrid'].forEach(function (s) { revealNow($(s)); });
+    if (again) ['#servicesBento', '#impulsadasGrid', '#plansGrid', '#aboutList', '#teamGrid', '#faqList', '#reelsList', '#testiGrid'].forEach(function (s) { revealNow($(s)); });
     document.dispatchEvent(new CustomEvent('impulse:rendered', { detail: { again: !!again } }));
   }
   renderAll(false);

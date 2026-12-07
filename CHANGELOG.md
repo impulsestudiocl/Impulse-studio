@@ -1,5 +1,27 @@
 # Registro de cambios
 
+## V2.3 · 2026-12-06 · Video nuevo en 16:9 e interfaces más completas
+
+### Video
+- Se reemplazó el video por el nuevo showreel (`Gg.mp4`). Verificado con ffprobe: 40,35 s, H.264 + audio AAC estéreo, 28,4 MB, guardado como 1080×1080 con píxeles no cuadrados (SAR 9:16), es decir, se ve **vertical 9:16** (≈ 608×1080).
+- Salida **16:9** sin deformar ni recortar: el cuadro vertical va completo al centro, sobre un fondo liso #111111 igual al negro del propio video, con bordes fundidos. Nada se agranda: la altura es la original o menor.
+  - `showreel-16x9.mp4`: 1280×720, con sonido, 2,4 MB. Lo usan la portada (sin sonido) y el reproductor (con sonido): se descarga una sola vez.
+  - `portada-16x9-movil.mp4`: 640×360, sin audio, 0,5 MB.
+- Peso total de video del sitio: de ~5,0 MB (V2.2) a ~3,5 MB.
+- El video anterior (9:16) y el original nuevo quedan en `respaldo-fuera-del-sitio/`, fuera de lo que se publica.
+
+### Interfaz
+- Portada con **marco horizontal 16:9**, barra de progreso con marcas de capítulo y el botón circular «Ver showreel · con sonido».
+- **Capítulos bajo el video** (El punto de partida · El proceso · El perfil transformado): muestran el avance en vivo y abren el reproductor en ese capítulo.
+- **Servicios con íconos** bajo el texto de la portada, enlazados a cada servicio.
+- **Metodología con íconos** y una línea verde que avanza al aparecer cada paso.
+- **Reproductor horizontal**: se adapta a 16:9 (escritorio, tableta y móvil, con pantalla completa).
+
+### Estructura lista para «Páginas que hemos impulsado»
+- Nuevo `config/impulsadas.js`. Cada página lleva nombre, rubro, red o sitio, enlace, captura, servicios, período, resumen, resultados (solo medidos) y enlace opcional a una página de proyecto.
+- La sección, su enlace en el menú y en el pie **aparecen solos** cuando hay al menos una página con `autorizado: true`. Mientras la lista esté vacía, no se muestra nada.
+- Tarjetas con marco de teléfono (redes) o de navegador (sitios web).
+
 ## V2.2 · 2026-12-06 · Versión minimalista
 
 Pedido: «la página está demasiado sobrecargada; más minimalista». La portada pasa de unos 15.900 px a unos 9.900 px de alto en escritorio (−38 %). **No se eliminó ninguna función**: lo que dejó de verse quedó plegado, movido o se reactiva desde `config/sitio.js → portada`.
