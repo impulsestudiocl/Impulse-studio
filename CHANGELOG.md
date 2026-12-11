@@ -1,5 +1,26 @@
 # Registro de cambios
 
+## V2.5 · 2026-12-11 · Sitio más simple y proyectos reales
+
+Pedido: «que no sea tan enredado» y mostrar proyectos que hemos hecho.
+
+### Proyectos reales (nuevo, justo después de la portada)
+- **Ramce's Joyería**, **Déjà vu Pastelería** y **Solucar Más**, con captura de la portada, rubro, una frase y el botón «Visitar sitio». Se editan en `config/impulsadas.js`; capturas en `assets/img/impulsadas/`.
+- Florería JM, Modo Joyas y Joyería Relojería Mauricio quedan fuera a pedido del usuario. Versace no se muestra porque es una marca real que no fue cliente.
+- Sin cifras ni testimonios: no hay datos medidos.
+
+### Menos secciones
+- La portada pasa de 10 secciones visibles a 6: Portada, Proyectos, Servicios, Cómo trabajamos, Cotiza tu proyecto y Contacto. La página es un 33 % más corta en escritorio (de 9.914 a 6.659 px).
+- Ocultas (no borradas): frase del estudio, carrusel de proyectos conceptuales, antes/después, diagnóstico de marca y preguntas frecuentes. También los botones de servicios y los capítulos bajo el video de la portada.
+- Todo se vuelve a mostrar en `config/sitio.js → portada` (`estudio`, `conceptuales`, `antesDespues`, `diagnostico`, `faq`, `pildoras`, `capitulos`). Con `conceptuales: 'auto'` el carrusel conceptual vuelve solo si la lista de proyectos reales queda vacía.
+
+### Menú
+- Menú de escritorio, móvil y pie con los mismos cuatro enlaces: Proyectos, Servicios, Cómo trabajamos y Contacto, más el botón Cotizar. Sin menús desplegables ni vistas previas.
+
+### Textos
+- Portada: «Páginas web, video y contenido para negocios que quieren destacar.» (antes no mencionaba páginas web).
+- Sección de proyectos: «Proyectos. Sitios reales que hemos diseñado y publicado.»
+
 ## V2.4 · 2026-12-07 · Envío directo con correos automáticos (Supabase)
 
 - Nuevo botón **«Enviar solicitud»** en la cotización rápida y en el resumen de la cotización detallada. Pide el correo de la persona y su autorización.
