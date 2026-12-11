@@ -9,9 +9,41 @@ window.IMPULSE = window.IMPULSE || {};
 
 IMPULSE.servicios = [
   {
-    id: 'video',
+    /* V2.5: lo que el estudio más ha hecho (ver config/impulsadas.js) */
+    id: 'web',
     activo: true,
     numero: '01',
+    etiqueta: { es: 'Web', en: 'Web' },
+    nombre: { es: 'Páginas web', en: 'Websites' },
+    resumen: {
+      es: 'Sitios a medida para negocios locales: catálogo de productos, pedidos y consultas por WhatsApp, y una portada que muestra lo mejor de tu marca.',
+      en: 'Custom websites for local businesses: product catalogue, orders and enquiries via WhatsApp, and a home page that shows your brand at its best.'
+    },
+    problema: {
+      es: 'Tu negocio no tiene página, o la que tiene se ve antigua, no se adapta al celular y no ayuda a que te escriban.',
+      en: 'Your business has no website, or the one it has looks dated, doesn\'t work well on phones and doesn\'t help people get in touch.'
+    },
+    beneficios: [
+      { es: 'Tus productos ordenados y fáciles de encontrar', en: 'Your products organised and easy to find' },
+      { es: 'Consultas directas por WhatsApp desde cada producto', en: 'Direct WhatsApp enquiries from every product' },
+      { es: 'Se ve bien en celular, tableta y computador', en: 'Looks good on phone, tablet and desktop' }
+    ],
+    paraQuien: {
+      es: 'Comercios y emprendimientos locales, como joyerías, pastelerías o tiendas, que quieren vender y recibir consultas en línea.',
+      en: 'Local shops and small businesses, such as jewellers, bakeries or stores, that want to sell and receive enquiries online.'
+    },
+    entregables: [
+      { es: 'Sitio web a medida', en: 'Custom website' },
+      { es: 'Catálogo de productos', en: 'Product catalogue' },
+      { es: 'Pedidos y consultas por WhatsApp', en: 'Orders and enquiries via WhatsApp' },
+      { es: 'Versión para celular', en: 'Mobile version' }
+    ],
+    visual: 'web'
+  },
+  {
+    id: 'video',
+    activo: true,
+    numero: '02',
     etiqueta: { es: 'Movimiento', en: 'Motion' },
     nombre: { es: 'Edición de video', en: 'Video editing' },
     resumen: {
@@ -41,7 +73,7 @@ IMPULSE.servicios = [
   {
     id: 'contenido',
     activo: true,
-    numero: '02',
+    numero: '03',
     etiqueta: { es: 'Dirección', en: 'Direction' },
     nombre: { es: 'Contenido digital', en: 'Digital content' },
     resumen: {
@@ -71,7 +103,7 @@ IMPULSE.servicios = [
   {
     id: 'marca',
     activo: true,
-    numero: '03',
+    numero: '04',
     etiqueta: { es: 'Identidad', en: 'Identity' },
     nombre: { es: 'Imagen de marca', en: 'Brand image' },
     resumen: {
@@ -104,7 +136,7 @@ IMPULSE.servicios = [
        confirmes que es un servicio independiente. */
     id: 'estrategia',
     activo: false,
-    numero: '04',
+    numero: '05',
     etiqueta: { es: 'Estrategia', en: 'Strategy' },
     nombre: { es: 'Estrategia social', en: 'Social strategy' },
     resumen: {

@@ -76,7 +76,7 @@ IMPULSE.sitio = {
        Nada se borra; cambia a true para volver a mostrarlas. */
     estudio: false,       // frase «No se trata de publicar más…»
     conceptuales: 'auto', // carrusel de proyectos conceptuales: 'auto' = solo si no hay proyectos reales en config/impulsadas.js
-    antesDespues: false,  // comparador antes / después (ejemplo conceptual)
+    antesDespues: true,   // antes y después de Ramce's Joyería (imágenes en assets/img/antes-despues/)
     diagnostico: false,   // diagnóstico de marca
     faq: false,           // preguntas frecuentes
     pildoras: false,      // botones de servicios bajo el texto de la portada

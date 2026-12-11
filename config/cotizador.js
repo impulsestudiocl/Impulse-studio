@@ -20,6 +20,15 @@ window.IMPULSE = window.IMPULSE || {};
     ],
 
     preguntas: {
+      web: [
+        { id: 'tiene',     texto: o('¿Ya tienes página web?', 'Do you already have a website?'), tipo: 'unica',
+          opciones: [o('No, sería la primera', 'No, it would be my first'), o('Sí, pero quiero renovarla', 'Yes, but I want to redo it'), NOSE] },
+        { id: 'secciones', texto: o('¿Qué necesita tener?', 'What does it need?'), tipo: 'multiple',
+          opciones: [o('Catálogo de productos', 'Product catalogue'), o('Pedidos o consultas por WhatsApp', 'Orders or enquiries via WhatsApp'), o('Pago en línea', 'Online payment'), o('Formulario de contacto', 'Contact form'), o('Ubicación y horarios', 'Location and opening hours'), o('Galería de fotos', 'Photo gallery')] },
+        { id: 'productos', texto: o('¿Cuántos productos mostrarías?', 'How many products would you show?'), tipo: 'unica',
+          opciones: [o('Ninguno o pocos', 'None or a few'), o('Hasta 50', 'Up to 50'), o('Más de 50', 'More than 50'), NOSE] },
+        { id: 'dominio',   texto: o('¿Tienes dominio propio (.cl o .com)?', 'Do you have your own domain (.cl or .com)?'), tipo: 'unica', opciones: SINO }
+      ],
       video: [
         { id: 'cantidad',    texto: o('¿Cuántos videos necesitas?', 'How many videos do you need?'), tipo: 'unica',
           opciones: [o('1 video', '1 video'), o('2 a 4', '2 to 4'), o('5 a 10', '5 to 10'), o('Más de 10', 'More than 10'), NOSE] },

@@ -231,35 +231,33 @@ if(seen||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matc
   </section>
 
   <!-- ============ 4. ANTES / DESPUÉS ============ -->
-  <section class="compare" id="antes-despues" data-tone="light" aria-labelledby="compareTitle">
+  <section class="compare compare-web" id="antes-despues" data-tone="light" aria-labelledby="compareTitle">
     <div class="wrap compare-grid">
       <div class="compare-copy">
         <h2 class="display h2" id="compareTitle" data-split data-i18n="cmpTitle">Antes y <span class="accent">después.</span></h2>
-        <div class="seg" role="tablist" aria-label="Tipo de comparación" data-i18n-attr="aria-label:cmpMode" data-reveal>
+        <p class="section-intro" data-reveal data-i18n="cmpIntro">Ramce’s Joyería: su página anterior y la que le diseñamos. Desliza para comparar.</p>
+        <div class="seg" role="tablist" aria-label="Tipo de comparación" data-i18n-attr="aria-label:cmpMode" data-reveal hidden>
           <button class="seg-btn" type="button" role="tab" id="cmpTabImg" aria-selected="true" aria-controls="cmpPanelImg" data-i18n="cmpImage">Imagen</button>
           <button class="seg-btn" type="button" role="tab" id="cmpTabVid" aria-selected="false" aria-controls="cmpPanelVid" tabindex="-1" data-i18n="cmpVideo">Video</button>
         </div>
         <details class="more" data-reveal><summary data-i18n="cmpMore">Qué cambió</summary>
           <ol class="improvements" data-i18n="cmpList">
-          <li><span><b>Paleta definida.</b> Verde oliva, café y crema en lugar de colores al azar.</span></li>
-          <li><span><b>Destacados con sistema.</b> Iconos propios y categorías claras.</span></li>
-          <li><span><b>Biografía ordenada.</b> Qué es, qué ofrece, dónde y cuándo.</span></li>
-          <li><span><b>Grilla coherente.</b> Cada publicación suma a un todo reconocible.</span></li>
+          <li><span><b>Las joyas como protagonistas.</b> Fotos de producto sin fondo, en lugar de una foto del local con un filtro encima.</span></li>
+          <li><span><b>Catálogo ordenado.</b> Colecciones por tipo y metal, con buscador.</span></li>
+          <li><span><b>Consulta directa.</b> Cada joya tiene su botón para preguntar por WhatsApp.</span></li>
+          <li><span><b>Una imagen de joyería.</b> Azul noche, dorado y tipografía elegante.</span></li>
         </ol>
-          <p class="note" data-i18n="cmpNote">Ejemplo conceptual tomado de nuestro showreel. Las cifras visibles en el mockup son parte de la simulación, no resultados medidos.</p>
         </details>
       </div>
       <div class="compare-stage" data-reveal="mask">
         <div id="cmpPanelImg" role="tabpanel" aria-labelledby="cmpTabImg">
           <div class="compare-box" id="compareBox" style="--pos:50%">
             <picture>
-              <source srcset="assets/img/comparador-antes.webp" type="image/webp">
-              <img class="cmp-img" src="assets/img/comparador-antes.jpg" alt="Antes: perfil de Instagram de la cafetería con fotos de estilos distintos y destacados sin orden" data-i18n-attr="alt:cmpAltBefore" width="600" height="900" loading="lazy" decoding="async">
+              <img class="cmp-img" src="assets/img/antes-despues/ramces-antes.webp" alt="Antes: página anterior de Ramce’s Joyería, con una foto del local cubierta por un filtro amarillo y el nombre encima" data-i18n-attr="alt:cmpAltBefore" width="1280" height="800" loading="lazy" decoding="async">
             </picture>
             <div class="cmp-after">
               <picture>
-                <source srcset="assets/img/comparador-despues.webp" type="image/webp">
-                <img class="cmp-img" src="assets/img/comparador-despues.jpg" alt="Después: perfil con logotipo nuevo, destacados con iconos y una grilla de fotos con la misma paleta cálida" data-i18n-attr="alt:cmpAltAfter" width="600" height="900" loading="lazy" decoding="async">
+                <img class="cmp-img" src="assets/img/antes-despues/ramces-despues.webp" alt="Después: página nueva de Ramce’s Joyería, con fondo azul noche, título dorado y unos aros de oro como protagonistas" data-i18n-attr="alt:cmpAltAfter" width="1280" height="800" loading="lazy" decoding="async">
               </picture>
             </div>
             <span class="cmp-tag cmp-tag-a" aria-hidden="true" data-i18n="before">Antes</span>
@@ -270,7 +268,7 @@ if(seen||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matc
           </div>
           <button class="zoom-link" type="button" data-gallery-open="comparador" data-i18n="cmpZoom">Ver en pantalla completa ⤢</button>
         </div>
-        <div id="cmpPanelVid" role="tabpanel" aria-labelledby="cmpTabVid" hidden>
+        <div id="cmpPanelVid" role="tabpanel" aria-labelledby="cmpTabVid" hidden data-sin-uso>
           <div class="compare-box vcompare" id="vCompare" style="--pos:50%">
             <video class="cmp-img" id="vBefore" muted playsinline loop preload="none" aria-hidden="true"></video>
             <div class="cmp-after"><video class="cmp-img" id="vAfter" muted playsinline loop preload="none" aria-hidden="true"></video></div>

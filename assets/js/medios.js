@@ -325,8 +325,8 @@
     /* Disparadores: [data-gallery-open="grupo"] o elementos [data-gallery="grupo"] */
     function group(name) {
       if (name === 'comparador') {
-        return [{ src: 'assets/img/comparador-antes.webp', alt: t('cmpAltBeforeShort'), caption: t('before') + ' · ' + t('cmpCapBefore') },
-                { src: 'assets/img/comparador-despues.webp', alt: t('cmpAltAfterShort'), caption: t('after') + ' · ' + t('cmpCapAfter') }];
+        return [{ src: 'assets/img/antes-despues/ramces-antes.webp', alt: t('cmpAltBeforeShort'), caption: t('before') + ' · ' + t('cmpCapBefore') },
+                { src: 'assets/img/antes-despues/ramces-despues.webp', alt: t('cmpAltAfterShort'), caption: t('after') + ' · ' + t('cmpCapAfter') }];
       }
       return $$('[data-gallery="' + name + '"]').map(function (el) {
         return { src: el.getAttribute('data-full') || el.getAttribute('src'), alt: el.getAttribute('alt') || '', caption: el.getAttribute('data-caption') || '' };

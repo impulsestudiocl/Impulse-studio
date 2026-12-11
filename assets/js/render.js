@@ -59,6 +59,13 @@
   /* ---------- servicios (bento) ---------- */
   function visualFor(s) {
     var v = (I.videos && I.videos.portada && I.videos.portada[0]) || {};
+    if (s.visual === 'web') {
+      /* V2.5: capturas reales de los proyectos publicados en config/impulsadas.js */
+      var shots = (I.impulsadas || []).filter(function (x) { return x && x.autorizado === true && x.captura && x.tipo === 'web'; }).slice(0, 3);
+      return '<div class="svc-visual svc-web-shots" aria-hidden="true">' + shots.map(function (x) {
+        return '<figure class="web-shot"><span class="imp-dots"><i></i><i></i><i></i></span><img src="' + esc(x.captura) + '" alt="" width="1280" height="800" loading="lazy" decoding="async"></figure>';
+      }).join('') + '</div>';
+    }
     if (s.visual === 'video') {
       return '<div class="svc-visual"><video muted loop playsinline preload="none" data-lazy-video poster="' + esc(v.posterMovil || '') + '" aria-hidden="true" tabindex="-1">' +
         '<source data-src="' + esc(v.movil || '') + '" type="video/mp4"></video>' +
@@ -83,7 +90,7 @@
   function renderServices() {
     var box = $('#servicesBento'); if (!box) return;
     var html = I.serviciosActivos().map(function (s, i) {
-      var cls = ['video', 'grilla', 'paleta'].indexOf(s.visual) > -1 && i < 3 ? 'svc-' + s.visual : 'svc-extra';
+      var cls = ['web', 'video', 'grilla', 'paleta'].indexOf(s.visual) > -1 && i < 4 ? 'svc-' + s.visual : 'svc-extra';
       /* V2.2 minimalista: nombre y una línea a la vista; el resto, plegado */
       return '<article class="svc ' + cls + '" id="servicio-' + esc(s.id) + '" data-reveal>' +
         (cls === 'svc-extra' ? '' : visualFor(s)) +
@@ -278,7 +285,7 @@
       var web = x.tipo === 'web';
       var shot = x.captura ? '<img src="' + esc(x.captura) + '" alt="' + esc(L(x.alt) || x.nombre) + '" loading="lazy" decoding="async">' : '<span class="imp-empty" aria-hidden="true">' + esc(x.nombre.charAt(0)) + '</span>';
       var device = web
-        ? '<div class="imp-browser"><span class="imp-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="imp-url">' + esc((x.url || '').replace(/^https?:\/\//, '').replace(/\/$/, '')) + '</span><div class="imp-shot">' + shot + '</div></div>'
+        ? '<div class="imp-browser"><span class="imp-dots" aria-hidden="true"><i></i><i></i><i></i></span><div class="imp-shot">' + shot + '</div></div>'
         : '<div class="imp-phone"><div class="imp-shot">' + shot + '</div></div>';
       var res = (x.resultados || []).filter(function (r) { return r && r.dato; });
       var svcs = (x.servicios || []).map(function (id) { var sv = I.servicio(id); return sv ? '<li>' + esc(L(sv.nombre)) + '</li>' : ''; }).join('');
@@ -291,10 +298,7 @@
           (L(x.resumen) ? '<p class="imp-sum">' + esc(L(x.resumen)) + '</p>' : '') +
           (svcs ? '<ul class="imp-svcs">' + svcs + '</ul>' : '') +
           (res.length ? '<dl class="imp-res">' + res.map(function (r) { return '<div><dt>' + esc(r.dato) + '</dt><dd>' + esc(L(r.texto)) + '</dd></div>'; }).join('') + '</dl>' : '') +
-          '<div class="imp-actions">' +
-            (x.url ? '<a class="btn-line" href="' + esc(x.url) + '" target="_blank" rel="noopener noreferrer" data-track="cta_click" data-label="impulsada_' + esc(x.id || i) + '">' + esc(t(web ? 'impVisit' : 'impProfile')) + ' <span aria-hidden="true">↗</span></a>' : '') +
-            (x.proyecto && I.proyecto(x.proyecto) ? '<a class="btn-line" href="' + esc(I.urlProyecto(x.proyecto)) + '">' + esc(t('viewProject')) + '</a>' : '') +
-          '</div>' +
+          /* V2.5: sin enlaces externos; se muestran solo las páginas */
         '</div></article>';
     }).join('');
   }
