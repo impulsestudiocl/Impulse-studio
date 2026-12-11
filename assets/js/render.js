@@ -301,9 +301,26 @@
   I.renderImpulsadas = renderImpulsadas;
 
 
+  /* ---------- V2.5 · portada simple: oculta secciones según config/sitio.js ---------- */
+  function aplicarSecciones() {
+    var pc = (sitio.portada || {});
+    var hayReales = (I.impulsadas || []).some(function (x) { return x && x.autorizado === true && x.nombre; });
+    var conceptuales = (pc.conceptuales === 'auto' || pc.conceptuales === undefined) ? !hayReales : !!pc.conceptuales;
+    var mapa = { estudio: pc.estudio !== false, trabajo: conceptuales, 'antes-despues': pc.antesDespues !== false, diagnostico: pc.diagnostico !== false, faq: pc.faq !== false };
+    Object.keys(mapa).forEach(function (id) {
+      var sec = document.getElementById(id); if (!sec) return;
+      sec.hidden = !mapa[id];
+      /* enlaces del menú, menú móvil y pie que apuntan a una sección oculta */
+      $$('a[href="#' + id + '"]').forEach(function (a) { var li = a.closest('li'); if (li && !sec.contains(li)) li.hidden = !mapa[id]; });
+    });
+    /* «Proyectos» apunta a los proyectos reales; si no hay, al carrusel conceptual */
+    $$('[data-proyectos-link]').forEach(function (a) { a.setAttribute('href', hayReales ? '#impulsadas' : '#trabajo'); });
+    var pills = $('#heroPills'); if (pills) pills.hidden = pc.pildoras === false;
+  }
+
   function renderAll(again) {
     renderMiniIndex(); renderMega(); renderHeroPills(); renderServices(); renderProjects(); renderReels(); renderImpulsadas();
-    renderPlans(); renderAbout(); renderFaq(); renderSocialsAndLd();
+    renderPlans(); renderAbout(); renderFaq(); renderSocialsAndLd(); aplicarSecciones();
     if (again) ['#servicesBento', '#impulsadasGrid', '#plansGrid', '#aboutList', '#teamGrid', '#faqList', '#reelsList', '#testiGrid'].forEach(function (s) { revealNow($(s)); });
     document.dispatchEvent(new CustomEvent('impulse:rendered', { detail: { again: !!again } }));
   }

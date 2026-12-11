@@ -95,18 +95,9 @@ if(seen||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matc
     </a>
     <nav class="nav" aria-label="Navegación principal" data-i18n-attr="aria-label:navMain">
       <ul class="nav-list" id="navList">
-        <li class="has-mega">
-          <a href="#trabajo" data-nav data-i18n="navWork">Proyectos</a>
-          <button class="mega-toggle" type="button" aria-expanded="false" aria-controls="megaProyectos" aria-label="Ver vista previa de proyectos" data-i18n-attr="aria-label:megaWorkToggle"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5"/></svg></button>
-          <div class="mega" id="megaProyectos" hidden><div class="mega-inner" id="megaProyectosBody"></div></div>
-        </li>
-        <li class="has-mega">
-          <a href="#servicios" data-nav data-i18n="navServices">Servicios</a>
-          <button class="mega-toggle" type="button" aria-expanded="false" aria-controls="megaServicios" aria-label="Ver vista previa de servicios" data-i18n-attr="aria-label:megaServicesToggle"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5"/></svg></button>
-          <div class="mega" id="megaServicios" hidden><div class="mega-inner" id="megaServiciosBody"></div></div>
-        </li>
-        <li data-needs-impulsadas hidden><a href="#impulsadas" data-nav data-i18n="navImp">Impulsadas</a></li>
-        <li><a href="#diagnostico" data-nav data-i18n="navDiagnosis">Diagnóstico</a></li>
+        <li><a href="#impulsadas" data-nav data-proyectos-link data-i18n="navWork">Proyectos</a></li>
+        <li><a href="#servicios" data-nav data-i18n="navServices">Servicios</a></li>
+        <li><a href="#proceso" data-nav data-i18n="navProcess">Cómo trabajamos</a></li>
         <li><a href="#contacto" data-nav data-i18n="navContact">Contacto</a></li>
       </ul>
       <span class="nav-ink" id="navInk" aria-hidden="true"></span>
@@ -132,14 +123,13 @@ if(seen||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matc
       <p class="kicker" data-i18n="menu">Menú</p>
     </div>
     <ol class="mm-list">
-      <li><a href="#trabajo"><span>01</span><b data-i18n="navWork">Proyectos</b></a></li>
+      <li><a href="#impulsadas" data-proyectos-link><span>01</span><b data-i18n="navWork">Proyectos</b></a></li>
       <li><a href="#servicios"><span>02</span><b data-i18n="navServices">Servicios</b></a></li>
-      <li data-needs-impulsadas hidden><a href="#impulsadas"><span>+</span><b data-i18n="navImp">Impulsadas</b></a></li>
-      <li><a href="#diagnostico"><span>03</span><b data-i18n="navDiagnosis">Diagnóstico</b></a></li>
+      <li><a href="#proceso"><span>03</span><b data-i18n="navProcess">Cómo trabajamos</b></a></li>
       <li><a href="#contacto"><span>04</span><b data-i18n="navContact">Contacto</b></a></li>
       <li><a href="#cotizar" class="mm-accent"><span>05</span><b data-i18n="ctaQuote">Cotizar</b> ↗</a></li>
     </ol>
-    <div class="mm-previews" id="mmPreviews" aria-label="Proyectos destacados" data-i18n-attr="aria-label:featuredProjects"></div>
+    <div class="mm-previews" id="mmPreviews" hidden aria-label="Proyectos destacados" data-i18n-attr="aria-label:featuredProjects"></div>
     <div class="mm-foot">
       <a class="mm-contact" href="#" data-wa data-track="whatsapp_click" data-label="menu_movil">WhatsApp <span data-wa-visible></span></a>
       <span class="mm-contact" data-email-row="menu_movil"></span>
@@ -181,17 +171,28 @@ if(seen||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matc
       </div>
 
       <div class="hero-copy" data-hero="5">
-        <p class="lead" data-i18n="heroLead">Edición de video, contenido digital e imagen de marca para negocios que quieren destacar.</p>
+        <p class="lead" data-i18n="heroLead">Páginas web, video y contenido para negocios que quieren destacar.</p>
         <ul class="hero-pills" id="heroPills" aria-label="Servicios" data-i18n-attr="aria-label:navServices"></ul>
         <div class="actions">
           <a class="btn" href="#cotizar" data-track="cta_click" data-label="hero_cotizar"><span data-i18n="heroCta">Cotiza tu proyecto</span> <span class="arrow" aria-hidden="true">↗</span></a>
-          <a class="btn-line" href="#trabajo" data-track="cta_click" data-label="hero_trabajo" data-i18n="heroWork">Ver proyectos</a>
+          <a class="btn-line" href="#impulsadas" data-proyectos-link data-track="cta_click" data-label="hero_trabajo" data-i18n="heroWork">Ver proyectos</a>
         </div>
       </div>
 
     </div>
   </section>
 
+
+  <!-- ============ 2. PROYECTOS REALES (config/impulsadas.js) ============ -->
+  <section class="impulsadas" id="impulsadas" data-tone="light" aria-labelledby="impTitle" hidden>
+    <div class="wrap">
+      <div class="section-head">
+        <h2 class="display h2" id="impTitle" data-split data-i18n="impTitle">Proyectos<span class="accent">.</span></h2>
+        <p class="section-intro" data-reveal data-i18n="impIntro">Sitios reales que hemos diseñado y publicado.</p>
+      </div>
+      <div class="imp-grid" id="impulsadasGrid"></div>
+    </div>
+  </section>
 
   <!-- ============ 2. EL ESTUDIO EN BREVE ============ -->
   <section class="manifesto" id="estudio" data-tone="light" aria-labelledby="manifestoTitle">
@@ -226,17 +227,6 @@ if(seen||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matc
     <div class="wrap work-foot">
       <div class="carousel-progress" aria-hidden="true"><span id="workProgress"></span></div>
       <p class="note" data-i18n="workNote"><strong>Conceptual</strong>: exploración del estudio, no un encargo de cliente.</p>
-    </div>
-  </section>
-
-  <!-- ============ 3b. PÁGINAS IMPULSADAS (aparece sola con datos en config/impulsadas.js) ============ -->
-  <section class="impulsadas" id="impulsadas" data-tone="light" aria-labelledby="impTitle" hidden>
-    <div class="wrap">
-      <div class="section-head">
-        <h2 class="display h2" id="impTitle" data-split data-i18n="impTitle">Páginas que hemos <span class="accent">impulsado.</span></h2>
-        <p class="section-intro" data-reveal data-i18n="impIntro">Perfiles y sitios reales, publicados con autorización de cada marca.</p>
-      </div>
-      <div class="imp-grid" id="impulsadasGrid"></div>
     </div>
   </section>
 
@@ -483,11 +473,10 @@ if(seen||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matc
       <nav aria-label="Navegación secundaria" data-i18n-attr="aria-label:navSecondary">
         <p class="footer-label" data-i18n="footExplore">Explorar</p>
         <ul id="footerNav">
-          <li><a href="#trabajo" data-i18n="navWork">Proyectos</a></li>
+          <li><a href="#impulsadas" data-proyectos-link data-i18n="navWork">Proyectos</a></li>
           <li><a href="#servicios" data-i18n="navServices">Servicios</a></li>
-          <li data-needs-impulsadas hidden><a href="#impulsadas" data-i18n="navImp">Impulsadas</a></li>
-          <li><a href="#diagnostico" data-i18n="navDiagnosis">Diagnóstico</a></li>
-          <li><a href="#faq" data-i18n="faqTitlePlain">Preguntas frecuentes</a></li>
+          <li><a href="#proceso" data-i18n="navProcess">Cómo trabajamos</a></li>
+          <li><a href="#cotizar" data-i18n="footQuote">Cotizador en línea</a></li>
         </ul>
       </nav>
       <div>

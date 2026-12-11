@@ -89,7 +89,7 @@
           '<span class="hc-t">' + esc(L(r.titulo)) + '</span>' +
           '<span class="hc-d">' + fmt(r.inicio) + '–' + fmt(r.fin) + '</span></button></li>';
       }).join('');
-      hc.hidden = false;
+      hc.hidden = (((I.sitio || {}).portada || {}).capitulos === false); /* V2.5 */
       if (hp) hp.innerHTML = '<span class="hp-fill"></span>' + chap.slice(1).map(function (r) {
         return '<span class="hp-mark" style="left:' + (r.inicio / chap[chap.length - 1].fin * 100).toFixed(2) + '%"></span>';
       }).join('');

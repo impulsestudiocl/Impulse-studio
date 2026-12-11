@@ -71,6 +71,16 @@ IMPULSE.sitio = {
      Nada se borra: cambia a true para volver a mostrarlo. */
   portada: {
     planes: false,        // sección «Modalidades» (las modalidades siguen dentro de la cotización detallada)
+
+    /* V2.5 «menos enredado»: secciones que se ocultan de la portada.
+       Nada se borra; cambia a true para volver a mostrarlas. */
+    estudio: false,       // frase «No se trata de publicar más…»
+    conceptuales: 'auto', // carrusel de proyectos conceptuales: 'auto' = solo si no hay proyectos reales en config/impulsadas.js
+    antesDespues: false,  // comparador antes / después (ejemplo conceptual)
+    diagnostico: false,   // diagnóstico de marca
+    faq: false,           // preguntas frecuentes
+    pildoras: false,      // botones de servicios bajo el texto de la portada
+    capitulos: false,     // capítulos del showreel bajo el video de portada
     nosotros: 'auto',     // 'auto' = aparece sola cuando config/contenido.js tenga equipo real; true = siempre
     faqVisibles: 4,       // preguntas frecuentes visibles antes de «Ver más»
     filtrosDesde: 6       // los filtros del portafolio aparecen desde esta cantidad de proyectos
