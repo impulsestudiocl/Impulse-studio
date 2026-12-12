@@ -109,7 +109,7 @@ Eventos: `whatsapp_click`, `email_click`, `email_copiado`, `cta_click`, `cotizac
 1. Sube **todo el contenido de esta carpeta** a la raíz del repositorio **conservando las carpetas** (`assets/`, `config/`, `proyectos/`, `herramientas/`) y el archivo `.nojekyll`.
    ⚠️ Con «Add file → Upload files» arrastra las **carpetas completas**. Si los archivos quedan sueltos en la raíz, la página se verá sin estilos ni imágenes (lo que pasó con la V2.0). Alternativa más segura: GitHub Desktop o `git` desde la terminal.
 2. *Settings → Pages → Deploy from a branch* → rama `main`, carpeta `/ (root)` → *Save*.
-3. En uno o dos minutos: `https://impulsestudiocl.github.io/impulse-studio-web/`.
+3. En uno o dos minutos: `https://impulsestudiocl.github.io/Impulse-studio/`.
 4. Si el repositorio tiene **otro nombre**, cambia `dominio` en `config/sitio.js` y ejecuta `node herramientas/generar.js` antes de subir, porque las URL canónicas, Open Graph y el sitemap dependen de eso.
 5. Comprueba: portada con video, una página de proyecto (por ejemplo `proyectos/casa-del-cafe/`), cambio de idioma y una cotización de prueba.
 

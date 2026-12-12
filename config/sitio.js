@@ -16,7 +16,7 @@ IMPULSE.sitio = {
      Hoy es la dirección de GitHub Pages. Si contratas un dominio propio,
      cámbiala aquí y ejecuta «node herramientas/generar.js» para actualizar
      sitemap.xml, robots.txt, etiquetas canónicas y páginas de proyectos. */
-  dominio: 'https://impulsestudiocl.github.io/impulse-studio-web/',
+  dominio: 'https://impulsestudiocl.github.io/Impulse-studio/',
 
   whatsapp: {
     numero: '56999438916',          // Solo dígitos, con código de país (56 = Chile)
