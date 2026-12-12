@@ -1,5 +1,11 @@
 # Registro de cambios
 
+## V2.7 · 2026-12-12 · «Después» de Ramce's en vivo
+
+- En el comparador, el lado «Después» muestra ahora la **página real de Ramce's Joyería con sus animaciones**, en miniatura (`assets/js/vivo.js`). No es un enlace: no recibe clics ni foco, y el deslizador sigue funcionando igual.
+- Se carga solo cuando el comparador está por aparecer. Con «reducir movimiento» o ahorro de datos se queda la captura fija, que también se ve mientras la página carga.
+- La dirección se cambia en `index.html` → `data-vivo-src`.
+
 ## V2.5 · 2026-12-11 · Sitio más simple y proyectos reales
 
 Pedido: «que no sea tan enredado» y mostrar proyectos que hemos hecho.

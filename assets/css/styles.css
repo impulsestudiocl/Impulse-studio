@@ -1287,3 +1287,8 @@ section+section:not([data-tone="dark"]):not(.work+section){border-top:1px solid 
 .web-shot img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top}
 @media (max-width:760px){.svc-web{grid-column:1}.svc-web .svc-visual{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.svc-web .web-shot:nth-child(3){display:none}}
 .compare-web .compare-stage{order:0}
+
+/* ---------- V2.7 · «después» en vivo (página real en miniatura, sin clics) ---------- */
+.cmp-vivo{position:absolute;inset:0;overflow:hidden;pointer-events:none;opacity:0;transition:opacity .6s ease}
+.cmp-vivo.listo{opacity:1}
+.cmp-vivo-frame{position:absolute;top:0;left:0;border:0;transform-origin:0 0;pointer-events:none;background:#0b0d1a}
