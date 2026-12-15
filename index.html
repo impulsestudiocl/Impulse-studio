@@ -98,7 +98,7 @@ if(seen||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matc
 <header class="site-header" id="siteHeader">
   <div class="wrap header-inner">
     <a class="logo" href="#inicio" aria-label="Impulse Studio, ir al inicio" data-i18n-attr="aria-label:logoHome">
-      <img id="brandLogo" src="assets/img/marca/logo-claro-web.png" data-light-logo="assets/img/marca/logo-claro-web.png" data-dark-logo="assets/img/marca/logo-oscuro-web.png" alt="Impulse Studio" width="600" height="96">
+      <svg class="xmas-hat" data-seasonal viewBox="0 0 64 56" aria-hidden="true" focusable="false"><use href="#xmasHat"/></svg><img id="brandLogo" src="assets/img/marca/logo-claro-web.png" data-light-logo="assets/img/marca/logo-claro-web.png" data-dark-logo="assets/img/marca/logo-oscuro-web.png" alt="Impulse Studio" width="600" height="96">
     </a>
     <nav class="nav" aria-label="Navegación principal" data-i18n-attr="aria-label:navMain">
       <ul class="nav-list" id="navList">
@@ -122,6 +122,8 @@ if(seen||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matc
     </div>
   </div>
 </header>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="xmasHat" viewBox="0 0 64 56"><path d="M8 40C10 20 24 6 44 8c6 1 10 4 12 9-8-3-15 0-19 8-3 6-3 11 1 15Z" fill="#d7263d"/><path d="M8 40C10 20 24 6 44 8c-12 6-20 18-21 32Z" fill="#b81e32" opacity=".55"/><rect x="4" y="38" width="46" height="12" rx="6" fill="#fff" stroke="#121410" stroke-opacity=".45" stroke-width="1.6"/><circle cx="55" cy="18" r="7" fill="#fff" stroke="#121410" stroke-opacity=".45" stroke-width="1.6"/></symbol></svg>
 
 <!-- Menú móvil inmersivo -->
 <div class="mobile-menu" id="mobileMenu" role="dialog" aria-modal="true" aria-label="Menú" data-i18n-attr="aria-label:menu" hidden>
@@ -522,10 +524,10 @@ if(seen||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matc
 <!-- ============ PIE DE PÁGINA ============ -->
 <footer class="site-footer" data-tone="dark">
   <div class="wrap">
-    <div class="footer-word" aria-hidden="true"><span>Impulse</span><span>Studio</span></div>
+    <div class="footer-word" aria-hidden="true"><span><svg class="xmas-hat" data-seasonal viewBox="0 0 64 56" aria-hidden="true" focusable="false"><use href="#xmasHat"/></svg>Impulse</span><span>Studio</span></div>
     <div class="footer-grid">
       <div class="footer-brand">
-        <img src="assets/img/marca/logo-oscuro-web.png" alt="Impulse Studio" width="600" height="96" loading="lazy">
+        <span class="logo-hat"><svg class="xmas-hat" data-seasonal viewBox="0 0 64 56" aria-hidden="true" focusable="false"><use href="#xmasHat"/></svg><img src="assets/img/marca/logo-oscuro-web.png" alt="Impulse Studio" width="600" height="96" loading="lazy"></span>
         <p data-i18n="footTag">Ideas con intención. Marcas con personalidad.</p>
       </div>
       <nav aria-label="Navegación secundaria" data-i18n-attr="aria-label:navSecondary">
