@@ -1,0 +1,35 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "buried-raster",
+        "value": "*",
+        "files": [
+          "experimental/index.html"
+        ],
+        "createdAt": "2026-12-15T18:28:44.339Z",
+        "reason": "Imágenes de la portada que se alternan con fundido y la miniatura que aparece al pasar el cursor; se ven al activarse"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "experimental/index.html"
+        ],
+        "createdAt": "2026-12-15T18:28:44.347Z",
+        "reason": "Secciones a todo el ancho; el contenido va dentro de .envoltura con margen lateral"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "experimental/index.html"
+        ],
+        "createdAt": "2026-12-15T18:28:44.356Z",
+        "reason": "Crema #f3f1ea es color oficial de la marca; el usuario pidió mantener su paleta"
+      }
+    ]
+  }
+}
