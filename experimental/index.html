@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Impulse Studio · Páginas web para negocios de Chile (versión experimental)</title>
+<meta name="description" content="Diseñamos páginas web para joyerías, pastelerías, perfumerías y tiendas de Chile. Mira páginas reales, compara el antes y el después, y cotiza por WhatsApp.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#121410">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fuentes/anybody.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/img/impulsadas/ramces.webp" as="image" type="image/webp" fetchpriority="high">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="vitrina.css">
+<script src="../config/sitio.js"></script>
+<script src="../config/navidad.js"></script>
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+
+<header class="barra">
+  <a class="barra-logo" href="#inicio" aria-label="Impulse Studio, volver al inicio">
+    <img src="../assets/img/marca/logo-oscuro-web.png" alt="" width="600" height="96">
+  </a>
+  <nav class="barra-nav" aria-label="Secciones">
+    <a href="#proyectos">Proyectos</a>
+    <a href="#antes-despues">Antes y después</a>
+    <a href="#plantillas">Plantillas</a>
+    <a href="#planes">Planes</a>
+  </nav>
+  <a class="boton boton-claro barra-cta" href="#cotizar">Cotizar</a>
+</header>
+
+<main id="contenido">
+
+<!-- PORTADA: el trabajo real ocupa la pantalla; el rubro cambia y la tipografía se estira -->
+<section class="portada" id="inicio" aria-labelledby="portadaTitulo">
+  <div class="portada-escena" aria-hidden="true">
+    <img class="escena-img es-activa" src="../assets/img/impulsadas/ramces.webp" alt="" width="1280" height="800">
+    <img class="escena-img" data-src="../assets/img/impulsadas/dejavu.webp" alt="" width="1280" height="800">
+    <img class="escena-img" data-src="../assets/img/impulsadas/selvatica.webp" alt="" width="1280" height="800">
+    <img class="escena-img" data-src="../assets/img/impulsadas/solucar.webp" alt="" width="1280" height="800">
+  </div>
+  <div class="portada-texto">
+    <h1 id="portadaTitulo" class="portada-titulo">
+      <span class="linea"><span>Una web para</span></span>
+      <span class="linea"><span>tu <em class="rubro" id="rubro" aria-live="polite">joyería</em></span></span>
+    </h1>
+    <p class="portada-bajada">Diseñamos páginas para negocios de Chile que hoy dependen del local o de Instagram. Lo que ves detrás es trabajo nuestro, no una maqueta.</p>
+    <div class="portada-acciones">
+      <a class="boton boton-lima" href="#cotizar" data-wsp="Hola Impulse Studio, quiero cotizar una página web.">Cotizar por WhatsApp</a>
+      <button class="boton boton-linea" type="button" data-abrir-reel>Ver el showreel <span class="dur">0:40</span></button>
+    </div>
+  </div>
+  <div class="portada-indice" role="group" aria-label="Rubros de la portada">
+    <button type="button" class="indice-item" aria-pressed="true"><span class="barrita"><i></i></span><span>Joyería</span></button>
+    <button type="button" class="indice-item" aria-pressed="false"><span class="barrita"><i></i></span><span>Pastelería</span></button>
+    <button type="button" class="indice-item" aria-pressed="false"><span class="barrita"><i></i></span><span>Perfumería <small>concepto</small></span></button>
+    <button type="button" class="indice-item" aria-pressed="false"><span class="barrita"><i></i></span><span>Repuestos</span></button>
+    <button type="button" class="indice-pausa" id="pausaPortada" aria-pressed="false">Pausar</button>
+  </div>
+</section>
+
+<!-- NAVIDAD: pizarra de precios, como la de un local de barrio -->
+<section class="pizarra" id="diciembre" aria-labelledby="pizarraTitulo" data-temporada>
+  <div class="pizarra-marco">
+    <div class="pizarra-cabeza">
+      <h2 id="pizarraTitulo" class="titulo-seccion">Precios de diciembre para quienes recién empiezan</h2>
+      <p class="pizarra-reloj"><strong id="diasRestantes">—</strong> <span id="diasTexto">días para aprovecharlos</span><span class="pizarra-fecha">Hasta el 31 de diciembre de 2026, hora de Chile.</span></p>
+    </div>
+    <ul class="pizarra-lista">
+      <li class="precio">
+        <a href="#cotizar" data-wsp="Hola Impulse Studio, me interesa la oferta Web Essential ($49.990).">
+          <span class="precio-nombre">Web Essential</span><span class="precio-puntos" aria-hidden="true"></span><span class="precio-valor">$49.990</span>
+          <span class="precio-desc">Web de hasta 3 secciones sobre una plantilla, adaptable a móviles y contacto por WhatsApp.</span>
+        </a>
+      </li>
+      <li class="precio">
+        <a href="#cotizar" data-wsp="Hola Impulse Studio, me interesa la oferta Web Business ($89.990).">
+          <span class="precio-nombre">Web Business</span><span class="precio-puntos" aria-hidden="true"></span><span class="precio-valor">$89.990</span>
+          <span class="precio-desc">Vitrina digital o carta de hasta 10 productos, sobre una plantilla, con consultas por WhatsApp.</span>
+        </a>
+      </li>
+      <li class="precio precio-combo">
+        <a href="#cotizar" data-wsp="Hola Impulse Studio, me interesa el combo Web + 3 reels ($69.990).">
+          <span class="precio-nombre">Web + 3 reels</span><span class="precio-puntos" aria-hidden="true"></span><span class="precio-valor">$69.990</span>
+          <span class="precio-desc">Web Essential y pack de 3 reels, con el mismo alcance de las ofertas individuales.</span>
+        </a>
+      </li>
+      <li class="precio">
+        <a href="#cotizar" data-wsp="Hola Impulse Studio, me interesa la oferta Identidad Express ($34.990).">
+          <span class="precio-nombre">Identidad Express</span><span class="precio-puntos" aria-hidden="true"></span><span class="precio-valor">$34.990</span>
+          <span class="precio-desc">Un concepto de logotipo, paleta y tipografías; entrega digital básica.</span>
+        </a>
+      </li>
+      <li class="precio">
+        <a href="#cotizar" data-wsp="Hola Impulse Studio, me interesa el Pack de 3 reels ($24.990).">
+          <span class="precio-nombre">Pack de 3 reels</span><span class="precio-puntos" aria-hidden="true"></span><span class="precio-valor">$24.990</span>
+          <span class="precio-desc">Tres videos verticales de hasta 20 segundos, cortes y subtítulos simples con material entregado.</span>
+        </a>
+      </li>
+      <li class="precio">
+        <a href="#cotizar" data-wsp="Hola Impulse Studio, me interesa el Pack redes sociales ($19.990).">
+          <span class="precio-nombre">Pack redes sociales</span><span class="precio-puntos" aria-hidden="true"></span><span class="precio-valor">$19.990</span>
+          <span class="precio-desc">Cuatro piezas estáticas para redes, con identidad y contenido entregados por el cliente.</span>
+        </a>
+      </li>
+      <li class="precio">
+        <a href="#cotizar" data-wsp="Hola Impulse Studio, quiero editar un reel ($9.990).">
+          <span class="precio-nombre">Un reel</span><span class="precio-puntos" aria-hidden="true"></span><span class="precio-valor">$9.990</span>
+          <span class="precio-desc">Edición de un video vertical de hasta 20 segundos, con material que nos envíes.</span>
+        </a>
+      </li>
+    </ul>
+    <p class="pizarra-letra">Precios desde, sujetos a confirmación en cotización. Webs basadas en plantillas y material aportado por el cliente; no incluyen tienda con pagos, producción audiovisual, dominio ni alojamiento. Impuestos aplicables y extras se detallan en la cotización. Una ronda de ajustes. No acumulables.</p>
+  </div>
+</section>
+
+<!-- PROYECTOS: índice por rubro, la página aparece al pasar el cursor -->
+<section class="proyectos" id="proyectos" aria-labelledby="proyectosTitulo">
+  <div class="envoltura">
+    <div class="cabeza-seccion">
+      <h2 id="proyectosTitulo" class="titulo-seccion">Páginas que ya están en línea</h2>
+      <p>Mostramos el rubro, no el nombre del negocio. Abre cualquiera para recorrerla como lo haría un cliente.</p>
+    </div>
+    <ol class="indice-proyectos">
+      <li class="fila" data-img="../assets/img/impulsadas/ramces.webp">
+        <button type="button" class="fila-boton" data-visor="https://impulsestudiocl.github.io/joyer-a-ramces/" data-visor-titulo="Joyería">
+          <span class="fila-rubro">Joyería</span>
+          <span class="fila-lugar">Santiago centro</span>
+          <img class="fila-mini" src="../assets/img/impulsadas/ramces.webp" alt="" width="800" height="500" loading="lazy">
+          <span class="fila-que">Catálogo en línea de joyas en oro y plata, con consultas directas por WhatsApp.</span>
+        </button>
+      </li>
+      <li class="fila" data-img="../assets/img/impulsadas/dejavu.webp">
+        <button type="button" class="fila-boton" data-visor="https://impulsestudiocl.github.io/deja-vu/" data-visor-titulo="Pastelería">
+          <span class="fila-rubro">Pastelería</span>
+          <span class="fila-lugar">Maipú</span>
+          <img class="fila-mini" src="../assets/img/impulsadas/dejavu.webp" alt="" width="800" height="500" loading="lazy">
+          <span class="fila-que">Sitio con productos, galería y un formulario para encargar tortas por WhatsApp.</span>
+        </button>
+      </li>
+      <li class="fila" data-img="../assets/img/impulsadas/solucar.webp">
+        <button type="button" class="fila-boton" data-visor="https://solucarmas.cl/" data-visor-titulo="Automotriz">
+          <span class="fila-rubro">Automotriz</span>
+          <span class="fila-lugar">Repuestos, Chile</span>
+          <img class="fila-mini" src="../assets/img/impulsadas/solucar.webp" alt="" width="800" height="500" loading="lazy">
+          <span class="fila-que">Tienda de repuestos con cotización por patente y pago en línea.</span>
+        </button>
+      </li>
+      <li class="fila" data-img="../assets/img/impulsadas/selvatica.webp">
+        <button type="button" class="fila-boton" data-visor="https://impulsestudiocl.github.io/Selvatica/" data-visor-titulo="Perfumería (concepto)">
+          <span class="fila-rubro">Perfumería</span>
+          <span class="fila-lugar">Concepto de marca</span>
+          <img class="fila-mini" src="../assets/img/impulsadas/selvatica.webp" alt="" width="800" height="500" loading="lazy">
+          <span class="fila-que">Landing de perfume con frasco renderizado en 3D que gira, se abre y rocía con el scroll.</span>
+        </button>
+      </li>
+    </ol>
+  </div>
+  <img class="seguidor" id="seguidor" src="../assets/img/impulsadas/ramces.webp" alt="" aria-hidden="true" width="800" height="500">
+</section>
+
+<!-- ANTES Y DESPUÉS -->
+<section class="comparar" id="antes-despues" aria-labelledby="compararTitulo">
+  <div class="envoltura">
+    <div class="cabeza-seccion">
+      <h2 id="compararTitulo" class="titulo-seccion">Antes y después</h2>
+      <div class="pestanas" role="tablist" aria-label="Tipo de comparación">
+        <button role="tab" id="tab-web" aria-controls="panel-web" aria-selected="true">Página web</button>
+        <button role="tab" id="tab-redes" aria-controls="panel-redes" aria-selected="false" tabindex="-1">Perfil de Instagram</button>
+        <button role="tab" id="tab-video" aria-controls="panel-video" aria-selected="false" tabindex="-1">Edición de video</button>
+      </div>
+    </div>
+
+    <div class="panel" role="tabpanel" id="panel-web" aria-labelledby="tab-web">
+      <div class="deslizador" style="--pos:50%">
+        <img src="../assets/img/antes-despues/ramces-despues.webp" alt="Después: portada rediseñada de la joyería, con las joyas sobre fondo azul noche" width="1280" height="800" loading="lazy">
+        <div class="deslizador-antes"><img src="../assets/img/antes-despues/ramces-antes.webp" alt="Antes: portada anterior, una foto del local con un filtro encima" width="1280" height="800" loading="lazy"></div>
+        <span class="marca-ad marca-antes">Antes</span><span class="marca-ad marca-despues">Después</span>
+        <input class="deslizador-control" type="range" min="0" max="100" value="50" aria-label="Mover la división entre antes y después">
+        <span class="deslizador-tirador" aria-hidden="true"></span>
+      </div>
+      <dl class="cambios">
+        <div><dt>Las joyas al frente</dt><dd>Fotos de producto sin fondo, en lugar de una foto del local con un filtro encima.</dd></div>
+        <div><dt>Catálogo ordenado</dt><dd>Colecciones por tipo y metal, con buscador.</dd></div>
+        <div><dt>Consulta directa</dt><dd>Cada joya tiene su botón para preguntar por WhatsApp.</dd></div>
+        <div><dt>Imagen de joyería</dt><dd>Azul noche, dorado y tipografía elegante.</dd></div>
+      </dl>
+    </div>
+
+    <div class="panel" role="tabpanel" id="panel-redes" aria-labelledby="tab-redes" hidden>
+      <div class="deslizador deslizador-telefono" style="--pos:50%">
+        <img src="../assets/img/comparador-despues.webp" alt="Después: perfil ordenado con logo, destacados y publicaciones con una misma línea visual" width="600" height="900" loading="lazy">
+        <div class="deslizador-antes"><img src="../assets/img/comparador-antes.webp" alt="Antes: perfil con fotos sueltas y sin identidad" width="600" height="900" loading="lazy"></div>
+        <span class="marca-ad marca-antes">Antes</span><span class="marca-ad marca-despues">Después</span>
+        <input class="deslizador-control" type="range" min="0" max="100" value="50" aria-label="Mover la división entre antes y después">
+        <span class="deslizador-tirador" aria-hidden="true"></span>
+      </div>
+      <p class="nota-concepto">Ejercicio conceptual de Impulse Studio para una cafetería ficticia. Los números del perfil son parte de la maqueta.</p>
+    </div>
+
+    <div class="panel" role="tabpanel" id="panel-video" aria-labelledby="tab-video" hidden>
+      <div class="videos-par">
+        <figure><video src="../assets/video/comparar-antes.mp4" muted loop playsinline preload="none" width="432" height="768" aria-label="Material grabado, sin editar"></video><figcaption>Material sin editar</figcaption></figure>
+        <figure><video src="../assets/video/comparar-despues.mp4" muted loop playsinline preload="none" width="432" height="768" aria-label="El mismo material editado, con ritmo y gráficos"></video><figcaption>Editado</figcaption></figure>
+      </div>
+      <p class="nota-concepto">Ejercicio conceptual con el mismo material grabado. Los videos avanzan juntos.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CATÁLOGO DE PLANTILLAS: fichas de estilo con la paleta medida en cada página -->
+<section class="plantillas" id="plantillas" aria-labelledby="plantillasTitulo">
+  <div class="envoltura">
+    <div class="cabeza-seccion">
+      <h2 id="plantillasTitulo" class="titulo-seccion">Plantillas para partir</h2>
+      <p>Bases de diseño que adaptamos a tu marca, tus productos y tu contenido. No son archivos descargables: cada una se arma contigo.</p>
+    </div>
+    <div class="filtros" role="group" aria-label="Filtrar plantillas por rubro">
+      <button type="button" aria-pressed="true" data-filtro="todas">Todas</button>
+      <button type="button" aria-pressed="false" data-filtro="comida">Comida y café</button>
+      <button type="button" aria-pressed="false" data-filtro="comercio">Comercio</button>
+      <button type="button" aria-pressed="false" data-filtro="belleza">Belleza</button>
+    </div>
+    <ul class="fichas">
+      <li class="ficha" data-grupo="belleza">
+        <div class="ficha-vista ficha-recorte" style="--x:50%;--y:92%"><img src="../assets/img/impulsadas/selvatica.webp" alt="Detalle de la plantilla Luxury" width="800" height="500" loading="lazy"></div>
+        <h3>Luxury</h3>
+        <p class="ficha-para">Perfumería y cosmética</p>
+        <p>Producto protagonista, storytelling y animaciones al hacer scroll.</p>
+        <ul class="paleta" aria-label="Colores medidos en la página"><li style="--c:#09120b">#09120B</li><li style="--c:#352312">#352312</li><li style="--c:#5b5141">#5B5141</li></ul>
+        <div class="ficha-acciones"><a class="enlace" href="#cotizar" data-wsp="Hola Impulse Studio, quiero una web con la plantilla Luxury.">Quiero esta base</a><button type="button" class="enlace enlace-suave" data-visor="https://impulsestudiocl.github.io/Selvatica/" data-visor-titulo="Plantilla Luxury">Verla en vivo</button></div>
+      </li>
+      <li class="ficha" data-grupo="comercio">
+        <div class="ficha-vista ficha-recorte" style="--x:72%;--y:40%"><img src="../assets/img/impulsadas/ramces.webp" alt="Detalle de la plantilla Jewelry" width="800" height="500" loading="lazy"></div>
+        <h3>Jewelry</h3>
+        <p class="ficha-para">Joyerías y accesorios</p>
+        <p>Catálogo visual, fichas de producto y consultas por WhatsApp.</p>
+        <ul class="paleta" aria-label="Colores medidos en la página"><li style="--c:#0a0c15">#0A0C15</li><li style="--c:#27264b">#27264B</li><li style="--c:#746b71">#746B71</li></ul>
+        <div class="ficha-acciones"><a class="enlace" href="#cotizar" data-wsp="Hola Impulse Studio, quiero una web con la plantilla Jewelry.">Quiero esta base</a><button type="button" class="enlace enlace-suave" data-visor="https://impulsestudiocl.github.io/joyer-a-ramces/" data-visor-titulo="Plantilla Jewelry">Verla en vivo</button></div>
+      </li>
+      <li class="ficha" data-grupo="comida">
+        <div class="ficha-vista ficha-recorte" style="--x:50%;--y:95%"><img src="../assets/img/impulsadas/dejavu.webp" alt="Detalle de la plantilla Bakery" width="800" height="500" loading="lazy"></div>
+        <h3>Bakery</h3>
+        <p class="ficha-para">Pastelerías y reposterías</p>
+        <p>Vitrina de productos y pedidos personalizados.</p>
+        <ul class="paleta" aria-label="Colores medidos en la página"><li style="--c:#fff2de">#FFF2DE</li><li style="--c:#f5e7e9">#F5E7E9</li><li style="--c:#d8a9b6">#D8A9B6</li></ul>
+        <div class="ficha-acciones"><a class="enlace" href="#cotizar" data-wsp="Hola Impulse Studio, quiero una web con la plantilla Bakery.">Quiero esta base</a><button type="button" class="enlace enlace-suave" data-visor="https://impulsestudiocl.github.io/deja-vu/" data-visor-titulo="Plantilla Bakery">Verla en vivo</button></div>
+      </li>
+      <li class="ficha" data-grupo="comida">
+        <div class="ficha-vista ficha-arte ficha-arte-oscuro"><img src="../assets/img/colecciones/cafemun-art.webp" alt="Ilustración de referencia para una cafetería temática" width="437" height="640" loading="lazy"></div>
+        <h3>Thematic</h3>
+        <p class="ficha-para">Cafeterías temáticas · referencia visual</p>
+        <p>Cartas interactivas y una identidad que cuenta una historia.</p>
+        <ul class="paleta" aria-label="Colores medidos en la referencia"><li style="--c:#1f232c">#1F232C</li><li style="--c:#807a73">#807A73</li><li style="--c:#dfd7c7">#DFD7C7</li></ul>
+        <div class="ficha-acciones"><a class="enlace" href="#cotizar" data-wsp="Hola Impulse Studio, quiero una web con la plantilla Thematic.">Quiero esta base</a></div>
+      </li>
+      <li class="ficha" data-grupo="comida">
+        <div class="ficha-vista ficha-arte"><img src="../assets/img/colecciones/madriguera-logo.webp" alt="Logotipo de referencia para un café de especialidad" width="640" height="640" loading="lazy"></div>
+        <h3>Coffee</h3>
+        <p class="ficha-para">Café de especialidad · referencia visual</p>
+        <p>Carta digital y narrativa visual para una experiencia de marca.</p>
+        <ul class="paleta" aria-label="Colores medidos en la referencia"><li style="--c:#f9f4ea">#F9F4EA</li><li style="--c:#947b65">#947B65</li><li style="--c:#121410">#121410</li></ul>
+        <div class="ficha-acciones"><a class="enlace" href="#cotizar" data-wsp="Hola Impulse Studio, quiero una web con la plantilla Coffee.">Quiero esta base</a></div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- PLANES: tabla, para comparar de un vistazo -->
+<section class="planes" id="planes" aria-labelledby="planesTitulo">
+  <div class="envoltura">
+    <div class="cabeza-seccion">
+      <h2 id="planesTitulo" class="titulo-seccion">Cuando tu negocio pide más</h2>
+      <p>Proyectos a medida, fuera de las plantillas. Ajustamos el alcance a lo que de verdad necesitas.</p>
+    </div>
+    <div class="tabla-planes">
+      <a class="plan" href="#cotizar" data-wsp="Hola Impulse Studio, quiero una propuesta del plan Essential.">
+        <span class="plan-nombre">Essential</span><span class="plan-tipo">Presencia digital</span>
+        <span class="plan-incluye">Hasta 5 secciones, adaptación móvil, contacto y ubicación</span>
+        <span class="plan-precio"><small>desde</small> $149.990</span>
+      </a>
+      <a class="plan plan-destacado" href="#cotizar" data-wsp="Hola Impulse Studio, quiero una propuesta del plan Business.">
+        <span class="plan-nombre">Business</span><span class="plan-tipo">Vitrina comercial</span>
+        <span class="plan-incluye">Catálogo o carta interactiva, hasta 30 productos, SEO básico y formularios</span>
+        <span class="plan-precio"><small>desde</small> $299.990</span>
+      </a>
+      <a class="plan" href="#cotizar" data-wsp="Hola Impulse Studio, quiero una propuesta del plan Signature.">
+        <span class="plan-nombre">Signature</span><span class="plan-tipo">Experiencia premium</span>
+        <span class="plan-incluye">Dirección artística a medida, narrativa y animaciones, interacción avanzada según alcance</span>
+        <span class="plan-precio"><small>desde</small> $599.990</span>
+      </a>
+      <a class="plan" href="#cotizar" data-wsp="Hola Impulse Studio, quiero una propuesta del plan E-commerce.">
+        <span class="plan-nombre">E-commerce</span><span class="plan-tipo">Venta online</span>
+        <span class="plan-incluye">Catálogo y carrito, integración de pagos, gestión según alcance</span>
+        <span class="plan-precio"><small>desde</small> $799.990</span>
+      </a>
+    </div>
+    <p class="letra-chica">Precios referenciales en CLP, sujetos a cotización y confirmación. Alojamiento, dominio, impuestos aplicables, contenido y servicios externos se especifican en la propuesta.</p>
+  </div>
+</section>
+
+<!-- COTIZAR: tres toques y el mensaje de WhatsApp queda escrito -->
+<section class="cotizar" id="cotizar" aria-labelledby="cotizarTitulo">
+  <div class="envoltura cotizar-grid">
+    <div>
+      <h2 id="cotizarTitulo" class="titulo-cierre">Cuéntanos qué vendes</h2>
+      <p class="cotizar-bajada">Elige lo que necesitas y te dejamos el mensaje escrito. Respondemos por WhatsApp o por correo.</p>
+    </div>
+    <form class="armador" id="armador" novalidate>
+      <fieldset>
+        <legend>Necesito</legend>
+        <div class="opciones">
+          <label><input type="radio" name="necesito" value="una página web" checked><span>Página web</span></label>
+          <label><input type="radio" name="necesito" value="una tienda online"><span>Tienda online</span></label>
+          <label><input type="radio" name="necesito" value="reels para redes"><span>Reels</span></label>
+          <label><input type="radio" name="necesito" value="identidad de marca"><span>Identidad</span></label>
+          <label><input type="radio" name="necesito" value="contenido para redes"><span>Redes</span></label>
+        </div>
+      </fieldset>
+      <label class="campo">
+        <span>Mi negocio es</span>
+        <input type="text" name="negocio" placeholder="una pastelería en Maipú" autocomplete="organization" maxlength="80">
+      </label>
+      <fieldset>
+        <legend>Lo necesito</legend>
+        <div class="opciones">
+          <label><input type="radio" name="plazo" value="lo antes posible" checked><span>Lo antes posible</span></label>
+          <label><input type="radio" name="plazo" value="este mes"><span>Este mes</span></label>
+          <label><input type="radio" name="plazo" value="sin apuro"><span>Sin apuro</span></label>
+        </div>
+      </fieldset>
+      <p class="armador-vista"><span class="armador-etiqueta">Tu mensaje</span><span id="mensajeVista"></span></p>
+      <div class="armador-acciones">
+        <a class="boton boton-tinta" id="enviarWsp" href="https://wa.me/56999438916" target="_blank" rel="noopener">Enviar por WhatsApp</a>
+        <a class="enlace" id="enviarCorreo" href="mailto:impulse.studio.cl@gmail.com">Prefiero correo</a>
+        <a class="enlace enlace-suave" href="../#cotizar">Cotizador detallado</a>
+      </div>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer class="pie">
+  <div class="envoltura pie-grid">
+    <img src="../assets/img/marca/logo-oscuro-web.png" alt="Impulse Studio" width="600" height="96" loading="lazy">
+    <p>Páginas web, video e identidad para negocios de Chile.</p>
+    <ul>
+      <li><a href="https://wa.me/56999438916" target="_blank" rel="noopener">WhatsApp +56 9 9943 8916</a></li>
+      <li><a href="mailto:impulse.studio.cl@gmail.com">impulse.studio.cl@gmail.com</a></li>
+      <li><a href="../">Sitio actual</a></li>
+    </ul>
+  </div>
+</footer>
+
+<a class="barra-movil" id="barraMovil" href="#cotizar" data-wsp="Hola Impulse Studio, quiero cotizar una página web.">Cotizar por WhatsApp</a>
+
+<dialog class="visor" id="visor" aria-labelledby="visorTitulo">
+  <div class="visor-barra">
+    <p id="visorTitulo">Página</p>
+    <a id="visorNueva" class="enlace enlace-claro" href="#" target="_blank" rel="noopener">Abrir en pestaña nueva</a>
+    <button type="button" class="visor-cerrar" data-cerrar>Cerrar</button>
+  </div>
+  <iframe id="visorMarco" title="Página en vivo" loading="lazy" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-popups"></iframe>
+</dialog>
+
+<dialog class="visor visor-reel" id="reel" aria-label="Showreel de Impulse Studio">
+  <div class="visor-barra"><p>Showreel</p><button type="button" class="visor-cerrar" data-cerrar>Cerrar</button></div>
+  <video id="reelVideo" controls playsinline preload="none" poster="../assets/img/showreel-16x9-poster.webp" width="1280" height="720">
+    <source src="../assets/video/showreel-16x9.mp4" type="video/mp4">
+  </video>
+</dialog>
+
+<script src="vitrina.js" defer></script>
+</body>
+</html>
