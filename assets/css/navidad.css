@@ -51,3 +51,9 @@ html:is([data-holiday="active"],[data-holiday="preview"]) .hero-media .hero-fram
 .xmas-hat{position:absolute;width:1.9rem;height:1.66rem;pointer-events:none;overflow:visible;z-index:2}
 .footer-word span:first-child{position:relative}
 .footer-word .xmas-hat{width:.5em;height:.44em;left:-.07em;top:-.3em;transform:rotate(-12deg)}
+
+/* En campaña, el logo con gorro reemplaza a la palabra grande del pie */
+.footer-logo-big{display:none;width:min(100%,clamp(300px,46vw,640px));height:auto;margin-bottom:clamp(2.5rem,5vw,4rem)}
+html:is([data-holiday="active"],[data-holiday="preview"]) .footer-logo-big{display:block!important}
+html:is([data-holiday="active"],[data-holiday="preview"]) .footer-word{display:none}
+html:is([data-holiday="active"],[data-holiday="preview"]) .footer-brand .footer-logo{display:none}
