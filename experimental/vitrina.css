@@ -11,7 +11,7 @@
   --verde: #12801a;
   --pizarra: #0d6614;
   --lima: #b7f34a;
-  --gris: #5d6058;
+  --gris: #54574f;
 
   --display: "Anybody", "Arial Narrow", sans-serif;
   --texto: "Schibsted Grotesk", system-ui, sans-serif;
@@ -97,8 +97,8 @@ button, input { font: inherit; color: inherit; }
 .js.cargado .portada-bajada, .js.cargado .portada-acciones { opacity: 1; }
 
 .portada-indice { position: relative; background: var(--tinta); display: flex; gap: 1.5rem; align-items: flex-end; padding: 1.25rem var(--margen) 1.75rem; border-top: 1px solid rgba(243, 241, 234, .16); }
-.indice-item { flex: 1; display: grid; gap: .6rem; padding: 0; border: 0; background: none; text-align: left; font-size: var(--t-0); color: rgba(243, 241, 234, .55); cursor: pointer; }
-.indice-item small { opacity: .7; }
+.indice-item { flex: 1; display: grid; gap: .6rem; padding: 0; border: 0; background: none; text-align: left; font-size: var(--t-0); color: rgba(243, 241, 234, .75); cursor: pointer; }
+.indice-item small { font-size: inherit; }
 .indice-item[aria-pressed="true"], .indice-item:hover { color: var(--crema); }
 .barrita { display: block; height: 2px; background: rgba(243, 241, 234, .2); overflow: hidden; }
 .barrita i { display: block; height: 100%; width: 0; background: var(--lima); }
@@ -113,7 +113,7 @@ button, input { font: inherit; color: inherit; }
 .pizarra-cabeza .titulo-seccion { max-width: 14ch; }
 .pizarra-reloj { margin: 0; text-align: right; display: grid; justify-items: end; }
 .pizarra-reloj strong { font: 800 clamp(4rem, 9vw, 7rem)/.8 var(--display); font-stretch: 150%; color: var(--lima); font-variant-numeric: tabular-nums; }
-.pizarra-fecha { font-size: var(--t-0); opacity: .7; margin-top: .3rem; }
+.pizarra-fecha { font-size: var(--t-0); opacity: .9; margin-top: .3rem; }
 
 .pizarra-lista { list-style: none; margin: 0; padding: 0; }
 .precio a { display: grid; grid-template-columns: auto 1fr auto; align-items: baseline; column-gap: .75rem; padding: 1.35rem .75rem; margin-inline: -.75rem; text-decoration: none; border-bottom: 1px solid rgba(243, 241, 234, .18); transition: background-color .25s; }
@@ -121,12 +121,12 @@ button, input { font: inherit; color: inherit; }
 .precio-nombre { font: 700 var(--t-3)/1.1 var(--display); font-stretch: 85%; }
 .precio-puntos { border-bottom: 2px dotted rgba(243, 241, 234, .45); transform: translateY(-.3em); }
 .precio-valor { font: 800 var(--t-3)/1 var(--display); font-stretch: 110%; font-variant-numeric: tabular-nums; }
-.precio-desc { grid-column: 1 / -1; max-width: 46rem; margin-top: .35rem; font-size: var(--t-0); color: rgba(243, 241, 234, .75); }
+.precio-desc { grid-column: 1 / -1; max-width: 46rem; margin-top: .35rem; font-size: var(--t-0); color: rgba(243, 241, 234, .9); }
 .precio-combo a { background: var(--crema); color: var(--tinta); border-radius: 4px; border: 0; margin-block: .75rem; }
 .precio-combo a:hover { background: #fff; }
 .precio-combo .precio-puntos { border-color: rgba(18, 20, 16, .35); }
 .precio-combo .precio-desc { color: var(--gris); }
-.pizarra-letra { margin: 2rem 0 0; max-width: 52rem; font-size: .8rem; line-height: 1.6; opacity: .7; }
+.pizarra-letra { margin: 2rem 0 0; max-width: 52rem; font-size: .8rem; line-height: 1.6; opacity: .9; }
 
 /* ---------- Proyectos ---------- */
 .proyectos { padding: clamp(5rem, 10vw, 8rem) 0; position: relative; }
@@ -200,14 +200,14 @@ button, input { font: inherit; color: inherit; }
 .plan { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, .8fr) minmax(0, 1.6fr) auto; gap: 1rem 2rem; align-items: baseline; padding: 1.5rem .75rem; margin-inline: -.75rem; border-bottom: 1px solid rgba(243, 241, 234, .3); text-decoration: none; transition: background-color .25s; }
 .plan:hover { background: rgba(243, 241, 234, .06); }
 .plan-nombre { white-space: nowrap; font: 800 var(--t-3)/1 var(--display); font-stretch: 100%; }
-.plan-tipo { font-size: var(--t-0); color: rgba(243, 241, 234, .65); }
+.plan-tipo { font-size: var(--t-0); color: rgba(243, 241, 234, .78); }
 .plan-incluye { font-size: var(--t-0); }
 .plan-precio { font: 700 var(--t-2)/1 var(--display); font-stretch: 110%; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.plan-precio small { font: 400 var(--t-0) var(--texto); opacity: .6; }
+.plan-precio small { font: 400 var(--t-0) var(--texto); opacity: .85; }
 .plan-destacado { background: var(--verde); }
 .plan-destacado:hover { background: #159a1f; }
-.plan-destacado .plan-tipo { color: rgba(243, 241, 234, .85); }
-.letra-chica { margin: 1.5rem 0 0; font-size: .8rem; opacity: .65; max-width: 52rem; }
+.plan-destacado .plan-tipo, .plan-destacado .plan-precio small { color: var(--crema); opacity: 1; }
+.letra-chica { margin: 1.5rem 0 0; font-size: .8rem; opacity: .85; max-width: 52rem; }
 
 /* ---------- Cotizar ---------- */
 .cotizar { padding: clamp(5rem, 10vw, 8rem) 0; background: var(--lima); }
@@ -224,17 +224,17 @@ button, input { font: inherit; color: inherit; }
 .opciones input:checked + span { background: var(--tinta); color: var(--lima); }
 .opciones input:focus-visible + span { outline: 3px solid var(--tinta); outline-offset: 3px; }
 .campo input { width: 100%; padding: .85rem 1rem; border: 1.5px solid var(--tinta); border-radius: 6px; background: rgba(255, 255, 255, .55); }
-.campo input::placeholder { color: rgba(18, 20, 16, .5); }
+.campo input::placeholder { color: rgba(18, 20, 16, .8); }
 .armador-vista { margin: 0; padding: 1.1rem 1.25rem; border-radius: 6px; background: var(--tinta); color: var(--crema); }
 .armador-etiqueta { display: block; font-size: .78rem; color: var(--lima); margin-bottom: .3rem; }
 .armador-acciones { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; }
-.cotizar .enlace-suave { color: rgba(18, 20, 16, .7); }
+.cotizar .enlace-suave { color: var(--tinta); font-weight: 500; }
 
 /* ---------- Pie ---------- */
 .pie { background: var(--tinta); color: var(--crema); padding: 3.5rem 0 6rem; }
 .pie-grid { display: grid; grid-template-columns: auto 1fr auto; gap: 2rem; align-items: center; }
 .pie img { width: 11rem; }
-.pie p { margin: 0; opacity: .7; font-size: var(--t-0); }
+.pie p { margin: 0; opacity: .85; font-size: var(--t-0); }
 .pie ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .35rem; font-size: var(--t-0); }
 .pie a { text-decoration: none; }
 .pie a:hover { text-decoration: underline; }
