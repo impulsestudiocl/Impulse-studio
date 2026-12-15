@@ -57,3 +57,13 @@ html:is([data-holiday="active"],[data-holiday="preview"]) .hero-media .hero-fram
 html:is([data-holiday="active"],[data-holiday="preview"]) .footer-logo-big{display:block!important}
 html:is([data-holiday="active"],[data-holiday="preview"]) .footer-word{display:none}
 html:is([data-holiday="active"],[data-holiday="preview"]) .footer-brand .footer-logo{display:none}
+
+/* Guirnalda de luces: fina, fija arriba, sin clics ni sombras sobre el contenido */
+.xmas-lights{position:fixed;top:0;left:0;right:0;height:18px;z-index:101;display:flex;overflow:hidden;pointer-events:none}
+.xmas-lights svg{flex:0 0 84px;display:block;overflow:visible}
+.xl-w{fill:none;stroke:color-mix(in srgb,var(--text) 38%,transparent);stroke-width:.9}
+.xl-s{fill:color-mix(in srgb,var(--text) 45%,transparent)}
+.xl-b{fill:var(--c);opacity:.95;filter:drop-shadow(0 0 2.5px var(--c));animation:xlTwinkle 2.6s ease-in-out infinite;animation-delay:var(--d)}
+@keyframes xlTwinkle{0%,100%{opacity:.5}45%,60%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.xl-b{animation:none;opacity:.95}}
+@media print{.xmas-lights{display:none}}
