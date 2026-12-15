@@ -46,3 +46,12 @@ html:is([data-holiday="active"],[data-holiday="preview"]) .hero-media .hero-fram
 .xmas-pricing-note{border-left-color:#12801a}
 @media(max-width:900px){.xmas-head{grid-template-columns:1fr}.xmas-art{max-width:520px}}
 @media(max-width:620px){.xmas-art{max-width:340px}.xmas-shot{width:44%}}
+
+/* Gorro navideño: solo en temporada (data-seasonal lo oculta fuera de ella) */
+.xmas-hat{position:absolute;width:1.9rem;height:1.66rem;pointer-events:none;overflow:visible;z-index:2}
+.logo{position:relative;display:inline-block}
+.logo .xmas-hat{left:-.35rem;top:-.95rem;transform:rotate(-14deg)}
+.logo-hat{position:relative;display:inline-block}
+.logo-hat .xmas-hat{left:-.35rem;top:-.95rem;transform:rotate(-14deg)}
+.footer-word span:first-child{position:relative}
+.footer-word .xmas-hat{width:.5em;height:.44em;left:-.07em;top:-.3em;transform:rotate(-12deg)}
