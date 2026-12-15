@@ -24,7 +24,23 @@
       img.setAttribute('src',on?LOGO_D:img.dataset.src0);
     });
   }
-  function syncLogos(){logos(document.documentElement.dataset.holiday);}
+  /* Guirnalda de luces fija en el borde superior: solo en campaña, sin tapar contenido */
+  var COLORS=['#d7263d','#f4c95d','#3fcf47','#e8793a'],lightsEl=null,lightsW=0;
+  function swag(i){
+    var pts=[.2,.4,.6,.8],bulbs=pts.map(function(t,k){
+      var x=(84*t).toFixed(1),y=(2*t*(1-t)*20).toFixed(1),n=(i*4+k);
+      return '<g class="xl" style="--c:'+COLORS[n%4]+';--d:'+((n*.43)%2.6).toFixed(2)+'s"><rect x="'+(x-1.2)+'" y="'+y+'" width="2.4" height="2.6" rx=".6" class="xl-s"/><ellipse cx="'+x+'" cy="'+(+y+5.4)+'" rx="2.6" ry="3.4" class="xl-b"/></g>';
+    }).join('');
+    return '<svg viewBox="0 0 84 16" width="84" height="16" aria-hidden="true" focusable="false"><path d="M0 0Q42 20 84 0" class="xl-w"/>'+bulbs+'</svg>';
+  }
+  function lights(on){
+    if(!on){if(lightsEl){lightsEl.remove();lightsEl=null;lightsW=0;}return;}
+    var w=window.innerWidth;if(lightsEl&&w===lightsW)return;
+    if(!lightsEl){lightsEl=document.createElement('div');lightsEl.className='xmas-lights';lightsEl.setAttribute('aria-hidden','true');document.body.appendChild(lightsEl);}
+    lightsW=w;var n=Math.ceil(w/84)+1,h='';for(var i=0;i<n;i++)h+=swag(i);lightsEl.innerHTML=h;
+  }
+  window.addEventListener('resize',function(){clearTimeout(lights.t);lights.t=setTimeout(syncLogos,150);});
+  function syncLogos(){var m=document.documentElement.dataset.holiday;logos(m);lights(m==='active'||m==='preview');}
   sync();syncLogos();setInterval(function(){sync();syncLogos();},60000);document.addEventListener('visibilitychange',function(){if(!document.hidden)sync();});
   document.addEventListener('click',function(event){
     var a=event.target.closest('[data-xmas-offer]');if(!a)return;
