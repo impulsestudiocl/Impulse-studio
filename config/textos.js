@@ -413,3 +413,5 @@ Object.assign(IMPULSE.textos.en, {
 Object.assign(IMPULSE.textos.en, { "xmasBrowse": "See our projects" });
 
 Object.assign(IMPULSE.textos.en, { "reelPlain": "Watch the showreel with sound (0:40)" });
+
+Object.assign(IMPULSE.textos.en, { "xmasSeeOffers": "See the December offers", "plansTabsLabel": "Plans and offers", "plansTabXmas": "December offers", "plansTabAll": "Plans" });

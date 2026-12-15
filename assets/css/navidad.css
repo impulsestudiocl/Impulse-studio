@@ -61,9 +61,26 @@ html:is([data-holiday="active"],[data-holiday="preview"]) .footer-brand .footer-
 /* Luces de árbol alrededor de proyectos y cuadros y sobre los títulos: sin clics, bajo el encabezado */
 .xmas-layer{position:absolute;top:0;left:0;width:100%;height:0;z-index:8;pointer-events:none}
 .xl-svg{position:absolute;overflow:visible}
-.xl-w{fill:none;stroke:#7a8a72;stroke-opacity:.55;stroke-width:1}
-.xl-g{animation:xlTwinkle 2.6s ease-in-out infinite;animation-delay:var(--d)}
-.xl-off .xl-g{animation-play-state:paused}
-@keyframes xlTwinkle{0%,100%{opacity:.55}45%,60%{opacity:1}}
-@media (prefers-reduced-motion:reduce){.xl-g{animation:none}}
+.xl-w{fill:none;stroke:#24402a;stroke-width:1.5;stroke-linecap:round;opacity:.8}
+.xl-knot{fill:#24402a;opacity:.8}
+.xl-cap{fill:#3b4636}
+.xl-glow{opacity:.35;animation:xlGlow var(--t,3s) ease-in-out infinite;animation-delay:var(--d,0s)}
+.xl-glass{animation:xlLit var(--t,3s) ease-in-out infinite;animation-delay:var(--d,0s)}
+[data-theme="dark"] .xl-w,.xl-dark .xl-w{stroke:#7d9476}
+[data-theme="dark"] .xl-knot,.xl-dark .xl-knot{fill:#7d9476}
+[data-theme="dark"] .xl-cap,.xl-dark .xl-cap{fill:#66725f}
+.xl-off .xl-glow,.xl-off .xl-glass{animation-play-state:paused}
+@keyframes xlGlow{0%,100%{opacity:.25}50%{opacity:.7}}
+@keyframes xlLit{0%,100%{filter:brightness(.88)}50%{filter:brightness(1.12)}}
+@media (prefers-reduced-motion:reduce){.xl-glow,.xl-glass{animation:none}}
 @media print{.xmas-layer{display:none}}
+/* Una sola sección de planes: pestañas en campaña */
+.plans-tablist{display:flex;gap:clamp(1.25rem,3vw,2.5rem);border-bottom:1px solid var(--line);margin:0 0 2.6rem}
+.plans-tablist [role="tab"]{appearance:none;background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;padding:.85rem 0;font:600 1rem/1.2 var(--sans);color:var(--muted);cursor:pointer;transition:color .2s,border-color .2s}
+.plans-tablist [role="tab"]:hover{color:var(--text)}
+.plans-tablist [role="tab"][aria-selected="true"]{color:var(--text);border-bottom-color:var(--accent)}
+.plans-tablist [role="tab"]:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:2px}
+.xmas-panel{background:#121410;color:#f3f1ea;border:1px solid #3fcf4733;border-radius:14px;padding:clamp(1rem,2.4vw,2rem)}
+.xmas-panel[hidden],.plans-panel[hidden]{display:none}
+.xmas-panel:focus-visible,.plans-panel:focus-visible{outline:2px solid var(--accent);outline-offset:6px}
+@media(max-width:620px){.plans-tablist{margin-bottom:2.2rem}.plans-tablist [role="tab"]{font-size:.95rem}}

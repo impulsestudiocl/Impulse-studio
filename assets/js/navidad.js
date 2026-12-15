@@ -24,36 +24,53 @@
       img.setAttribute('src',on?LOGO_D:img.dataset.src0);
     });
   }
-  /* Luces de árbol: rodean proyectos y cuadros y cuelgan sobre los títulos. Solo en campaña. */
-  var COLORS=['#d7263d','#f4c95d','#3fcf47','#e8793a'],NS='http://www.w3.org/2000/svg',layer=null,obs=null,timer=0;
+  /* Luces de árbol: focos colgando de un cable con caída, sobre el borde superior de los cuadros y sobre los títulos */
+  var COLORS=['#e0303f','#f2c14e','#3fcf47','#f08a3c','#5aa9e6'],NS='http://www.w3.org/2000/svg',layer=null,obs=null,timer=0;
   var FRAMES='.imp-browser,.xmas-offers,#compareBox,.offer-grid',TITLES='main h2:not(.sr-only)';
+  var GLASS='M0 3.2C3.4 5.2 4.3 9.2 2.7 12.3 1.7 14.2-1.7 14.2-2.7 12.3-4.3 9.2-3.4 5.2 0 3.2Z';
   function node(tag,attrs,parent){var n=document.createElementNS(NS,tag);for(var k in attrs)n.setAttribute(k,attrs[k]);if(parent)parent.appendChild(n);return n;}
-  function bulb(svg,x,y,n){
-    var g=node('g',{'class':'xl-g',style:'--d:'+((n*.43)%2.6).toFixed(2)+'s'},svg),c=COLORS[n%4];
-    node('circle',{cx:x.toFixed(1),cy:y.toFixed(1),r:7,fill:c,opacity:.2},g);
-    node('circle',{cx:x.toFixed(1),cy:y.toFixed(1),r:3.2,fill:c},g);
+  function defs(){
+    var svg=node('svg',{width:0,height:0,'aria-hidden':'true',focusable:'false',style:'position:absolute'}),d=node('defs',{},svg);
+    COLORS.forEach(function(c,i){var g=node('radialGradient',{id:'xlGlow'+i},d);node('stop',{offset:0,'stop-color':c,'stop-opacity':.55},g);node('stop',{offset:1,'stop-color':c,'stop-opacity':0},g);});
+    layer.appendChild(svg);
+  }
+  function bulb(svg,x,y,deg,n){
+    var i=n%COLORS.length,g=node('g',{'class':'xl-g',transform:'translate('+x.toFixed(1)+' '+y.toFixed(1)+') rotate('+deg.toFixed(1)+') scale('+(window.innerWidth<640?1:1.2)+')',style:'--d:-'+((n*.77)%3.4).toFixed(2)+'s;--t:'+(2.8+(n%3)*.6).toFixed(1)+'s'},svg);
+    node('circle',{'class':'xl-glow',cx:0,cy:9,r:11,fill:'url(#xlGlow'+i+')'},g);
+    node('rect',{'class':'xl-cap',x:-1.9,y:-.6,width:3.8,height:4.4,rx:.9},g);
+    node('path',{'class':'xl-glass',d:GLASS,fill:COLORS[i]},g);
+    node('ellipse',{cx:-1.15,cy:7.4,rx:.75,ry:1.9,fill:'#fff',opacity:.6},g);
   }
   function place(svg,x,y,w,h){svg.setAttribute('width',w);svg.setAttribute('height',h);svg.setAttribute('viewBox','0 0 '+w+' '+h);svg.style.left=x+'px';svg.style.top=y+'px';layer.appendChild(svg);obs.observe(svg);}
-  function frame(el,sy){
-    var r=el.getBoundingClientRect();if(r.width<60||r.height<40)return;
-    var P=12,w=Math.round(r.width+2*P),h=Math.round(r.height+2*P),rad=parseFloat(getComputedStyle(el).borderTopLeftRadius)||0,svg=node('svg',{'class':'xl-svg','aria-hidden':'true',focusable:'false'});
-    place(svg,Math.round(r.left+scrollX-P),Math.round(r.top+sy-P),w,h);
-    var wire=node('rect',{x:P-5,y:P-5,width:r.width+10,height:r.height+10,rx:rad+5,'class':'xl-w'},svg),len=wire.getTotalLength(),gap=window.innerWidth<640?30:36,n=Math.max(8,Math.round(len/gap));
-    for(var i=0;i<n;i++){var p=wire.getPointAtLength(len*i/n);bulb(svg,p.x,p.y,i);}
+  /* Cable con caídas suaves entre puntos de amarre y focos repartidos a lo largo */
+  function strand(x,y,w,start,dark){
+    var small=window.innerWidth<640,span=small?110:150,sag=small?9:12,m=Math.max(1,Math.round(w/span)),mw=w/m,top=6,h=sag+top+26;
+    var svg=node('svg',{'class':'xl-svg'+(dark?' xl-dark':''),'aria-hidden':'true',focusable:'false'}),d='M0 '+top;
+    for(var i=0;i<m;i++)d+='Q'+((i+.5)*mw).toFixed(1)+' '+(top+2*sag)+' '+((i+1)*mw).toFixed(1)+' '+top;
+    place(svg,Math.round(x),Math.round(y-top),Math.round(w),h);
+    node('path',{d:d,'class':'xl-w'},svg);
+    for(var a=0;a<=m;a++)node('circle',{cx:(a*mw).toFixed(1),cy:top,r:1.6,'class':'xl-knot'},svg);
+    var per=small?3:4;
+    for(var s=0;s<m;s++)for(var k=1;k<=per;k++){
+      var t=k/(per+1),x0=s*mw,px=x0+t*mw,py=top+2*sag*t*(1-t)*2*.5*2,slope=(2*sag*2*(1-2*t))/mw,deg=Math.max(-22,Math.min(22,Math.atan(slope)*57.3));
+      bulb(svg,px,py,deg,start+s*per+k);
+    }
+    return m*per;
   }
-  function title(el,sy){
-    if(!el.getClientRects().length)return;
-    var rg=document.createRange();rg.selectNodeContents(el);var r=rg.getBoundingClientRect();if(r.width<60)return;
-    var m=Math.max(1,Math.round(r.width/90)),mw=r.width/m,w=Math.round(r.width),h=26,svg=node('svg',{'class':'xl-svg','aria-hidden':'true',focusable:'false'}),d='M0 3';
-    for(var i=0;i<m;i++)d+='Q'+((i+.5)*mw).toFixed(1)+' 23 '+((i+1)*mw).toFixed(1)+' 3';
-    place(svg,Math.round(r.left+scrollX),Math.round(r.top+sy-18),w,h);
-    var wire=node('path',{d:d,'class':'xl-w'},svg),len=wire.getTotalLength(),n=Math.max(6,Math.round(len/34));
-    for(var j=0;j<n;j++){var p=wire.getPointAtLength(len*(j+.5)/n);bulb(svg,p.x,p.y+4,j);}
+  function onDark(el){return !!el.closest('.xmas-panel,.xmas-campaign,[data-tone="dark"]');}
+  function frame(el,sy,n){
+    var r=el.getBoundingClientRect();if(r.width<80||r.height<40)return n;
+    return n+strand(r.left+scrollX,r.top+sy-16,r.width,n,onDark(el));
+  }
+  function title(el,sy,n){
+    if(!el.getClientRects().length)return n;
+    var rg=document.createRange();rg.selectNodeContents(el);var r=rg.getBoundingClientRect();if(r.width<60)return n;
+    return n+strand(r.left+scrollX,r.top+sy-30,Math.min(r.width,560),n,onDark(el));
   }
   function build(){
-    if(!layer)return;var sy=scrollY;layer.textContent='';
-    document.querySelectorAll(FRAMES).forEach(function(el){frame(el,sy);});
-    document.querySelectorAll(TITLES).forEach(function(el){title(el,sy);});
+    if(!layer)return;var sy=scrollY,n=0;layer.textContent='';defs();
+    document.querySelectorAll(FRAMES).forEach(function(el){n=frame(el,sy,n);});
+    document.querySelectorAll(TITLES).forEach(function(el){n=title(el,sy,n);});
   }
   function later(){clearTimeout(timer);timer=setTimeout(build,140);}
   function lights(on){
@@ -66,7 +83,32 @@
     if(document.fonts&&document.fonts.ready)document.fonts.ready.then(later);
     build();
   }
-  function syncLogos(){var m=document.documentElement.dataset.holiday;logos(m);lights(m==='active'||m==='preview');}
+  /* Planes: una sola sección. En campaña, pestañas «Ofertas de diciembre» y «Planes». */
+  var plansOn=null;
+  function selectTab(which,focus){
+    var m=document.documentElement.dataset.holiday,on=m==='active'||m==='preview';
+    var tO=document.getElementById('tabOfertas'),tP=document.getElementById('tabPlanes'),pO=document.getElementById('panelOfertas'),pP=document.getElementById('panelPlanes');
+    if(!tO||!tP||!pO||!pP)return;
+    var showO=on&&which==='ofertas';
+    tO.setAttribute('aria-selected',String(showO));tP.setAttribute('aria-selected',String(!showO));
+    tO.tabIndex=showO?0:-1;tP.tabIndex=showO?-1:0;
+    pO.hidden=!showO;pP.hidden=showO;
+    if(on){pP.setAttribute('role','tabpanel');pP.setAttribute('aria-labelledby','tabPlanes');pP.tabIndex=0;}
+    else{pP.removeAttribute('role');pP.removeAttribute('aria-labelledby');pP.removeAttribute('tabindex');}
+    if(focus)(showO?tO:tP).focus();
+    later();
+  }
+  function syncPlans(m){var on=m==='active'||m==='preview';if(on===plansOn)return;plansOn=on;selectTab(on?'ofertas':'planes');}
+  document.addEventListener('click',function(e){
+    var t=e.target.closest('.plans-tablist [role="tab"]');if(t){selectTab(t.id==='tabOfertas'?'ofertas':'planes');return;}
+    var l=e.target.closest('[data-plans-tab]');if(l)selectTab(l.dataset.plansTab);
+  });
+  document.addEventListener('keydown',function(e){
+    var t=e.target.closest&&e.target.closest('.plans-tablist [role="tab"]');if(!t)return;
+    var k=e.key;if(k!=='ArrowLeft'&&k!=='ArrowRight'&&k!=='Home'&&k!=='End')return;e.preventDefault();
+    var next=k==='Home'?'ofertas':k==='End'?'planes':(t.id==='tabOfertas'?'planes':'ofertas');selectTab(next,true);
+  });
+  function syncLogos(){var m=document.documentElement.dataset.holiday;logos(m);lights(m==='active'||m==='preview');syncPlans(m);}
   sync();syncLogos();setInterval(function(){sync();syncLogos();},60000);document.addEventListener('visibilitychange',function(){if(!document.hidden)sync();});
   document.addEventListener('click',function(event){
     var a=event.target.closest('[data-xmas-offer]');if(!a)return;
