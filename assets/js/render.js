@@ -95,7 +95,7 @@
       return '<article class="svc ' + cls + '" id="servicio-' + esc(s.id) + '" data-reveal>' +
         (cls === 'svc-extra' ? '' : visualFor(s)) +
         '<div class="svc-body">' +
-          '<h3><span class="svc-n">' + esc(s.numero) + '</span>' + esc(L(s.nombre)) + '</h3>' +
+          '<h3>' + esc(L(s.nombre)) + '</h3>' +
           '<p class="svc-sum">' + esc(L(s.resumen)) + '</p>' +
           '<details data-service="' + esc(s.id) + '"><summary>' + esc(t('seeDetail')) + '</summary><div class="svc-detail">' +
             '<div><b>' + esc(t('includes')) + '</b><ul>' + (s.entregables || []).map(function (e) { return '<li>' + esc(L(e)) + '</li>'; }).join('') + '</ul></div>' +
@@ -273,7 +273,6 @@
   I.iconoServicio = icon;
 
   /* ---------- V2.3 · páginas impulsadas (aparece sola con datos reales) ---------- */
-  var RED = { instagram: 'Instagram', tiktok: 'TikTok', facebook: 'Facebook', youtube: 'YouTube', linkedin: 'LinkedIn', web: 'Web' };
   function renderImpulsadas() {
     var sec = $('#impulsadas'), grid = $('#impulsadasGrid');
     var items = (I.impulsadas || []).filter(function (x) { return x && x.autorizado === true && x.nombre; });
@@ -281,7 +280,7 @@
     if (!sec || !grid) return;
     sec.hidden = !items.length;
     if (!items.length) { grid.innerHTML = ''; return; }
-    grid.innerHTML = items.map(function (x, i) {
+    grid.innerHTML = items.map(function (x) {
       var web = x.tipo === 'web';
       var shot = x.captura ? '<img src="' + esc(x.captura) + '" alt="' + esc(L(x.alt) || L(x.nombre)) + '" loading="lazy" decoding="async">' : '<span class="imp-empty" aria-hidden="true">' + esc(L(x.nombre).charAt(0)) + '</span>';
       var device = web
@@ -292,7 +291,6 @@
       return '<article class="imp' + (web ? ' imp-web' : '') + '" data-reveal>' +
         '<div class="imp-visual">' + device + '</div>' +
         '<div class="imp-body">' +
-          '<p class="imp-top"><span class="imp-n">' + pad(i + 1) + '</span><span class="imp-red">' + esc(RED[x.tipo] || x.tipo || '') + '</span>' + (L(x.periodo) ? '<span>' + esc(L(x.periodo)) + '</span>' : '') + '</p>' +
           '<h3>' + esc(L(x.nombre)) + '</h3>' +
           (L(x.rubro) ? '<p class="imp-rubro">' + esc(L(x.rubro)) + '</p>' : '') +
           (L(x.resumen) ? '<p class="imp-sum">' + esc(L(x.resumen)) + '</p>' : '') +

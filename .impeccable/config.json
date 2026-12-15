@@ -29,6 +29,33 @@
         ],
         "createdAt": "2026-12-15T18:28:44.356Z",
         "reason": "Crema #f3f1ea es color oficial de la marca; el usuario pidió mantener su paleta"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-15T19:01:51.627Z",
+        "reason": "Secciones a todo el ancho con contenido dentro de .wrap; el resto son bloques ocultos o el marco del video"
+      },
+      {
+        "rule": "broken-image",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-15T19:01:51.636Z",
+        "reason": "La imagen de la galería se carga con JavaScript al abrirla"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-15T19:01:51.646Z",
+        "reason": "Crema #f3f1ea es color oficial de la marca; el usuario pidió mantener su paleta"
       }
     ]
   }
