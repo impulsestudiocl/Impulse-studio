@@ -418,3 +418,4 @@ Object.assign(IMPULSE.textos.en, {
   "transformSelOldLive": "Explore generic version ↗",
   "transformSelNewLive": "Explore premium version ↗"
 });
+Object.assign(IMPULSE.textos.en, { "xmasBrowse": "See our projects" });
