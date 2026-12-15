@@ -9,7 +9,23 @@
     links.forEach(function(a){if(mode==='active'){a.removeAttribute('aria-disabled');a.removeAttribute('tabindex');}else{a.setAttribute('aria-disabled','true');a.setAttribute('tabindex','-1');}});
     return mode;
   }
-  sync();setInterval(sync,60000);document.addEventListener('visibilitychange',function(){if(!document.hidden)sync();});
+  /* Logo con gorro: se usa solo durante la campaña (activa o vista previa) */
+  var LOGO_L='assets/img/marca/logo-navidad-claro.png',LOGO_D='assets/img/marca/logo-navidad-oscuro.png',LOGO_N0={};
+  function logos(mode){
+    var on=mode==='active'||mode==='preview',brand=document.getElementById('brandLogo');
+    if(brand){
+      if(!LOGO_N0.l){LOGO_N0.l=brand.dataset.lightLogo;LOGO_N0.d=brand.dataset.darkLogo;}
+      brand.dataset.lightLogo=on?LOGO_L:LOGO_N0.l;brand.dataset.darkLogo=on?LOGO_D:LOGO_N0.d;
+      var dark=document.documentElement.dataset.theme==='dark'||document.getElementById('siteHeader').classList.contains('on-dark')||document.body.classList.contains('menu-open');
+      brand.setAttribute('src',dark?brand.dataset.darkLogo:brand.dataset.lightLogo);
+    }
+    document.querySelectorAll('.footer-logo,.intro-logo-img').forEach(function(img){
+      if(!img.dataset.src0)img.dataset.src0=img.getAttribute('src');
+      img.setAttribute('src',on?LOGO_D:img.dataset.src0);
+    });
+  }
+  function syncLogos(){logos(document.documentElement.dataset.holiday);}
+  sync();syncLogos();setInterval(function(){sync();syncLogos();},60000);document.addEventListener('visibilitychange',function(){if(!document.hidden)sync();});
   document.addEventListener('click',function(event){
     var a=event.target.closest('[data-xmas-offer]');if(!a)return;
     if(sync()!=='active'){event.preventDefault();return;}
