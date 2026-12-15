@@ -58,12 +58,62 @@ html:is([data-holiday="active"],[data-holiday="preview"]) .footer-logo-big{displ
 html:is([data-holiday="active"],[data-holiday="preview"]) .footer-word{display:none}
 html:is([data-holiday="active"],[data-holiday="preview"]) .footer-brand .footer-logo{display:none}
 
-/* Luces de árbol alrededor de proyectos y cuadros y sobre los títulos: sin clics, bajo el encabezado */
-.xmas-layer{position:absolute;top:0;left:0;width:100%;height:0;z-index:8;pointer-events:none}
-.xl-svg{position:absolute;overflow:visible}
-.xl-w{fill:none;stroke:#7a8a72;stroke-opacity:.55;stroke-width:1}
-.xl-g{animation:xlTwinkle 2.6s ease-in-out infinite;animation-delay:var(--d)}
-.xl-off .xl-g{animation-play-state:paused}
-@keyframes xlTwinkle{0%,100%{opacity:.55}45%,60%{opacity:1}}
-@media (prefers-reduced-motion:reduce){.xl-g{animation:none}}
-@media print{.xmas-layer{display:none}}
+/* Un solo cable sigue el perímetro de la página, con las luces orientadas hacia dentro. */
+html:is([data-holiday="active"],[data-holiday="preview"]) body[data-page="inicio"] {
+  position: relative;
+}
+
+.xmas-lights {
+  --lights-inset: clamp(5px, 1.05vw, 16px);
+  --lights-radius: 12px;
+  --lights-depth: 31px;
+  --lights-repeat: 228px;
+  position: absolute;
+  inset: calc(var(--header-h) + 5px)
+    max(var(--lights-inset), env(safe-area-inset-right))
+    max(6px, env(safe-area-inset-bottom))
+    max(var(--lights-inset), env(safe-area-inset-left));
+  z-index: 8;
+  border: 1px solid #53705b;
+  border-radius: var(--lights-radius);
+  pointer-events: none;
+}
+
+.xmas-lights::before,
+.xmas-lights::after {
+  content: "";
+  position: absolute;
+  inset-inline: calc(var(--lights-radius) - 1px);
+  height: var(--lights-depth);
+  background: url("../img/navidad/guirnalda-horizontal.png") 0 0 / var(--lights-repeat) 100% round no-repeat;
+}
+
+.xmas-lights::before { top: 0; }
+.xmas-lights::after { bottom: 0; transform: rotate(180deg); }
+
+.xmas-lights-side {
+  position: absolute;
+  inset-block: calc(var(--lights-radius) - 1px);
+  left: 0;
+  width: var(--lights-depth);
+  background: url("../img/navidad/guirnalda-vertical.png") 0 0 / 100% var(--lights-repeat) no-repeat round;
+}
+
+.xmas-lights-side-right {
+  left: auto;
+  right: 0;
+  transform: scaleX(-1);
+}
+
+@media (max-width: 760px) {
+  .xmas-lights {
+    --lights-inset: 4px;
+    --lights-radius: 8px;
+    --lights-depth: 18px;
+    --lights-repeat: 133px;
+  }
+}
+
+@media print {
+  html:is([data-holiday="active"],[data-holiday="preview"]) .xmas-lights { display: none !important; }
+}
