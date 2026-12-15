@@ -20,7 +20,7 @@
       var prefix=I&&I.lang==='en'?'I am interested in: ':'Me interesa: ';
       var old=field.value.trim();
       // Preserve an existing personal message; replace only our own previous generated line.
-      var rest=old.replace(/^(?:Me interesa: |I am interested in: )[^\n]*(?:\n|$)/,'').trim();
+      var rest=old.replace(/^(?:Me interesa: |I am interested in: |Oferta Navidad 2026: |Holiday 2026 offer: )[^\n]*(?:\n|$)/,'').trim();
       field.value=prefix+label+'.'+(rest?'\n'+rest:'\n');
       field.dispatchEvent(new Event('input',{bubbles:true}));
     }

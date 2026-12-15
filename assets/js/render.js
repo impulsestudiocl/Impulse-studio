@@ -283,7 +283,7 @@
     if (!items.length) { grid.innerHTML = ''; return; }
     grid.innerHTML = items.map(function (x, i) {
       var web = x.tipo === 'web';
-      var shot = x.captura ? '<img src="' + esc(x.captura) + '" alt="' + esc(L(x.alt) || x.nombre) + '" loading="lazy" decoding="async">' : '<span class="imp-empty" aria-hidden="true">' + esc(x.nombre.charAt(0)) + '</span>';
+      var shot = x.captura ? '<img src="' + esc(x.captura) + '" alt="' + esc(L(x.alt) || L(x.nombre)) + '" loading="lazy" decoding="async">' : '<span class="imp-empty" aria-hidden="true">' + esc(L(x.nombre).charAt(0)) + '</span>';
       var device = web
         ? '<div class="imp-browser"><span class="imp-dots" aria-hidden="true"><i></i><i></i><i></i></span><div class="imp-shot">' + shot + '</div></div>'
         : '<div class="imp-phone"><div class="imp-shot">' + shot + '</div></div>';
@@ -293,13 +293,13 @@
         '<div class="imp-visual">' + device + '</div>' +
         '<div class="imp-body">' +
           '<p class="imp-top"><span class="imp-n">' + pad(i + 1) + '</span><span class="imp-red">' + esc(RED[x.tipo] || x.tipo || '') + '</span>' + (L(x.periodo) ? '<span>' + esc(L(x.periodo)) + '</span>' : '') + '</p>' +
-          '<h3>' + esc(x.nombre) + '</h3>' +
+          '<h3>' + esc(L(x.nombre)) + '</h3>' +
           (L(x.rubro) ? '<p class="imp-rubro">' + esc(L(x.rubro)) + '</p>' : '') +
           (L(x.resumen) ? '<p class="imp-sum">' + esc(L(x.resumen)) + '</p>' : '') +
           (svcs ? '<ul class="imp-svcs">' + svcs + '</ul>' : '') +
           (res.length ? '<dl class="imp-res">' + res.map(function (r) { return '<div><dt>' + esc(r.dato) + '</dt><dd>' + esc(L(r.texto)) + '</dd></div>'; }).join('') + '</dl>' : '') +
           /* V2.5: sin enlaces externos; se muestran solo las páginas */
-          (x.boton && x.url ? '<a class="btn-line imp-ver" href="' + esc(x.url) + '" target="_blank" rel="noopener noreferrer" data-track="cta_click" data-label="impulsada_' + esc(x.id) + '">' + esc(L(x.boton)) + ' ↗</a>' : '') +
+          (x.boton && x.url ? '<a class="btn-line imp-ver" href="' + esc(x.url) + '" data-interfaz target="_blank" rel="noopener noreferrer" data-track="cta_click" data-label="impulsada_' + esc(x.id) + '">' + esc(L(x.boton)) + ' ↗</a>' : '') +
         '</div></article>';
     }).join('');
   }

@@ -19,7 +19,7 @@
 
    {
      id: 'nombre-marca',
-     nombre: 'Nombre de la marca',
+     nombre: { es: 'Rubro (se muestra en vez del nombre de la marca)', en: 'Industry' },
      rubro: { es: 'Cafetería', en: 'Coffee shop' },
      tipo: 'instagram',            // instagram | tiktok | facebook | youtube | linkedin | web
      url: 'https://www.instagram.com/usuario/',
@@ -38,63 +38,66 @@ window.IMPULSE = window.IMPULSE || {};
 IMPULSE.impulsadas = [
   {
     id: 'selvatica',
-    nombre: 'Selvática',
-    rubro: { es: 'Perfumería · Concepto de marca', en: 'Perfumery · Brand concept' },
+    nombre: { es: 'Perfumería', en: 'Perfumery' },
+    rubro: { es: 'Concepto de marca', en: 'Brand concept' },
     tipo: 'web',
     url: 'https://impulsestudiocl.github.io/Selvatica/',
     captura: 'assets/img/impulsadas/selvatica.webp',
-    alt: { es: 'Portada del sitio de Selvática, perfume de autor', en: 'Selvática perfume website home page' },
+    alt: { es: 'Portada del sitio de una perfumería', en: 'Perfumery website home page' },
     servicios: [],
     periodo: { es: '2026', en: '2026' },
     resumen: { es: 'Landing de perfume con frasco renderizado en 3D que gira, se abre y rocía con el scroll.', en: 'Perfume landing page with a 3D-rendered bottle that turns, opens and sprays as you scroll.' },
     resultados: [],
     proyecto: '',
-    boton: { es: 'Ver sitio', en: 'View site' },  // único proyecto con enlace: se abre la página en vivo
+    boton: { es: 'Explorar interfaz', en: 'Explore interface' },  // abre la página en un visor ampliado (assets/js/interfaz.js)
     autorizado: true
   },
   {
     id: 'ramces',
-    nombre: 'Ramce’s Joyería',
-    rubro: { es: 'Joyería · Santiago centro', en: 'Jewellery · Santiago, Chile' },
+    nombre: { es: 'Joyería', en: 'Jewellery store' },
+    rubro: { es: 'Santiago centro', en: 'Santiago, Chile' },
     tipo: 'web',
     url: 'https://impulsestudiocl.github.io/joyer-a-ramces/',
     captura: 'assets/img/impulsadas/ramces.webp',
-    alt: { es: 'Portada del sitio de Ramce’s Joyería', en: 'Ramce’s Joyería website home page' },
+    alt: { es: 'Portada del sitio de una joyería', en: 'Jewellery store website home page' },
     servicios: [],
     periodo: { es: '2026', en: '2026' },
     resumen: { es: 'Catálogo en línea de joyas en oro y plata, con consultas directas por WhatsApp.', en: 'Online catalogue of gold and silver jewellery, with direct WhatsApp enquiries.' },
     resultados: [],
     proyecto: '',
+    boton: { es: 'Explorar interfaz', en: 'Explore interface' },  // abre la página en un visor ampliado (assets/js/interfaz.js)
     autorizado: true
   },
   {
     id: 'dejavu',
-    nombre: 'Déjà vu Pastelería',
-    rubro: { es: 'Pastelería · Maipú', en: 'Bakery · Maipú, Chile' },
+    nombre: { es: 'Pastelería', en: 'Bakery' },
+    rubro: { es: 'Maipú', en: 'Maipú, Chile' },
     tipo: 'web',
     url: 'https://impulsestudiocl.github.io/deja-vu/',
     captura: 'assets/img/impulsadas/dejavu.webp',
-    alt: { es: 'Portada del sitio de Déjà vu Pastelería', en: 'Déjà vu Pastelería website home page' },
+    alt: { es: 'Portada del sitio de una pastelería', en: 'Bakery website home page' },
     servicios: [],
     periodo: { es: '2026', en: '2026' },
     resumen: { es: 'Sitio con productos, galería y un formulario para encargar tortas por WhatsApp.', en: 'Site with products, gallery and a form to order cakes via WhatsApp.' },
     resultados: [],
     proyecto: '',
+    boton: { es: 'Explorar interfaz', en: 'Explore interface' },  // abre la página en un visor ampliado (assets/js/interfaz.js)
     autorizado: true
   },
   {
     id: 'solucar',
-    nombre: 'Solucar Más',
-    rubro: { es: 'Repuestos automotrices · Chile', en: 'Car parts · Chile' },
+    nombre: { es: 'Automotriz', en: 'Automotive' },
+    rubro: { es: 'Repuestos · Chile', en: 'Car parts · Chile' },
     tipo: 'web',
     url: 'https://solucarmas.cl/',
     captura: 'assets/img/impulsadas/solucar.webp',
-    alt: { es: 'Portada del sitio de Solucar Más', en: 'Solucar Más website home page' },
+    alt: { es: 'Portada del sitio de una automotriz', en: 'Automotive website home page' },
     servicios: [],
     periodo: '',
     resumen: { es: 'Tienda de repuestos con cotización por patente y pago en línea.', en: 'Car parts store with quotes by licence plate and online payment.' },
     resultados: [],
     proyecto: '',
+    boton: { es: 'Explorar interfaz', en: 'Explore interface' },  // abre la página en un visor ampliado (assets/js/interfaz.js)
     autorizado: true
   }
 ];
