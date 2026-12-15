@@ -299,6 +299,7 @@
           (svcs ? '<ul class="imp-svcs">' + svcs + '</ul>' : '') +
           (res.length ? '<dl class="imp-res">' + res.map(function (r) { return '<div><dt>' + esc(r.dato) + '</dt><dd>' + esc(L(r.texto)) + '</dd></div>'; }).join('') + '</dl>' : '') +
           /* V2.5: sin enlaces externos; se muestran solo las páginas */
+          (x.boton && x.url ? '<a class="btn-line imp-ver" href="' + esc(x.url) + '" target="_blank" rel="noopener noreferrer" data-track="cta_click" data-label="impulsada_' + esc(x.id) + '">' + esc(L(x.boton)) + ' ↗</a>' : '') +
         '</div></article>';
     }).join('');
   }

@@ -37,6 +37,22 @@ window.IMPULSE = window.IMPULSE || {};
 
 IMPULSE.impulsadas = [
   {
+    id: 'selvatica',
+    nombre: 'Selvática',
+    rubro: { es: 'Perfumería · Concepto de marca', en: 'Perfumery · Brand concept' },
+    tipo: 'web',
+    url: 'https://impulsestudiocl.github.io/Selvatica/',
+    captura: 'assets/img/impulsadas/selvatica.webp',
+    alt: { es: 'Portada del sitio de Selvática, perfume de autor', en: 'Selvática perfume website home page' },
+    servicios: [],
+    periodo: { es: '2026', en: '2026' },
+    resumen: { es: 'Landing de perfume con frasco renderizado en 3D que gira, se abre y rocía con el scroll.', en: 'Perfume landing page with a 3D-rendered bottle that turns, opens and sprays as you scroll.' },
+    resultados: [],
+    proyecto: '',
+    boton: { es: 'Ver sitio', en: 'View site' },  // único proyecto con enlace: se abre la página en vivo
+    autorizado: true
+  },
+  {
     id: 'ramces',
     nombre: 'Ramce’s Joyería',
     rubro: { es: 'Joyería · Santiago centro', en: 'Jewellery · Santiago, Chile' },
