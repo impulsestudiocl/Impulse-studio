@@ -1,0 +1,82 @@
+/* =====================================================================
+   PULIDO · diciembre 2026 (revisión con Impeccable)
+   Conserva la identidad original del sitio: titulares Anton en
+   mayúsculas (lleno, contorno y verde), texto Inter, crema, tinta y
+   verdes. Esta capa solo ordena jerarquía, ritmo, legibilidad y móvil.
+   Va después de natural.css.
+   ===================================================================== */
+
+/* ---------- Superficies del navegador con la paleta ---------- */
+html{scrollbar-color:var(--line-strong) var(--bg)}
+input,textarea,select{caret-color:var(--accent);accent-color:var(--accent)}
+.xmas-rate strong,.offer-price strong,.micro-action strong{font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+
+/* ---------- Portada ---------- */
+/* La oferta de temporada acompaña al texto en vez de ir como rótulo sobre el título */
+.hero-oferta{justify-self:start;margin-top:-.6rem;font-weight:600;text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:.3em;transition:color .2s}
+.hero-oferta:hover{color:var(--accent)}
+.rec{font-size:.75rem}
+/* El titular vuelve a la escala de la primera versión y la portada llena la pantalla */
+@media (min-width:1025px){
+  .hero-grid{min-height:calc(100svh - var(--header-h) - 6rem)}
+  .hero-title{font-size:clamp(4.8rem,10.2vw,10.5rem)}
+}
+
+/* ---------- Navidad: una sola forma de leer cada precio ---------- */
+/* Sin rubro sobre cada tarjeta ni la nota «precio especial» repetida seis veces:
+   el título de la sección ya dice que son precios de campaña. */
+.xmas-rate{display:flex;flex-wrap:wrap;align-items:baseline;gap:.15rem .55rem;margin-top:.2rem}
+.xmas-rate small{display:inline;font-size:.75rem}
+.xmas-date{font-size:.8125rem}
+.xmas-featured .xmas-desc,.xmas-featured .xmas-rate small{color:#fff}
+
+/* ---------- Proyectos: las páginas grandes y sin caja alrededor ---------- */
+.imp-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(2.75rem,5vw,4.5rem) clamp(1.5rem,3vw,3rem)}
+.imp{border:0;border-radius:0;background:none;overflow:visible}
+.imp:hover{transform:none}
+.imp-visual{padding:0;min-height:0;background:none;display:block}
+.imp-browser{border-radius:var(--r-md);overflow:hidden;box-shadow:var(--shadow);transition:transform .6s var(--ease)}
+.imp:hover .imp-browser{transform:translateY(-4px)}
+.imp-body{padding:1.35rem 0 0;gap:.45rem}
+.imp h3{font-size:clamp(2.2rem,1.3rem + 2.2vw,3.6rem)}
+.imp-rubro{margin-top:0}
+.imp-sum{max-width:46ch}
+
+/* ---------- Planes ---------- */
+/* Aviso de diciembre con borde completo, no con una barra a un costado */
+.xmas-pricing-note{border:1px solid color-mix(in srgb,var(--accent) 40%,var(--line));border-radius:var(--r-md)}
+.offer-price small{font-size:.75rem}
+
+/* ---------- Cotizar ---------- */
+.mc-time{font-size:.75rem}
+
+/* ---------- Móvil ---------- */
+@media (max-width:900px){
+  /* En una columna, el texto y los botones van antes del video para que se vean sin bajar */
+  .hero-copy{order:2;margin-top:1.75rem}
+  .hero-media{order:3;margin-top:2.5rem}
+}
+@media (max-width:760px){
+  .imp-grid{grid-template-columns:1fr}
+}
+@media (max-width:620px){
+  /* Ofertas como lista: nombre y precio en una línea, detalle debajo */
+  .xmas-card{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;column-gap:1rem;row-gap:.4rem;padding:1.1rem 1rem}
+  .xmas-card h3{font-size:1.55rem;line-height:1.05}
+  .xmas-rate{margin:0;flex-direction:column;align-items:flex-end;gap:0;text-align:right}
+  .xmas-rate strong{font-size:1.55rem}
+  .xmas-desc,.xmas-quote{grid-column:1/-1}
+  .xmas-quote{margin-top:0;padding-top:.25rem}
+  /* Los dos botones de la portada caben en una fila; si no, el subrayado queda pegado a su texto */
+  .hero .actions{column-gap:1.25rem}
+  .hero .btn-line{padding:.6rem 0}
+}
+
+/* ---------- Botones y enlaces: solo texto, sin flechas ni sobres en círculos ---------- */
+.arrow,.btn .arrow{display:none}
+.btn{padding:1rem 1.5rem}
+.btn-sm{padding:.65rem 1.1rem}
+.field label small{font-size:100%}
+
+/* ---------- Rótulos pequeños: ninguno bajo 12px ---------- */
+.micro-action>span,.cmp-tag,.g-label,.type-spec span,.cc-k,.copy-btn,.hero-contact .copy-btn,.footer-label{font-size:.75rem}
