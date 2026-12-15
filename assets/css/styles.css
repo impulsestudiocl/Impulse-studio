@@ -555,7 +555,7 @@ body.menu-open{overflow:hidden}
 .footer-word span:first-child{color:var(--night-accent)}
 .footer-word span:last-child{color:transparent;-webkit-text-stroke:1.5px var(--night-text)}
 .footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:2rem;padding-bottom:2.5rem}
-.footer-brand img{width:180px}
+.footer-brand img{width:clamp(220px,24vw,320px)}
 .footer-brand p{color:var(--night-muted);margin-top:1rem;max-width:18rem}
 .footer-label{font-size:.72rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--night-muted);margin-bottom:.9rem}
 .site-footer ul{display:grid;gap:.45rem}
