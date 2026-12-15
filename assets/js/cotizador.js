@@ -98,7 +98,7 @@
         (E.activo ? E.bloqueHTML('qd', state.correo, t('dIntroFull')) : '') +
         '<div class="summary-actions">' +
         (E.activo ? '<button class="btn" type="button" id="q-direct">' + esc(t('dSend')) + ' <span class="arrow" aria-hidden="true">→</span></button>' : '') +
-        '<a class="' + (E.activo ? 'btn btn-ghost' : 'btn') + '" id="q-send" href="' + esc(I.waUrl(summaryText())) + '" target="_blank" rel="noopener noreferrer">' + esc(t('sendWa')) + ' <span class="arrow" aria-hidden="true">↗</span></a>' +
+        '<a class="' + (E.activo ? 'btn btn-ghost' : 'btn') + '" id="q-send" href="' + esc(I.waUrl(summaryText())) + '" target="_blank" rel="noopener noreferrer">' + esc(t('sendWa')) + ' <span class="arrow" aria-hidden="true"></span></a>' +
         (I.correo ? '<a class="' + (E.activo ? 'btn-line' : 'btn btn-ghost') + '" id="q-mail" href="' + esc(I.mailUrl(t('mailSubjectQuote') + (state.marca ? ' · ' + state.marca : ''), I.plain(summaryText()))) + '">' + esc(t('sendMail')) + ' <span class="arrow" aria-hidden="true">✉</span></a>' : '') +
         '<button class="btn-line" type="button" id="q-copy">' + esc(t('copyRequest')) + '</button>' +
         '<button class="btn-line" type="button" id="q-reset">' + esc(t('startOver')) + '</button>' +
