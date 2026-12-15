@@ -6,8 +6,8 @@
   var I=window.IMPULSE||{};
   function en(){return I.lang==='en';}
   var T={
-    es:{desk:'Escritorio',mob:'Móvil',open:'Abrir en pestaña nueva ↗',close:'Cerrar ✕',load:'Cargando la página…',hint:'Puedes recorrer la página: desplázate, abre menús y prueba los botones.'},
-    en:{desk:'Desktop',mob:'Mobile',open:'Open in new tab ↗',close:'Close ✕',load:'Loading the page…',hint:'You can browse the page: scroll, open menus and try the buttons.'}
+    es:{desk:'Escritorio',mob:'Móvil',open:'Abrir en pestaña nueva',close:'Cerrar ✕',load:'Cargando la página…',hint:'Puedes recorrer la página: desplázate, abre menús y prueba los botones.'},
+    en:{desk:'Desktop',mob:'Mobile',open:'Open in new tab',close:'Close ✕',load:'Loading the page…',hint:'You can browse the page: scroll, open menus and try the buttons.'}
   };
   var dlg,frame,titleEl,openA,last;
   function tx(k){return T[en()?'en':'es'][k];}

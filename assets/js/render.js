@@ -103,7 +103,7 @@
             '<div><b>' + esc(t('benefits')) + '</b><ul>' + (s.beneficios || []).map(function (b) { return '<li>' + esc(L(b)) + '</li>'; }).join('') + '</ul></div>' +
             '<div><b>' + esc(t('forWhom')) + '</b>' + esc(L(s.paraQuien)) + '</div>' +
           '</div></details>' +
-          '<button class="btn-line svc-quote" type="button" data-quote-service="' + esc(s.id) + '">' + esc(t('quoteThis')) + ' <span aria-hidden="true">↗</span></button>' +
+          '<button class="btn-line svc-quote" type="button" data-quote-service="' + esc(s.id) + '">' + esc(t('quoteThis')) + ' <span aria-hidden="true"></span></button>' +
         '</div></article>';
     }).join('');
     box.innerHTML = html;
@@ -120,7 +120,7 @@
         '<div class="project-visual" style="--c:' + esc(p.color || '#171a15') + '">' + (p.conceptual ? '<span class="p-badge">' + esc(t('conceptualProject')) + '</span>' : '') + projectVisual(p) + reel + '</div>' +
         '<div class="project-info"><div><span class="project-num">' + pad(i + 1) + ' /</span><h3>' + esc(p.titulo) + '</h3>' +
         '<p>' + esc(L(p.subtitulo)) + '</p></div>' +
-        '<a class="btn-line project-open" href="' + esc(I.urlProyecto(p.id)) + '" data-track="proyecto_visto" data-label="carrusel_' + esc(p.id) + '">' + esc(t('viewProject')) + ' <span aria-hidden="true">↗</span></a></div></li>';
+        '<a class="btn-line project-open" href="' + esc(I.urlProyecto(p.id)) + '" data-track="proyecto_visto" data-label="carrusel_' + esc(p.id) + '">' + esc(t('viewProject')) + ' <span aria-hidden="true"></span></a></div></li>';
     }).join('');
     var current = (filters.querySelector('[aria-pressed="true"]') || {}).getAttribute ? filters.querySelector('[aria-pressed="true"]').getAttribute('data-filter') : 'all';
     var cats = [{ id: 'all', nombre: { es: 'Todos', en: 'All' } }].concat(I.categoriasProyecto || []);
@@ -158,7 +158,7 @@
         '<ul class="plan-list">' + (p.incluye || []).map(function (x) { return '<li>' + esc(L(x)) + '</li>'; }).join('') + '</ul>' +
         '<div class="plan-meta"><span><b>' + esc(t('content')) + ':</b> ' + esc(L(p.contenido)) + '</span><span><b>' + esc(t('mode')) + ':</b> ' + esc(L(p.modalidad)) + '</span></div>' +
         (L(p.precio) ? '<p class="plan-price">' + esc(L(p.precio)) + '</p>' : '') +
-        '<button class="btn btn-sm" type="button" data-quote-plan="' + esc(p.colaboracion) + '">' + esc(t('requestQuote')) + ' <span class="arrow" aria-hidden="true">↗</span></button>' +
+        '<button class="btn btn-sm" type="button" data-quote-plan="' + esc(p.colaboracion) + '">' + esc(t('requestQuote')) + ' <span class="arrow" aria-hidden="true"></span></button>' +
       '</article>';
     }).join('');
   }
@@ -238,7 +238,7 @@
     var socials = (sitio.redes || []).filter(function (r) { return r.url; });
     var ul = $('#footerSocials');
     if (ul) {
-      ul.innerHTML = socials.map(function (r) { return '<li><a href="' + esc(r.url) + '" target="_blank" rel="noopener noreferrer">' + esc(r.red) + ' ↗</a></li>'; }).join('');
+      ul.innerHTML = socials.map(function (r) { return '<li><a href="' + esc(r.url) + '" target="_blank" rel="noopener noreferrer">' + esc(r.red) + '</a></li>'; }).join('');
       ul.hidden = !socials.length;
     }
     var ld = $('#ldOrg');
@@ -299,7 +299,7 @@
           (svcs ? '<ul class="imp-svcs">' + svcs + '</ul>' : '') +
           (res.length ? '<dl class="imp-res">' + res.map(function (r) { return '<div><dt>' + esc(r.dato) + '</dt><dd>' + esc(L(r.texto)) + '</dd></div>'; }).join('') + '</dl>' : '') +
           /* V2.5: sin enlaces externos; se muestran solo las páginas */
-          (x.boton && x.url ? '<a class="btn-line imp-ver" href="' + esc(x.url) + '" data-interfaz target="_blank" rel="noopener noreferrer" data-track="cta_click" data-label="impulsada_' + esc(x.id) + '">' + esc(L(x.boton)) + ' ↗</a>' : '') +
+          (x.boton && x.url ? '<a class="btn-line imp-ver" href="' + esc(x.url) + '" data-interfaz target="_blank" rel="noopener noreferrer" data-track="cta_click" data-label="impulsada_' + esc(x.id) + '">' + esc(L(x.boton)) + '</a>' : '') +
         '</div></article>';
     }).join('');
   }

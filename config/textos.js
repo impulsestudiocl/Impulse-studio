@@ -236,11 +236,11 @@ Object.assign(IMPULSE.textos.en, {
   "heroCta": "Explore designs",
   "heroWork": "Get a quote",
   "impIntro": "Selected work and design concepts from our studio. Explore our sites and discover our approach.",
-  "selvaticaDemo": "View site ↗",
+  "selvaticaDemo": "View site",
   "selvaticaSector": "Perfumery & cosmetics",
   "selvaticaDesc": "Storytelling, a hero product and immersive animations.",
   "selvaticaQuote": "I want this design",
-  "ramcesDemo": "View site ↗",
+  "ramcesDemo": "View site",
   "ramcesSector": "Jewellery & accessories",
   "ramcesDesc": "Visual catalogue, product pages and WhatsApp enquiries.",
   "ramcesQuote": "I want this design",
@@ -249,7 +249,7 @@ Object.assign(IMPULSE.textos.en, {
   "cafemunSector": "Themed cafés",
   "cafemunDesc": "Interactive menus and an identity that tells a story.",
   "cafemunQuote": "I want this design",
-  "dejavuDemo": "View site ↗",
+  "dejavuDemo": "View site",
   "dejavuSector": "Bakeries & pastry shops",
   "dejavuDesc": "Product showcase and personalised orders.",
   "dejavuQuote": "I want this design",
@@ -300,7 +300,7 @@ Object.assign(IMPULSE.textos.en, {
   "pricingNote": "Indicative launch prices, subject to quotation and confirmation. Hosting, domain, applicable taxes, content and external services are specified in the proposal.",
   "careTitle": "Your website does not end at launch.",
   "careDesc": "Ask about maintenance, support and monthly updates tailored to your needs.",
-  "careCta": "Ask about maintenance ↗"
+  "careCta": "Ask about maintenance"
 });
 
 /* Holiday campaign */
@@ -367,7 +367,7 @@ Object.assign(IMPULSE.textos.en, {
   "microCTA": "I want my reel",
   "transformTitle": "Same business.<br>A different <span class=\"accent\">impression.</span>",
   "transformIntro": "You do not need a large company to have a great website. See how better visual direction, navigation and product presentation change the way a brand comes across.",
-  "transformExplore": "Explore the available designs ↗",
+  "transformExplore": "Explore the available designs",
   "transformRamIntro": "A digital storefront redesign: from a shop-focused homepage to one focused on jewellery.",
   "transformBefore": "Before · Previous design",
   "transformAfter": "After · Impulse proposal",
@@ -375,8 +375,8 @@ Object.assign(IMPULSE.textos.en, {
   "transformRamAlt2": "Screenshot of the Impulse design for the jewellery store",
   "transformRamBefore": "Store photograph on the homepage, with less emphasis on the products.",
   "transformRamAfter": "Jewellery in focus, visual hierarchy and an organised catalogue.",
-  "transformSlider": "Use the interactive comparison ↗",
-  "transformRamLive": "View website proposal ↗",
+  "transformSlider": "Use the interactive comparison",
+  "transformRamLive": "View website proposal",
   "transformSelIntro": "An Impulse Studio concept exercise: the same perfume presented using two different design approaches.",
   "transformBasic": "Generic version · Concept",
   "transformMockAlt": "Illustrative mockup of the generic design",
@@ -386,15 +386,15 @@ Object.assign(IMPULSE.textos.en, {
   "transformMockCopy": "A fragrance inspired by nature.",
   "transformMockBtn": "Shop now",
   "transformSelBefore": "Illustrative mockup, not a screenshot: conventional store with generic sales messaging.",
-  "transformSelOldLive": "Open actual generic version ↗",
+  "transformSelOldLive": "Open actual generic version",
   "transformPremium": "Premium version · Concept",
   "transformSelAlt": "Screenshot of the premium perfumery version",
   "transformSelAfter": "Screenshot of the proposal: editorial campaign, visual storytelling and product in focus.",
-  "transformSelNewLive": "Open premium version ↗",
+  "transformSelNewLive": "Open premium version",
   "transformNote": "Design comparisons, not sales results. The perfumery is a concept project; both versions are demos. Premium examples are not fully included in the basic December offers.",
   "transformEnd": "Your small business could be next.",
   "transformEndCopy": "We adapt our templates to your brand and budget without requiring a premium experience.",
-  "transformCTA": "Request my website quote ↗",
+  "transformCTA": "Request my website quote",
   "xmasCompare": "See our before-and-after websites"
 });
 
@@ -411,11 +411,13 @@ Object.assign(IMPULSE.textos.en, {
   "selvaticaShotAlt": "Perfumery website",
   "ramcesShotAlt": "Jewellery store website",
   "dejavuShotAlt": "Bakery website",
-  "selvaticaDemo": "Explore interface ↗",
-  "ramcesDemo": "Explore interface ↗",
-  "dejavuDemo": "Explore interface ↗",
-  "transformRamLive": "Explore interface ↗",
-  "transformSelOldLive": "Explore generic version ↗",
-  "transformSelNewLive": "Explore premium version ↗"
+  "selvaticaDemo": "Explore interface",
+  "ramcesDemo": "Explore interface",
+  "dejavuDemo": "Explore interface",
+  "transformRamLive": "Explore interface",
+  "transformSelOldLive": "Explore generic version",
+  "transformSelNewLive": "Explore premium version"
 });
 Object.assign(IMPULSE.textos.en, { "xmasBrowse": "See our projects" });
+
+Object.assign(IMPULSE.textos.en, { "reelPlain": "Watch the showreel with sound (0:40)" });

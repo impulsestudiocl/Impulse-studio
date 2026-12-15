@@ -1,0 +1,35 @@
+/* Aspecto más natural: menos adornos repetidos (brillos, insignias, íconos, numeraciones, píldoras). */
+/* Fondos sin brillos ni puntos */
+.hero::before{background:none!important}
+.hero-glow,.hero-media::before{display:none!important}
+.xmas-campaign::before,.xmas-campaign::after{display:none!important}
+html:is([data-holiday="active"],[data-holiday="preview"]) .hero-kicker::after{display:none!important}
+.hero-media .hero-frame{box-shadow:0 18px 40px -28px rgba(0,0,0,.45)!important}
+/* Showreel: texto simple en vez de la insignia giratoria */
+.reel-badge{position:static!important;width:auto!important;aspect-ratio:auto!important;border-radius:0!important;background:none!important;color:var(--text)!important;box-shadow:none!important;margin-top:.9rem;padding:0;font-size:.9rem;font-weight:600;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.reel-badge svg{display:none}
+.reel-badge:hover{color:var(--accent)!important}
+.hero-media-ui .rec i{display:none}
+/* Oferta de la portada: enlace de texto, no píldora */
+html:is([data-holiday="active"],[data-holiday="preview"]) .xmas-hero-link{background:none!important;color:var(--text)!important;padding:0!important;border-radius:0!important;font-size:.9rem!important;font-weight:600!important;text-decoration:underline;text-underline-offset:4px}
+.xmas-date{border:0!important;padding:0!important;color:#dbe9d2!important;font-weight:500!important}
+.xmas-eyebrow{letter-spacing:.08em!important}
+/* Tarjetas: etiqueta simple y listas sin ticks */
+.xmas-card-top{letter-spacing:.02em!important;font-size:.8rem!important;text-transform:none;color:#a9a699!important}
+.xmas-featured .xmas-card-top{color:#dbe9d2!important}
+.offer-top span:first-child,.imp-n{display:none}
+.offer-card li{padding-left:0!important}
+.offer-card li:before{content:none!important}
+.offer-card li+li{border-top:1px solid var(--line);padding-top:.6rem}
+.xmas-quote,.offer-card a{border-top:0!important;justify-content:flex-start!important;text-decoration:underline;text-underline-offset:4px}
+/* Pasos: sin íconos, líneas ni números en verde */
+.steps li{border-top:0!important;padding-top:0!important}
+.steps li::before{display:none!important}
+.steps li>span{color:var(--muted)!important;letter-spacing:0!important;font-weight:500!important}
+/* Menos "kicker" en mayúsculas espaciadas */
+.kicker{letter-spacing:.06em!important}
+.kicker::before{display:none!important}
+html:is([data-holiday="active"],[data-holiday="preview"]) .hero-kicker .xmas-hero-link{display:block!important;width:fit-content;margin-top:.6rem!important;color:#121410!important;opacity:1!important}
+html[data-theme="dark"] .hero-kicker .xmas-hero-link{color:#f3f1ea!important}
+.xmas-hero-link *{color:inherit!important}
+html .hero-kicker a.xmas-hero-link>span:first-child,html .hero-kicker a.xmas-hero-link span{color:inherit!important;font-size:inherit!important}

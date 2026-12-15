@@ -130,8 +130,8 @@
       '</div></fieldset>' +
       '<div class="field"><label for="m-tema">' + esc(t('meetTopic')) + ' <small>' + esc(t('optional')) + '</small></label><textarea id="m-tema" name="tema" rows="3" placeholder="' + esc(t('meetTopicPh')) + '"></textarea></div>' +
       '<div class="send-row">' +
-        (cal.url ? '<a class="btn" href="' + esc(cal.url) + '" target="_blank" rel="noopener noreferrer" data-meet-send="calendario">' + esc(t('meetOpenCal', { p: cal.proveedor || t('calendar') })) + ' <span class="arrow" aria-hidden="true">↗</span></a>' : '') +
-        '<button class="' + (cal.url ? 'btn-line' : 'btn') + '" type="button" data-meet-send="whatsapp">' + esc(t('sendWa')) + (cal.url ? '' : ' <span class="arrow" aria-hidden="true">↗</span>') + '</button>' +
+        (cal.url ? '<a class="btn" href="' + esc(cal.url) + '" target="_blank" rel="noopener noreferrer" data-meet-send="calendario">' + esc(t('meetOpenCal', { p: cal.proveedor || t('calendar') })) + ' <span class="arrow" aria-hidden="true"></span></a>' : '') +
+        '<button class="' + (cal.url ? 'btn-line' : 'btn') + '" type="button" data-meet-send="whatsapp">' + esc(t('sendWa')) + (cal.url ? '' : ' <span class="arrow" aria-hidden="true"></span>') + '</button>' +
         (I.correo ? '<button class="btn-line" type="button" data-meet-send="correo">' + esc(t('sendMail')) + '</button>' : '') +
       '</div><p class="form-note" id="meetNote" role="status">' + esc(t('meetNote')) + '</p>';
   }
