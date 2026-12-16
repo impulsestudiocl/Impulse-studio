@@ -76,7 +76,7 @@ IMPULSE.precios = {
     },
     {
       id: 'elite',
-      nombre: { es: 'Impulse Elite', en: 'Impulse Elite' },
+      nombre: { es: 'Prime', en: 'Prime' },
       precio: 400000,
       tono: 'oscuro',
       para: { es: 'Para vender directamente por internet.', en: 'To sell directly online.' },

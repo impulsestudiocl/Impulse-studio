@@ -1,4 +1,4 @@
-/* Un solo cable recorre la portada, los márgenes y el pie de la página. */
+/* Guirnaldas horizontales entre secciones. */
 (function () {
   'use strict';
   var root = document.documentElement;
@@ -16,7 +16,13 @@
     brand.setAttribute('src', dark ? brand.dataset.darkLogo : brand.dataset.lightLogo);
   }
 
-  var colors = ['#eeac39', '#d75147', '#f5cb79', '#41936a'];
+  var colors = [
+    ['#fff870','#ffd600','#b67b00'],
+    ['#83ff93','#00cf46','#006931'],
+    ['#ff8683','#ff1128','#a50019'],
+    ['#ffca63','#ff7900','#bf3800']
+  ];
+
   function svg(name, attributes) {
     var node = document.createElementNS('http://www.w3.org/2000/svg', name);
     Object.keys(attributes).forEach(function (key) {
@@ -25,97 +31,90 @@
     return node;
   }
 
-  function bulbShape(id) {
-    var shape = svg('g', {id: id});
-    shape.appendChild(svg('circle', {class: 'xm-halo', cx: 0, cy: 8, r: 12, fill: 'url(#' + id + '-halo)'}));
-    shape.appendChild(svg('path', {class: 'xm-glass', d: 'M-2.2 3h4.4c1 1.8 1.9 3.9 1.7 6.1-.2 2.5-2.3 5-3.9 6.1-1.6-1.1-3.7-3.6-3.9-6.1C-4.1 6.9-3.2 4.8-2.2 3Z'}));
-    shape.appendChild(svg('path', {class: 'xm-glint', d: 'M-1.6 6.2q-1 2.3-.4 3.8'}));
-    shape.appendChild(svg('rect', {class: 'xm-cap', x: -2.5, y: -1.3, width: 5, height: 5, rx: 1.2}));
-    return shape;
+  function gradient(defs, id, attributes, stops) {
+    var gradient = svg('radialGradient', Object.assign({id:id}, attributes));
+    stops.forEach(function (stop) {
+      gradient.appendChild(svg('stop', {offset:stop[0], 'stop-color':stop[1], 'stop-opacity':stop[2]}));
+    });
+    defs.appendChild(gradient);
+    return 'url(#' + id + ')';
   }
 
-  function bulb(id, x, y, angle, scale, color) {
-    return svg('use', {
-      href: '#' + id, color: color,
-      transform: 'translate(' + x.toFixed(2) + ' ' + y.toFixed(2) + ') rotate(' + angle.toFixed(1) + ') scale(' + scale + ')'
-    });
+  function lamp(defs, id, palette) {
+    var glow = gradient(defs, id+'-light', {}, [
+      [0,palette[0],.95],[.32,palette[1],.55],[.65,palette[1],.16],[1,palette[1],0]
+    ]);
+    var glass = gradient(defs, id+'-glass', {cx:'.42',cy:'.44',r:'.58'}, [
+      [0,palette[0],1],[.6,palette[1],1],[1,palette[2],1]
+    ]);
+    var group = svg('g',{id:id});
+    group.append(
+      svg('ellipse',{cx:0,cy:15,rx:21,ry:23,fill:glow}),
+      svg('path',{d:'M-4 6H4C9 12 6 21 0 24C-6 21-9 12-4 6Z',fill:glass}),
+      svg('path',{d:'M-3 10Q-4.4 12-3.6 15M3.9 15Q3.6 18 1.5 20',fill:'none',stroke:'white','stroke-width':1.5,'stroke-linecap':'round',opacity:.9}),
+      svg('path',{d:'M-3 0Q0-2 3 0L4.4 6.5H-4.4Z',fill:'#242329'}),
+      svg('path',{d:'M-1.7 1L-2.4 5',stroke:'#77747a','stroke-width':1.2})
+    );
+    defs.appendChild(group);
   }
 
   function draw(layer, index, width) {
     var compact = width <= 600;
-    var margin = compact ? 5 : Math.min(22, width * .014);
-    var direction = index % 2 === 0 ? 1 : -1;
-    var start = direction === 1 ? margin : width - margin;
-    var end = width - start;
-    function x(fraction) { return start + (end - start) * fraction; }
-
-    var id = 'xm-bulb-' + index;
+    var scale = compact ? .84 : 1.1;
+    var dip = Math.min(51, width * .085);
+    var spans = Math.max(1, Math.round(width / 700));
+    var span = width / spans;
+    var count = Math.max(5, Math.round(span / (compact ? 44 : 67)));
+    var id = 'xm-' + index + '-';
     var defs = svg('defs', {});
-    var halo = svg('radialGradient', {id: id + '-halo'});
-    halo.appendChild(svg('stop', {offset: 0, 'stop-color': '#ffdc8c', 'stop-opacity': .8}));
-    halo.appendChild(svg('stop', {offset: 1, 'stop-color': '#ffdc8c', 'stop-opacity': 0}));
-    defs.appendChild(halo);
-    defs.appendChild(bulbShape(id));
-    var pegY = compact ? 6 : 9;
-    var endY = compact ? 11 : 16;
-    var dip = compact ? 44 : Math.min(85, width * .073);
-    var middle = x(index % 2 === 0 ? .59 : .53);
-    var cable = 'M' + start + ' ' + pegY;
-    if (compact) {
-      cable += ' Q' + x(.54) + ' ' + dip + ' ' + end + ' ' + endY;
-    } else {
-      cable += ' Q' + ((start + middle) / 2) + ' ' + dip + ' ' + middle + ' ' + pegY;
-      cable += ' Q' + ((middle + end) / 2) + ' ' + (dip * .73) + ' ' + end + ' ' + endY;
+    colors.forEach(function (palette, n) { lamp(defs, id+n, palette); });
+    var wire = svg('path', {class:'xm-wire'});
+    var cable = 'M0 3';
+    var bulbs = document.createDocumentFragment();
+    // El cable y los casquillos comparten los mismos puntos de la parábola.
+    for (var j = 0; j < spans; j++) {
+      var depth = dip * ((j + index) % 2 ? .86 : 1);
+      var previous = 3;
+      for (var i = 0; i <= count; i++) {
+        var t = i === count ? 1 : (i+.5)/count;
+        var x = span * (j+t);
+        var y = 3 + 4 * depth * t * (1-t);
+        var dx = span / count * (i === 0 || i === count ? .5 : 1);
+        cable += ' Q' + (x-dx/2) + ' ' + ((previous+y)/2+3) + ' ' + x + ' ' + y;
+        previous = y;
+        if (i === count) break;
+        var n = j * count + i;
+        var angle = Math.atan(4*depth*(1-2*t)/span)*180/Math.PI + 5*Math.sin(n*4+index);
+        var bulb = svg('use', {
+          href:'#'+id+((index+n)%colors.length),
+          transform:'translate('+x+' '+y+') rotate('+angle+') scale('+scale+')'
+        });
+        bulb.style.animationDelay = (-3.6 + (n%12)*.3)+'s';
+        bulbs.appendChild(bulb);
+      }
     }
-
-    // El tramo vertical crece con la sección al abrir planes o formularios.
-    var step = compact ? 134 : 170;
-    var patternWidth = 32;
-    var pattern = svg('pattern', {
-      id: 'xm-edge-' + index, patternUnits: 'userSpaceOnUse',
-      x: end - patternWidth / 2, y: endY, width: patternWidth, height: step * 2,
-      viewBox: '0 0 ' + patternWidth + ' ' + step * 2
-    });
-    [0, 1].forEach(function (n) {
-      pattern.appendChild(bulb(id, patternWidth / 2, step * (.5 + n), direction * 32, compact ? .7 : .85, colors[(index + n) % colors.length]));
-    });
-    defs.appendChild(pattern);
-    var wire = svg('path', {class: 'xm-wire', d: cable});
-    layer.replaceChildren(defs, svg('line', {class: 'xm-wire', x1: start, x2: start, y1: 0, y2: pegY}), wire,
-      svg('line', {class: 'xm-wire xm-edge', x1: end, x2: end, y1: endY, y2: '100%'}),
-      svg('rect', {x: end - patternWidth / 2, y: endY, width: patternWidth, height: '100%', fill: 'url(#xm-edge-' + index + ')'}));
-
-    var length = wire.getTotalLength();
-    var count = Math.max(3, Math.round(length / (compact ? 38 : 62)));
-    for (var i = 0; i < count; i++) {
-      var distance = length * (i + .5) / count;
-      var point = wire.getPointAtLength(distance);
-      var next = wire.getPointAtLength(distance + 1);
-      var tilt = Math.atan2((next.y - point.y) * direction, Math.abs(next.x - point.x)) * 90 / Math.PI;
-      layer.appendChild(bulb(id, point.x, point.y, tilt, compact ? .87 : 1, colors[(index + i) % colors.length]));
-    }
-    var pegs = compact ? [start, end] : [start, middle, end];
-    pegs.forEach(function (cx) {
-      layer.appendChild(svg('circle', {class: 'xm-peg', cx: cx, cy: cx === end ? endY : pegY, r: compact ? 2 : 2.5}));
-    });
+    wire.setAttribute('d', cable);
+    layer.replaceChildren(defs, wire, bulbs);
   }
 
   var layers = Array.from(document.querySelectorAll('#contenido > section, #pie'), function (section) {
     section.classList.add('xm-host');
-    var layer = svg('svg', {class: 'xm-layer', 'data-navidad': '', 'aria-hidden': 'true', focusable: 'false'});
+    var layer = svg('svg', {class:'xm-layer', 'data-navidad':'', 'aria-hidden':'true', focusable:'false'});
     section.prepend(layer);
     return layer;
   });
-  var lastWidth = 0;
   function layout() {
-    var width = root.clientWidth;
-    if (!width || width === lastWidth) return;
-    lastWidth = width;
-    layers.forEach(function (layer, index) { draw(layer, index, width); });
+    layers.forEach(function (layer, index) {
+      var width = layer.clientWidth;
+      if (!width || Number(layer.dataset.width) === width) return;
+      layer.dataset.width = width;
+      draw(layer, index, width);
+    });
   }
   layout();
   if (window.ResizeObserver) {
-    new ResizeObserver(layout).observe(root);
+    var observer = new ResizeObserver(layout);
+    layers.forEach(function (layer) { observer.observe(layer); });
   } else {
     window.addEventListener('resize', layout);
   }
