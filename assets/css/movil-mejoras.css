@@ -21,4 +21,47 @@
   .px-cats,.px-goal-list{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;margin-inline:calc(-1*var(--gutter));padding:0 var(--gutter) .2rem;scroll-padding-inline:var(--gutter)}
   .px-cats::-webkit-scrollbar,.px-goal-list::-webkit-scrollbar{display:none}
   .px-cat,.px-goal{flex:none}
+
+  .hv-title {
+    font-size: clamp(2.65rem, 15vw, 5.5rem);
+  }
+
+  .hv-kicker {
+    font-size: .75rem;
+    letter-spacing: .07em;
+    text-wrap: balance;
+  }
+
+  .hv-lead {
+    max-width: 36ch;
+    text-wrap: pretty;
+  }
+}
+
+@media (any-pointer: coarse) {
+  .vt-stage {
+    touch-action: pan-y pinch-zoom;
+  }
+}
+
+@media (max-width: 400px) {
+  .hv-kicker {
+    padding-inline: .6rem;
+    letter-spacing: .04em;
+  }
+
+  .px-x-main {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: start;
+    gap: .35rem .65rem;
+  }
+
+  .px-x-main .px-box {
+    grid-row: 1 / 3;
+  }
+
+  .px-x-price, .px-x-inc {
+    grid-column: 2;
+  }
 }
