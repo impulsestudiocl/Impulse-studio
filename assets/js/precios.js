@@ -192,11 +192,7 @@
           '</div>' +
         '</div>' +
         '<aside class="px-sum" id="pxSum" aria-labelledby="pxSumTitle">' +
-<<<<<<< HEAD
           '<h3 class="px-sum-title" id="pxSumTitle" tabindex="-1">' + esc(t('summary')) + '</h3>' +
-=======
-          '<h3 class="px-sum-title" id="pxSumTitle">' + esc(t('summary')) + '</h3>' +
->>>>>>> e4dfcd699dcec1df6d7477756ae18bcc1a44ebe2
           '<ul class="px-lines"></ul>' +
           '<div class="px-total"><span>' + esc(t('totalOnce')) + '</span><strong id="pxTotal"></strong></div>' +
           '<div class="px-monthly" hidden><span></span><strong></strong></div>' +
@@ -324,16 +320,11 @@
   bar.innerHTML = '<div class="px-bar-txt"><small></small><strong></strong></div><button class="btn btn-sm" type="button"></button>';
   document.body.appendChild(bar);
   bar.querySelector('button').addEventListener('click', function () {
-<<<<<<< HEAD
     var title = document.getElementById('pxSumTitle');
     if (title) {
       title.focus({ preventScroll: true });
       title.scrollIntoView({ behavior: I.reduce ? 'auto' : 'smooth', block: 'start' });
     }
-=======
-    var s = document.getElementById('pxSum');
-    if (s) s.scrollIntoView({ behavior: I.reduce ? 'auto' : 'smooth', block: 'center' });
->>>>>>> e4dfcd699dcec1df6d7477756ae18bcc1a44ebe2
   });
   function paintBar() {
     var p = plan(), n = charged(state.plan).length;
@@ -350,7 +341,6 @@
       document.body.classList.toggle('px-bar-on', show);
     }
     new IntersectionObserver(function (e) { appIn = e[0].isIntersecting; syncBar(); }, { rootMargin: '-30% 0px -30% 0px' }).observe(app);
-<<<<<<< HEAD
     var sumObserver = new IntersectionObserver(function (e) {
       sumIn = e[0].isIntersecting;
       syncBar();
@@ -359,11 +349,6 @@
       var s = document.getElementById('pxSum');
       sumObserver.disconnect();
       if (s) sumObserver.observe(s);
-=======
-    var watchSum = function () {
-      var s = document.getElementById('pxSum');
-      if (s) new IntersectionObserver(function (e) { sumIn = e[0].isIntersecting; syncBar(); }, { threshold: 0.25 }).observe(s);
->>>>>>> e4dfcd699dcec1df6d7477756ae18bcc1a44ebe2
     };
     var renderOrig = render;
     render = function () { renderOrig(); watchSum(); };

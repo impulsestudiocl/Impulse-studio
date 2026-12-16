@@ -19,20 +19,13 @@
   var tabs = [].slice.call(box.querySelectorAll('.vt-tab'));
   var brand = document.getElementById('vtBrand'), rubro = document.getElementById('vtRubro');
   var pauseBtn = document.getElementById('vtPause');
-<<<<<<< HEAD
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var touch = window.matchMedia && matchMedia('(pointer: coarse)').matches;
-=======
->>>>>>> e4dfcd699dcec1df6d7477756ae18bcc1a44ebe2
   var n = slides.length;
   if (n < 2) return;
 
   var idx = 0, elapsed = 0, last = 0, raf = 0;
-<<<<<<< HEAD
   var userPaused = reduce, hover = false, focusIn = false, visible = true;
-=======
-  var userPaused = false, hover = false, focusIn = false, visible = true;
->>>>>>> e4dfcd699dcec1df6d7477756ae18bcc1a44ebe2
 
   function setBar(p) { tabs[idx].style.setProperty('--p', p.toFixed(4)); }
 
@@ -72,7 +65,6 @@
 
   /* Pestañas: clic y teclado (patrón de pestañas WAI-ARIA) */
   tabs.forEach(function (tab, i) {
-<<<<<<< HEAD
     tab.addEventListener('click', function (e) {
       go(i, true);
       if (e.pointerType === 'touch' || (touch && e.detail > 0)) {
@@ -80,9 +72,6 @@
         paintPause();
       }
     });
-=======
-    tab.addEventListener('click', function () { go(i, true); });
->>>>>>> e4dfcd699dcec1df6d7477756ae18bcc1a44ebe2
     tab.addEventListener('keydown', function (e) {
       var k = e.key, to = null;
       if (k === 'ArrowRight') to = idx + 1;
@@ -94,24 +83,16 @@
     });
   });
 
-<<<<<<< HEAD
   function paintPause() {
     if (!pauseBtn) return;
-=======
-  if (pauseBtn) pauseBtn.addEventListener('click', function () {
-    userPaused = !userPaused;
->>>>>>> e4dfcd699dcec1df6d7477756ae18bcc1a44ebe2
     pauseBtn.setAttribute('aria-pressed', String(userPaused));
     box.classList.toggle('is-paused', userPaused);
     var en = I.lang === 'en';
     pauseBtn.setAttribute('aria-label', userPaused ? (en ? 'Play the showcase' : 'Reanudar la vitrina') : (en ? 'Pause the showcase' : 'Pausar la vitrina'));
-<<<<<<< HEAD
   }
   if (pauseBtn) pauseBtn.addEventListener('click', function () {
     userPaused = !userPaused;
     paintPause();
-=======
->>>>>>> e4dfcd699dcec1df6d7477756ae18bcc1a44ebe2
   });
 
   var stage = box.querySelector('.vt-stage');
@@ -128,29 +109,16 @@
     new IntersectionObserver(function (en) { visible = en[0].isIntersecting; }, { threshold: 0.2 }).observe(box);
   }
 
-<<<<<<< HEAD
   if (I.onLang) I.onLang(function () { paintLabel(); paintPause(); });
-=======
-  if (I.onLang) I.onLang(function () { paintLabel(); });
->>>>>>> e4dfcd699dcec1df6d7477756ae18bcc1a44ebe2
 
   /* ---------- Páginas en vivo ----------
      Cada muestra carga la página real (con sus animaciones) en miniatura,
      encima de su captura. No es un enlace: no recibe clics ni foco.
      - Se cargan de a una, después de que la portada terminó de cargar,
        empezando por la que está a la vista.
-<<<<<<< HEAD
      - En pantallas chicas, con «reducir movimiento» o con ahorro de datos
        quedan las capturas locales en ambas vistas. */
   var ahorro = navigator.connection && navigator.connection.saveData;
-=======
-     - En pantallas chicas solo la ventana del navegador va en vivo (el
-       teléfono queda con su captura) para no cargar ocho páginas.
-     - Con «reducir movimiento» o ahorro de datos quedan las capturas. */
-  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var ahorro = navigator.connection && navigator.connection.saveData;
-  var small = window.matchMedia && matchMedia('(max-width: 760px)').matches;
->>>>>>> e4dfcd699dcec1df6d7477756ae18bcc1a44ebe2
   var frames = [];
 
   function makeLive(host, src, w, h, kind) {
@@ -189,22 +157,14 @@
   }
 
   function startLive() {
-<<<<<<< HEAD
     var small = window.matchMedia && matchMedia('(max-width: 760px), (max-width: 1000px) and (pointer: coarse)').matches;
     if (small || reduce || ahorro || !window.Promise) return;
-=======
-    if (reduce || ahorro || !window.Promise) return;
->>>>>>> e4dfcd699dcec1df6d7477756ae18bcc1a44ebe2
     var queue = [];
     slides.forEach(function (s, i) {
       var src = s.getAttribute('data-vivo');
       if (!src) return;
       queue.push({ i: i, item: makeLive(s, src, 1440, 900, 'web') });
-<<<<<<< HEAD
       if (phones[i]) queue.push({ i: i, item: makeLive(phones[i], src, 390, 844, 'movil') });
-=======
-      if (!small && phones[i]) queue.push({ i: i, item: makeLive(phones[i], src, 390, 844, 'movil') });
->>>>>>> e4dfcd699dcec1df6d7477756ae18bcc1a44ebe2
     });
     if (window.ResizeObserver) new ResizeObserver(scaleAll).observe(box);
     else window.addEventListener('resize', scaleAll);
@@ -226,9 +186,6 @@
   if (document.readyState === 'complete') warm(); else window.addEventListener('load', warm);
 
   paintLabel();
-<<<<<<< HEAD
   paintPause();
-=======
->>>>>>> e4dfcd699dcec1df6d7477756ae18bcc1a44ebe2
   raf = requestAnimationFrame(tick);
 })();
