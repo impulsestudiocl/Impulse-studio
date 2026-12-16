@@ -1,5 +1,11 @@
 # Registro de cambios
 
+## V3.3 · 2026-12-16 · Portada móvil con identidad propia y luces más vivas
+
+- **Portada:** suma una firma del estudio y una presentación de la vitrina más cuidada en celular.
+- **Luces navideñas:** más presencia, brillo y densidad en escritorio; una mini-guirnalda bajo el encabezado y tiras más cortas junto a los bordes en móvil.
+- **Móvil:** se integraron los ajustes de portada, cotizador y controles táctiles que estaban bloqueados por marcadores de conflicto.
+
 ## V3.2 · 2026-12-16 · Navidad más festiva
 
 - Luces: en vez de una guirnalda ordenada, tiras sueltas al azar por el fondo de toda la página (hasta el pie), con destellos sueltos. Cada tira se dibuja y se enciende al aparecer. No pasan sobre textos ni contenido.

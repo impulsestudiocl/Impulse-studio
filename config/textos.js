@@ -21,7 +21,7 @@ IMPULSE.textos = {
     navWork: 'Projects', navServices: 'Services', navProcess: 'Process', navDiagnosis: 'Check-up', navPlans: 'Plans', navContact: 'Contact',
     megaWorkToggle: 'Preview projects', megaServicesToggle: 'Preview services', langSwitch: 'ES: switch language to Spanish', langName: 'Español',
     ctaQuote: 'Get a quote', featuredProjects: 'Featured projects', meetCta: 'Book a meeting', meetK: 'Meeting',
-    heroKicker: 'Independent creative studio · Chile', heroL1: 'Ideas that', heroL2: 'get', heroL3: 'noticed.', heroRec: 'Showreel',
+    heroKicker: 'Made to fit · Independent Chilean studio', heroL1: 'Ideas that', heroL2: 'get', heroL3: 'noticed.', heroRec: 'Showreel',
     heroLead: 'Websites, video and content for businesses that want to stand out.',
     heroCta: 'Quote your project', heroWork: 'See projects', directContact: 'Direct contact', scroll: 'Scroll', scrollCue: 'Scroll to learn about the studio',
     showreelOpen: 'Watch showreel · with sound · 0:40', heroChapters: 'Showreel chapters', badgeText: 'Watch showreel · with sound · 0:40 · ', pause: 'Pause', play: 'Play', restart: 'Restart',

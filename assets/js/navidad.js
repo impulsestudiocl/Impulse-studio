@@ -103,7 +103,13 @@
       return layers[0];
     }
     function add(node, y) { var L = layerAt(y); node.setAttribute('data-y', y); L.svg.appendChild(node); return L; }
-    function side() { return R() < 0.62 ? (R() < 0.5 ? R() * W * 0.2 : W - R() * W * 0.2) : R() * W; }
+    function side() {
+      if (small) {
+        var edge = W * 0.18;
+        return R() < 0.5 ? R() * edge : W - edge + R() * edge;
+      }
+      return R() < 0.62 ? (R() < 0.5 ? R() * W * 0.2 : W - R() * W * 0.2) : R() * W;
+    }
     /* zonas ocupadas: las luces y regalos no tocan ninguna letra ni se pegan a ellas.
        Cada línea de texto de la página reserva un margen amplio a su alrededor;
        la decoración solo va en el medio cuando ese espacio está vacío. */
@@ -136,17 +142,23 @@
     }
 
     var hh = (document.getElementById('siteHeader') || {}).offsetHeight || 76;
-    var band = small ? 620 : 760;
+    var band = small ? 520 : 680;
     for (var y = hh; y < H - 40; y += band) {
       /* tiras de luces sueltas */
-      var ns = small ? 1 : 2;
+      var ns = small ? 2 : 3;
       for (var s = 0; s < ns; s++) {
         var x0, y0, x1, y1, x2, y2, x3, y3, len, ok = false;
         for (var tries = 0; tries < 40 && !ok; tries++) {
           x0 = side(); y0 = y + R() * band;
           var ang = R() * Math.PI * 2;
-          len = small ? 140 + R() * 140 : 220 + R() * 280;
-          x3 = Math.max(6, Math.min(W - 6, x0 + Math.cos(ang) * len)); y3 = y0 + Math.sin(ang) * len * 0.6;
+          len = small ? 110 + R() * 100 : 220 + R() * 240;
+          if (small) {
+            var leftSide = x0 < W / 2, edgeMin = leftSide ? 4 : W * 0.74, edgeMax = leftSide ? W * 0.26 : W - 4;
+            x3 = Math.max(edgeMin, Math.min(edgeMax, x0 + Math.cos(ang) * len * 0.45));
+            y3 = y0 + (R() - 0.5) * len * 0.7;
+          } else {
+            x3 = Math.max(6, Math.min(W - 6, x0 + Math.cos(ang) * len)); y3 = y0 + Math.sin(ang) * len * 0.6;
+          }
           var nx = -(y3 - y0), ny = x3 - x0, nl = Math.hypot(nx, ny) || 1; nx /= nl; ny /= nl;
           var w1 = (R() - 0.5) * len * 0.7, w2 = (R() - 0.5) * len * 0.7;
           x1 = x0 + (x3 - x0) / 3 + nx * w1; y1 = y0 + (y3 - y0) / 3 + ny * w1 + len * 0.12;
@@ -163,13 +175,13 @@
         tr.appendChild(wire);
         L.svg.appendChild(g); g.appendChild(tr);
         var total = wire.getTotalLength(), i = 0;
-        for (var t = 10 + R() * 14; t < total - 6; t += (small ? 26 : 32) + R() * 16) {
+        for (var t = 10 + R() * 12; t < total - 6; t += (small ? 22 : 30) + R() * 14) {
           var p = wire.getPointAtLength(t), c = (R() * COLORS.length) | 0;
           var b = el('g', {
             class: 'xb', transform: 'translate(' + p.x.toFixed(1) + ' ' + p.y.toFixed(1) + ') rotate(' + ((R() - 0.5) * 70).toFixed(0) + ')',
             style: '--c:' + COLORS[c] + ';--i:' + i + ';--d:' + (R() * 2.6).toFixed(2) + 's;--t:' + (1.8 + R() * 2).toFixed(2) + 's'
           });
-          b.appendChild(el('circle', { class: 'xb-glow', cx: '0', cy: '8', r: small ? '10' : '14', fill: 'url(#xmG' + c + ')' }));
+          b.appendChild(el('circle', { class: 'xb-glow', cx: '0', cy: '8', r: small ? '12' : '16', fill: 'url(#xmG' + c + ')' }));
           b.appendChild(el('rect', { class: 'xb-cap', x: '-2.3', y: '-1', width: '4.6', height: '4.2', rx: '1' }));
           b.appendChild(el('path', { class: 'xb-bulb', d: 'M0 3c-3.3 0-4.5 3.1-4.5 5.5 0 3.1 2.2 5.7 4.5 5.7s4.5-2.6 4.5-5.7C4.5 6.1 3.3 3 0 3Z' }));
           tr.appendChild(b); i++;
