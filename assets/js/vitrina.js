@@ -4,7 +4,7 @@
    siguiente cada 3 segundos, en bucle. No son enlaces: solo muestras.
    - Se pausa al pasar el cursor, con el foco dentro, fuera de pantalla
      o con la pestaña oculta. El botón de pausa la detiene del todo.
-   - Las pestañas permiten elegir una página (flechas ← → también).
+   - Se puede cambiar de muestra con las pestañas, las flechas o deslizando la vitrina.
    Imágenes: assets/img/vitrina/<id>.webp (1440×900) y <id>-movil.webp (390×844).
    ===================================================================== */
 (function () {
@@ -28,6 +28,14 @@
   var userPaused = reduce, hover = false, focusIn = false, visible = true;
 
   function setBar(p) { tabs[idx].style.setProperty('--p', p.toFixed(4)); }
+
+  function selectSlide(i, byTouch) {
+    go(i, true);
+    if (byTouch) {
+      userPaused = true;
+      paintPause();
+    }
+  }
 
   function go(i, fromUser) {
     i = (i + n) % n;
@@ -66,11 +74,7 @@
   /* Pestañas: clic y teclado (patrón de pestañas WAI-ARIA) */
   tabs.forEach(function (tab, i) {
     tab.addEventListener('click', function (e) {
-      go(i, true);
-      if (e.pointerType === 'touch' || (touch && e.detail > 0)) {
-        userPaused = true;
-        paintPause();
-      }
+      selectSlide(i, e.pointerType === 'touch' || (touch && e.detail > 0));
     });
     tab.addEventListener('keydown', function (e) {
       var k = e.key, to = null;
@@ -96,6 +100,22 @@
   });
 
   var stage = box.querySelector('.vt-stage');
+  var swipe = null;
+  stage.addEventListener('touchstart', function (e) {
+    var finger = e.touches[0];
+    swipe = e.touches.length === 1 ? { x: finger.clientX, y: finger.clientY, index: idx } : null;
+  }, { passive: true });
+  stage.addEventListener('touchend', function (e) {
+    if (!swipe) return;
+    var start = swipe, finger = e.changedTouches[0];
+    swipe = null;
+    if (e.touches.length) return;
+    var dx = finger.clientX - start.x, dy = finger.clientY - start.y;
+    if (Math.abs(dx) >= 40 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+      selectSlide(start.index + (dx < 0 ? 1 : -1), true);
+    }
+  }, { passive: true });
+  stage.addEventListener('touchcancel', function () { swipe = null; }, { passive: true });
   stage.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') hover = true; });
   stage.addEventListener('pointerleave', function () { hover = false; });
   /* Con teclado se detiene mientras el foco está dentro; un clic con el mouse no la detiene */

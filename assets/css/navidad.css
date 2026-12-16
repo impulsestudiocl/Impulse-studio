@@ -1,15 +1,12 @@
 /* =====================================================================
-   NAVIDAD 2026 (V3.3)
+   NAVIDAD 2026 (V3.4)
    Solo se ve con html[data-holiday="active"] o "preview", que define
    config/navidad.js según las fechas de la campaña (o con ?navidad=1).
    - Árbol animado junto a la vitrina de la portada.
-   - Guirnalda de luces en el fondo de la página: un cable que serpentea
-     por los costados y cuelga entre secciones, se dibuja al bajar y sus
-     ampolletas se encienden a su paso (assets/js/navidad.js).
+   - Guirnaldas horizontales entre secciones (assets/js/navidad.js).
    ===================================================================== */
 [data-navidad]{display:none}
 html:is([data-holiday="active"],[data-holiday="preview"]) [data-navidad]{display:block}
-.hv-mobile-lights{display:none!important}
 
 /* ---------- Árbol junto a la vitrina ---------- */
 .vt-tree{position:absolute;z-index:3;left:-23%;bottom:-6px;width:clamp(160px,33%,270px);pointer-events:none;filter:drop-shadow(0 18px 30px rgba(0,0,0,.35)) drop-shadow(0 0 26px rgba(63,207,71,.25))}
@@ -59,39 +56,25 @@ html:is([data-holiday="active"],[data-holiday="preview"]) [data-navidad]{display
   .vt-tree{left:-3%;bottom:-4px;width:32%}
 }
 
-/* ---------- Fondo: luces sueltas, destellos y regalitos (assets/js/navidad.js) ---------- */
-.xm-layer{position:absolute;top:0;left:0;z-index:-1;pointer-events:none;overflow:hidden;--wire:rgba(28,40,26,.32)}
-[data-theme="dark"] .xm-layer{--wire:rgba(205,220,196,.25)}
-.xm-host{position:relative;isolation:isolate}
-.xm-wire{fill:none;stroke:var(--wire);stroke-width:1.8;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.2s var(--ease)}
-.xm-strand.is-on .xm-wire{stroke-dashoffset:0}
-.xb-cap{fill:#3a4036}
-[data-theme="dark"] .xb-cap{fill:#7d8577}
-.xb-bulb{fill:#9aa094;opacity:.4;transition:fill .3s ease,opacity .3s ease;transition-delay:calc(.35s + var(--i,0)*70ms)}
-[data-theme="dark"] .xb-bulb{fill:#4c5248}
-.xb-glow{opacity:0;transition:opacity .4s ease;transition-delay:calc(.35s + var(--i,0)*70ms)}
-.xm-strand.is-on .xb-bulb{fill:var(--c);opacity:1;filter:drop-shadow(0 0 3px var(--c))}
-.xm-strand.is-on .xb-glow{opacity:1;animation:xbTwinkle var(--t,2.8s) ease-in-out calc(1.4s + var(--d,0s)) infinite alternate}
-@keyframes xbTwinkle{from{opacity:.2}to{opacity:1}}
-.xm-bokeh{opacity:.35;animation:xmBokeh var(--t,4s) ease-in-out var(--d,0s) infinite alternate}
-[data-theme="dark"] .xm-bokeh{opacity:.5}
-@keyframes xmBokeh{from{opacity:.1}to{opacity:.7}}
-.xm-gift-in{transform-box:fill-box;transform-origin:50% 100%;opacity:0;transform:translateY(16px) rotate(var(--r,0deg)) scale(.6);transition:opacity .5s ease,transform .7s cubic-bezier(.3,1.6,.5,1)}
-.xm-gift.is-on .xm-gift-in{opacity:.95;transform:rotate(var(--r,0deg));animation:xmBob var(--t,4s) ease-in-out calc(.8s + var(--d,0s)) infinite}
-@keyframes xmBob{0%,100%{transform:rotate(var(--r,0deg)) translateY(0)}50%{transform:rotate(calc(var(--r,0deg) * -.4)) translateY(-7px)}}
-@media (max-width:600px){
-  .xm-layer{--wire:rgba(28,40,26,.48)}
-  [data-theme="dark"] .xm-layer{--wire:rgba(205,220,196,.38)}
-  .xm-wire{stroke-width:1.6}
-  html:is([data-holiday="active"],[data-holiday="preview"]) .hv-mobile-lights{
-    position:absolute;top:calc(var(--header-h) + .2rem);left:50%;z-index:0;display:block!important;
-    width:clamp(7.5rem,36vw,9rem);height:auto;overflow:visible;transform:translateX(-50%);pointer-events:none
-  }
-  .hm-wire{fill:none;stroke:var(--wire);stroke-width:1.4;stroke-linecap:round}
-  .hm-lamp{animation:hmTwinkle 2.8s ease-in-out var(--lamp-delay) infinite alternate}
-  .hm-glow{fill:var(--lamp-color);opacity:.28;filter:blur(3px)}
-  .hm-bulb{fill:var(--lamp-color);filter:drop-shadow(0 0 3px var(--lamp-color))}
-  @keyframes hmTwinkle{from{opacity:.6}to{opacity:1}}
+/* Reserva el espacio del cable, el cristal y su halo. */
+.xm-host{position:relative;isolation:isolate;--xm-space:calc(min(8.5vw,51px) + 50px)}
+#contenido>.xm-host:not(.hv){padding-top:max(var(--section),var(--xm-space))}
+#contenido>.hv.xm-host{padding-top:calc(var(--header-h) + var(--xm-space))}
+#pie.xm-host{padding-top:max(clamp(4rem,9vw,7.5rem),var(--xm-space))}
+.xm-layer{
+  position:absolute;top:0;left:0;z-index:1;width:100%;height:var(--xm-space);
+  overflow:hidden;pointer-events:none;user-select:none
+}
+.hv>.xm-layer{top:var(--header-h)}
+.xm-wire{fill:none;stroke:#262429;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+:is([data-theme="dark"],.ft) .xm-wire{stroke:#797780}
+@media(max-width:600px){
+  .xm-host{--xm-space:calc(8.5vw + 40px)}
+  .xm-wire{stroke-width:1.65}
+}
+@media(prefers-reduced-motion:no-preference){
+  .xm-layer>use{animation:xm-shimmer 3.6s ease-in-out infinite}
+  @keyframes xm-shimmer{0%,65%,100%{opacity:1}82%{opacity:.62}}
 }
 
 /* ---------- Gorro en el logo ---------- */
@@ -103,11 +86,8 @@ html:is([data-holiday="active"],[data-holiday="preview"]) [data-navidad]{display
 @keyframes hatWiggle{0%,82%,100%{transform:none;opacity:1}88%{transform:rotate(-8deg);opacity:1}94%{transform:rotate(5deg);opacity:1}}
 
 @media (prefers-reduced-motion:reduce){
-  .xm-wire{transition:none}
-  .xb-bulb,.xb-glow,.xm-gift-in{transition:none}
-  .xm-strand.is-on .xb-glow,.xm-bokeh,.xm-gift.is-on .xm-gift-in{animation:none}
-  .hm-lamp{animation:none}
   .ft-hat{opacity:1;transform:none;animation:none!important}
-  .vt-tree *{animation:none!important;opacity:1!important;transform:none!important;stroke-dashoffset:0!important}
+  .vt-tree *{animation:none!important;opacity:1!important;stroke-dashoffset:0!important}
+  .vt-tree :is(.t-star,.t-balls circle,.t-sparks path,.t-gift){transform:none!important}
 }
 @media print{.xm-layer,.vt-tree,.ft-hat{display:none!important}}
