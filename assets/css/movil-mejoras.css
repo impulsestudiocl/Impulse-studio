@@ -1,0 +1,24 @@
+/* =====================================================================
+   Mejoras para celular (se carga al final)
+   - Ningún texto bajo 12 px.
+   - Enlaces y botones del pie con área táctil de 44 px.
+   - Filtros de extras en una sola fila deslizable: la sección queda
+     mucho más corta en pantallas chicas.
+   ===================================================================== */
+@media (max-width:600px){
+  /* Textos mínimos de 12 px */
+  .vt-addr,.vt-addr span{font-size:.75rem}
+  .px-badge{font-size:.75rem}
+  .cmp-tag{font-size:.75rem}
+  .px-bar-txt small{font-size:.75rem}
+
+  /* Pie: enlaces fáciles de tocar */
+  footer li > a,footer li > .link-plain,footer li > button{display:inline-flex;align-items:center;min-height:44px}
+  footer li > .copy-btn{min-height:40px}
+  .ft-wa,footer a[href="#top"],footer .ft-bottom a,footer .ft-bottom button{display:inline-flex;align-items:center;min-height:44px}
+
+  /* Filtros de extras y objetivos: una fila que se desliza */
+  .px-cats,.px-goal-list{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;margin-inline:calc(-1*var(--gutter));padding:0 var(--gutter) .2rem;scroll-padding-inline:var(--gutter)}
+  .px-cats::-webkit-scrollbar,.px-goal-list::-webkit-scrollbar{display:none}
+  .px-cat,.px-goal{flex:none}
+}
