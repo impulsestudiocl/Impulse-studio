@@ -3,7 +3,8 @@
    Muestra la página real (con sus animaciones) dentro del comparador
    antes/después, en miniatura. No es un enlace: no recibe clics ni foco.
    - Se carga solo cuando el comparador está por aparecer en pantalla.
-   - Con «reducir movimiento» o ahorro de datos se queda la captura fija.
+   - En pantallas chicas, con «reducir movimiento» o con ahorro de datos
+     se queda la captura fija.
    - Si la página no carga, también se queda la captura fija.
    Configuración: atributo data-vivo-src en index.html.
    ===================================================================== */
@@ -16,7 +17,8 @@
 
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var ahorro = navigator.connection && navigator.connection.saveData;
-  if (!src || reduce || ahorro) return;
+  var small = window.matchMedia && window.matchMedia('(max-width: 760px), (max-width: 1000px) and (pointer: coarse)').matches;
+  if (!src || small || reduce || ahorro) return;
 
   var frame = null;
   function escalar() {

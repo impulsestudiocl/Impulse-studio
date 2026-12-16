@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Impulse Studio · Diseño web, e-commerce e identidad digital en Chile</title>
 <meta name="description" content="Diseñamos páginas web, tiendas online y experiencias digitales a medida en Chile. Explora nuestras colecciones web y cotiza un proyecto para tu negocio.">
-<meta name="theme-color" content="#f3f1ea" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0b0d0a" media="(prefers-color-scheme: dark)">
 <meta name="color-scheme" content="light dark">
 <meta name="robots" content="index, follow">
@@ -35,8 +35,7 @@
 
 <link rel="preload" href="assets/fonts/anton-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/img/showreel-16x9-poster.webp" as="image" type="image/webp" media="(min-width: 761px)" fetchpriority="high">
-<link rel="preload" href="assets/img/portada-16x9-poster-movil.webp" as="image" type="image/webp" media="(max-width: 760px)" fetchpriority="high">
+<link rel="preload" href="assets/img/vitrina/selvatica.webp" as="image" type="image/webp" fetchpriority="high">
 
 <script>
 /* Tema, idioma y pantalla de carga: se resuelven antes de pintar. */
@@ -49,12 +48,14 @@ var seen=false;try{seen=sessionStorage.getItem('impulse-intro')==='1';sessionSto
 if(seen||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))r.classList.add('no-intro');})(document);
 </script>
 <link rel="stylesheet" href="assets/css/styles.css">
-<link rel="stylesheet" href="assets/css/collections.css">
-<script src="config/navidad.js"></script>
-<link rel="stylesheet" href="assets/css/navidad.css?v=3">
 <link rel="stylesheet" href="assets/css/interfaz.css?v=2">
 <link rel="stylesheet" href="assets/css/natural.css">
 <link rel="stylesheet" href="assets/css/pulido.css">
+<link rel="stylesheet" href="assets/css/rework.css">
+<!-- Navidad: fechas en config/navidad.js (se lee antes de pintar) -->
+<script src="config/navidad.js"></script>
+<link rel="stylesheet" href="assets/css/navidad.css?v=4">
+<link rel="stylesheet" href="assets/css/movil-herramientas.css">
 
 <script type="application/ld+json" id="ldOrg">
 {
@@ -87,11 +88,6 @@ if(seen||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matc
 <body data-page="inicio">
 <a class="skip" href="#contenido" data-i18n="skip">Saltar al contenido</a>
 
-<div class="xmas-lights" data-seasonal aria-hidden="true">
-  <span class="xmas-lights-side"></span>
-  <span class="xmas-lights-side xmas-lights-side-right"></span>
-</div>
-
 <div class="intro" aria-hidden="true">
   <div class="intro-logo"><img class="intro-logo-img" src="assets/img/marca/logo-oscuro-web.png" alt="" width="600" height="96"></div>
   <span class="intro-line"></span>
@@ -107,10 +103,10 @@ if(seen||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matc
     </a>
     <nav class="nav" aria-label="Navegación principal" data-i18n-attr="aria-label:navMain">
       <ul class="nav-list" id="navList">
-        <li><a href="#impulsadas" data-nav data-proyectos-link data-i18n="navWork">Proyectos</a></li>
-        <li><a href="#servicios" data-nav data-i18n="navServices">Servicios</a></li>
+        <li><a href="#precios" data-nav data-i18n="navPricing">Planes</a></li>
+        <li><a href="#antes-despues" data-nav data-i18n="navCompare">Antes y después</a></li>
         <li><a href="#proceso" data-nav data-i18n="navProcess">Cómo trabajamos</a></li>
-        <li><a href="#contacto" data-nav data-i18n="navContact">Contacto</a></li>
+        <li><a href="#cotizar" data-nav data-i18n="navContact">Contacto</a></li>
       </ul>
       <span class="nav-ink" id="navInk" aria-hidden="true"></span>
     </nav>
@@ -120,7 +116,7 @@ if(seen||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matc
         <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
         <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
       </button>
-      <a class="btn btn-sm header-cta" href="#cotizar" data-track="cta_click" data-label="header_cotizar"><span data-i18n="ctaQuote">Cotizar</span></a>
+      <a class="btn btn-sm header-cta" href="#precios" data-track="cta_click" data-label="header_cotizar"><span data-i18n="ctaQuote">Cotizar</span></a>
       <button class="menu-toggle" id="menuToggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobileMenu">
         <span></span><span></span>
       </button>
@@ -128,20 +124,16 @@ if(seen||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matc
   </div>
 </header>
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="xmasHat" viewBox="0 0 64 56"><path d="M8 40C10 20 24 6 44 8c6 1 10 4 12 9-8-3-15 0-19 8-3 6-3 11 1 15Z" fill="#d7263d"/><path d="M8 40C10 20 24 6 44 8c-12 6-20 18-21 32Z" fill="#b81e32" opacity=".55"/><rect x="4" y="38" width="46" height="12" rx="6" fill="#fff" stroke="#121410" stroke-opacity=".45" stroke-width="1.6"/><circle cx="55" cy="18" r="7" fill="#fff" stroke="#121410" stroke-opacity=".45" stroke-width="1.6"/></symbol></svg>
-
 <!-- Menú móvil inmersivo -->
 <div class="mobile-menu" id="mobileMenu" role="dialog" aria-modal="true" aria-label="Menú" data-i18n-attr="aria-label:menu" hidden>
   <div class="mm-inner wrap">
     <ol class="mm-list">
-      <li><a href="#impulsadas" data-proyectos-link><b data-i18n="navWork">Proyectos</b></a></li>
-      <li><a href="#servicios"><b data-i18n="navServices">Servicios</b></a></li>
+      <li><a href="#precios"><b data-i18n="navPricing">Planes</b></a></li>
+      <li><a href="#antes-despues"><b data-i18n="navCompare">Antes y después</b></a></li>
       <li><a href="#proceso"><b data-i18n="navProcess">Cómo trabajamos</b></a></li>
-      <li><a href="#contacto"><b data-i18n="navContact">Contacto</b></a></li>
-      <li><a href="#cotizar" class="mm-accent"><b data-i18n="ctaQuote">Cotizar</b></a></li>
+      <li><a href="#cotizar"><b data-i18n="navContact">Contacto</b></a></li>
+      <li><a href="#precios" class="mm-accent"><b data-i18n="ctaQuote">Cotizar</b></a></li>
     </ol>
-    <div class="mm-previews" id="mmPreviews" hidden aria-label="Proyectos destacados" data-i18n-attr="aria-label:featuredProjects"></div>
-    <a class="xmas-menu-link" data-seasonal href="#navidad"><span data-i18n="xmasMenu">Especial Navidad · Ver ofertas</span></a>
     <div class="mm-foot">
       <a class="mm-contact" href="#" data-wa data-track="whatsapp_click" data-label="menu_movil">WhatsApp <span data-wa-visible></span></a>
       <span class="mm-contact" data-email-row="menu_movil"></span>
@@ -153,164 +145,117 @@ if(seen||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matc
 <main id="contenido">
 
   <!-- ============ 1. PORTADA ============ -->
-  <section class="hero" id="inicio" data-tone="light" aria-labelledby="heroTitle">
-    <div class="wrap hero-grid">
-      <h1 class="hero-title" id="heroTitle">
-        <span class="ht-line"><span data-hero="2" data-i18n="heroL1">Ideas que</span></span>
-        <span class="ht-line"><span class="outline" data-hero="3" data-i18n="heroL2">se hacen</span></span>
-        <span class="ht-line"><span class="accent" data-hero="4" data-i18n="heroL3">notar.</span></span>
-      </h1>
+  <section class="hv" id="inicio" aria-labelledby="heroTitle">
+    <div class="wrap hv-grid">
+      <div class="hv-copy">
+        <h1 class="hv-title" id="heroTitle"><span class="hv-mask"><span class="hv-in" data-i18n="heroTitle">Ideas que se<br>hacen notar.</span></span></h1>
+        <p class="hv-lead" data-i18n="heroLead">Diseñamos sitios web que elevan tu marca y acercan tus productos a nuevos clientes.</p>
+      </div>
 
-      <div class="hero-media">
-        <div class="hero-glow" id="heroGlow" aria-hidden="true"></div>
-        <div class="hero-frame" data-hero="media" id="heroFrame">
-          <video class="hero-video" id="heroVideo" muted loop playsinline preload="none"
-                 poster="assets/img/showreel-16x9-poster.webp" width="1280" height="720"
-                 aria-label="Showreel de Impulse Studio: rediseño del perfil de Instagram de una cafetería (proyecto conceptual)"></video>
-          <div class="hero-media-ui">
-            <span class="rec"><i aria-hidden="true"></i><span data-i18n="heroRec">Showreel</span></span>
-            <button class="chip-btn" id="heroPause" type="button" aria-label="Pausar video de portada" data-i18n="pause">Pausar</button>
+      <!-- Vitrina: muestras de páginas diseñadas por el estudio. No son enlaces. -->
+      <div class="vitrina" id="vitrina" role="region" aria-roledescription="carrusel" aria-label="Páginas diseñadas por Impulse Studio" data-i18n-attr="aria-label:vtLabel">
+        <div class="vt-stage">
+          <div class="vt-browser">
+            <div class="vt-bar" aria-hidden="true">
+              <span class="vt-dots"><i></i><i></i><i></i></span>
+              <span class="vt-addr"><span class="vt-addr-brand" id="vtBrand">Selvática</span><span class="vt-addr-sep">·</span><span id="vtRubro">Perfumería</span></span>
+              <span class="vt-bar-end"></span>
+            </div>
+            <div class="vt-screen">
+              <figure class="vt-slide is-on" id="vtSlide0" role="group" aria-roledescription="diapositiva" aria-label="1 / 4" data-vivo="https://impulsestudiocl.github.io/Selvatica/">
+                <img src="assets/img/vitrina/selvatica.webp" alt="Página de inicio de Selvática, una perfumería: el nombre en letras finas y un frasco verde en 3D" width="1440" height="900" decoding="async" fetchpriority="high">
+              </figure>
+              <figure class="vt-slide" id="vtSlide1" role="group" aria-roledescription="diapositiva" aria-label="2 / 4" aria-hidden="true" data-vivo="https://impulsestudiocl.github.io/joyer-a-ramces/">
+                <img src="assets/img/vitrina/ramces.webp" alt="Página de inicio de Orión, una joyería: fondo azul noche y unos aros de oro con perla" width="1440" height="900" decoding="async" loading="lazy">
+              </figure>
+              <figure class="vt-slide" id="vtSlide2" role="group" aria-roledescription="diapositiva" aria-label="3 / 4" aria-hidden="true" data-vivo="https://impulsestudiocl.github.io/Madriguera-Premium/">
+                <img src="assets/img/vitrina/madriguera.webp" alt="Página de inicio de La Madriguera, un café de especialidad: tonos crema y el logotipo de un tejón con una taza" width="1440" height="900" decoding="async" loading="lazy">
+              </figure>
+              <figure class="vt-slide" id="vtSlide3" role="group" aria-roledescription="diapositiva" aria-label="4 / 4" aria-hidden="true" data-vivo="https://impulsestudiocl.github.io/deja-vu/">
+                <img src="assets/img/vitrina/dejavu.webp" alt="Página de inicio de Déjà vu, una pastelería: letras manuscritas y una torta de chocolate con frambuesas" width="1440" height="900" decoding="async" loading="lazy">
+              </figure>
+            </div>
           </div>
-          <div class="hero-progress" id="heroProgress" aria-hidden="true"></div>
-        </div>
-        <ol class="hero-chapters" id="heroChapters" aria-label="Capítulos del showreel" data-i18n-attr="aria-label:heroChapters" hidden></ol>
-        <button class="reel-badge" id="openReel" type="button" aria-label="Ver showreel · con sonido · 0:40" data-i18n-attr="aria-label:showreelOpen" data-track="video_reproducido" data-label="badge_portada">
-          <span data-i18n="reelPlain">Ver el showreel con sonido (0:40)</span>
-        </button>
-      </div>
-
-      <div class="hero-copy" data-hero="5">
-        <p class="lead" data-i18n="heroLead">Diseñamos sitios web que elevan tu marca y acercan tus productos a nuevos clientes.</p>
-        <a class="hero-oferta" data-seasonal href="#navidad"><span data-i18n="xmasHeroLink">Especial emprendedores · Webs desde $49.990</span></a>
-        <ul class="hero-pills" id="heroPills" aria-label="Servicios" data-i18n-attr="aria-label:navServices"></ul>
-        <div class="actions">
-          <a class="btn" href="#impulsadas" data-track="cta_click" data-label="hero_colecciones"><span data-i18n="heroCta">Explora los diseños</span></a>
-          <a class="btn-line" href="#cotizar" data-track="cta_click" data-label="hero_cotizar" data-i18n="heroWork">Cotiza tu proyecto</a>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-
-
-  <!-- Campaña de diciembre: visible solo durante el periodo configurado. -->
-  <section id="navidad" class="xmas-campaign" data-seasonal data-tone="dark" aria-labelledby="xmasTitle">
-    <div class="wrap">
-      <div class="xmas-preview" data-xmas-preview hidden><span data-i18n="xmasPreview">Vista previa fuera del periodo: las ofertas no están vigentes.</span></div>
-      <div class="xmas-head"><div class="xmas-head-copy"><h2 id="xmasTitle"><span data-i18n="xmasTitle1">Regálale a tu marca</span><br><em><span data-i18n="xmasTitle2">un nuevo comienzo.</span></em></h2><p class="xmas-intro"><span data-i18n="xmasIntro">Tu emprendimiento merece una buena imagen, aunque esté comenzando. Este diciembre, crea tu web desde $49.990 y edita tu primer reel desde $9.990.</span></p><div class="xmas-date"><span data-i18n="xmasDates">Hasta el 31 de diciembre de 2026 · Chile</span></div></div><div class="xmas-art" aria-hidden="true"><div class="xmas-scene"><figure class="xmas-shot xmas-shot-a"><span class="imp-dots"><i></i><i></i><i></i></span><img src="assets/img/impulsadas/ramces.webp" alt="" width="800" height="500" loading="lazy" decoding="async"></figure><figure class="xmas-shot xmas-shot-b"><span class="imp-dots"><i></i><i></i><i></i></span><img src="assets/img/impulsadas/dejavu.webp" alt="" width="800" height="500" loading="lazy" decoding="async"></figure><img class="xmas-tree" src="assets/img/navidad/holiday-tree.svg" alt="" width="560" height="480" loading="lazy"></div></div></div>
-      <div class="xmas-offer-header"><p><span data-i18n="xmasOfferHead">La colección de ofertas</span></p><span><span data-i18n="xmasOfferSub">Pensadas para negocios pequeños y marcas que recién comienzan.</span></span></div>
-      <div class="xmas-offers"><article class="xmas-card"><h3><span data-i18n="xmasWEBESSTitle">Web Essential</span></h3><p class="xmas-rate"><small><span data-i18n="xmasWEBESSFrom">Desde / CLP</span></small><strong><span data-i18n="xmasWEBESSPrice">$49.990</span></strong></p><p class="xmas-desc"><span data-i18n="xmasWEBESSDesc">Web de hasta 3 secciones sobre una plantilla, adaptable a móviles y contacto por WhatsApp.</span></p><a class="xmas-quote" href="#cotizar" data-xmas-offer="WEB-ESS" data-xmas-service="web" data-xmas-price="49990" data-xmas-name-es="Web Essential" data-xmas-name-en="Essential website"><span data-i18n="xmasWEBESSCTA">Solicitar oferta</span></a></article><article class="xmas-card"><h3><span data-i18n="xmasWEBBIZTitle">Web Business</span></h3><p class="xmas-rate"><small><span data-i18n="xmasWEBBIZFrom">Desde / CLP</span></small><strong><span data-i18n="xmasWEBBIZPrice">$89.990</span></strong></p><p class="xmas-desc"><span data-i18n="xmasWEBBIZDesc">Vitrina digital o carta de hasta 10 productos, sobre una plantilla, con consultas por WhatsApp.</span></p><a class="xmas-quote" href="#cotizar" data-xmas-offer="WEB-BIZ" data-xmas-service="web" data-xmas-price="89990" data-xmas-name-es="Web Business" data-xmas-name-en="Business website"><span data-i18n="xmasWEBBIZCTA">Solicitar oferta</span></a></article><article class="xmas-card"><h3><span data-i18n="xmasREEL3Title">Pack de 3 reels</span></h3><p class="xmas-rate"><small><span data-i18n="xmasREEL3From">Desde / CLP</span></small><strong><span data-i18n="xmasREEL3Price">$24.990</span></strong></p><p class="xmas-desc"><span data-i18n="xmasREEL3Desc">Tres videos verticales de hasta 20 segundos, cortes y subtítulos simples con material entregado.</span></p><a class="xmas-quote" href="#cotizar" data-xmas-offer="REEL-3" data-xmas-service="video" data-xmas-price="24990" data-xmas-name-es="Pack de 3 reels" data-xmas-name-en="3-reel pack"><span data-i18n="xmasREEL3CTA">Solicitar oferta</span></a></article><article class="xmas-card"><h3><span data-i18n="xmasBRANDTitle">Identidad Express</span></h3><p class="xmas-rate"><small><span data-i18n="xmasBRANDFrom">Desde / CLP</span></small><strong><span data-i18n="xmasBRANDPrice">$34.990</span></strong></p><p class="xmas-desc"><span data-i18n="xmasBRANDDesc">Un concepto de logotipo, paleta y tipografías; entrega digital básica.</span></p><a class="xmas-quote" href="#cotizar" data-xmas-offer="BRAND" data-xmas-service="marca" data-xmas-price="34990" data-xmas-name-es="Identidad Express" data-xmas-name-en="Express brand identity"><span data-i18n="xmasBRANDCTA">Solicitar oferta</span></a></article><article class="xmas-card"><h3><span data-i18n="xmasSOCIALTitle">Pack redes sociales</span></h3><p class="xmas-rate"><small><span data-i18n="xmasSOCIALFrom">Desde / CLP</span></small><strong><span data-i18n="xmasSOCIALPrice">$19.990</span></strong></p><p class="xmas-desc"><span data-i18n="xmasSOCIALDesc">Cuatro piezas estáticas para redes, con identidad y contenido entregados por el cliente.</span></p><a class="xmas-quote" href="#cotizar" data-xmas-offer="SOCIAL" data-xmas-service="contenido" data-xmas-price="19990" data-xmas-name-es="Pack redes sociales" data-xmas-name-en="Social media pack"><span data-i18n="xmasSOCIALCTA">Solicitar oferta</span></a></article><article class="xmas-card xmas-featured"><h3><span data-i18n="xmasCOMBOTitle">Web + 3 reels</span></h3><p class="xmas-rate"><small><span data-i18n="xmasCOMBOFrom">Desde / CLP</span></small><strong><span data-i18n="xmasCOMBOPrice">$69.990</span></strong></p><p class="xmas-desc"><span data-i18n="xmasCOMBODesc">Web Essential y pack de 3 reels, con el mismo alcance de las ofertas individuales.</span></p><a class="xmas-quote" href="#cotizar" data-xmas-offer="COMBO" data-xmas-service="varios" data-xmas-price="69990" data-xmas-name-es="Web + 3 reels" data-xmas-name-en="Website + 3 reels"><span data-i18n="xmasCOMBOCTA">Solicitar oferta</span></a></article></div>
-      <div class="micro-offer"><div><h3 data-i18n="microTitle">¿Solo necesitas un reel?</h3><p data-i18n="microDesc">Edición de un video vertical de hasta 20 segundos, con material que nos envíes.</p></div><div class="micro-action"><span data-i18n="microFrom">Desde / CLP</span><strong data-i18n="microPrice">$9.990</strong><a class="xmas-quote" href="#cotizar" data-xmas-offer="REEL-1" data-xmas-service="video" data-xmas-price="9990" data-xmas-name-es="Reel individual" data-xmas-name-en="Single reel"><span data-i18n="microCTA">Quiero mi reel</span></a></div></div>
-      <p class="xmas-terms"><span data-i18n="xmasTerms">Precios desde, sujetos a confirmación en cotización. Solicitudes hasta el 31/12/2026, hora de Chile; entrega según acuerdo. Una ronda de ajustes. Webs basadas en plantillas y material aportado por el cliente; no incluyen tienda con pagos, producción audiovisual, dominio ni alojamiento. Impuestos aplicables y extras se detallan en la cotización. No acumulables.</span></p>
-      <p class="xmas-foot"><a href="#antes-despues"><span data-i18n="xmasCompare">Mira nuestras páginas antes y después</span></a><a href="#impulsadas"><span data-i18n="xmasBrowse">Ver nuestros proyectos</span></a><a href="#cotizar"><span data-i18n="xmasCustom">¿Necesitas algo distinto? Cotiza a medida</span></a></p>
-    </div>
-  </section>
-
-
-<!-- Oculta: repetía el antes/después de la joyería (queda el comparador interactivo). Quitar «hidden» para mostrarla. -->
-<section class="transformations" id="transformaciones" data-tone="light" aria-labelledby="transformTitle" hidden>
- <div class="wrap">
-  <header class="transform-head"><div><p class="transform-kicker">IMPULSE / DESIGN TRANSFORMATIONS</p><h2 id="transformTitle" class="display h2" data-i18n="transformTitle">El mismo negocio.<br>Otra <span class="accent">impresión.</span></h2></div><div><p data-i18n="transformIntro">No necesitas una gran empresa para tener una buena página. Mira cómo cambia la percepción de una marca con una mejor dirección visual, navegación y presentación del producto.</p><a href="#impulsadas" data-i18n="transformExplore">Explora los diseños disponibles</a></div></header>
-  <article class="transform-case"><div class="transform-case-head"><div><span class="transform-kicker">01 / JEWELRY</span><h3 data-i18n="transformRamName">Joyería</h3></div><p data-i18n="transformRamIntro">Rediseño de la vitrina digital: de una portada centrada en el local a una presentación centrada en las joyas.</p></div>
-   <div class="transform-pair"><figure><span class="transform-tag old" data-i18n="transformBefore">Antes · Diseño anterior</span><img src="assets/img/antes-despues/ramces-antes.webp" width="1280" height="800" loading="lazy" decoding="async" alt="Captura del sitio anterior de la joyería" data-i18n-attr="alt:transformRamAlt1"><figcaption data-i18n="transformRamBefore">Portada con fotografía del local y menor protagonismo del producto.</figcaption></figure><figure><span class="transform-tag new" data-i18n="transformAfter">Después · Propuesta Impulse</span><img src="assets/img/antes-despues/ramces-despues.webp" width="1280" height="800" loading="lazy" decoding="async" alt="Captura de la propuesta web de Impulse para la joyería" data-i18n-attr="alt:transformRamAlt2"><figcaption data-i18n="transformRamAfter">Joyería protagonista, jerarquía visual y catálogo organizado.</figcaption></figure></div>
-   <div class="transform-actions"><a href="#antes-despues" data-i18n="transformSlider">Usar comparador interactivo</a><a href="https://impulsestudiocl.github.io/joyer-a-ramces/" data-interfaz target="_blank" rel="noopener noreferrer" data-i18n="transformRamLive">Explorar interfaz</a></div></article>
-  <article class="transform-case"><div class="transform-case-head"><div><span class="transform-kicker">02 / PERFUMERY</span><h3 data-i18n="transformSelName">Perfumería</h3></div><p data-i18n="transformSelIntro">Un ejercicio conceptual de Impulse Studio: el mismo perfume presentado con dos enfoques de diseño distintos.</p></div>
-   <div class="transform-pair"><figure><span class="transform-tag old" data-i18n="transformBasic">Versión genérica · Concepto</span><div class="sel-basic-preview" aria-label="Esquema ilustrativo del diseño genérico" data-i18n-attr="aria-label:transformMockAlt"><div class="sel-basic-nav"><b data-i18n="transformMockBrand">Perfumería</b><span data-i18n="transformMockNav">Inicio · Productos · Contacto</span></div><div class="sel-basic-body"><div><span data-i18n="transformMockLabel">PERFUMERÍA ONLINE</span><strong data-i18n="transformMockTitle">Bienvenidos a nuestra perfumería</strong><p data-i18n="transformMockCopy">Perfume inspirado en la naturaleza.</p><span class="sel-basic-btn" data-i18n="transformMockBtn">Comprar ahora</span></div><img src="assets/img/antes-despues/selvatica-producto.webp" loading="lazy" decoding="async" alt="" width="600" height="600"></div></div><figcaption data-i18n="transformSelBefore">Esquema ilustrativo, no captura: tienda convencional con mensajes comerciales genéricos.</figcaption><a class="transform-live" href="https://impulsestudiocl.github.io/Selvatica-barata/" data-interfaz target="_blank" rel="noopener noreferrer" data-i18n="transformSelOldLive">Explorar versión genérica</a></figure><figure><span class="transform-tag new" data-i18n="transformPremium">Versión premium · Concepto</span><img src="assets/img/impulsadas/selvatica.webp" width="1280" height="800" loading="lazy" decoding="async" alt="Captura de la versión premium de la perfumería" data-i18n-attr="alt:transformSelAlt"><figcaption data-i18n="transformSelAfter">Captura de la propuesta: campaña editorial, narrativa visual y producto protagonista.</figcaption><a class="transform-live" href="https://impulsestudiocl.github.io/Selvatica/" data-interfaz target="_blank" rel="noopener noreferrer" data-i18n="transformSelNewLive">Explorar versión premium</a></figure></div></article>
-  <p class="transform-note" data-i18n="transformNote">Comparaciones de diseño, no resultados de ventas. La perfumería es un proyecto conceptual; las versiones son demostraciones. Los ejemplos premium no están incluidos íntegramente en las ofertas básicas de diciembre.</p>
-  <div class="transform-end"><div><h3 data-i18n="transformEnd">Tu emprendimiento puede ser el próximo.</h3><p data-i18n="transformEndCopy">Adaptamos nuestras plantillas a tu marca y presupuesto, sin obligarte a contratar una experiencia premium.</p></div><a class="btn-line" href="#cotizar" data-collection-quote="Rediseño web"><span data-i18n="transformCTA">Cotizar mi web</span></a></div>
- </div>
-</section>
-
-  <!-- IMPULSE COLLECTIONS: conceptos de diseño adaptables -->
-  <!-- Oculta: repetía los mismos proyectos de la sección «Proyectos». Quitar «hidden» para mostrarla. -->
-  <section class="collections" id="colecciones" aria-labelledby="collectionsTitle" data-tone="dark" hidden>
-   <div class="wrap"><div class="collection-head"><div><p class="collection-kicker">IMPULSE / WEB COLLECTION 01</p><h2 id="collectionsTitle"><span data-i18n="collectionsTitle">Elige tu<br>próxima web<span>.</span></span></h2></div><div class="collection-lead"><p><span data-i18n="collectionsIntro">Cinco universos creativos. Una web adaptada a tu negocio, con tu marca, tus productos y tu contenido.</span></p><a href="#precios" class="collection-demo"><span data-i18n="collectionPrices">Ver planes y precios ↓</span></a></div></div>
-   <div class="collection-filter" role="group" aria-label="Filtrar colecciones" data-i18n-attr="aria-label:collectionFilterLabel">
-     <button type="button" data-filter-collection="all" aria-pressed="true"><span data-i18n="collAll">Todos / 05</span></button><button type="button" data-filter-collection="luxury" aria-pressed="false"><span data-i18n="collLuxury">Belleza</span></button><button type="button" data-filter-collection="commerce" aria-pressed="false"><span data-i18n="collCommerce">Joyería</span></button><button type="button" data-filter-collection="food" aria-pressed="false"><span data-i18n="collFood">Gastronomía</span></button>
-   </div><div class="collection-grid"><article class="collection-card" data-collection="luxury">
- <div class="collection-visual cv-selvatica"><span class="collection-index">01 / 05</span><div class="collection-browser"><div class="collection-chrome"><i></i><i></i><i></i><span data-i18n="selvaticaChrome">Perfumería</span></div><img src="assets/img/impulsadas/selvatica.webp" alt="Página de una perfumería" data-i18n-attr="alt:selvaticaShotAlt" loading="lazy" decoding="async" width="800" height="500"></div></div>
- <div class="collection-info"><div class="collection-top"><h3>Luxury<span>.</span></h3><span class="collection-sector"><span data-i18n="selvaticaSector">Perfumería y cosmética</span></span></div>
- <p><span data-i18n="selvaticaDesc">Storytelling, producto protagonista y animaciones inmersivas.</span></p><div class="collection-actions"><a class="collection-demo" href="https://impulsestudiocl.github.io/Selvatica/" data-interfaz target="_blank" rel="noopener noreferrer"><span data-i18n="selvaticaDemo">Explorar interfaz</span></a><a class="collection-cta" href="#cotizar" data-collection-quote="Luxury"><span data-i18n="selvaticaQuote">Quiero este diseño</span></a></div></div></article><article class="collection-card" data-collection="commerce">
- <div class="collection-visual cv-ramces"><span class="collection-index">02 / 05</span><div class="collection-browser"><div class="collection-chrome"><i></i><i></i><i></i><span data-i18n="ramcesChrome">Joyería</span></div><img src="assets/img/impulsadas/ramces.webp" alt="Página de una joyería" data-i18n-attr="alt:ramcesShotAlt" loading="lazy" decoding="async" width="800" height="500"></div></div>
- <div class="collection-info"><div class="collection-top"><h3>Jewelry<span>.</span></h3><span class="collection-sector"><span data-i18n="ramcesSector">Joyerías y accesorios</span></span></div>
- <p><span data-i18n="ramcesDesc">Catálogo visual, fichas de producto y consultas por WhatsApp.</span></p><div class="collection-actions"><a class="collection-demo" href="https://impulsestudiocl.github.io/joyer-a-ramces/" data-interfaz target="_blank" rel="noopener noreferrer"><span data-i18n="ramcesDemo">Explorar interfaz</span></a><a class="collection-cta" href="#cotizar" data-collection-quote="Jewelry"><span data-i18n="ramcesQuote">Quiero este diseño</span></a></div></div></article><article class="collection-card" data-collection="food">
- <div class="collection-visual cv-cafemun"><span class="collection-index">03 / 05</span><div class="collection-art art-cafemun"><img src="assets/img/colecciones/cafemun-logo.webp" alt="" loading="lazy" decoding="async"><strong data-i18n="cafemunChrome">Cafetería temática</strong><small><span data-i18n="cafemunConceptArt">Composición de referencia</span></small></div></div>
- <div class="collection-info"><div class="collection-top"><h3>Thematic<span>.</span></h3><span class="collection-sector"><span data-i18n="cafemunSector">Cafeterías temáticas</span></span></div>
- <p><span data-i18n="cafemunDesc">Cartas interactivas y una identidad que cuenta una historia.</span></p><div class="collection-actions"><span class="collection-preview"><span data-i18n="cafemunPreview">Referencia visual</span></span><a class="collection-cta" href="#cotizar" data-collection-quote="Thematic"><span data-i18n="cafemunQuote">Quiero este diseño</span></a></div></div></article><article class="collection-card" data-collection="food">
- <div class="collection-visual cv-dejavu"><span class="collection-index">04 / 05</span><div class="collection-browser"><div class="collection-chrome"><i></i><i></i><i></i><span data-i18n="dejavuChrome">Pastelería</span></div><img src="assets/img/impulsadas/dejavu.webp" alt="Página de una pastelería" data-i18n-attr="alt:dejavuShotAlt" loading="lazy" decoding="async" width="800" height="500"></div></div>
- <div class="collection-info"><div class="collection-top"><h3>Bakery<span>.</span></h3><span class="collection-sector"><span data-i18n="dejavuSector">Pastelerías y reposterías</span></span></div>
- <p><span data-i18n="dejavuDesc">Vitrina de productos y pedidos personalizados.</span></p><div class="collection-actions"><a class="collection-demo" href="https://impulsestudiocl.github.io/deja-vu/" data-interfaz target="_blank" rel="noopener noreferrer"><span data-i18n="dejavuDemo">Explorar interfaz</span></a><a class="collection-cta" href="#cotizar" data-collection-quote="Bakery"><span data-i18n="dejavuQuote">Quiero este diseño</span></a></div></div></article><article class="collection-card" data-collection="food">
- <div class="collection-visual cv-madriguera"><span class="collection-index">05 / 05</span><div class="collection-art art-madriguera"><img src="assets/img/colecciones/madriguera-logo.webp" alt="" loading="lazy" decoding="async"><strong data-i18n="madrigueraChrome">Café de especialidad</strong><small><span data-i18n="madrigueraConceptArt">Composición de referencia</span></small></div></div>
- <div class="collection-info"><div class="collection-top"><h3>Coffee<span>.</span></h3><span class="collection-sector"><span data-i18n="madrigueraSector">Café de especialidad</span></span></div>
- <p><span data-i18n="madrigueraDesc">Carta digital y narrativa visual para una experiencia de marca.</span></p><div class="collection-actions"><span class="collection-preview"><span data-i18n="madrigueraPreview">Referencia visual</span></span><a class="collection-cta" href="#cotizar" data-collection-quote="Coffee"><span data-i18n="madrigueraQuote">Quiero este diseño</span></a></div></div></article></div>
-   <p class="collection-note"><span data-i18n="collectionNote">Diseños de referencia, no archivos descargables. Adaptamos la identidad, el contenido y las funciones a cada encargo. Los proyectos de muestra no implican una relación comercial con la marca.</span></p></div>
-  </section>
-
-  <!-- ============ 2. PROYECTOS REALES (config/impulsadas.js) ============ -->
-  <section class="impulsadas" id="impulsadas" data-tone="light" aria-labelledby="impTitle" hidden>
-    <div class="wrap">
-      <div class="section-head">
-        <h2 class="display h2" id="impTitle" data-split data-i18n="impTitle">Proyectos<span class="accent">.</span></h2>
-        <p class="section-intro" data-reveal data-i18n="impIntro">Trabajos y conceptos de diseño del estudio. Explora sus sitios y conoce nuestro enfoque.</p>
-      </div>
-      <div class="imp-grid" id="impulsadasGrid"></div>
-    </div>
-  </section>
-
-<section class="web-pricing" id="precios" data-tone="light" aria-labelledby="pricingTitle"><div class="wrap"><div class="offer-heading"><div><h2 id="pricingTitle" class="display h2"><span data-i18n="pricingTitle">Un plan para<br>cada etapa<span class="accent">.</span></span></h2></div><p><span data-i18n="pricingIntro">Elige un punto de partida. Ajustamos el alcance y la propuesta final a lo que realmente necesita tu negocio.</span></p></div><p class="xmas-pricing-note" data-seasonal><a href="#navidad"><span data-i18n="xmasPriceNote">¿Estás comenzando? En diciembre tenemos webs desde $49.990 sobre plantillas. Revisa las ofertas para emprendedores.</span></a></p><div class="offer-grid"><article class="offer-card"><div class="offer-top"><span>/01</span><span><span data-i18n="essentialType">Web de presentación</span></span></div><h3>Despegue</h3><p class="offer-price"><small><span data-i18n="essentialFrom">Desde / CLP</span></small><strong><span data-i18n="essentialPrice">$149.990</span></strong></p><ul><li><span data-i18n="essentialFeature0">Hasta 5 secciones</span></li><li><span data-i18n="essentialFeature1">Adaptación móvil</span></li><li><span data-i18n="essentialFeature2">Contacto y ubicación</span></li></ul><a href="#cotizar" data-collection-quote="Despegue"><span data-i18n="essentialAsk">Solicitar propuesta</span></a></article><article class="offer-card offer-highlight"><div class="offer-top"><span>/02</span><span><span data-i18n="businessType">Vitrina comercial</span></span></div><h3>Vitrina Viva</h3><p class="offer-price"><small><span data-i18n="businessFrom">Desde / CLP</span></small><strong><span data-i18n="businessPrice">$299.990</span></strong></p><ul><li><span data-i18n="businessFeature0">Catálogo o carta interactiva</span></li><li><span data-i18n="businessFeature1">Hasta 30 productos</span></li><li><span data-i18n="businessFeature2">SEO básico y formularios</span></li></ul><a href="#cotizar" data-collection-quote="Vitrina Viva"><span data-i18n="businessAsk">Solicitar propuesta</span></a></article><article class="offer-card"><div class="offer-top"><span>/03</span><span><span data-i18n="signatureType">Diseño web a medida</span></span></div><h3>Sello Propio</h3><p class="offer-price"><small><span data-i18n="signatureFrom">Desde / CLP</span></small><strong><span data-i18n="signaturePrice">$599.990</span></strong></p><ul><li><span data-i18n="signatureFeature0">Dirección artística a medida</span></li><li><span data-i18n="signatureFeature1">Narrativa y animaciones</span></li><li><span data-i18n="signatureFeature2">Interacción avanzada según alcance</span></li></ul><a href="#cotizar" data-collection-quote="Sello Propio"><span data-i18n="signatureAsk">Solicitar propuesta</span></a></article><article class="offer-card"><div class="offer-top"><span>/04</span><span><span data-i18n="ecommerceType">Tienda online</span></span></div><h3>Órbita</h3><p class="offer-price"><small><span data-i18n="ecommerceFrom">Desde / CLP</span></small><strong><span data-i18n="ecommercePrice">$799.990</span></strong></p><ul><li><span data-i18n="ecommerceFeature0">Catálogo y carrito</span></li><li><span data-i18n="ecommerceFeature1">Integración de pagos</span></li><li><span data-i18n="ecommerceFeature2">Gestión según alcance</span></li></ul><a href="#cotizar" data-collection-quote="Órbita"><span data-i18n="ecommerceAsk">Solicitar propuesta</span></a></article></div><p class="offer-note"><span data-i18n="pricingNote">Precios referenciales de lanzamiento, sujetos a cotización y confirmación. Alojamiento, dominio, impuestos aplicables, contenido y servicios externos se especifican en la propuesta.</span></p><div class="offer-care"><div><h3><span data-i18n="careTitle">Tu web no termina al publicarse.</span></h3><p><span data-i18n="careDesc">Consulta por mantenimiento, soporte y actualizaciones mensuales según tus necesidades.</span></p></div><a class="btn-line" href="#cotizar" data-collection-quote="Mantenimiento"><span data-i18n="careCta">Consultar mantenimiento</span></a></div></div></section>
-  <!-- ============ 2. EL ESTUDIO EN BREVE ============ -->
-  <section class="manifesto" id="estudio" data-tone="light" aria-labelledby="manifestoTitle">
-    <div class="wrap manifesto-grid">
-      <h2 class="manifesto-text" id="manifestoTitle" data-reveal data-i18n="manTitle">No se trata de publicar más. Se trata de <em>decir algo mejor.</em></h2>
-      <div class="manifesto-side" data-reveal>
-        <p data-i18n="manBody">Criterio visual y estrategia para que tu marca se vea, se sienta propia y se recuerde.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ 3. PROYECTOS ============ -->
-  <section class="work" id="trabajo" data-tone="dark" aria-labelledby="workTitle">
-    <div class="wrap">
-      <div class="work-head">
-        <div>
-          <h2 class="display h2" id="workTitle" data-split data-i18n="workTitle">Proyectos<span class="accent">.</span></h2>
-        </div>
-        <div class="work-tools" data-reveal>
-          <div class="filters" hidden role="group" aria-label="Filtrar proyectos por categoría" data-i18n-attr="aria-label:filterLabel" id="workFilters"></div>
-          <div class="carousel-nav">
-            <button class="round-btn" id="workPrev" type="button" aria-label="Proyecto anterior" data-i18n-attr="aria-label:prevProject">←</button>
-            <span class="counter" id="workCounter" aria-live="polite">01 / 03</span>
-            <button class="round-btn" id="workNext" type="button" aria-label="Proyecto siguiente" data-i18n-attr="aria-label:nextProject">→</button>
+          <div class="vt-phone" aria-hidden="true">
+            <div class="vt-phone-screen">
+              <div class="vt-phone-shot is-on"><img src="assets/img/vitrina/selvatica-movil.webp" alt="" width="390" height="844" decoding="async" loading="lazy"></div>
+              <div class="vt-phone-shot"><img src="assets/img/vitrina/ramces-movil.webp" alt="" width="390" height="844" decoding="async" loading="lazy"></div>
+              <div class="vt-phone-shot"><img src="assets/img/vitrina/madriguera-movil.webp" alt="" width="390" height="844" decoding="async" loading="lazy"></div>
+              <div class="vt-phone-shot"><img src="assets/img/vitrina/dejavu-movil.webp" alt="" width="390" height="844" decoding="async" loading="lazy"></div>
+            </div>
+          </div>
+          <!-- Navidad: árbol junto a la vitrina (solo durante la campaña, ver config/navidad.js) -->
+          <div class="vt-tree" data-navidad aria-hidden="true">
+            <svg viewBox="40 0 480 470" fill="none" focusable="false">
+              <defs>
+                <linearGradient id="arbolOro" x1="260" y1="27" x2="300" y2="90" gradientUnits="userSpaceOnUse"><stop stop-color="#fbe7a1"/><stop offset="1" stop-color="#e8a93a"/></linearGradient>
+                <linearGradient id="arbolCinta" x1="100" y1="60" x2="440" y2="440" gradientUnits="userSpaceOnUse"><stop stop-color="#f3f1ea"/><stop offset=".38" stop-color="#3fcf47"/><stop offset=".7" stop-color="#dbe9d2"/><stop offset="1" stop-color="#12801a"/></linearGradient>
+                <radialGradient id="arbolHalo"><stop stop-color="#3fcf47" stop-opacity=".22"/><stop offset="1" stop-color="#3fcf47" stop-opacity="0"/></radialGradient>
+                <radialGradient id="arbolBrillo"><stop stop-color="#ffe7a3" stop-opacity=".9"/><stop offset="1" stop-color="#ffe7a3" stop-opacity="0"/></radialGradient>
+              </defs>
+              <ellipse class="t-halo" cx="280" cy="230" rx="220" ry="205" fill="url(#arbolHalo)"/>
+              <ellipse cx="280" cy="427" rx="150" ry="16" fill="#000" opacity=".28"/>
+              <circle class="t-star-glow" cx="280" cy="57" r="46" fill="url(#arbolBrillo)"/>
+              <path class="t-star" d="M280 27l8 22 23 8-23 8-8 22-8-22-23-8 23-8z" fill="url(#arbolOro)"/>
+              <path class="t-spiral" pathLength="1" d="M280 91C258 124 234 151 202 166c44 7 96-6 130-31-6 33-71 74-160 93 65 13 151-5 195-47-14 48-99 93-228 116 95 15 193-11 244-53-12 50-107 99-244 120 105 15 204-4 282-57" stroke="url(#arbolCinta)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+              <g class="t-balls">
+                <circle cx="228" cy="164" r="6" fill="#d7263d"/><circle cx="305" cy="193" r="6" fill="#f4c95d"/><circle cx="168" cy="232" r="5" fill="#f4c95d"/>
+                <circle cx="318" cy="228" r="5" fill="#d7263d"/><circle cx="211" cy="270" r="7" fill="#d7263d"/><circle cx="344" cy="273" r="6" fill="#f4c95d"/>
+                <circle cx="275" cy="320" r="7" fill="#d7263d"/><circle cx="262" cy="118" r="3.5" fill="#f3f1ea"/>
+              </g>
+              <g class="t-sparks" stroke="#cfe6c6" stroke-width="1.6" stroke-linecap="round">
+                <path d="M104 174v18m-9-9h18"/><path d="M443 87v20m-10-10h20"/><path d="M475 202v14m-7-7h14"/><path d="M80 340v18m-9-9h18"/><path d="M363 72v12m-6-6h12"/>
+              </g>
+              <g class="t-gift"><g transform="translate(170 348)"><rect y="14" width="100" height="65" rx="3" fill="#d7263d"/><rect x="-4" width="108" height="19" rx="3" fill="#b81e32"/><path d="M50 0v79" stroke="#f3f1ea" stroke-width="11"/><path d="M50 1C12-1 12-33 30-23c12 7 20 24 20 24Zm0 0c37-1 38-34 20-24C58-16 50 1 50 1Z" stroke="#f3f1ea" stroke-width="3"/></g></g>
+              <g class="t-gift t-gift-b"><g transform="translate(278 372)"><rect y="11" width="83" height="43" rx="3" fill="#efede5"/><rect x="-3" width="89" height="15" rx="3" fill="#f3f1ea"/><path d="M42 0v54" stroke="#12801a" stroke-width="9"/><path d="M42 1C14-1 14-24 28-17c8 4 14 18 14 18Zm0 0c28-1 28-24 14-17C48-13 42 1 42 1Z" stroke="#12801a" stroke-width="3"/></g></g>
+            </svg>
           </div>
         </div>
+        <div class="vt-nav">
+          <div class="vt-tabs" role="tablist" aria-label="Elegir página" data-i18n-attr="aria-label:vtPick">
+            <button class="vt-tab" type="button" role="tab" id="vtTab0" aria-controls="vtSlide0" aria-selected="true" data-vt="0" data-brand="Selvática"><span class="vt-tab-name" data-i18n="vtPerfume">Perfumería</span><span class="vt-tab-bar" aria-hidden="true"><i></i></span></button>
+            <button class="vt-tab" type="button" role="tab" id="vtTab1" aria-controls="vtSlide1" aria-selected="false" tabindex="-1" data-vt="1" data-brand="Orión"><span class="vt-tab-name" data-i18n="vtJewel">Joyería</span><span class="vt-tab-bar" aria-hidden="true"><i></i></span></button>
+            <button class="vt-tab" type="button" role="tab" id="vtTab2" aria-controls="vtSlide2" aria-selected="false" tabindex="-1" data-vt="2" data-brand="La Madriguera"><span class="vt-tab-name" data-i18n="vtCoffee">Cafetería</span><span class="vt-tab-bar" aria-hidden="true"><i></i></span></button>
+            <button class="vt-tab" type="button" role="tab" id="vtTab3" aria-controls="vtSlide3" aria-selected="false" tabindex="-1" data-vt="3" data-brand="Déjà vu"><span class="vt-tab-name" data-i18n="vtBakery">Pastelería</span><span class="vt-tab-bar" aria-hidden="true"><i></i></span></button>
+          </div>
+          <button class="vt-pause" id="vtPause" type="button" aria-pressed="false" aria-label="Pausar la vitrina" data-i18n-attr="aria-label:vtPause">
+            <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3v14H7zM14 5h3v14h-3z"/></svg>
+            <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+          </button>
+        </div>
       </div>
-    </div>
-    <div class="carousel" id="workCarousel" role="region" aria-roledescription="carrusel" aria-label="Proyectos" data-i18n-attr="aria-label:navWork" tabindex="0">
-      <ul class="carousel-track" id="workTrack"></ul>
-    </div>
-    <div class="wrap work-foot">
-      <div class="carousel-progress" aria-hidden="true"><span id="workProgress"></span></div>
-      <p class="note" data-i18n="workNote"><strong>Conceptual</strong>: exploración del estudio, no un encargo de cliente.</p>
     </div>
   </section>
 
-  <!-- ============ 4. ANTES / DESPUÉS ============ -->
-  <section class="compare compare-web" id="antes-despues" data-tone="light" aria-labelledby="compareTitle">
+  <!-- ============ 2. PRECIOS (config/precios.js) ============ -->
+  <section class="px" id="precios" aria-labelledby="pricingTitle">
+    <div class="wrap">
+      <header class="px-head">
+        <h2 class="px-title display" id="pricingTitle" data-i18n="pxTitle">Regálale a tu marca un nuevo comienzo.</h2>
+        <p class="px-intro" data-i18n="xmasIntro">Tu emprendimiento merece una buena imagen, aunque esté comenzando. Este diciembre, crea tu web desde $49.990 y edita tu primer reel desde $9.990.</p>
+      </header>
+      <div class="px-app" id="preciosApp">
+        <noscript><p>El cotizador de planes necesita JavaScript. Escríbenos por <a href="https://wa.me/56999438916">WhatsApp al +56 9 9943 8916</a> o a <a href="mailto:impulse.studio.cl@gmail.com">impulse.studio.cl@gmail.com</a>.</p></noscript>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 3. ANTES / DESPUÉS ============ -->
+  <section class="compare compare-web" id="antes-despues" aria-labelledby="compareTitle">
     <div class="wrap compare-grid">
       <div class="compare-copy">
-        <h2 class="display h2" id="compareTitle" data-split data-i18n="cmpTitle">Antes y <span class="accent">después.</span></h2>
-        <p class="section-intro" data-reveal data-i18n="cmpIntro">Una joyería: su página anterior y la que le diseñamos. Desliza para comparar.</p>
+        <h2 class="display h2" id="compareTitle" data-split data-i18n="cmpTitle">Antes y después<span class="accent">.</span></h2>
+        <p class="section-intro" data-reveal data-i18n="cmpIntro">Una marca de perfumes: una página hecha con una plantilla genérica y la que diseñamos a medida. Desliza para comparar.</p>
         <div class="seg" role="tablist" aria-label="Tipo de comparación" data-i18n-attr="aria-label:cmpMode" data-reveal hidden>
           <button class="seg-btn" type="button" role="tab" id="cmpTabImg" aria-selected="true" aria-controls="cmpPanelImg" data-i18n="cmpImage">Imagen</button>
           <button class="seg-btn" type="button" role="tab" id="cmpTabVid" aria-selected="false" aria-controls="cmpPanelVid" tabindex="-1" data-i18n="cmpVideo">Video</button>
         </div>
         <details class="more" data-reveal><summary data-i18n="cmpMore">Qué cambió</summary>
           <ol class="improvements" data-i18n="cmpList">
-          <li><span><b>Las joyas como protagonistas.</b> Fotos de producto sin fondo, en lugar de una foto del local con un filtro encima.</span></li>
-          <li><span><b>Catálogo ordenado.</b> Colecciones por tipo y metal, con buscador.</span></li>
-          <li><span><b>Consulta directa.</b> Cada joya tiene su botón para preguntar por WhatsApp.</span></li>
-          <li><span><b>Una imagen de joyería.</b> Azul noche, dorado y tipografía elegante.</span></li>
+          <li><span><b>El producto, protagonista.</b> Un frasco en 3D que gira y se abre al bajar, en lugar de una foto con texto encima.</span></li>
+          <li><span><b>Una identidad propia.</b> Negro, verde selva y una tipografía fina, en vez de dorados planos y emojis.</span></li>
+          <li><span><b>Menos ruido.</b> Sin cintas de envío gratis, carritos ni ventanas de ayuda compitiendo por la atención.</span></li>
+          <li><span><b>Una historia que se recorre.</b> La fragancia, la campaña, el frasco y los formatos se descubren al bajar.</span></li>
         </ol>
         </details>
       </div>
@@ -318,14 +263,14 @@ if(seen||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matc
         <div id="cmpPanelImg" role="tabpanel" aria-labelledby="cmpTabImg">
           <div class="compare-box" id="compareBox" style="--pos:50%">
             <picture>
-              <img class="cmp-img" src="assets/img/antes-despues/ramces-antes.webp" alt="Antes: página anterior de la joyería, con una foto del local cubierta por un filtro amarillo y el nombre encima" data-i18n-attr="alt:cmpAltBefore" width="1280" height="800" loading="lazy" decoding="async">
+              <img class="cmp-img" src="assets/img/antes-despues/selvatica-antes.webp" alt="Antes: página genérica de la perfumería, con una franja dorada de envío gratis, una foto con texto encima y tarjetas con emojis" data-i18n-attr="alt:cmpAltBefore" width="1440" height="900" loading="lazy" decoding="async">
             </picture>
             <div class="cmp-after">
               <picture>
-                <img class="cmp-img" src="assets/img/antes-despues/ramces-despues.webp" alt="Después: página nueva de la joyería, con fondo azul noche, título dorado y unos aros de oro como protagonistas" data-i18n-attr="alt:cmpAltAfter" width="1280" height="800" loading="lazy" decoding="async">
+                <img class="cmp-img" src="assets/img/antes-despues/selvatica-despues.webp" alt="Después: página de Selvática, con fondo negro, el nombre en letras finas y el frasco verde en 3D al centro" data-i18n-attr="alt:cmpAltAfter" width="1440" height="900" loading="lazy" decoding="async">
               </picture>
               <!-- V2.7: la página real, animada, encima de la captura (assets/js/vivo.js). No es un enlace. -->
-              <div class="cmp-vivo" data-vivo-src="https://impulsestudiocl.github.io/joyer-a-ramces/" data-vivo-titulo="Página de la joyería en vivo" aria-hidden="true"></div>
+              <div class="cmp-vivo" data-vivo-src="https://impulsestudiocl.github.io/Selvatica/" data-vivo-titulo="Página de la perfumería en vivo" aria-hidden="true"></div>
             </div>
             <span class="cmp-tag cmp-tag-a" aria-hidden="true" data-i18n="before">Antes</span>
             <span class="cmp-tag cmp-tag-b" aria-hidden="true" data-i18n="after">Después</span>
@@ -333,7 +278,6 @@ if(seen||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matc
             <label class="sr-only" for="compareRange" data-i18n="cmpRange">Posición del comparador entre antes y después</label>
             <input class="cmp-range" id="compareRange" type="range" min="0" max="100" value="50" step="1">
           </div>
-          <button class="zoom-link" type="button" data-gallery-open="comparador" data-i18n="cmpZoom">Ver en pantalla completa ⤢</button>
         </div>
         <div id="cmpPanelVid" role="tabpanel" aria-labelledby="cmpTabVid" hidden data-sin-uso>
           <div class="compare-box vcompare" id="vCompare" style="--pos:50%">
@@ -356,111 +300,35 @@ if(seen||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matc
     </div>
   </section>
 
-  <!-- ============ 5. SERVICIOS ============ -->
-  <section class="services" id="servicios" data-tone="light" aria-labelledby="servicesTitle">
-    <div class="wrap">
-      <div class="section-head">
-        <div>
-          <h2 class="display h2" id="servicesTitle" data-split data-i18n="svcTitle">Servicios<span class="accent">.</span></h2>
-        </div>
+  <!-- ============ 4. CÓMO TRABAJAMOS ============ -->
+  <section class="pr" id="proceso" aria-labelledby="processTitle">
+    <div class="wrap pr-grid">
+      <div class="pr-head">
+        <h2 class="display h2" id="processTitle" data-split data-i18n="procTitle">Cómo trabajamos<span class="accent">.</span></h2>
+        <p class="pr-intro" data-reveal data-i18n="procIntro">Sin tecnicismos ni sorpresas: sabes qué pasa en cada etapa y qué necesitamos de ti.</p>
       </div>
-      <div class="bento" id="servicesBento"></div>
-    </div>
-  </section>
-
-  <!-- ============ 6. METODOLOGÍA ============ -->
-  <section class="process" id="proceso" data-tone="light" aria-labelledby="processTitle">
-    <div class="wrap">
-      <h2 class="display h2" id="processTitle" data-split data-i18n="procTitle">Cómo <span class="accent">trabajamos.</span></h2>
-      <ol class="steps" id="steps" data-i18n="procSteps">
-        <li data-reveal><span>01</span><h3>Conversamos</h3><p>Tu negocio, tu público y lo que quieres lograr.</p></li>
-        <li data-reveal><span>02</span><h3>Proponemos</h3><p>Una dirección creativa clara, antes de producir.</p></li>
-        <li data-reveal><span>03</span><h3>Creamos</h3><p>Videos, publicaciones o identidad, con tus comentarios.</p></li>
-        <li data-reveal><span>04</span><h3>Entregamos</h3><p>Todo listo para publicar y, si sigues, lo mejoramos.</p></li>
+      <ol class="pr-steps" data-i18n="procSteps">
+        <li data-reveal><div><h3>Conversamos</h3><p>Nos cuentas qué vendes, a quién le vendes y qué necesitas que haga tu web. Te recomendamos el plan que de verdad te sirve.</p></div><span class="pr-tag">Por WhatsApp o videollamada</span></li>
+        <li data-reveal><div><h3>Diseñamos</h3><p>Antes de programar te mostramos cómo se verá tu sitio y lo ajustamos contigo hasta que represente a tu marca.</p></div><span class="pr-tag">Rondas de cambios según tu plan</span></li>
+        <li data-reveal><div><h3>Construimos</h3><p>Damos vida al diseño: rápido, cómodo de usar en el celular y listo para que te encuentren en Google.</p></div><span class="pr-tag">Celular, tablet y computador</span></li>
+        <li data-reveal><div><h3>Publicamos</h3><p>Dejamos tu web en línea y lista para recibir clientes. Si quieres, la cuidamos cada mes con un plan de mantención.</p></div><span class="pr-tag">Mantención opcional</span></li>
       </ol>
     </div>
   </section>
 
-  <!-- ============ 7. DIAGNÓSTICO DE MARCA ============ -->
-  <section class="diag" id="diagnostico" data-tone="light" aria-labelledby="diagTitle">
-    <div class="wrap diag-grid">
-      <div class="diag-head">
-        <p class="kicker" data-reveal data-i18n="diagKicker">Gratis · 2 minutos</p>
-        <h2 class="display h2" id="diagTitle" data-split data-i18n="diagTitle">Diagnóstico <span class="outline">de marca.</span></h2>
-        <p class="section-intro" data-reveal data-i18n="diagIntro">Unas preguntas breves y te decimos por dónde empezar.</p>
-      </div>
-      <div class="diag-card" id="diagApp" data-reveal>
-        <noscript><p>El diagnóstico necesita JavaScript.</p></noscript>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ 8. PLANES ============ -->
-  <section class="plans" id="planes" hidden data-tone="light" aria-labelledby="plansTitle">
-    <div class="wrap">
-      <div class="section-head">
-        <div>
-          <p class="kicker" data-reveal data-i18n="plansKicker">Modalidades</p>
-          <h2 class="display h2" id="plansTitle" data-split data-i18n="plansTitle">Elige cómo <span class="outline">trabajamos juntos.</span></h2>
-        </div>
-        <p class="section-intro" data-reveal data-i18n="plansIntro">Cada proyecto es distinto, por eso cotizamos a medida. Elige la modalidad que más se parece a lo que buscas.</p>
-      </div>
-      <div class="plans-grid" id="plansGrid"></div>
-    </div>
-  </section>
-
-  <!-- ============ 9. EL ESTUDIO ============ -->
-  <section class="about" id="nosotros" hidden data-tone="light" aria-labelledby="aboutTitle">
-    <div class="wrap about-grid">
-      <div class="about-mark" aria-hidden="true"><span>Impulse</span><span>Studio</span></div>
-      <div class="about-body">
-        <p class="kicker" data-reveal data-i18n="aboutKicker">El estudio</p>
-        <h2 class="display h2" id="aboutTitle" data-split data-i18n="aboutTitle">Un estudio creativo <span class="accent">independiente.</span></h2>
-        <p class="about-history" id="aboutHistory" data-reveal hidden></p>
-        <dl class="about-list" id="aboutList"></dl>
-        <div class="team-wrap" id="teamWrap" hidden>
-          <h3 class="team-title" data-i18n="teamTitle">Conoce al equipo</h3>
-          <div class="team" id="teamGrid"></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ 10. TESTIMONIOS (oculto sin datos reales) ============ -->
-  <section class="testimonials" id="testimonios" data-tone="light" aria-labelledby="testiTitle" hidden>
-    <div class="wrap">
-      <p class="kicker" data-i18n="testiKicker">Confianza</p>
-      <h2 class="display h2" id="testiTitle" data-i18n="testiTitle">Lo que dicen <span class="accent">nuestros clientes.</span></h2>
-      <div class="testi-grid" id="testiGrid"></div>
-    </div>
-  </section>
-
-  <!-- ============ 11. FAQ ============ -->
-  <section class="faq" id="faq" data-tone="light" aria-labelledby="faqTitle">
-    <div class="wrap faq-grid">
-      <div>
-        <h2 class="display h2" id="faqTitle" data-split data-i18n="faqTitle">Preguntas <span class="outline">frecuentes.</span></h2>
-        <p class="section-intro" data-reveal><span data-i18n="faqAsk">¿No encuentras tu respuesta?</span> <a class="link" href="#" data-wa data-track="whatsapp_click" data-label="faq" data-i18n="faqWa">Escríbenos por WhatsApp</a><span data-email-or="faq"></span>.</p>
-      </div>
-      <div class="accordion" id="faqList"></div>
-    </div>
-  </section>
-
-  <!-- ============ 12. COTIZAR ============ -->
-  <section class="quote" id="cotizar" data-tone="light" aria-labelledby="quoteTitle">
+  <!-- ============ 5. ¿PROYECTO DIFERENTE? (cotización rápida y detallada, envío por Supabase) ============ -->
+  <section class="quote" id="cotizar" aria-labelledby="quoteTitle">
     <div class="wrap">
       <div class="quote-head">
-        <h2 class="display h2" id="quoteTitle" data-split data-i18n="quoteTitle">Cotiza tu <span class="accent">proyecto.</span></h2>
+        <h2 class="display h2" id="quoteTitle" data-split data-i18n="quoteTitle">¿Tienes un proyecto diferente?</h2>
         <p class="section-intro" data-reveal data-i18n="quoteIntro">Envíalo por WhatsApp o correo. Nada se envía sin tu confirmación.</p>
       </div>
       <div class="mode-pick" role="tablist" aria-label="Tipo de cotización" data-i18n-attr="aria-label:quoteMode" data-reveal>
         <button class="mode-card" type="button" role="tab" id="tabRapida" aria-selected="true" aria-controls="panelRapida" data-quote-mode="rapida">
-          <span class="mc-time" data-i18n="quickTime">30 segundos</span>
           <b data-i18n="quickName">Cotización rápida</b>
           <small data-i18n="quickDesc">Servicio, presupuesto opcional y una idea breve.</small>
         </button>
         <button class="mode-card" type="button" role="tab" id="tabDetallada" aria-selected="false" aria-controls="panelDetallada" tabindex="-1" data-quote-mode="detallada">
-          <span class="mc-time" data-i18n="fullTime">6 pasos · 2 minutos</span>
           <b data-i18n="fullName">Cotización detallada</b>
           <small data-i18n="fullDesc">Detalles por servicio para una propuesta más precisa.</small>
         </button>
@@ -505,43 +373,45 @@ if(seen||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matc
       </div>
     </div>
   </section>
-
-  <!-- ============ 13. CIERRE / CONTACTO ============ -->
-  <section class="closing" id="contacto" data-tone="dark" aria-labelledby="closingTitle">
-    <div class="wrap closing-grid">
-      <div>
-        <h2 class="closing-title" id="closingTitle" data-split data-i18n="closeTitle">Hablemos<span class="accent">.</span></h2>
-      </div>
-      <div class="contact-card" data-reveal>
-        <a class="cc-row" href="#" data-wa data-track="whatsapp_click" data-label="cierre">
-          <span class="cc-k">WhatsApp</span><span class="cc-v" data-wa-visible></span><span class="cc-go" aria-hidden="true"></span>
-        </a>
-        <div class="cc-row" data-email-row="cierre" data-card></div>
-        <button class="cc-row cc-meet" type="button" data-meet data-label="cierre">
-          <span class="cc-k" data-i18n="meetK">Reunión</span><span class="cc-v" data-i18n="meetCta">Agendar una reunión</span><span class="cc-go" aria-hidden="true">→</span>
-        </button>
-        <p class="form-note" data-i18n="ccNote">Respondemos por el mismo medio que elijas.</p>
-      </div>
-    </div>
-  </section>
 </main>
 
 <!-- ============ PIE DE PÁGINA ============ -->
-<footer class="site-footer" data-tone="dark">
+<footer class="site-footer ft" id="pie" data-tone="dark">
+  <div class="ft-glow" aria-hidden="true"></div>
   <div class="wrap">
-    <img class="footer-logo-big" data-seasonal src="assets/img/marca/logo-navidad-oscuro.png" alt="Impulse Studio" width="598" height="133" loading="lazy" decoding="async">
-    <div class="footer-word" aria-hidden="true"><span><svg class="xmas-hat" data-seasonal viewBox="0 0 64 56" aria-hidden="true" focusable="false"><use href="#xmasHat"/></svg>Impulse</span><span>Studio</span></div>
-    <div class="footer-grid">
+    <div class="ft-cta">
+      <h2 class="ft-title display" data-i18n="ftTitle">¿Listo para que tu marca se haga notar?</h2>
+      <div class="ft-actions">
+        <a class="btn" href="#precios" data-track="cta_click" data-label="pie_cotizar"><span data-i18n="ftCta">Cotizar mi web</span></a>
+        <a class="ft-wa" href="#" data-wa data-track="whatsapp_click" data-label="pie_cta"><span data-i18n="ftWa">o escríbenos por WhatsApp</span> <span data-wa-visible></span></a>
+      </div>
+    </div>
+
+    <!-- Logo real, armado por sus dos mitades (assets/js/pie.js) -->
+    <div class="ft-logo" id="ftLogo">
+      <div class="ft-logo-art">
+        <img class="ft-half ft-top" src="assets/img/marca/logo-pie.png" alt="Impulse Studio" width="1219" height="195" loading="lazy" decoding="async">
+        <img class="ft-half ft-bot" src="assets/img/marca/logo-pie.png" alt="" width="1219" height="195" loading="lazy" decoding="async" aria-hidden="true">
+        <span class="ft-scan" aria-hidden="true"></span>
+        <span class="ft-shine" aria-hidden="true"></span>
+        <img class="ft-hat" data-navidad src="assets/img/marca/gorro.webp" alt="" width="420" height="291" loading="lazy" decoding="async" aria-hidden="true">
+      </div>
+    </div>
+
+    <div class="footer-grid ft-grid">
       <div class="footer-brand">
-        <img class="footer-logo" src="assets/img/marca/logo-oscuro-web.png" alt="Impulse Studio" width="600" height="96" loading="lazy">
-        <p data-i18n="footTag">Ideas con intención. Marcas con personalidad.</p>
+        <p class="ft-tag" data-i18n="footTag">Ideas con intención. Marcas con personalidad.</p>
+        <p class="ft-about" data-i18n="ftAbout">Estudio de diseño web para emprendedores y negocios de Chile. Páginas que se ven bien, cargan rápido y acercan tus productos a nuevos clientes.</p>
+      </div>
+      <div>
+        <p class="footer-label" data-i18n="ftPlans">Planes</p>
+        <ul class="ft-plans" id="ftPlanes"></ul>
       </div>
       <nav aria-label="Navegación secundaria" data-i18n-attr="aria-label:navSecondary">
         <p class="footer-label" data-i18n="footExplore">Explorar</p>
         <ul id="footerNav">
-          <li><a href="#precios" data-i18n="navPricing">Planes web</a></li>
-          <li><a href="#impulsadas" data-proyectos-link data-i18n="navWork">Proyectos</a></li>
-          <li><a href="#servicios" data-i18n="navServices">Servicios</a></li>
+          <li><a href="#precios" data-i18n="navPricing">Planes</a></li>
+          <li><a href="#antes-despues" data-i18n="navCompare">Antes y después</a></li>
           <li><a href="#proceso" data-i18n="navProcess">Cómo trabajamos</a></li>
           <li><a href="#cotizar" data-i18n="footQuote">Cotizador en línea</a></li>
         </ul>
@@ -658,6 +528,7 @@ if(seen||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matc
 <script src="config/diagnostico.js" defer></script>
 <script src="config/impulsadas.js" defer></script>
 <script src="config/contenido.js" defer></script>
+<script src="config/precios.js" defer></script>
 <!-- Lógica -->
 <script src="assets/js/nucleo.js" defer></script>
 <script src="assets/js/vistas.js" defer></script>
@@ -666,12 +537,13 @@ if(seen||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matc
 <script src="assets/js/envio.js" defer></script>
 <script src="assets/js/cotizador.js" defer></script>
 <script src="assets/js/contacto.js" defer></script>
-<script src="assets/js/diagnostico.js" defer></script>
 <script src="assets/js/medios.js" defer></script>
 <script src="assets/js/main.js" defer></script>
 <script src="assets/js/vivo.js" defer></script>
-<script src="assets/js/collections.js" defer></script>
-<script src="assets/js/navidad.js?v=2" defer></script>
+<script src="assets/js/vitrina.js" defer></script>
+<script src="assets/js/precios.js" defer></script>
+<script src="assets/js/pie.js" defer></script>
+<script src="assets/js/navidad.js?v=4" defer></script>
 <script src="assets/js/interfaz.js" defer></script>
 </body>
 </html>

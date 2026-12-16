@@ -1,0 +1,157 @@
+@media (max-width: 760px) {
+  #quoteTitle {
+    white-space: normal;
+    font-size: clamp(2.15rem, 8.5vw, 4.1rem);
+    line-height: 1;
+    overflow-wrap: anywhere;
+  }
+
+  #cotizar {
+    --quote-padding: clamp(0.875rem, 4vw, 1.5rem);
+  }
+
+  #cotizar .mode-card {
+    padding: 1rem 3rem 1rem var(--quote-padding);
+  }
+
+  #cotizar .mode-card::after {
+    top: 1rem;
+    right: var(--quote-padding);
+  }
+
+  #panelRapida .quick-form,
+  #quoteApp .q-body {
+    padding: var(--quote-padding);
+  }
+
+  #panelRapida .quick-form {
+    gap: 1rem;
+  }
+
+  #cotizar .field,
+  #cotizar .field :is(input, select, textarea) {
+    min-width: 0;
+  }
+
+  #quoteApp .q-body {
+    min-height: 0;
+  }
+
+  #quoteApp .q-step :is(legend, h3),
+  #quoteApp .summary dd,
+  #cotizar :is(.form-note, .q-disclaimer) {
+    overflow-wrap: anywhere;
+  }
+
+  #quoteApp .q-nav {
+    position: static;
+    padding: 0.75rem var(--quote-padding);
+  }
+
+  #quoteApp :is(.q-back, [data-q="next"], .edit) {
+    min-height: 2.75rem;
+  }
+
+  #quoteApp .summary div {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.15rem 0.75rem;
+  }
+
+  #quoteApp .summary :is(dd, .edit) {
+    align-self: start;
+  }
+
+  #quoteApp .summary .edit {
+    padding-inline: 0.25rem;
+  }
+}
+
+@media (max-width: 640px) {
+  #panelRapida .qf-grid,
+  #quoteApp .fields {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+
+  #quoteApp .q-nav {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.15rem 0.75rem;
+  }
+
+  #quoteApp .q-nav .q-count {
+    display: block;
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+
+  #quoteApp .q-back {
+    justify-self: start;
+    padding-inline-end: 0.5rem;
+  }
+
+  #quoteApp .summary-actions .btn {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  #cotizar :is(.send-row, .summary-actions) {
+    gap: 0.65rem 1rem;
+  }
+}
+
+@media (max-width: 760px), (max-height: 550px) {
+  .modal-small {
+    --dialog-top: max(0.75rem, env(safe-area-inset-top));
+    --dialog-right: max(0.75rem, env(safe-area-inset-right));
+    --dialog-bottom: max(0.75rem, env(safe-area-inset-bottom));
+    --dialog-left: max(0.75rem, env(safe-area-inset-left));
+
+    inset: var(--dialog-top) var(--dialog-right) var(--dialog-bottom) var(--dialog-left);
+    width: min(560px, calc(100% - var(--dialog-left) - var(--dialog-right)));
+    max-height: calc(100vh - var(--dialog-top) - var(--dialog-bottom));
+    max-height: calc(100dvh - var(--dialog-top) - var(--dialog-bottom));
+    overflow: auto;
+    overscroll-behavior: contain;
+    scroll-padding-block: 4.5rem 1rem;
+  }
+
+  .modal-small .modal-bar {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    padding: 0.5rem 1rem;
+    border-bottom: 1px solid var(--line);
+    background: var(--surface);
+  }
+
+  .modal-small .modal-bar .round-btn {
+    flex: none;
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+
+  .modal-small .modal-text {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 1rem 1rem 1.25rem;
+    overflow-wrap: anywhere;
+  }
+
+  #meetForm {
+    max-height: none;
+    overflow: visible;
+  }
+
+  #meetForm .field {
+    min-width: 0;
+    border: 0;
+  }
+
+  #meetForm .options {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+  }
+
+  #meetForm .form-note {
+    color: var(--muted);
+  }
+}

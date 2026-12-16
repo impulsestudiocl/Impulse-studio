@@ -255,7 +255,8 @@
       var h = app.querySelector('legend[tabindex], h3[tabindex]');
       if (h) h.focus({ preventScroll: true });
       var top = app.getBoundingClientRect().top;
-      if (top < 0 || top > window.innerHeight * .5) app.scrollIntoView({ behavior: I.reduce ? 'auto' : 'smooth', block: 'start' });
+      var scrollPadding = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+      if (top < scrollPadding || top > window.innerHeight * .5) app.scrollIntoView({ behavior: I.reduce ? 'auto' : 'smooth', block: 'start' });
     }
   }
   function hasDetails() { return state.servicios.some(function (s) { return ((C.preguntas || {})[s] || []).length; }); }
