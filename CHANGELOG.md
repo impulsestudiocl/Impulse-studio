@@ -1,5 +1,36 @@
 # Registro de cambios
 
+## V3.2 · 2026-12-16 · Navidad más festiva
+
+- Luces: en vez de una guirnalda ordenada, tiras sueltas al azar por el fondo de toda la página (hasta el pie), con destellos sueltos. Cada tira se dibuja y se enciende al aparecer. No pasan sobre textos ni contenido.
+- Regalitos esparcidos por la página que aparecen y flotan suavemente.
+- Árbol de la portada más grande, con brillo y leve balanceo.
+- Gorro navideño en el logo: encabezado (`logo-gorro-claro.png` / `logo-gorro-oscuro.png`) y pie (`gorro.webp`, cae sobre la O al armarse el logo).
+
+## V3.1 · 2026-12-16 · Vitrina en vivo, planes en verdes y Navidad nueva
+
+- **Vitrina:** cada muestra carga la página real con sus animaciones (ventana y teléfono), de a una y después de que la portada cargó. La captura queda debajo mientras carga. En pantallas chicas solo la ventana va en vivo; con «reducir movimiento» o ahorro de datos quedan las capturas.
+- **Planes:** se llaman Impulse Básico, Semi-Prime e Impulse Elite; cada tarjeta tiene su verde (claro, medio y oscuro). Mantenciones: Básico, Semi-Prime y Prime.
+- **Extras:** cada uno tiene una explicación en palabras simples y las categorías tienen nombres más claros. Nuevo atajo «¿No sabes qué elegir? Dinos qué quieres lograr»: cada objetivo (vender por internet, aparecer en Google, recibir reservas…) explica qué hace falta, marca los extras y permite agregarlos con un clic.
+- **Antes y después:** el comparador es más chico y cabe en la pantalla; se quitó «Ver en pantalla completa».
+- **Cómo trabajamos:** título en verde.
+- **Cotizar:** título en una línea; se quitaron «30 segundos» y «6 pasos · 2 minutos».
+- **Pie:** llamado final, columna de planes, texto del estudio y el **logo real** (`assets/img/marca/logo-pie.png`) que se arma por sus dos mitades, con una luz que recorre la línea de corte, un brillo periódico y un resplandor que sigue al cursor (`assets/js/pie.js`).
+- **Navidad** (`config/navidad.js`, `assets/css/navidad.css`, `assets/js/navidad.js`): árbol animado junto a la vitrina y una guirnalda de luces en el fondo de la página que se dibuja al bajar, como el túnel de La Madriguera. Reemplaza las luces fijas anteriores.
+
+## V3.0 · 2026-12-15 · Rework de la base
+
+Pedido: la página se veía saturada. Se limpia la base; lo navideño se retoma después.
+
+- **Portada:** el showreel se reemplaza por una **vitrina** con muestras de Selvática, Orión (joyería), La Madriguera y Déjà vu. Cambia cada 3 s en bucle, se pausa al pasar el cursor y tiene botón de pausa. Son capturas, no enlaces (`assets/img/vitrina/`, `assets/js/vitrina.js`). El titular «Ideas que se hacen notar» va en un solo color y en dos líneas; se quitan la oferta y los botones bajo el texto.
+- **Precios (`#precios`):** cotizador interactivo con 3 planes (Impulse Start, Pro y Elite), extras por categoría y mantención mensual opcional. Calcula el total «desde», marca como «Incluido» lo que el plan ya trae, sugiere un plan superior cuando sale más conveniente y lleva el resumen al formulario. Datos en `config/precios.js`, lógica en `assets/js/precios.js`. El título «Regálale a tu marca un nuevo comienzo» va en un solo color y en dos líneas.
+- **Antes y después:** ahora compara Selvática (plantilla genérica vs. diseño a medida), con capturas nuevas y el «después» en vivo.
+- **Cómo trabajamos:** textos nuevos, sin numeración.
+- **Cotizar:** el título pasa a «¿Tienes un proyecto diferente?». El formulario y el envío por Supabase no cambian.
+- **Eliminado de la portada:** Navidad (luces, gorro, ofertas), Proyectos, «Un plan para cada etapa», Servicios y «Hablemos». Los archivos de Navidad siguen en el repositorio, sin cargarse.
+- **Modo claro:** fondo blanco en toda la página (antes se veía gris por el crema y el grano de papel). Todas las secciones siguen el tema elegido; solo el pie queda oscuro.
+- Estilos nuevos en `assets/css/rework.css` (se carga al final).
+
 ## V2.7 · 2026-12-12 · «Después» de Ramce's en vivo
 
 - En el comparador, el lado «Después» muestra ahora la **página real de Ramce's Joyería con sus animaciones**, en miniatura (`assets/js/vivo.js`). No es un enlace: no recibe clics ni foco, y el deslizador sigue funcionando igual.

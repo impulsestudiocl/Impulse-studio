@@ -1,119 +1,97 @@
-/* Seasonal layer; ordinary site is unchanged outside the campaign. */
-[data-seasonal]{display:none!important}
-html:is([data-holiday="active"],[data-holiday="preview"]) [data-seasonal]{display:revert!important}
-html:is([data-holiday="active"],[data-holiday="preview"]) {--holiday-gold:#3fcf47;--holiday-red:#12801a;--holiday-pine:#12801a}
-html:is([data-holiday="active"],[data-holiday="preview"]) .hero::before{background:radial-gradient(ellipse at 90% 20%,#3fcf4726,transparent 55%),radial-gradient(ellipse at 0% 85%,#12801a20,transparent 50%),linear-gradient(180deg,transparent 70%,var(--bg) 100%)}
-html:is([data-holiday="active"],[data-holiday="preview"]) .hero-media::before{border-color:#3fcf47}
-html:is([data-holiday="active"],[data-holiday="preview"]) .xmas-secondary{display:inline-flex!important;align-items:center;gap:.35rem;color:#12801a;font-size:.86rem;font-weight:700;flex-basis:100%;width:fit-content;text-decoration:underline;text-underline-offset:4px}
-html[data-theme="dark"] .xmas-secondary{color:#3fcf47!important}
-html:is([data-holiday="active"],[data-holiday="preview"]) .xmas-menu-link{display:block!important;color:#3fcf47;padding:.7rem 0;font-weight:650;text-decoration:underline;text-underline-offset:4px}
-.xmas-campaign{background:#121410;color:#f3f1ea;position:relative;isolation:isolate;overflow:hidden;padding:clamp(3.5rem,7vw,7rem) 0 3.2rem;border-top:1px solid #3fcf4766}
-.xmas-campaign::before{content:'';position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 75% 10%,#12801a55 0,transparent 45%),radial-gradient(ellipse at 0% 70%,#12801a44,transparent 50%);pointer-events:none}
-.xmas-head{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);align-items:center;gap:clamp(1rem,5vw,5rem);margin-bottom:2.7rem}.xmas-head h2{font-family:var(--display);font-weight:400;font-size:clamp(2.8rem,6vw,6.4rem);line-height:1.03;letter-spacing:-.025em;text-transform:uppercase}.xmas-head h2 em{font-style:normal;color:#3fcf47}.xmas-intro{max-width:50ch;font-size:clamp(.95rem,1.35vw,1.13rem);color:#e1e4d7;margin:1.2rem 0 1.4rem}.xmas-date{display:inline-flex;gap:.6rem;align-items:center;color:#3fcf47;font-weight:650;font-size:.8rem;letter-spacing:.035em;padding:.5rem .75rem;border:1px solid #3fcf475e;border-radius:3px}.xmas-art{position:relative;max-width:480px;justify-self:center;width:100%;align-self:center}.xmas-art img{width:100%;height:auto;filter:drop-shadow(0 15px 30px #00000066)}.xmas-offer-header{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;border-top:1px solid #3fcf4755;padding-top:1rem;margin-bottom:1.15rem}.xmas-offer-header p{font-weight:650;font-size:1.15rem}.xmas-offer-header>span{font-size:.82rem;color:#c8d1c2}.xmas-offers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:#3fcf4750;border:1px solid #3fcf4750}.xmas-card{background:#1a1d18;display:flex;flex-direction:column;gap:.65rem;min-width:0;padding:clamp(1rem,2.3vw,1.8rem);transition:background .2s}.xmas-card:hover{background:#20241e}.xmas-card h3{font-family:var(--display);font-size:clamp(1.45rem,2.4vw,2.45rem);text-transform:uppercase;line-height:1.12;font-weight:400}.xmas-rate{margin-top:.45rem}.xmas-rate small{display:block;color:#c6cdbd;font-size:.72rem}.xmas-rate strong{display:block;color:#3fcf47;font-size:clamp(1.55rem,2.7vw,2.45rem);letter-spacing:-.06em;line-height:1.15;overflow-wrap:anywhere}.xmas-desc{color:#e0e5d9;font-size:.88rem;line-height:1.55;flex:1}.xmas-quote{display:flex;align-items:center;justify-content:space-between;gap:.5rem;border-top:1px solid #3fcf4749;padding:.85rem 0 .12rem;margin-top:.6rem;color:#3fcf47;font-size:.85rem;font-weight:700}.xmas-quote:hover{text-decoration:underline;text-underline-offset:4px}.xmas-featured{background:#12801a}.xmas-featured:hover{background:#0d6614}.xmas-featured .xmas-rate small,.xmas-featured .xmas-desc{color:#f3f1ea}.xmas-featured .xmas-rate strong,.xmas-featured .xmas-quote{color:#fff}.xmas-terms{font-size:.75rem;color:#c7d1c2;line-height:1.7;margin-top:1.3rem;max-width:110ch}.xmas-foot{display:flex;flex-wrap:wrap;gap:.8rem 2rem;margin-top:1.3rem}.xmas-foot a{font-size:.84rem;color:#3fcf47;text-decoration:underline;text-underline-offset:4px}.xmas-pricing-note{padding:.85rem 1rem;border-left:3px solid #12801a;background:var(--surface);margin:0 0 1rem;font-size:.88rem;color:var(--text);font-weight:650}.xmas-pricing-note a{text-decoration:underline;text-underline-offset:3px}.xmas-preview{background:#dbe9d2;color:#342414;padding:.6rem .85rem;margin-bottom:1rem;font-size:.85rem}.xmas-quote[aria-disabled="true"]{opacity:.6;cursor:not-allowed}
-@media(max-width:900px){.xmas-offers{grid-template-columns:repeat(2,minmax(0,1fr))}.xmas-head{gap:1.2rem}.xmas-head h2{font-size:clamp(2.7rem,6.2vw,4.6rem)}}
-@media(max-width:620px){.xmas-head{grid-template-columns:1fr;gap:.5rem;margin-bottom:1.7rem}.xmas-head h2{font-size:clamp(2.65rem,10vw,4.2rem)}.xmas-art{max-width:255px}.xmas-offer-header{display:block}.xmas-offers{grid-template-columns:1fr}.xmas-card{padding:1.2rem;gap:.45rem}.xmas-card h3{font-size:1.85rem}.xmas-rate strong{font-size:2rem}}
-@media(prefers-reduced-motion:reduce){.xmas-card{transition:none}}
-@media print{.xmas-art{display:none!important}.xmas-campaign{color:#222;background:white}.xmas-card{background:white;color:#222}}
-/* Repeated festive accents tie the campaign to the existing editorial design. */
-html:is([data-holiday="active"],[data-holiday="preview"]) .collections .collection-kicker{color:#3fcf47}
-html:is([data-holiday="active"],[data-holiday="preview"]) .collections .collection-cta{color:#3fcf47}
-html:is([data-holiday="active"],[data-holiday="preview"]) .hero-media .hero-frame{box-shadow:0 28px 70px -24px #00000066,0 0 0 1px #3fcf47a0}
-/* Small business launch / independent, evergreen comparison section */
-.micro-offer{display:flex;align-items:center;justify-content:space-between;gap:1.25rem;margin-top:1rem;padding:1.25rem 1.5rem;background:#1a1d18;border:1px solid #3fcf4766}.micro-offer h3{font-size:clamp(1.2rem,2vw,1.75rem);margin:.3rem 0}.micro-offer p{font-size:.88rem;color:#e0e5d9}.micro-action{min-width:11rem}.micro-action>span{font-size:.72rem;color:#c6cdbd;display:block}.micro-action strong{font-size:2rem;color:#3fcf47;line-height:1.15;display:block}.micro-action .xmas-quote{margin-top:.4rem}
-.transformations{background:var(--bg);color:var(--text);padding:clamp(3.5rem,7vw,7rem) 0}.transform-head{display:grid;grid-template-columns:1.2fr .8fr;align-items:end;gap:2rem;padding-bottom:2rem;border-bottom:1px solid var(--line,#8885)}.transform-kicker{font-size:.7rem;letter-spacing:.15em;font-weight:650;opacity:.75;display:block;margin-bottom:.65rem}.transform-head p:not(.transform-kicker){max-width:48ch;line-height:1.65;margin-bottom:.8rem}.transform-head a,.transform-actions a,.transform-live{font-size:.83rem;text-decoration:underline;text-underline-offset:4px;font-weight:650}.transform-case{padding:2rem 0;border-bottom:1px solid var(--line,#8885)}.transform-case-head{display:flex;justify-content:space-between;align-items:flex-end;gap:1rem;margin-bottom:1rem}.transform-case-head h3{font-family:var(--display);font-weight:400;font-size:clamp(1.6rem,3vw,2.6rem);text-transform:uppercase;line-height:1.2}.transform-case-head p{max-width:48ch;font-size:.88rem;line-height:1.6}.transform-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}.transform-pair figure{margin:0;min-width:0;display:flex;flex-direction:column;gap:.55rem}.transform-tag{font-size:.72rem;font-weight:700;letter-spacing:.03em;display:block;padding:.4rem .6rem;border-left:3px solid #a9a699;background:var(--surface,#ddd)}.transform-tag.new{border-left-color:#12801a}.transform-pair figure>img,.sel-basic-preview{width:100%;aspect-ratio:16/10;display:block;object-fit:cover;object-position:top;border:1px solid var(--line,#8885);border-radius:4px;overflow:hidden}.transform-pair figcaption{font-size:.8rem;line-height:1.5;opacity:.82}.transform-live{margin-top:auto}.transform-actions{display:flex;flex-wrap:wrap;gap:.6rem 1.7rem;margin-top:.9rem}.sel-basic-preview{background:#fff;color:#222;font-family:Arial,sans-serif;container-type:inline-size}.sel-basic-nav{display:flex;justify-content:space-between;align-items:center;padding:4% 5%;font-size:2.5cqw;border-bottom:1px solid #ddd}.sel-basic-nav b{font-size:4.3cqw;color:#197143}.sel-basic-body{display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:4%;background:#e7f4e7;padding:7% 5%;height:81%}.sel-basic-body>div{min-width:0}.sel-basic-body>div>span:first-child{font-size:2cqw;color:#356344;font-weight:700}.sel-basic-body strong{font-size:5.8cqw;line-height:1.08;display:block;margin:5% 0}.sel-basic-body p{font-size:2.8cqw;line-height:1.3;margin:5% 0 8%}.sel-basic-btn{display:inline-block;background:#269649;color:white;padding:5% 8%;font-size:2.6cqw;border-radius:4px}.sel-basic-body img{display:block;width:100%;height:auto;max-height:100%;object-fit:cover;border-radius:3px}.transform-note{margin-top:1rem;font-size:.78rem;opacity:.75;line-height:1.6}.transform-end{margin-top:2rem;padding:1.5rem 0;display:flex;justify-content:space-between;align-items:center;gap:1rem;border-top:1px solid var(--line,#8885)}.transform-end h3{font-size:clamp(1.2rem,2vw,1.65rem);margin-bottom:.3rem}.transform-end p{font-size:.9rem;line-height:1.5;max-width:55ch}.transform-end a{flex-shrink:0}
-@media(max-width:720px){.transform-head{grid-template-columns:1fr;gap:.8rem}.transform-case-head{display:block}.transform-case-head p{margin-top:.5rem}.transform-pair{gap:.65rem}.transform-end{align-items:flex-start;flex-direction:column}.transform-tag{font-size:.67rem}.transform-pair figcaption,.transform-live{font-size:.76rem}.micro-offer{padding:1rem;align-items:flex-start;flex-direction:column}.micro-action{width:100%}}
-@media(max-width:480px){.transform-pair{grid-template-columns:1fr;gap:1.3rem}}
-/* Lado de imagen de la campaña: árbol + páginas reales, con los colores de la marca */
-.xmas-campaign{background:#121410;border-top:0}
-.xmas-campaign::before{background:radial-gradient(ellipse at 78% 18%,#12801a59 0,transparent 50%),radial-gradient(ellipse at 5% 90%,#3fcf4714,transparent 45%)}
-.xmas-campaign::after{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.5;background-image:radial-gradient(#f3f1ea 1px,transparent 1.5px),radial-gradient(#3fcf47 1px,transparent 1.5px);background-size:140px 140px,210px 210px;background-position:0 0,70px 90px;-webkit-mask-image:linear-gradient(180deg,#000,transparent 55%);mask-image:linear-gradient(180deg,#000,transparent 55%)}
-.xmas-head{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-.xmas-art{max-width:620px}
-.xmas-scene{position:relative;aspect-ratio:560/480}
-.xmas-tree{position:relative;z-index:2;width:100%;height:auto;filter:drop-shadow(0 18px 30px #0008)}
-.xmas-shot{position:absolute;z-index:1;margin:0;width:46%;background:#0b0d0a;border-radius:8px;padding-top:1.1rem;overflow:hidden;box-shadow:0 24px 50px -20px #000c,0 0 0 1px #3fcf4733}
-.xmas-shot .imp-dots{top:.35rem;left:.5rem}
-.xmas-shot img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top}
-.xmas-shot-a{left:-4%;top:14%;transform:rotate(-7deg)}
-.xmas-shot-b{right:-4%;top:40%;transform:rotate(6deg)}
-@media (hover:hover) and (prefers-reduced-motion:no-preference){.xmas-shot{transition:transform .4s cubic-bezier(.2,.8,.2,1)}.xmas-scene:hover .xmas-shot-a{transform:rotate(-3deg) translateY(-6px)}.xmas-scene:hover .xmas-shot-b{transform:rotate(3deg) translateY(-6px)}}
-.xmas-head h2 em{color:#3fcf47}
-.xmas-quote,.xmas-foot a{color:#f3f1ea}
-.xmas-quote:hover,.xmas-foot a:hover{color:#3fcf47}
-.xmas-offers{background:#3fcf4733;border-color:#3fcf4733}
-.xmas-rate strong,.micro-action strong{color:#3fcf47}
-.xmas-featured .xmas-rate strong{color:#fff}
-.xmas-pricing-note{border-left-color:#12801a}
-@media(max-width:900px){.xmas-head{grid-template-columns:1fr}.xmas-art{max-width:520px}}
-@media(max-width:620px){.xmas-art{max-width:340px}.xmas-shot{width:44%}}
+/* =====================================================================
+   NAVIDAD 2026 (V3.1)
+   Solo se ve con html[data-holiday="active"] o "preview", que define
+   config/navidad.js según las fechas de la campaña (o con ?navidad=1).
+   - Árbol animado junto a la vitrina de la portada.
+   - Guirnalda de luces en el fondo de la página: un cable que serpentea
+     por los costados y cuelga entre secciones, se dibuja al bajar y sus
+     ampolletas se encienden a su paso (assets/js/navidad.js).
+   ===================================================================== */
+[data-navidad]{display:none}
+html:is([data-holiday="active"],[data-holiday="preview"]) [data-navidad]{display:block}
 
-/* Gorro navideño: solo en temporada (data-seasonal lo oculta fuera de ella) */
-.xmas-hat{position:absolute;width:1.9rem;height:1.66rem;pointer-events:none;overflow:visible;z-index:2}
-.footer-word span:first-child{position:relative}
-.footer-word .xmas-hat{width:.5em;height:.44em;left:-.07em;top:-.3em;transform:rotate(-12deg)}
-
-/* En campaña, el logo con gorro reemplaza a la palabra grande del pie */
-.footer-logo-big{display:none;width:min(100%,clamp(300px,46vw,640px));height:auto;margin-bottom:clamp(2.5rem,5vw,4rem)}
-html:is([data-holiday="active"],[data-holiday="preview"]) .footer-logo-big{display:block!important}
-html:is([data-holiday="active"],[data-holiday="preview"]) .footer-word{display:none}
-html:is([data-holiday="active"],[data-holiday="preview"]) .footer-brand .footer-logo{display:none}
-
-/* Un solo cable sigue el perímetro de la página, con las luces orientadas hacia dentro. */
-html:is([data-holiday="active"],[data-holiday="preview"]) body[data-page="inicio"] {
-  position: relative;
+/* ---------- Árbol junto a la vitrina ---------- */
+.vt-tree{position:absolute;z-index:3;left:-23%;bottom:-6px;width:clamp(160px,33%,270px);pointer-events:none;filter:drop-shadow(0 18px 30px rgba(0,0,0,.35)) drop-shadow(0 0 26px rgba(63,207,71,.25))}
+.vt-tree svg{display:block;width:100%;height:auto;overflow:visible}
+.vt-tree .t-spiral{stroke-dasharray:1;stroke-dashoffset:1}
+.is-ready .vt-tree .t-spiral{animation:tDraw 2.4s var(--ease) .9s forwards}
+.vt-tree .t-star,.vt-tree .t-star-glow,.vt-tree .t-balls circle,.vt-tree .t-sparks path,.vt-tree .t-gift{transform-box:fill-box;transform-origin:center}
+.vt-tree .t-star{opacity:0;transform:scale(.3) rotate(-40deg)}
+.is-ready .vt-tree .t-star{animation:tStarIn .9s var(--ease) 2.6s forwards,tStar 3.2s ease-in-out 3.5s infinite}
+.vt-tree .t-star-glow{opacity:0}
+.is-ready .vt-tree .t-star-glow{animation:tGlow 3.2s ease-in-out 3.2s infinite}
+.vt-tree .t-balls circle{opacity:0;transform:scale(0)}
+.is-ready .vt-tree .t-balls circle{animation:tBallIn .5s var(--ease) forwards,tTwinkle 2.6s ease-in-out infinite}
+.is-ready .vt-tree .t-balls circle:nth-child(1){animation-delay:1.3s,2s}
+.is-ready .vt-tree .t-balls circle:nth-child(2){animation-delay:1.5s,2.9s}
+.is-ready .vt-tree .t-balls circle:nth-child(3){animation-delay:1.7s,2.3s}
+.is-ready .vt-tree .t-balls circle:nth-child(4){animation-delay:1.9s,3.4s}
+.is-ready .vt-tree .t-balls circle:nth-child(5){animation-delay:2.1s,2.6s}
+.is-ready .vt-tree .t-balls circle:nth-child(6){animation-delay:2.3s,3.1s}
+.is-ready .vt-tree .t-balls circle:nth-child(7){animation-delay:2.5s,2.2s}
+.is-ready .vt-tree .t-balls circle:nth-child(8){animation-delay:2.2s,3.7s}
+.vt-tree .t-sparks path{opacity:0}
+.is-ready .vt-tree .t-sparks path{animation:tSpark 3.4s ease-in-out infinite}
+.vt-tree .t-sparks path:nth-child(2){animation-delay:.7s}
+.vt-tree .t-sparks path:nth-child(3){animation-delay:1.5s}
+.vt-tree .t-sparks path:nth-child(4){animation-delay:2.2s}
+.vt-tree .t-sparks path:nth-child(5){animation-delay:2.9s}
+.vt-tree .t-gift{opacity:0;transform:translateY(14px)}
+.is-ready .vt-tree .t-gift{animation:tGift .7s var(--ease) 2.9s forwards}
+.is-ready .vt-tree .t-gift-b{animation-delay:3.1s}
+.vt-tree .t-halo{animation:tHalo 5s ease-in-out infinite}
+@keyframes tDraw{to{stroke-dashoffset:0}}
+@keyframes tStarIn{to{opacity:1;transform:none}}
+@keyframes tStar{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.12) rotate(8deg)}}
+@keyframes tGlow{0%,100%{opacity:.35}50%{opacity:1}}
+@keyframes tBallIn{to{opacity:1;transform:scale(1)}}
+@keyframes tTwinkle{0%,100%{filter:brightness(1)}50%{filter:brightness(1.6)}}
+@keyframes tSpark{0%,100%{opacity:0;transform:scale(.4)}50%{opacity:.9;transform:scale(1)}}
+@keyframes tGift{to{opacity:1;transform:none}}
+@keyframes tHalo{0%,100%{opacity:.75}50%{opacity:1}}
+.vt-tree svg{animation:tSway 6s ease-in-out 3.5s infinite;transform-origin:50% 95%}
+@keyframes tSway{0%,100%{transform:rotate(0)}50%{transform:rotate(1.6deg)}}
+@media (max-width:1100px){
+  .vt-tree{left:-4%;width:clamp(120px,26%,220px)}
+}
+@media (max-width:600px){
+  .vt-tree{left:-3%;bottom:-4px;width:32%}
 }
 
-.xmas-lights {
-  --lights-inset: clamp(5px, 1.05vw, 16px);
-  --lights-radius: 12px;
-  --lights-depth: 31px;
-  --lights-repeat: 228px;
-  position: absolute;
-  inset: calc(var(--header-h) + 5px)
-    max(var(--lights-inset), env(safe-area-inset-right))
-    max(6px, env(safe-area-inset-bottom))
-    max(var(--lights-inset), env(safe-area-inset-left));
-  z-index: 8;
-  border: 1px solid #53705b;
-  border-radius: var(--lights-radius);
-  pointer-events: none;
-}
+/* ---------- Fondo: luces sueltas, destellos y regalitos (assets/js/navidad.js) ---------- */
+.xm-layer{position:absolute;top:0;left:0;z-index:-1;pointer-events:none;overflow:hidden;--wire:rgba(28,40,26,.32)}
+[data-theme="dark"] .xm-layer{--wire:rgba(205,220,196,.25)}
+.xm-host{position:relative;isolation:isolate}
+.xm-wire{fill:none;stroke:var(--wire);stroke-width:1.5;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.2s var(--ease)}
+.xm-strand.is-on .xm-wire{stroke-dashoffset:0}
+.xb-cap{fill:#3a4036}
+[data-theme="dark"] .xb-cap{fill:#7d8577}
+.xb-bulb{fill:#9aa094;opacity:.4;transition:fill .3s ease,opacity .3s ease;transition-delay:calc(.35s + var(--i,0)*70ms)}
+[data-theme="dark"] .xb-bulb{fill:#4c5248}
+.xb-glow{opacity:0;transition:opacity .4s ease;transition-delay:calc(.35s + var(--i,0)*70ms)}
+.xm-strand.is-on .xb-bulb{fill:var(--c);opacity:1}
+.xm-strand.is-on .xb-glow{opacity:.8;animation:xbTwinkle var(--t,2.8s) ease-in-out calc(1.4s + var(--d,0s)) infinite alternate}
+@keyframes xbTwinkle{from{opacity:.2}to{opacity:1}}
+.xm-bokeh{opacity:.35;animation:xmBokeh var(--t,4s) ease-in-out var(--d,0s) infinite alternate}
+[data-theme="dark"] .xm-bokeh{opacity:.5}
+@keyframes xmBokeh{from{opacity:.1}to{opacity:.7}}
+.xm-gift-in{transform-box:fill-box;transform-origin:50% 100%;opacity:0;transform:translateY(16px) rotate(var(--r,0deg)) scale(.6);transition:opacity .5s ease,transform .7s cubic-bezier(.3,1.6,.5,1)}
+.xm-gift.is-on .xm-gift-in{opacity:.95;transform:rotate(var(--r,0deg));animation:xmBob var(--t,4s) ease-in-out calc(.8s + var(--d,0s)) infinite}
+@keyframes xmBob{0%,100%{transform:rotate(var(--r,0deg)) translateY(0)}50%{transform:rotate(calc(var(--r,0deg) * -.4)) translateY(-7px)}}
 
-.xmas-lights::before,
-.xmas-lights::after {
-  content: "";
-  position: absolute;
-  inset-inline: calc(var(--lights-radius) - 1px);
-  height: var(--lights-depth);
-  background: url("../img/navidad/guirnalda-horizontal.png") 0 0 / var(--lights-repeat) 100% round no-repeat;
-}
+/* ---------- Gorro en el logo ---------- */
+/* El logo con gorro es más alto: se sube para que las letras queden donde estaban */
+.logo img.con-gorro{transform:translateY(-15.5%)}
+.ft-hat{position:absolute;left:87.43%;top:-37.06%;width:10.35%;height:auto;z-index:2;pointer-events:none;translate:calc(var(--slice,0)*-26px) 0;transform-origin:20% 90%;opacity:0;transform:translateY(-120%) rotate(-25deg)}
+.ft-logo.is-in .ft-hat{animation:hatDrop 1s cubic-bezier(.3,1.5,.5,1) 1.4s forwards,hatWiggle 4.5s ease-in-out 3s infinite}
+@keyframes hatDrop{to{opacity:1;transform:none}}
+@keyframes hatWiggle{0%,82%,100%{transform:none;opacity:1}88%{transform:rotate(-8deg);opacity:1}94%{transform:rotate(5deg);opacity:1}}
 
-.xmas-lights::before { top: 0; }
-.xmas-lights::after { bottom: 0; transform: rotate(180deg); }
-
-.xmas-lights-side {
-  position: absolute;
-  inset-block: calc(var(--lights-radius) - 1px);
-  left: 0;
-  width: var(--lights-depth);
-  background: url("../img/navidad/guirnalda-vertical.png") 0 0 / 100% var(--lights-repeat) no-repeat round;
+@media (prefers-reduced-motion:reduce){
+  .xm-wire{transition:none}
+  .xb-bulb,.xb-glow,.xm-gift-in{transition:none}
+  .xm-strand.is-on .xb-glow,.xm-bokeh,.xm-gift.is-on .xm-gift-in{animation:none}
+  .ft-hat{opacity:1;transform:none;animation:none!important}
+  .vt-tree *{animation:none!important;opacity:1!important;transform:none!important;stroke-dashoffset:0!important}
 }
-
-.xmas-lights-side-right {
-  left: auto;
-  right: 0;
-  transform: scaleX(-1);
-}
-
-@media (max-width: 760px) {
-  .xmas-lights {
-    --lights-inset: 4px;
-    --lights-radius: 8px;
-    --lights-depth: 18px;
-    --lights-repeat: 133px;
-  }
-}
-
-@media print {
-  html:is([data-holiday="active"],[data-holiday="preview"]) .xmas-lights { display: none !important; }
-}
+@media print{.xm-layer,.vt-tree,.ft-hat{display:none!important}}

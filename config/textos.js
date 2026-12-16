@@ -413,3 +413,46 @@ Object.assign(IMPULSE.textos.en, {
 Object.assign(IMPULSE.textos.en, { "xmasBrowse": "See our projects" });
 
 Object.assign(IMPULSE.textos.en, { "reelPlain": "Watch the showreel with sound (0:40)" });
+
+/* =====================================================================
+   Rework (diciembre 2026): portada con vitrina, precios interactivos,
+   antes/después con Selvática y «Cómo trabajamos» sin numeración.
+   Estas claves reemplazan a las anteriores del mismo nombre.
+   ===================================================================== */
+Object.assign(IMPULSE.textos.en, {
+  navPricing: 'Plans', navCompare: 'Before & after', navProcess: 'How we work', navContact: 'Contact', footQuote: 'Online quote',
+  heroTitle: 'Ideas that get<br>noticed.',
+  vtLabel: 'Websites designed by Impulse Studio', vtPick: 'Choose a website', vtPause: 'Pause the showcase',
+  vtPerfume: 'Perfumery', vtJewel: 'Jewellery', vtCoffee: 'Coffee shop', vtBakery: 'Bakery',
+  pxTitle: 'Give your brand a fresh start.',
+  cmpTitle: 'Before and after<span class="accent">.</span>',
+  cmpIntro: 'A perfume brand: a page made from a generic template and the one we designed from scratch. Drag to compare.',
+  cmpList: '<li><span><b>The product takes centre stage.</b> A 3D bottle that turns and opens as you scroll, instead of a photo with text on top.</span></li>' +
+    '<li><span><b>An identity of its own.</b> Black, jungle green and a fine typeface, instead of flat gold and emojis.</span></li>' +
+    '<li><span><b>Less noise.</b> No free-shipping banners, carts or help pop-ups competing for attention.</span></li>' +
+    '<li><span><b>A story to explore.</b> The fragrance, the campaign, the bottle and the sizes unfold as you scroll.</span></li>',
+  cmpAltBefore: 'Before: generic page of the perfume brand, with a gold free-shipping banner, a photo with text on top and cards with emojis',
+  cmpAltAfter: 'After: Selvática\'s page, with a black background, the name in fine letters and the green 3D bottle in the centre',
+  procTitle: 'How we work<span class="accent">.</span>',
+  procIntro: 'No jargon, no surprises: you know what happens at each stage and what we need from you.',
+  procSteps: '<li data-reveal><div><h3>We talk</h3><p>You tell us what you sell, who you sell to and what your website needs to do. We recommend the plan that really fits.</p></div><span class="pr-tag">On WhatsApp or video call</span></li>' +
+    '<li data-reveal><div><h3>We design</h3><p>Before writing any code we show you how your site will look, and we fine-tune it with you until it feels like your brand.</p></div><span class="pr-tag">Revision rounds based on your plan</span></li>' +
+    '<li data-reveal><div><h3>We build</h3><p>We bring the design to life: fast, easy to use on a phone and ready to be found on Google.</p></div><span class="pr-tag">Phone, tablet and computer</span></li>' +
+    '<li data-reveal><div><h3>We launch</h3><p>We put your website online, ready for customers. If you like, we look after it every month with a maintenance plan.</p></div><span class="pr-tag">Optional maintenance</span></li>',
+  quoteTitle: 'Have a different project?'
+});
+Object.assign(IMPULSE.textos.ui, {
+  cmpAltBeforeShort: { es: 'Página genérica de la perfumería', en: 'Generic page of the perfume brand' },
+  cmpAltAfterShort: { es: 'Página de Selvática diseñada por Impulse Studio', en: 'Selvática page designed by Impulse Studio' },
+  cmpCapBefore: { es: 'página genérica, hecha con una plantilla', en: 'a generic page made from a template' },
+  cmpCapAfter: { es: 'página que diseñamos para Selvática', en: 'the page we designed for Selvática' }
+});
+
+/* V3.1 · pie de página y cotizar */
+Object.assign(IMPULSE.textos.en, {
+  ftTitle: 'Ready for your brand to get noticed?',
+  ftCta: 'Get a quote for my website',
+  ftWa: 'or message us on WhatsApp',
+  ftAbout: 'Web design studio for entrepreneurs and businesses in Chile. Websites that look good, load fast and bring your products closer to new customers.',
+  ftPlans: 'Plans'
+});
