@@ -198,6 +198,7 @@
           '<div class="px-monthly" hidden><span></span><strong></strong></div>' +
           '<div class="px-hint" hidden><p></p><button type="button" class="px-hint-btn"></button></div>' +
           '<button class="btn px-cta" type="button" id="pxCta"><span>' + esc(t('cta')) + '</span></button>' +
+          '<button type="button" id="pxPaypal">PayPal</button>' +
           '<a class="px-wa" id="pxWa" href="#" target="_blank" rel="noopener noreferrer" data-track="whatsapp_click" data-label="precios">' + esc(t('wa')) + '</a>' +
           '<details class="px-terms"><summary>' + esc(t('terms')) + '</summary><ul>' + (P.condiciones || []).map(function (c) { return '<li>' + esc(L(c)) + '</li>'; }).join('') + '</ul></details>' +
         '</aside>' +
@@ -411,6 +412,12 @@
       state.plan = hb.getAttribute('data-plan'); update();
       var card = app.querySelector('.px-plan[data-plan="' + state.plan + '"] .px-plan-radio');
       if (card) card.focus({ preventScroll: true });
+      return;
+    }
+    if (e.target.closest('#pxPaypal')) {
+      var qty = {};
+      charged(state.plan).forEach(function (x) { qty[x.id] = state.qty[x.id]; });
+      I.paypal({plan:state.plan, extras:qty, clp:totalFor(state.plan)},N(plan()));
       return;
     }
     if (e.target.closest('#pxCta')) { requestQuote(); return; }

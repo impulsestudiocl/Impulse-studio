@@ -1,0 +1,8 @@
+#pxPaypal,.pp-box button {display:block;width:100%;border:none;border-radius:30px;padding:14px 16px;margin-top:12px;background:#ffc439;color:#003087;font:bold italic 19px/1.2 Arial,sans-serif;cursor:pointer}
+#pxPaypal:hover,.pp-box button:hover{filter:brightness(.96)}
+.pp-box{margin:auto;padding:28px;width:min(420px,92vw);box-sizing:border-box;border:0;border-radius:22px;background:#fff;color:#17172a;box-shadow:0 20px 80px #0003;font:16px/1.5 system-ui}
+.pp-box::backdrop{background:#090922a6;backdrop-filter:blur(5px)}
+.pp-box strong{font-size:22px;letter-spacing:-.04em}
+.pp-box p{margin:14px 0;white-space:pre-line;overflow-wrap:anywhere}
+.pp-box button:last-child{background:#eeeef5;color:#262633;font:600 15px system-ui}
+.pp-box button[hidden]{display:none}
