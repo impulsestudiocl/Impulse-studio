@@ -198,6 +198,7 @@
           '<div class="px-monthly" hidden><span></span><strong></strong></div>' +
           '<div class="px-hint" hidden><p></p><button type="button" class="px-hint-btn"></button></div>' +
           '<button class="btn px-cta" type="button" id="pxCta"><span>' + esc(t('cta')) + '</span></button>' +
+          (wpTest || wpLive ? '<button type="button" id="pxWebpay" style="display:block;width:100%;border:0;border-radius:30px;padding:15px;margin-top:12px;background:#48187a;color:white;font:600 16px system-ui;cursor:pointer">Webpay Plus · CLP' + (wpLive ? '' : wpText(' (prueba)',' (test)')) + '</button>' : '') +
           '<button type="button" id="pxPaypal">PayPal</button>' +
           '<a class="px-wa" id="pxWa" href="#" target="_blank" rel="noopener noreferrer" data-track="whatsapp_click" data-label="precios">' + esc(t('wa')) + '</a>' +
           '<details class="px-terms"><summary>' + esc(t('terms')) + '</summary><ul>' + (P.condiciones || []).map(function (c) { return '<li>' + esc(L(c)) + '</li>'; }).join('') + '</ul></details>' +
@@ -414,10 +415,11 @@
       if (card) card.focus({ preventScroll: true });
       return;
     }
-    if (e.target.closest('#pxPaypal')) {
+    if (e.target.closest('#pxPaypal, #pxWebpay')) {
       var qty = {};
       charged(state.plan).forEach(function (x) { qty[x.id] = state.qty[x.id]; });
-      I.paypal({plan:state.plan, extras:qty, clp:totalFor(state.plan)},N(plan()));
+      const pay = e.target.closest('#pxWebpay') ? webpay : I.paypal;
+      pay({plan:state.plan, extras:qty, clp:totalFor(state.plan)},N(plan()));
       return;
     }
     if (e.target.closest('#pxCta')) { requestQuote(); return; }
@@ -463,6 +465,83 @@
     if (I.toast) I.toast(t('toast'));
     if (I.track) I.track('cta_click', { ubicacion: 'precios', plan: state.plan, total: totalFor(state.plan), mantencion: state.care || 'no' });
   }
+
+
+  // Webpay Plus. El simulador solo se muestra al abrir el enlace de pruebas.
+  const wpTest = new URLSearchParams(location.search).get('webpay') === 'test';
+  const wpLive = false;
+  const wpText = (es, english) => en() ? english : es;
+  const wpBox = document.createElement('dialog');
+  wpBox.className = 'pp-box';
+  wpBox.setAttribute('aria-label','Impulse Studio · Webpay Plus');
+  wpBox.innerHTML = '<strong>Webpay Plus</strong><p role="status"></p><button type="button" hidden></button><button type="button"></button>';
+  document.body.append(wpBox);
+  const [wpGo,wpClose] = wpBox.querySelectorAll('button');
+  wpGo.style.cssText = 'background:#48187a;color:white;font:600 16px system-ui';
+  wpClose.onclick = () => wpBox.close();
+  function wpShow(message, action, label) {
+    wpBox.querySelector('p').textContent = message;
+    wpGo.hidden = !action;
+    wpGo.onclick = action || null;
+    wpGo.textContent = label || wpText('Continuar a Webpay','Continue to Webpay');
+    wpClose.textContent = wpText('Cerrar','Close');
+    if (!wpBox.open) wpBox.showModal();
+  }
+  async function wpCall(data) {
+    const url = I.sitio.envioDirecto.url.replace(/enviar-solicitud$/, 'webpay');
+    const r = await fetch(url, {method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify(data),signal:AbortSignal.timeout(25000)});
+    if (!r.ok) throw Error();
+    return r.json();
+  }
+  const wpMode = live => live ? '' : wpText('PRUEBA · Sin cobro real\n','TEST · No real charge\n');
+  let wpAttempt = 0;
+  async function webpay(cart,name) {
+    const attempt = ++wpAttempt;
+    const active = () => wpBox.open && attempt === wpAttempt;
+    const fail = () => { if(active()) wpShow(wpText('Webpay no está disponible. Puedes solicitar una cotización.','Webpay is unavailable. You can request a quote.')); };
+    wpShow(wpText('Validando total…','Checking total…'));
+    try {
+      const {live,amount} = await wpCall({...cart,action:'quote'});
+      if (!active()) return;
+      if (live !== wpLive || amount !== cart.clp) return fail();
+      wpShow(wpMode(live)+name+'\n'+amount.toLocaleString('es-CL')+' CLP\n\n'+
+        wpText('Pago único del plan y extras, sin mantención mensual. Continúa solo si acordaste el total con el equipo.',
+               'One-time payment for your plan and extras, excluding maintenance. Continue only if you agreed on this total with our team.'),async () => {
+        wpShow(wpText('Abriendo Webpay…','Opening Webpay…'));
+        try {
+          const {url,token} = await wpCall({...cart,live,action:'create'});
+          if (!active()) return;
+          if (!token || new URL(url).origin !== (live?'https://webpay3g.transbank.cl':'https://webpay3gint.transbank.cl')) return fail();
+          const form = document.createElement('form'), field = document.createElement('input');
+          form.action = url;
+          form.method = 'POST';
+          field.type = 'hidden';
+          field.name = 'token_ws';
+          field.value = token;
+          form.append(field);
+          document.body.append(form);
+          form.submit();
+        } catch { fail(); }
+      });
+    } catch { fail(); }
+  }
+  const wpReturn = location.hash.match(/^#webpay=([a-f0-9-]{36}|unknown)$/);
+  async function wpReceipt() {
+    const unknown = wpText('No pudimos confirmar el pago. Revisa tu cuenta y contáctanos antes de volver a pagar.',
+      'Payment unconfirmed. Check your account and contact us before paying again.');
+    wpShow(wpText('Verificando el pago…','Checking payment…'));
+    try {
+      const row = await wpCall({action:'status',id:wpReturn[1]});
+      const ref = '\n'+wpText('Orden ','Order ')+row.buy_order;
+      const status = {paid:wpText('Pago confirmado','Payment confirmed'),cancelled:wpText('Pago cancelado','Payment cancelled'),failed:wpText('Pago rechazado','Payment declined')}[row.state];
+      if (!status) throw Error();
+      history.replaceState(null,'',location.pathname+(row.live?'':'?webpay=test')+'#precios');
+      wpShow(wpMode(row.live)+status+ref+'\n'+row.amount.toLocaleString('es-CL')+' CLP'+
+        (row.state==='paid'?'\n'+wpText('Autorización ','Authorization ')+row.authorization+'\n'+new Date(row.paid_at).toLocaleString(en()?'en-US':'es-CL'):''));
+    } catch { wpShow(unknown,wpReceipt,wpText('Volver a verificar','Check again')); }
+  }
+  if (wpReturn) wpReceipt();
 
   render();
   if (I.onLang) I.onLang(function () { render(); });
