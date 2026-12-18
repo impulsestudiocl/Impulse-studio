@@ -199,7 +199,6 @@
           '<div class="px-hint" hidden><p></p><button type="button" class="px-hint-btn"></button></div>' +
           '<button class="btn px-cta" type="button" id="pxCta"><span>' + esc(t('cta')) + '</span></button>' +
           (wpTest || wpLive ? '<button type="button" id="pxWebpay" style="display:block;width:100%;border:0;border-radius:30px;padding:15px;margin-top:12px;background:#48187a;color:white;font:600 16px system-ui;cursor:pointer">Webpay Plus · CLP' + (wpLive ? '' : wpText(' (prueba)',' (test)')) + '</button>' : '') +
-          '<button type="button" id="pxPaypal">PayPal</button>' +
           '<a class="px-wa" id="pxWa" href="#" target="_blank" rel="noopener noreferrer" data-track="whatsapp_click" data-label="precios">' + esc(t('wa')) + '</a>' +
           '<details class="px-terms"><summary>' + esc(t('terms')) + '</summary><ul>' + (P.condiciones || []).map(function (c) { return '<li>' + esc(L(c)) + '</li>'; }).join('') + '</ul></details>' +
         '</aside>' +
@@ -415,11 +414,10 @@
       if (card) card.focus({ preventScroll: true });
       return;
     }
-    if (e.target.closest('#pxPaypal, #pxWebpay')) {
+    if (e.target.closest('#pxWebpay')) {
       var qty = {};
       charged(state.plan).forEach(function (x) { qty[x.id] = state.qty[x.id]; });
-      const pay = e.target.closest('#pxWebpay') ? webpay : I.paypal;
-      pay({plan:state.plan, extras:qty, clp:totalFor(state.plan)},N(plan()));
+      webpay({plan:state.plan, extras:qty, clp:totalFor(state.plan)},N(plan()));
       return;
     }
     if (e.target.closest('#pxCta')) { requestQuote(); return; }
@@ -472,7 +470,7 @@
   const wpLive = false;
   const wpText = (es, english) => en() ? english : es;
   const wpBox = document.createElement('dialog');
-  wpBox.className = 'pp-box';
+  wpBox.className = 'wp-box';
   wpBox.setAttribute('aria-label','Impulse Studio · Webpay Plus');
   wpBox.innerHTML = '<strong>Webpay Plus</strong><p role="status"></p><button type="button" hidden></button><button type="button"></button>';
   document.body.append(wpBox);
