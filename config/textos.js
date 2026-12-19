@@ -458,3 +458,10 @@ Object.assign(IMPULSE.textos.en, {
   ftAbout: 'Web design studio for entrepreneurs and businesses in Chile. Websites that look good, load fast and bring your products closer to new customers.',
   ftPlans: 'Plans'
 });
+
+/* Planes 2027 */
+Object.assign(IMPULSE.textos.en, {
+  heroKicker: 'Custom websites · Chilean studio', heroPlans: 'See plans from CLP 129,990',
+  pxIntro: 'Total prices, with taxes plus first-year domain and hosting included. Launch offer: the first 5 clients pay CLP 99,990 for their Landing, in exchange for a review and permission to show the work.',
+  faqTitle: 'Before we start<span class="accent">.</span>'
+});

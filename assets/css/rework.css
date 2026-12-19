@@ -551,3 +551,11 @@ body::after{display:none}
 @media(min-width:761px){
   .px-app .px-goal-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
 }
+
+/* Portada: un solo botón hacia los planes */
+.hv-cta{margin-top:1.75rem}
+/* Experiencia 3D: siempre se cotiza, por eso va aparte de los planes */
+.px-special{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:1rem 2rem;margin-top:1.5rem;padding:clamp(1.25rem,2.2vw,1.85rem);border:1px solid var(--line-strong);border-radius:14px;background:var(--bg-2)}
+.px-special h4{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(1.6rem,1.2rem + 1vw,2.15rem);line-height:1}
+.px-special h4+p{margin-top:.5rem;max-width:52ch;color:var(--muted);font-size:.92rem}
+@media (max-width:900px){.px-special{grid-template-columns:minmax(0,1fr)}.px-special .btn{justify-content:center}}

@@ -16,7 +16,7 @@ IMPULSE.sitio = {
      Hoy es la dirección de GitHub Pages. Si contratas un dominio propio,
      cámbiala aquí y ejecuta «node herramientas/generar.js» para actualizar
      sitemap.xml, robots.txt, etiquetas canónicas y páginas de proyectos. */
-  dominio: 'https://impulsastudio.app/',
+  dominio: 'https://impulsestudio.cl/',
 
   whatsapp: {
     numero: '56999438916',          // Solo dígitos, con código de país (56 = Chile)
@@ -78,11 +78,11 @@ IMPULSE.sitio = {
     conceptuales: 'auto', // carrusel de proyectos conceptuales: 'auto' = solo si no hay proyectos reales en config/impulsadas.js
     antesDespues: true,   // antes y después de Ramce's Joyería (imágenes en assets/img/antes-despues/)
     diagnostico: false,   // diagnóstico de marca
-    faq: false,           // preguntas frecuentes
+    faq: true,           // preguntas frecuentes
     pildoras: false,      // botones de servicios bajo el texto de la portada
     capitulos: false,     // capítulos del showreel bajo el video de portada
     nosotros: 'auto',     // 'auto' = aparece sola cuando config/contenido.js tenga equipo real; true = siempre
-    faqVisibles: 4,       // preguntas frecuentes visibles antes de «Ver más»
+    faqVisibles: 7,       // preguntas frecuentes visibles antes de «Ver más»
     filtrosDesde: 6       // los filtros del portafolio aparecen desde esta cantidad de proyectos
   },
 

@@ -16,14 +16,14 @@
 
   var T = {
     es: {
-      choose: 'Elige tu plan', oneOff: 'Pago único', from: 'Desde', recommended: 'Recomendado',
-      pick: 'Elegir', picked: 'Elegido', pickSr: 'Elegir {plan}, desde {price}',
+      choose: 'Elige tu plan', oneOff: 'Pago único', from: 'Total', recommended: 'Recomendado',
+      pick: 'Elegir', picked: 'Elegido', pickSr: 'Elegir {plan}, {price}',
       allIn: 'Todo lo que incluye {plan}',
       extras: 'Suma extras', optional: 'Opcional', each: 'c/u', included: 'Incluido en tu plan',
       less: 'Quitar uno', more: 'Agregar uno', qty: 'Cantidad',
       care: 'Mantención mensual', noCare: 'Sin mantención', month: '/mes', careIncl: 'Incluye',
       careNone: 'Puedes sumarla más adelante, cuando tu web ya esté publicada.',
-      summary: 'Tu cotización', totalOnce: 'Pago único desde', plusMonth: 'Mantención',
+      summary: 'Tu cotización', totalOnce: 'Pago único total', plusMonth: 'Mantención',
       cta: 'Solicitar esta cotización', wa: 'Prefiero conversarlo por WhatsApp',
       terms: 'Condiciones',
       hint: 'Con estos extras te conviene {plan}: ya incluye {list}.', hintBtn: 'Cambiar a {plan}',
@@ -32,18 +32,18 @@
       goalDone: 'Listo: ya está en tu cotización.', goalIncl: 'Tu plan ya incluye todo esto.', goalClose: 'Cerrar sugerencia',
       goalNeeds: 'Esto suma:',
       toast: 'Listo. Completa tu nombre y envía la solicitud.',
-      msgPlan: 'Me interesa el plan {plan} (desde {price}).', msgExtras: 'Extras', msgCare: 'Mantención: {care} (desde {price}/mes).',
-      msgTotal: 'Total referencial: desde {total} pago único', msgTotalCare: ' + {care}/mes', msgNote: '(valores desde, sujetos a confirmación)'
+      msgPlan: 'Me interesa el plan {plan} ({price}).', msgExtras: 'Extras', msgCare: 'Mantención: {care} ({price}/mes).',
+      msgTotal: 'Total: {total} pago único', msgTotalCare: ' + {care}/mes', msgNote: '(impuestos incluidos)', spFrom: 'Desde', spCta: 'Cotizar en 3D', spMsg: 'Me interesa una Experiencia 3D (desde {price}).'
     },
     en: {
-      choose: 'Choose your plan', oneOff: 'One-off payment', from: 'From', recommended: 'Recommended',
-      pick: 'Choose', picked: 'Selected', pickSr: 'Choose {plan}, from {price}',
+      choose: 'Choose your plan', oneOff: 'One-off payment', from: 'Total', recommended: 'Recommended',
+      pick: 'Choose', picked: 'Selected', pickSr: 'Choose {plan}, {price}',
       allIn: 'Everything in {plan}',
       extras: 'Add extras', optional: 'Optional', each: 'each', included: 'Included in your plan',
       less: 'Remove one', more: 'Add one', qty: 'Quantity',
       care: 'Monthly maintenance', noCare: 'No maintenance', month: '/mo', careIncl: 'Includes',
       careNone: 'You can add it later, once your website is live.',
-      summary: 'Your quote', totalOnce: 'One-off from', plusMonth: 'Maintenance',
+      summary: 'Your quote', totalOnce: 'One-off total', plusMonth: 'Maintenance',
       cta: 'Request this quote', wa: 'I\'d rather talk on WhatsApp',
       terms: 'Terms',
       hint: 'With these extras, {plan} is the better deal: it already includes {list}.', hintBtn: 'Switch to {plan}',
@@ -52,8 +52,8 @@
       goalDone: 'Done: it is already in your quote.', goalIncl: 'Your plan already includes all of this.', goalClose: 'Close suggestion',
       goalNeeds: 'This adds:',
       toast: 'Done. Add your name and send the request.',
-      msgPlan: 'I am interested in the {plan} plan (from {price}).', msgExtras: 'Extras', msgCare: 'Maintenance: {care} (from {price}/month).',
-      msgTotal: 'Estimated total: from {total} one-off', msgTotalCare: ' + {care}/month', msgNote: '(starting prices, subject to confirmation)'
+      msgPlan: 'I am interested in the {plan} plan ({price}).', msgExtras: 'Extras', msgCare: 'Maintenance: {care} ({price}/month).',
+      msgTotal: 'Total: {total} one-off', msgTotalCare: ' + {care}/month', msgNote: '(taxes included)', spFrom: 'From', spCta: 'Get a 3D quote', spMsg: 'I am interested in a 3D Experience (from {price}).'
     }
   };
   function t(k, vars) {
@@ -75,8 +75,10 @@
   function extra(id) { return extras.filter(function (x) { return x.id === id; })[0]; }
   function care(id) { return cares.filter(function (c) { return c.id === id; })[0]; }
   function included(xid, pid) { return (plan(pid).incluyeExtras || []).indexOf(xid) > -1; }
+  /* extras que solo tienen sentido en algunos planes */
+  function fits(x, pid) { return !x.soloPlanes || x.soloPlanes.indexOf(pid || state.plan) > -1; }
   function charged(pid) {
-    return extras.filter(function (x) { return state.qty[x.id] > 0 && !included(x.id, pid); });
+    return extras.filter(function (x) { return state.qty[x.id] > 0 && fits(x, pid) && !included(x.id, pid); });
   }
   function totalFor(pid) {
     return charged(pid).reduce(function (s, x) { return s + x.precio * state.qty[x.id]; }, plan(pid).precio);
@@ -139,7 +141,7 @@
       return '<li class="px-x is-inc' + sug + '" data-x="' + esc(x.id) + '"><span class="px-x-main"><span class="px-box" aria-hidden="true"></span>' +
         txt + '<span class="px-x-inc">' + esc(t('included')) + '</span></span></li>';
     }
-    return '<li class="px-x' + (on ? ' is-on' : '') + sug + '" data-x="' + esc(x.id) + '">' +
+    return '<li class="px-x' + (on ? ' is-on' : '') + sug + '" data-x="' + esc(x.id) + '"' + (fits(x) ? '' : ' hidden') + '>' +
       '<label class="px-x-main"><input class="px-check" type="checkbox" value="' + esc(x.id) + '"' + (on ? ' checked' : '') + '>' +
       '<span class="px-box" aria-hidden="true"></span>' + txt + price + '</label>' +
       (x.porUnidad ? '<div class="px-qty"' + (on ? '' : ' hidden') + ' role="group" aria-label="' + esc(t('qty') + ': ' + L(x.nombre)) + '">' +
@@ -162,6 +164,9 @@
         '<div class="px-block-head"><h3>' + esc(t('choose')) + '</h3><span class="px-opt">' + esc(t('oneOff')) + '</span></div>' +
         '<div class="px-plans" role="radiogroup" aria-label="' + esc(t('choose')) + '">' + plans.map(planCard).join('') + '</div>' +
         '<details class="px-all"><summary></summary><ul class="px-all-list"></ul></details>' +
+        (P.especial ? '<div class="px-special"><div><h4>' + esc(N(P.especial)) + '</h4><p>' + esc(L(P.especial.texto)) + '</p></div>' +
+          '<p class="px-plan-price"><small>' + esc(t('spFrom')) + '</small><strong>' + esc(money(P.especial.precio)) + '</strong></p>' +
+          '<button class="btn" type="button" id="pxSpecial"><span>' + esc(t('spCta')) + '</span></button></div>' : '') +
       '</div>' +
       '<div class="px-config">' +
         '<div class="px-left">' +
@@ -175,7 +180,7 @@
               '<div class="px-goal-card" hidden><button class="px-goal-x" type="button" aria-label="' + esc(t('goalClose')) + '">✕</button>' +
                 '<p class="px-goal-text"></p><p class="px-goal-items"></p><div class="px-goal-act" aria-live="polite"></div></div>' +
             '</div>' : '') +
-            '<div class="px-cats" role="tablist" aria-label="' + esc(t('extras')) + '">' + cats.map(function (c, i) {
+            '<div class="px-cats"' + (cats.length < 2 ? ' hidden' : '') + ' role="tablist" aria-label="' + esc(t('extras')) + '">' + cats.map(function (c, i) {
               var on = c.id === state.cat;
               return '<button class="px-cat" type="button" role="tab" id="pxCat-' + esc(c.id) + '" aria-controls="pxPanel-' + esc(c.id) + '" aria-selected="' + on + '"' + (on ? '' : ' tabindex="-1"') + ' data-cat="' + esc(c.id) + '">' +
                 esc(L(c.nombre)) + '<span class="px-count" hidden></span></button>';
@@ -242,13 +247,14 @@
     extras.forEach(function (x) {
       var li = app.querySelector('.px-x[data-x="' + x.id + '"]');
       if (!li) return;
+      li.hidden = !fits(x);
       var inc = included(x.id);
       if (inc !== li.classList.contains('is-inc')) {
         var tmp = document.createElement('ul'); tmp.innerHTML = extraRow(x); li.replaceWith(tmp.firstChild);
       }
     });
     cats.forEach(function (c) {
-      var n = extras.filter(function (x) { return x.categoria === c.id && state.qty[x.id] > 0 && !included(x.id); }).length;
+      var n = extras.filter(function (x) { return x.categoria === c.id && state.qty[x.id] > 0 && fits(x) && !included(x.id); }).length;
       var b = app.querySelector('#pxCat-' + c.id + ' .px-count');
       if (b) { b.hidden = !n; b.textContent = n; }
     });
@@ -421,6 +427,7 @@
       return;
     }
     if (e.target.closest('#pxCta')) { requestQuote(); return; }
+    if (e.target.closest('#pxSpecial')) { requestQuote(t('spMsg', { price: money(P.especial.precio) })); return; }
     if (e.target.closest('#pxWa') && I.track) I.track('cta_click', { ubicacion: 'precios_whatsapp', plan: state.plan, total: totalFor(state.plan) });
   });
   app.addEventListener('keydown', function (e) {
@@ -444,8 +451,8 @@
   }
 
   /* Lleva el resumen al formulario de cotización rápida */
-  function requestQuote() {
-    var msg = message();
+  function requestQuote(custom) {
+    var msg = custom || message();
     if (I.quote && I.quote.setMode) I.quote.setMode('rapida');
     if (I.quickPreselect) I.quickPreselect('web');
     var field = document.getElementById('message');

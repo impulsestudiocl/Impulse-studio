@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 
 # Generado por herramientas/generar.js
-Sitemap: https://impulsastudio.app/sitemap.xml
+Sitemap: https://impulsestudio.cl/sitemap.xml

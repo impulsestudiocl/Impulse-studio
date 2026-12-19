@@ -1,42 +1,25 @@
-// Generado con node herramientas/catalogo-paypal.cjs
+// Generado con node herramientas/catalogo-webpay.cjs
 const catalog = [
   {
-    "id": "basico",
-    "name": "Impulse Básico",
-    "price": 80000,
+    "id": "landing",
+    "name": "Landing",
+    "price": 129990,
     "max": 1,
     "included": []
   },
   {
-    "id": "semiprime",
-    "name": "Semi-Prime",
-    "price": 180000,
+    "id": "negocio",
+    "name": "Negocio",
+    "price": 249990,
     "max": 1,
-    "included": [
-      "catalogo",
-      "velocidad"
-    ]
+    "included": []
   },
   {
-    "id": "elite",
-    "name": "Prime",
-    "price": 400000,
+    "id": "tienda",
+    "name": "Tienda",
+    "price": 449990,
     "max": 1,
-    "included": [
-      "catalogo",
-      "velocidad",
-      "webpay",
-      "carrito",
-      "inventario",
-      "pedidos",
-      "correos"
-    ]
-  },
-  {
-    "id": "seccion",
-    "name": "Sección adicional",
-    "price": 10000,
-    "max": 20
+    "included": []
   },
   {
     "id": "pagina",
@@ -45,141 +28,19 @@ const catalog = [
     "max": 20
   },
   {
-    "id": "banner",
-    "name": "Banner personalizado",
+    "id": "productos10",
+    "name": "Carga de 10 productos adicionales",
     "price": 15000,
-    "max": 20
-  },
-  {
-    "id": "animaciones",
-    "name": "Animaciones avanzadas",
-    "price": 30000,
-    "max": 1
+    "max": 20,
+    "only": [
+      "negocio",
+      "tienda"
+    ]
   },
   {
     "id": "logo",
     "name": "Diseño de logotipo",
     "price": 40000,
-    "max": 1
-  },
-  {
-    "id": "modelado3d",
-    "name": "Modelado 3D por producto",
-    "price": 30000,
-    "max": 20
-  },
-  {
-    "id": "visor3d",
-    "name": "Visor interactivo 3D",
-    "price": 60000,
-    "max": 1
-  },
-  {
-    "id": "catalogo",
-    "name": "Catálogo digital básico",
-    "price": 50000,
-    "max": 1
-  },
-  {
-    "id": "productos10",
-    "name": "Carga de 10 productos adicionales",
-    "price": 15000,
-    "max": 20
-  },
-  {
-    "id": "webpay",
-    "name": "Integración Webpay estándar",
-    "price": 30000,
-    "max": 1
-  },
-  {
-    "id": "webpayMedida",
-    "name": "Integración Webpay a medida",
-    "price": 100000,
-    "max": 1
-  },
-  {
-    "id": "carrito",
-    "name": "Carrito de compras",
-    "price": 50000,
-    "max": 1
-  },
-  {
-    "id": "inventario",
-    "name": "Gestión de inventario",
-    "price": 50000,
-    "max": 1
-  },
-  {
-    "id": "pedidos",
-    "name": "Gestión de pedidos",
-    "price": 80000,
-    "max": 1
-  },
-  {
-    "id": "despacho",
-    "name": "Integración con empresa de despacho",
-    "price": 80000,
-    "max": 1
-  },
-  {
-    "id": "reservas",
-    "name": "Sistema de reservas",
-    "price": 50000,
-    "max": 1
-  },
-  {
-    "id": "panel",
-    "name": "Panel administrativo personalizado",
-    "price": 80000,
-    "max": 1
-  },
-  {
-    "id": "login",
-    "name": "Registro e inicio de sesión",
-    "price": 50000,
-    "max": 1
-  },
-  {
-    "id": "cotizador",
-    "name": "Cotizador automático",
-    "price": 60000,
-    "max": 1
-  },
-  {
-    "id": "chatbot",
-    "name": "Chatbot básico",
-    "price": 30000,
-    "max": 1
-  },
-  {
-    "id": "chatbotIA",
-    "name": "Chatbot con inteligencia artificial",
-    "price": 100000,
-    "max": 1
-  },
-  {
-    "id": "correos",
-    "name": "Correos automatizados",
-    "price": 30000,
-    "max": 1
-  },
-  {
-    "id": "multidioma",
-    "name": "Sitio multidioma",
-    "price": 40000,
-    "max": 1
-  },
-  {
-    "id": "auditoria",
-    "name": "Auditoría web",
-    "price": 20000,
-    "max": 1
-  },
-  {
-    "id": "velocidad",
-    "name": "Optimización de velocidad",
-    "price": 30000,
     "max": 1
   },
   {
@@ -189,10 +50,34 @@ const catalog = [
     "max": 1
   },
   {
-    "id": "migracion",
-    "name": "Migración de sitio web",
-    "price": 30000,
+    "id": "reservas",
+    "name": "Sistema de reservas",
+    "price": 50000,
     "max": 1
+  },
+  {
+    "id": "multidioma",
+    "name": "Sitio multidioma",
+    "price": 40000,
+    "max": 1
+  },
+  {
+    "id": "inventario",
+    "name": "Gestión de inventario",
+    "price": 50000,
+    "max": 1,
+    "only": [
+      "tienda"
+    ]
+  },
+  {
+    "id": "despacho",
+    "name": "Integración con empresa de despacho",
+    "price": 80000,
+    "max": 1,
+    "only": [
+      "tienda"
+    ]
   }
 ];
 
@@ -203,7 +88,7 @@ function quote({plan, extras, clp}) {
   const lines = [{name:base.name, price:base.price}];
   for (const [id,n] of Object.entries(extras)) {
     const x = catalog.find(x=>!x.included && x.id===id);
-    if (!x || base.included.includes(id) || !Number.isInteger(n) || n<1 || n>x.max) return;
+    if (!x || (x.only && !x.only.includes(plan)) || base.included.includes(id) || !Number.isInteger(n) || n<1 || n>x.max) return;
     lines.push({name:x.name+' × '+n,price:x.price*n});
   }
   if (lines.reduce((s,x)=>s+x.price,0)===clp) return lines;

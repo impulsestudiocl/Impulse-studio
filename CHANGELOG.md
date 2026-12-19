@@ -1,5 +1,14 @@
 # Registro de cambios
 
+## V4.0 · 2026-12-19 · Planes nuevos y dominio corregido
+
+- **Planes:** Landing $129.990, Negocio $249.990 y Tienda $449.990, precio total con dominio y hosting del primer año. Experiencia 3D desde $790.000, siempre a cotizar.
+- **Extras:** de 27 a 8; inventario y despacho solo con Tienda.
+- **Mantención:** Básica, Media y Completa, mismos precios.
+- **Dominio:** canonical, Open Graph, sitemap y robots usan impulsestudio.cl.
+- **Portada:** botón hacia los planes. **Nueva sección** de preguntas frecuentes.
+- **Webpay:** el catálogo se genera con `node herramientas/catalogo-webpay.cjs`; después hay que desplegar la función `webpay` en Supabase.
+
 ## V3.3 · 2026-12-16 · Portada móvil con identidad propia y luces más vivas
 
 - **Portada:** suma una firma del estudio y una presentación de la vitrina más cuidada en celular.
