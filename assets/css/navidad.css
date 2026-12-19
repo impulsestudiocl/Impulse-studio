@@ -73,7 +73,7 @@ html:is([data-holiday="active"],[data-holiday="preview"]) [data-navidad]{display
   .xm-wire{stroke-width:1.65}
 }
 @media(prefers-reduced-motion:no-preference){
-  .xm-layer>use{animation:xm-shimmer 3.6s ease-in-out infinite}
+  @media(min-width:761px){html:not(.lite) .xm-layer.on>use{animation:xm-shimmer 3.6s ease-in-out infinite}}
   @keyframes xm-shimmer{0%,65%,100%{opacity:1}82%{opacity:.62}}
 }
 
@@ -91,3 +91,8 @@ html:is([data-holiday="active"],[data-holiday="preview"]) [data-navidad]{display
   .vt-tree :is(.t-star,.t-balls circle,.t-sparks path,.t-gift){transform:none!important}
 }
 @media print{.xm-layer,.vt-tree,.ft-hat{display:none!important}}
+
+/* Equipos modestos: decoración quieta */
+.lite .vt-tree,.lite .vt-tree *{animation:none!important;filter:none!important}
+.lite .vt-tree :is(.t-star,.t-balls circle,.t-sparks path,.t-gift){opacity:1!important;transform:none!important}
+.lite .vt-tree .t-spiral{stroke-dashoffset:0!important}

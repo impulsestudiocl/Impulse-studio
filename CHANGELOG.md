@@ -3,7 +3,9 @@
 ## V4.0 · 2026-12-19 · Planes nuevos y dominio corregido
 
 - **Planes:** Landing $129.990, Negocio $249.990 y Tienda $449.990, precio total con dominio y hosting del primer año. Experiencia 3D desde $790.000, siempre a cotizar.
-- **Extras:** de 27 a 8; inventario y despacho solo con Tienda.
+- **Extras:** 25 opciones en 4 categorías; las que dependen de otras se suman solas. El 3D va en su propia tarjeta.
+- **Celular:** planes compactos, extras y mantención plegables, formularios y pie más cortos.
+- **Rendimiento:** la vitrina y el comparador usan grabaciones cortas (`assets/video/vitrina/`) en vez de páginas completas; cambio de tema directo; modo liviano en equipos modestos.
 - **Mantención:** Básica, Media y Completa, mismos precios.
 - **Dominio:** canonical, Open Graph, sitemap y robots usan impulsestudio.cl.
 - **Portada:** botón hacia los planes. **Nueva sección** de preguntas frecuentes.

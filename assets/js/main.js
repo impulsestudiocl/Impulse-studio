@@ -40,14 +40,10 @@
   }
   themeBtn.addEventListener('click', function (e) {
     var next = root.dataset.theme === 'dark' ? 'light' : 'dark';
-    if (!document.startViewTransition || reduce) { setTheme(next, true); return; }
-    var r = themeBtn.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
-    var end = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
-    var vt = document.startViewTransition(function () { setTheme(next, true); });
-    vt.ready.then(function () {
-      root.animate({ clipPath: ['circle(0px at ' + x + 'px ' + y + 'px)', 'circle(' + end + 'px at ' + x + 'px ' + y + 'px)'] },
-        { duration: 700, easing: 'cubic-bezier(.65,0,.35,1)', pseudoElement: '::view-transition-new(root)' });
-    }).catch(function () {});
+    /* Sin transiciones mientras cambia: todos los colores pasan en un solo cuadro */
+    root.classList.add('theme-switch');
+    setTheme(next, true);
+    requestAnimationFrame(function () { requestAnimationFrame(function () { root.classList.remove('theme-switch'); }); });
   });
   /* Sigue el tema del sistema mientras la persona no haya elegido uno */
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function (e) {

@@ -65,3 +65,116 @@
     grid-column: 2;
   }
 }
+
+/* =====================================================================
+   Celular compacto: menos recorrido y piezas más chicas (19-12-2026)
+   ===================================================================== */
+@media (max-width:600px){
+  :root{--section:2.75rem}
+  .h2{font-size:clamp(2.1rem,10.5vw,3rem)}
+
+  /* Precios */
+  .px-title{font-size:clamp(1.9rem,8.6vw,2.4rem)}
+  .px-head{gap:.75rem;margin-bottom:1.5rem}
+  .px-intro{font-size:.9rem;line-height:1.5}
+  .px-block-head{margin-bottom:.75rem;padding-bottom:.6rem}
+  .px-block-head h3{font-size:1.35rem}
+  .px-plans{gap:.55rem}
+  .px-plan{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:.15rem .75rem;padding:.8rem 1rem;border-radius:12px}
+  .px-plan.is-on{transform:none;box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--text)}
+  .px-plan-top{justify-content:flex-start;gap:.5rem}
+  .px-plan-name{font-size:1.4rem}
+  .px-badge{padding:.15rem .5rem}
+  .px-plan-for{grid-row:2;grid-column:1/-1;font-size:.82rem}
+  .px-plan-price{grid-row:1;grid-column:2}
+  .px-plan-price small,.px-plan-pick{display:none}
+  .px-plan-price strong{font-size:1.25rem}
+  .px-plan-list{grid-column:1/-1;gap:.25rem;margin-top:.4rem;padding-top:.55rem;font-size:.85rem}
+  .px-all{margin-top:.5rem}
+  .px-all summary{min-height:44px;font-size:.85rem}
+  .px-all-list{margin-top:0;font-size:.85rem}
+  .px-special{grid-template-columns:minmax(0,1fr) auto;gap:.6rem 1rem;margin-top:.5rem;padding:.9rem 1rem;border-radius:12px}
+  .px-special>div{display:contents}
+  .px-special h4{font-size:1.4rem}
+  .px-special h4+p{grid-row:2;grid-column:1/-1;margin:0;font-size:.82rem;line-height:1.45}
+  .px-special .px-plan-price{grid-row:1;grid-column:2}
+  .px-special .px-plan-price small{display:inline}
+  .px-special .btn{grid-column:1/-1;padding:.7rem 1rem;font-size:.88rem}
+
+  .px-config{gap:1rem;margin-top:1.25rem}
+  .px-fold+.px-fold{margin-top:0}
+  .px-fold>summary{min-height:52px;margin:0;padding:.35rem 0;align-items:center;cursor:pointer}
+  .px-fold>summary .px-opt{margin-left:auto;font-size:.8rem}
+  .px-fold>summary::after{content:'+';font-size:1.35rem;line-height:1;color:var(--accent)}
+  .px-fold[open]>summary::after{content:'−'}
+  .px-fold[open]{padding-bottom:1rem}
+  .px-fold[open]>summary{margin-bottom:.75rem}
+  .px-app .px-cats{gap:.4rem;margin-bottom:.35rem}
+  /* Filas en vez de tarjetas */
+  .px-extras{gap:0}
+  .px-extras .px-x{border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;min-height:0}
+  .px-extras .px-x.is-on{background:none;box-shadow:none;border-color:var(--line)}
+  .px-extras .px-x-main{grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:auto;gap:.1rem .7rem;padding:.6rem 0}
+  .px-extras .px-box{grid-row:1;margin-top:.1rem}
+  .px-extras .px-x-txt{grid-column:2}
+  .px-extras .px-x-name{font-size:.9rem}
+  .px-extras .px-x-simple{font-size:.78rem;line-height:1.35}
+  .px-extras .px-x-price,.px-extras .px-x-inc{grid-column:3;justify-self:end;padding-top:.05rem;font-size:.85rem}
+  .px-extras .px-x-inc{max-width:5.5rem;padding:0;background:none;font-size:.75rem;text-align:right;white-space:normal}
+  .px-extras .px-x-main:has(+.px-qty:not([hidden])) .px-x-price{display:block;min-height:0;padding-right:0}
+  .px-extras .px-qty{position:static;align-self:flex-end;margin:0 0 .6rem}
+  .px-care{gap:.45rem}
+  .px-care-opt{padding:.6rem .8rem}
+  .px-care-inc{margin-top:.6rem;font-size:.82rem}
+  .px-sum{padding:1rem;border-radius:12px}
+  .px-sum-title{margin-bottom:.5rem;font-size:1.35rem}
+  .px-cta{margin-top:.85rem}
+  .px-wa{display:flex;align-items:center;justify-content:center;min-height:44px;margin-top:.25rem}
+  .px-terms{margin-top:.25rem;padding-top:.4rem}
+  .px-terms summary{align-items:center;min-height:40px}
+
+  /* Cómo trabajamos */
+  .pr-grid{gap:1rem}
+  .pr-intro{margin-top:.6rem;font-size:.92rem}
+  .pr-steps li{padding:.8rem 0}
+  .pr-steps h3{font-size:1.35rem}
+  .pr-steps p{margin-top:.25rem;font-size:.88rem;line-height:1.5}
+  .pr-tag{display:none}
+
+  /* Preguntas */
+  .faq-grid{gap:1rem}
+  .faq-grid>div:first-child{gap:.5rem}
+  .faq .acc-q{min-height:52px;padding-block:.65rem;font-size:.95rem}
+
+  /* Cotizar */
+  .quote-head{gap:.5rem;margin-bottom:1rem}
+  #quoteTitle{font-size:clamp(1.75rem,8vw,2.2rem)}
+  .mode-pick{grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem;margin-bottom:.75rem}
+  #cotizar .mode-card{padding:.7rem .8rem}
+  #cotizar .mode-card::after{display:none}
+  .mode-card b{font-size:1.05rem}
+  #panelRapida .qf-grid{grid-template-columns:repeat(2,minmax(0,1fr));align-items:end;gap:.75rem}
+  #footerContact a{gap:.35rem}
+  #panelRapida .qf-grid .field:first-child,#panelRapida .qf-grid .full{grid-column:1/-1}
+  #panelRapida .field label{font-size:.75rem;letter-spacing:.03em;text-transform:none}
+  #panelRapida .field :is(input,select,textarea){padding:.7rem .8rem;font-size:1rem}
+  #panelRapida .send-row .btn{padding:.8rem 1rem}
+  #panelRapida #qfCopy{display:none}
+
+  /* Pie: el menú ya está arriba */
+  .ft-title{font-size:clamp(1.9rem,8.6vw,2.4rem)}
+  .ft-logo{margin:1.75rem auto 1.5rem}
+  .ft-explore{display:none}
+  .ft-grid{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:1.25rem 1rem;padding-top:1.25rem;padding-bottom:1.25rem}
+  .ft-about{display:none}
+  .ft-tag{font-size:.95rem}
+  #footerContact li:last-child{display:none}
+  .site-footer ul{gap:0}
+  .ft-plans{gap:0!important}
+  .ft-plans a{align-content:center}
+  #footerContact{font-size:.88rem}
+}
+@media (max-width:600px){
+  .px-fold>summary h3,.px-fold>summary .px-opt{white-space:nowrap}
+  .toast{width:max-content;border-radius:14px}
+}

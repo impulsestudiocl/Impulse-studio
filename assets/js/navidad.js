@@ -112,6 +112,12 @@
     });
   }
   layout();
+  if ('IntersectionObserver' in window) {
+    var seen = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { e.target.classList.toggle('on', e.isIntersecting); });
+    });
+    layers.forEach(function (layer) { seen.observe(layer); });
+  }
   if (window.ResizeObserver) {
     var observer = new ResizeObserver(layout);
     layers.forEach(function (layer) { observer.observe(layer); });

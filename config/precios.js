@@ -10,7 +10,8 @@
    - extras: servicios adicionales (pago único), agrupados por categoría.
      simple: explicación en palabras simples, para quien no sabe de webs.
      porUnidad: true = se puede elegir cantidad (+ / −).
-     soloPlanes: planes donde se ofrece (sin este campo = todos).
+     paginasExtra: páginas que el plan trae sobre Landing (para comparar planes).
+     requiere: ids de extras que necesita; se agregan solos si el plan no los trae.
    - especial: trabajo que siempre se cotiza (no se suma al total).
    - objetivos: atajos «¿Qué quieres lograr?» que sugieren extras.
    - mantenciones: planes mensuales opcionales.
@@ -49,6 +50,7 @@ IMPULSE.precios = {
     },
     {
       id: "negocio",
+      paginasExtra: 4,
       nombre: { es: "Negocio", en: "Business" },
       precio: 249990,
       tono: "medio",
@@ -67,10 +69,13 @@ IMPULSE.precios = {
         { es: "Google Analytics (cuántos te visitan y desde dónde)", en: "Google Analytics (how many visit you and from where)" },
         { es: "3 rondas de modificaciones", en: "3 rounds of revisions" }
       ],
-      incluyeExtras: []
+      incluyeExtras: [
+        "catalogo"
+      ]
     },
     {
       id: "tienda",
+      paginasExtra: 4,
       nombre: { es: "Tienda", en: "Store" },
       precio: 449990,
       tono: "oscuro",
@@ -90,83 +95,227 @@ IMPULSE.precios = {
         { es: "Capacitación de uso", en: "Training on how to use it" },
         { es: "4 rondas de modificaciones", en: "4 rounds of revisions" }
       ],
-      incluyeExtras: []
+      incluyeExtras: [
+        "catalogo",
+        "webpay",
+        "carrito",
+        "pedidos"
+      ]
     }
   ],
   categorias: [
     {
-      id: "extras",
-      nombre: { es: "Extras", en: "Extras" }
+      id: "diseno",
+      nombre: { es: "Diseño", en: "Design" }
+    },
+    {
+      id: "comercio",
+      nombre: { es: "Vender en línea", en: "Sell online" }
+    },
+    {
+      id: "funciones",
+      nombre: { es: "Funciones", en: "Features" }
+    },
+    {
+      id: "optimizacion",
+      nombre: { es: "Google y velocidad", en: "Google & speed" }
     }
   ],
   extras: [
     {
+      id: "seccion",
+      categoria: "diseno",
+      precio: 10000,
+      porUnidad: true,
+      nombre: { es: "Sección adicional", en: "Extra section" },
+      simple: { es: "Un bloque más en tu página, como «Nosotros», «Preguntas» u «Opiniones».", en: "One more block on your page, like \"About us\", \"FAQ\" or \"Reviews\"." }
+    },
+    {
       id: "pagina",
-      categoria: "extras",
+      categoria: "diseno",
       precio: 15000,
       porUnidad: true,
       nombre: { es: "Página adicional", en: "Extra page" },
       simple: { es: "Una página aparte dentro de tu sitio, con su propio enlace.", en: "A separate page on your site, with its own link." }
     },
     {
-      id: "productos10",
-      categoria: "extras",
+      id: "banner",
+      categoria: "diseno",
       precio: 15000,
       porUnidad: true,
-      nombre: { es: "Carga de 10 productos adicionales", en: "Upload of 10 extra products" },
-      simple: { es: "Subimos 10 productos más, con foto, descripción y precio.", en: "We upload 10 more products, with photo, description and price." },
-      soloPlanes: [
-        "negocio",
-        "tienda"
-      ]
+      nombre: { es: "Banner personalizado", en: "Custom banner" },
+      simple: { es: "Una imagen grande para destacar una oferta o novedad.", en: "A large image to highlight an offer or news." }
+    },
+    {
+      id: "animaciones",
+      categoria: "diseno",
+      precio: 30000,
+      nombre: { es: "Animaciones avanzadas", en: "Advanced animations" },
+      simple: { es: "Movimientos y efectos al bajar por la página que la hacen memorable.", en: "Motion and effects as you scroll that make the page memorable." }
     },
     {
       id: "logo",
-      categoria: "extras",
+      categoria: "diseno",
       precio: 40000,
       nombre: { es: "Diseño de logotipo", en: "Logo design" },
       simple: { es: "El símbolo de tu marca, listo para tu web, redes y local.", en: "Your brand's symbol, ready for your website, social media and shop." }
     },
     {
-      id: "seo",
-      categoria: "extras",
+      id: "catalogo",
+      categoria: "comercio",
       precio: 50000,
-      nombre: { es: "SEO avanzado inicial", en: "Advanced initial SEO" },
-      simple: { es: "Que tu negocio aparezca más arriba cuando lo buscan en Google.", en: "Your business shows up higher when people search on Google." }
+      nombre: { es: "Catálogo digital básico", en: "Basic digital catalogue" },
+      simple: { es: "Una vitrina con tus productos, fotos y precios.", en: "A showcase with your products, photos and prices." }
+    },
+    {
+      id: "productos10",
+      categoria: "comercio",
+      precio: 15000,
+      porUnidad: true,
+      nombre: { es: "Carga de 10 productos adicionales", en: "Upload of 10 extra products" },
+      simple: { es: "Subimos 10 productos más, con foto, descripción y precio.", en: "We upload 10 more products, with photo, description and price." },
+      requiere: [
+        "catalogo"
+      ]
+    },
+    {
+      id: "webpay",
+      categoria: "comercio",
+      precio: 30000,
+      nombre: { es: "Integración Webpay estándar", en: "Standard Webpay integration" },
+      simple: { es: "Que te paguen con tarjeta de débito o crédito. Sirve también en una Landing.", en: "Get paid by debit or credit card. It also works on a Landing." }
+    },
+    {
+      id: "webpayMedida",
+      categoria: "comercio",
+      precio: 100000,
+      nombre: { es: "Integración Webpay a medida", en: "Custom Webpay integration" },
+      simple: { es: "Pagos con tarjeta ajustados a una forma de cobro especial de tu negocio.", en: "Card payments adapted to a special way your business charges." }
+    },
+    {
+      id: "carrito",
+      categoria: "comercio",
+      precio: 50000,
+      nombre: { es: "Carrito de compras", en: "Shopping cart" },
+      simple: { es: "Tus clientes juntan varios productos y pagan todo de una vez.", en: "Customers gather several products and pay for everything at once." },
+      requiere: [
+        "catalogo",
+        "webpay"
+      ]
+    },
+    {
+      id: "inventario",
+      categoria: "comercio",
+      precio: 50000,
+      nombre: { es: "Gestión de inventario", en: "Inventory management" },
+      simple: { es: "Lleva la cuenta de tu stock y avisa cuando algo se agota.", en: "Keeps track of your stock and warns you when something sells out." },
+      requiere: [
+        "catalogo"
+      ]
+    },
+    {
+      id: "pedidos",
+      categoria: "comercio",
+      precio: 80000,
+      nombre: { es: "Gestión de pedidos", en: "Order management" },
+      simple: { es: "Un panel para ver, preparar y seguir cada compra que llega.", en: "A panel to see, prepare and follow every order." },
+      requiere: [
+        "carrito"
+      ]
+    },
+    {
+      id: "despacho",
+      categoria: "comercio",
+      precio: 80000,
+      nombre: { es: "Integración con empresa de despacho", en: "Shipping company integration" },
+      simple: { es: "Tu tienda se conecta con la empresa de envíos para calcular y coordinar despachos.", en: "Your store connects with the courier to calculate and arrange deliveries." },
+      requiere: [
+        "carrito"
+      ]
     },
     {
       id: "reservas",
-      categoria: "extras",
+      categoria: "funciones",
       precio: 50000,
       nombre: { es: "Sistema de reservas", en: "Booking system" },
       simple: { es: "Tus clientes reservan hora o mesa desde la web, sin llamar.", en: "Customers book a time or table online, without calling." }
     },
     {
+      id: "panel",
+      categoria: "funciones",
+      precio: 80000,
+      nombre: { es: "Panel administrativo personalizado", en: "Custom admin panel" },
+      simple: { es: "Un panel hecho a tu medida para manejar lo que tu negocio necesite.", en: "A panel made for you to manage whatever your business needs." }
+    },
+    {
+      id: "login",
+      categoria: "funciones",
+      precio: 50000,
+      nombre: { es: "Registro e inicio de sesión", en: "Sign-up and log-in" },
+      simple: { es: "Tus clientes crean una cuenta para guardar sus datos y pedidos.", en: "Customers create an account to save their details and orders." }
+    },
+    {
+      id: "cotizador",
+      categoria: "funciones",
+      precio: 60000,
+      nombre: { es: "Cotizador automático", en: "Automatic quote builder" },
+      simple: { es: "Tus clientes calculan un precio solos, como aquí.", en: "Customers work out a price on their own, like here." }
+    },
+    {
+      id: "chatbot",
+      categoria: "funciones",
+      precio: 30000,
+      nombre: { es: "Chatbot básico", en: "Basic chatbot" },
+      simple: { es: "Un asistente que responde las preguntas frecuentes a toda hora.", en: "An assistant that answers common questions around the clock." }
+    },
+    {
+      id: "chatbotIA",
+      categoria: "funciones",
+      precio: 100000,
+      nombre: { es: "Chatbot con inteligencia artificial", en: "AI chatbot" },
+      simple: { es: "Un asistente que conversa y responde con la información de tu negocio.", en: "An assistant that chats and answers using your business information." }
+    },
+    {
+      id: "correos",
+      categoria: "funciones",
+      precio: 30000,
+      nombre: { es: "Correos automatizados", en: "Automated emails" },
+      simple: { es: "Correos que se envían solos: confirmaciones, avisos o recordatorios.", en: "Emails that send themselves: confirmations, notices or reminders." }
+    },
+    {
       id: "multidioma",
-      categoria: "extras",
+      categoria: "funciones",
       precio: 40000,
       nombre: { es: "Sitio multidioma", en: "Multilingual site" },
       simple: { es: "Tu web en otro idioma, para turistas o clientes de afuera.", en: "Your site in another language, for tourists or customers abroad." }
     },
     {
-      id: "inventario",
-      categoria: "extras",
-      precio: 50000,
-      nombre: { es: "Gestión de inventario", en: "Inventory management" },
-      simple: { es: "Lleva la cuenta de tu stock y avisa cuando algo se agota.", en: "Keeps track of your stock and warns you when something sells out." },
-      soloPlanes: [
-        "tienda"
-      ]
+      id: "auditoria",
+      categoria: "optimizacion",
+      precio: 20000,
+      nombre: { es: "Auditoría web", en: "Website audit" },
+      simple: { es: "Revisamos tu web actual y te decimos qué mejorar y por qué.", en: "We review your current site and tell you what to improve and why." }
     },
     {
-      id: "despacho",
-      categoria: "extras",
-      precio: 80000,
-      nombre: { es: "Integración con empresa de despacho", en: "Shipping company integration" },
-      simple: { es: "Tu tienda se conecta con la empresa de envíos para calcular y coordinar despachos.", en: "Your store connects with the courier to calculate and arrange deliveries." },
-      soloPlanes: [
-        "tienda"
-      ]
+      id: "velocidad",
+      categoria: "optimizacion",
+      precio: 30000,
+      nombre: { es: "Optimización de velocidad", en: "Speed optimisation" },
+      simple: { es: "Para una web que ya tienes: la dejamos más rápida.", en: "For a site you already have: we make it faster." }
+    },
+    {
+      id: "seo",
+      categoria: "optimizacion",
+      precio: 50000,
+      nombre: { es: "SEO avanzado inicial", en: "Advanced initial SEO" },
+      simple: { es: "Que tu negocio aparezca más arriba cuando lo buscan en Google.", en: "Your business shows up higher when people search on Google." }
+    },
+    {
+      id: "migracion",
+      categoria: "optimizacion",
+      precio: 30000,
+      nombre: { es: "Migración de sitio web", en: "Website migration" },
+      simple: { es: "Pasamos tu web actual a una nueva sin perder contenido.", en: "We move your current site to a new one without losing content." }
     }
   ],
   objetivos: [],

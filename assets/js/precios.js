@@ -33,7 +33,7 @@
       goalNeeds: 'Esto suma:',
       toast: 'Listo. Completa tu nombre y envía la solicitud.',
       msgPlan: 'Me interesa el plan {plan} ({price}).', msgExtras: 'Extras', msgCare: 'Mantención: {care} ({price}/mes).',
-      msgTotal: 'Total: {total} pago único', msgTotalCare: ' + {care}/mes', msgNote: '(impuestos incluidos)', spFrom: 'Desde', spCta: 'Cotizar en 3D', spMsg: 'Me interesa una Experiencia 3D (desde {price}).'
+      msgTotal: 'Total: {total} pago único', msgTotalCare: ' + {care}/mes', msgNote: '(impuestos incluidos)', spFrom: 'Desde', needs: '{x} necesita también: {list}. Ya lo sumamos.', spCta: 'Cotizar en 3D', spMsg: 'Me interesa una Experiencia 3D (desde {price}).'
     },
     en: {
       choose: 'Choose your plan', oneOff: 'One-off payment', from: 'Total', recommended: 'Recommended',
@@ -53,7 +53,7 @@
       goalNeeds: 'This adds:',
       toast: 'Done. Add your name and send the request.',
       msgPlan: 'I am interested in the {plan} plan ({price}).', msgExtras: 'Extras', msgCare: 'Maintenance: {care} ({price}/month).',
-      msgTotal: 'Total: {total} one-off', msgTotalCare: ' + {care}/month', msgNote: '(taxes included)', spFrom: 'From', spCta: 'Get a 3D quote', spMsg: 'I am interested in a 3D Experience (from {price}).'
+      msgTotal: 'Total: {total} one-off', msgTotalCare: ' + {care}/month', msgNote: '(taxes included)', spFrom: 'From', needs: '{x} also needs: {list}. We added it.', spCta: 'Get a 3D quote', spMsg: 'I am interested in a 3D Experience (from {price}).'
     }
   };
   function t(k, vars) {
@@ -75,14 +75,35 @@
   function extra(id) { return extras.filter(function (x) { return x.id === id; })[0]; }
   function care(id) { return cares.filter(function (c) { return c.id === id; })[0]; }
   function included(xid, pid) { return (plan(pid).incluyeExtras || []).indexOf(xid) > -1; }
-  /* extras que solo tienen sentido en algunos planes */
-  function fits(x, pid) { return !x.soloPlanes || x.soloPlanes.indexOf(pid || state.plan) > -1; }
+  /* Agrega un extra junto con lo que necesita (carrito → catálogo y Webpay). Devuelve lo agregado de más. */
+  function need(id) {
+    var more = [];
+    (extra(id).requiere || []).forEach(function (r) {
+      if (included(r)) return;
+      if (!(state.qty[r] > 0)) { state.qty[r] = 1; more.push(r); }
+      more = more.concat(need(r));
+    });
+    return more;
+  }
+  /* Quita los extras que dependían del que se sacó */
+  function drop(id) {
+    extras.forEach(function (x) {
+      if (state.qty[x.id] > 0 && (x.requiere || []).indexOf(id) > -1 && !included(id)) { state.qty[x.id] = 0; drop(x.id); }
+    });
+  }
+  /* Al cambiar de plan, completa lo que el plan nuevo ya no trae */
+  function complete() { extras.forEach(function (x) { if (state.qty[x.id] > 0 && !included(x.id)) need(x.id); }); }
+  var wide = matchMedia('(min-width:901px)'), fold = { extras: false, care: false };
+  function foldAttr(k) { return ' data-fold="' + k + '"' + (wide.matches || fold[k] ? ' open' : ''); }
   function charged(pid) {
-    return extras.filter(function (x) { return state.qty[x.id] > 0 && fits(x, pid) && !included(x.id, pid); });
+    return extras.filter(function (x) { return state.qty[x.id] > 0 && !included(x.id, pid); });
   }
   function totalFor(pid) {
     return charged(pid).reduce(function (s, x) { return s + x.precio * state.qty[x.id]; }, plan(pid).precio);
   }
+  /* Costo de cambiarse a un plan: las páginas que ya trae no se vuelven a cobrar */
+  function pagesSaved(pid) { return Math.min(state.qty.pagina || 0, Math.max(0, (plan(pid).paginasExtra || 0) - (plan().paginasExtra || 0))); }
+  function switchCost(pid) { return totalFor(pid) - pagesSaved(pid) * ((extra('pagina') || {}).precio || 0); }
   function goal(id) { return goals.filter(function (g) { return g.id === (id || state.goal); })[0]; }
   function suggested() { var g = goal(); return g ? g.extras : []; }
   /* extras del objetivo que todavía faltan (ni elegidos ni incluidos en el plan) */
@@ -141,7 +162,7 @@
       return '<li class="px-x is-inc' + sug + '" data-x="' + esc(x.id) + '"><span class="px-x-main"><span class="px-box" aria-hidden="true"></span>' +
         txt + '<span class="px-x-inc">' + esc(t('included')) + '</span></span></li>';
     }
-    return '<li class="px-x' + (on ? ' is-on' : '') + sug + '" data-x="' + esc(x.id) + '"' + (fits(x) ? '' : ' hidden') + '>' +
+    return '<li class="px-x' + (on ? ' is-on' : '') + sug + '" data-x="' + esc(x.id) + '"' + '>' +
       '<label class="px-x-main"><input class="px-check" type="checkbox" value="' + esc(x.id) + '"' + (on ? ' checked' : '') + '>' +
       '<span class="px-box" aria-hidden="true"></span>' + txt + price + '</label>' +
       (x.porUnidad ? '<div class="px-qty"' + (on ? '' : ' hidden') + ' role="group" aria-label="' + esc(t('qty') + ': ' + L(x.nombre)) + '">' +
@@ -170,8 +191,8 @@
       '</div>' +
       '<div class="px-config">' +
         '<div class="px-left">' +
-          '<div class="px-block">' +
-            '<div class="px-block-head"><h3>' + esc(t('extras')) + '</h3><span class="px-opt">' + esc(t('optional')) + '</span></div>' +
+          '<details class="px-block px-fold"' + foldAttr('extras') + '>' +
+            '<summary class="px-block-head"><h3>' + esc(t('extras')) + '</h3><span class="px-opt" data-sum="extras"></span></summary>' +
             (goals.length ? '<div class="px-goals">' +
               '<p class="px-goals-q">' + esc(t('goalsQ')) + '</p>' +
               '<div class="px-goal-list">' + goals.map(function (g) {
@@ -189,12 +210,12 @@
               return '<ul class="px-extras" role="tabpanel" id="pxPanel-' + esc(c.id) + '" aria-labelledby="pxCat-' + esc(c.id) + '"' + (c.id === state.cat ? '' : ' hidden') + '>' +
                 extras.filter(function (x) { return x.categoria === c.id; }).map(extraRow).join('') + '</ul>';
             }).join('') +
-          '</div>' +
-          '<div class="px-block">' +
-            '<div class="px-block-head"><h3>' + esc(t('care')) + '</h3><span class="px-opt">' + esc(t('optional')) + '</span></div>' +
+          '</details>' +
+          '<details class="px-block px-fold"' + foldAttr('care') + '>' +
+            '<summary class="px-block-head"><h3>' + esc(t('care')) + '</h3><span class="px-opt" data-sum="care"></span></summary>' +
             '<div class="px-care" role="radiogroup" aria-label="' + esc(t('care')) + '">' + careOpt(null) + cares.map(careOpt).join('') + '</div>' +
             '<p class="px-care-inc" aria-live="polite"></p>' +
-          '</div>' +
+          '</details>' +
         '</div>' +
         '<aside class="px-sum" id="pxSum" aria-labelledby="pxSumTitle">' +
           '<h3 class="px-sum-title" id="pxSumTitle" tabindex="-1">' + esc(t('summary')) + '</h3>' +
@@ -226,7 +247,7 @@
     var a = e.target.closest('[data-plan-link]');
     if (!a) return;
     state.plan = a.getAttribute('data-plan-link');
-    update();
+    complete(); update();
   });
 
   /* ---------- actualización sin perder el foco ---------- */
@@ -247,14 +268,13 @@
     extras.forEach(function (x) {
       var li = app.querySelector('.px-x[data-x="' + x.id + '"]');
       if (!li) return;
-      li.hidden = !fits(x);
-      var inc = included(x.id);
-      if (inc !== li.classList.contains('is-inc')) {
+      var inc = included(x.id), on = !inc && state.qty[x.id] > 0;
+      if (inc !== li.classList.contains('is-inc') || on !== li.classList.contains('is-on')) {
         var tmp = document.createElement('ul'); tmp.innerHTML = extraRow(x); li.replaceWith(tmp.firstChild);
       }
     });
     cats.forEach(function (c) {
-      var n = extras.filter(function (x) { return x.categoria === c.id && state.qty[x.id] > 0 && fits(x) && !included(x.id); }).length;
+      var n = extras.filter(function (x) { return x.categoria === c.id && state.qty[x.id] > 0 && !included(x.id); }).length;
       var b = app.querySelector('#pxCat-' + c.id + ' .px-count');
       if (b) { b.hidden = !n; b.textContent = n; }
     });
@@ -267,6 +287,8 @@
 
     /* resumen */
     var list = charged(state.plan);
+    app.querySelector('[data-sum="extras"]').textContent = list.length ? list.length + (list.length === 1 ? ' extra · ' : ' extras · ') + money(totalFor(state.plan) - p.precio) : t('optional');
+    app.querySelector('[data-sum="care"]').textContent = cr ? money(cr.precio) + t('month') : t('optional');
     app.querySelector('.px-lines').innerHTML =
       '<li class="px-line-plan"><span>' + esc(N(p)) + '</span><span>' + esc(money(p.precio)) + '</span></li>' +
       list.map(function (x) {
@@ -283,11 +305,11 @@
     var hint = app.querySelector('.px-hint'), better = null;
     plans.forEach(function (q) {
       if (q.precio <= p.precio || better) return;
-      if (totalFor(q.id) <= total) better = q;
+      if (switchCost(q.id) <= total) better = q;
     });
     hint.hidden = !better;
     if (better) {
-      var names = list.filter(function (x) { return included(x.id, better.id); }).map(function (x) {
+      var names = list.filter(function (x) { return included(x.id, better.id) || (x.id === 'pagina' && pagesSaved(better.id)); }).map(function (x) {
         var s = L(x.nombre); return s.charAt(0).toLowerCase() + s.slice(1);
       }).slice(0, 3);
       var shown = names.join(', ');
@@ -362,14 +384,26 @@
   }
 
   /* ---------- eventos ---------- */
+  /* Extras y mantención: plegados en celular, siempre abiertos en computador */
+  app.addEventListener('toggle', function (e) {
+    var k = e.target.getAttribute('data-fold');
+    if (k && !wide.matches) fold[k] = e.target.open;
+  }, true);
+  wide.addEventListener('change', function () {
+    app.querySelectorAll('[data-fold]').forEach(function (d) { d.open = wide.matches || fold[d.getAttribute('data-fold')]; });
+  });
   app.addEventListener('change', function (e) {
     var el = e.target;
-    if (el.name === 'pxPlan') { state.plan = el.value; update(); if (I.track) I.track('servicio_consultado', { ubicacion: 'precios', plan: el.value }); return; }
+    if (el.name === 'pxPlan') { state.plan = el.value; complete(); update(); if (I.track) I.track('servicio_consultado', { ubicacion: 'precios', plan: el.value }); return; }
     if (el.name === 'pxCare') { state.care = el.value; update(); return; }
     if (el.classList.contains('px-check')) {
       var id = el.value, li = el.closest('.px-x');
       state.qty[id] = el.checked ? Math.max(1, state.qty[id] || 0) : 0;
       li.classList.toggle('is-on', el.checked);
+      if (el.checked) {
+        var more = need(id);
+        if (more.length && I.toast) I.toast(t('needs', { x: L(extra(id).nombre), list: more.map(function (m) { return L(extra(m).nombre); }).join(', ') }));
+      } else drop(id);
       var qb = li.querySelector('.px-qty');
       if (qb) { qb.hidden = !el.checked; syncQty(li, id); }
       update();
@@ -389,6 +423,7 @@
       state.qty[id] = Math.min(20, Math.max(1, (state.qty[id] || 1) + Number(qBtn.getAttribute('data-q'))));
       syncQty(li, id); update(); return;
     }
+    if (wide.matches && e.target.closest('.px-fold>summary')) { e.preventDefault(); return; }
     var cat = e.target.closest('.px-cat');
     if (cat) { selectCat(cat.getAttribute('data-cat')); return; }
     /* objetivos: «¿Qué quieres lograr?» */
@@ -415,7 +450,9 @@
     }
     var hb = e.target.closest('.px-hint-btn');
     if (hb) {
-      state.plan = hb.getAttribute('data-plan'); update();
+      var to = hb.getAttribute('data-plan');
+      if (state.qty.pagina) { state.qty.pagina -= pagesSaved(to); refreshRow(extra('pagina')); }
+      state.plan = to; complete(); update();
       var card = app.querySelector('.px-plan[data-plan="' + state.plan + '"] .px-plan-radio');
       if (card) card.focus({ preventScroll: true });
       return;

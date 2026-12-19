@@ -6,6 +6,7 @@
      o con la pestaña oculta. El botón de pausa la detiene del todo.
    - Se puede cambiar de muestra con las pestañas, las flechas o deslizando la vitrina.
    Imágenes: assets/img/vitrina/<id>.webp (1440×900) y <id>-movil.webp (390×844).
+   Clips: assets/video/vitrina/ con el mismo nombre, en .mp4 (3 s, sin sonido).
    ===================================================================== */
 (function () {
   'use strict';
@@ -50,6 +51,7 @@
     tabs[idx].setAttribute('aria-selected', 'true'); tabs[idx].tabIndex = 0;
     paintLabel();
     elapsed = 0; setBar(0);
+    syncClips(true);
     if (fromUser && I.track) I.track('portafolio_interaccion', { ubicacion: 'vitrina', pagina: tabs[idx].getAttribute('data-brand') });
   }
 
@@ -97,6 +99,7 @@
   if (pauseBtn) pauseBtn.addEventListener('click', function () {
     userPaused = !userPaused;
     paintPause();
+    syncClips(false);
   });
 
   var stage = box.querySelector('.vt-stage');
@@ -126,84 +129,56 @@
   box.addEventListener('focusout', function () { focusIn = false; });
 
   if ('IntersectionObserver' in window) {
-    new IntersectionObserver(function (en) { visible = en[0].isIntersecting; }, { threshold: 0.2 }).observe(box);
+    new IntersectionObserver(function (en) { visible = en[0].isIntersecting; syncClips(false); }, { threshold: 0.2 }).observe(box);
   }
 
   if (I.onLang) I.onLang(function () { paintLabel(); paintPause(); });
 
-  /* ---------- Páginas en vivo ----------
-     Cada muestra carga la página real (con sus animaciones) en miniatura,
-     encima de su captura. No es un enlace: no recibe clics ni foco.
-     - Se cargan de a una, después de que la portada terminó de cargar,
-       empezando por la que está a la vista.
-     - En pantallas chicas, con «reducir movimiento» o con ahorro de datos
-       quedan las capturas locales en ambas vistas. */
+  /* ---------- Muestras en movimiento ----------
+     Grabaciones cortas de las páginas reales (assets/video/vitrina), encima
+     de su captura. Solo se reproduce la muestra visible y se carga la
+     siguiente; antes había ocho páginas completas funcionando a la vez.
+     Con «reducir movimiento» o ahorro de datos quedan las capturas. */
   var ahorro = navigator.connection && navigator.connection.saveData;
-  var frames = [];
+  var lite = document.documentElement.classList.contains('lite') || (window.matchMedia && matchMedia('(max-width: 760px)').matches);
+  var clips = !reduce && !ahorro, listo = false;
 
-  function makeLive(host, src, w, h, kind) {
-    var live = document.createElement('div');
-    live.className = 'vt-live';
-    var f = document.createElement('iframe');
-    f.title = '';
-    f.setAttribute('aria-hidden', 'true');
-    f.setAttribute('tabindex', '-1');
-    f.setAttribute('scrolling', 'no');
-    f.setAttribute('sandbox', 'allow-scripts allow-same-origin');
-    f.setAttribute('referrerpolicy', 'no-referrer');
-    f.setAttribute('allow', 'camera \'none\'; microphone \'none\'; geolocation \'none\'');
-    f.width = w; f.height = h;
-    live.appendChild(f);
-    host.appendChild(live);
-    var item = { host: host, live: live, frame: f, src: src, w: w, kind: kind, loaded: false };
-    frames.push(item);
-    scaleOne(item);
-    return item;
+  function clip(host) {
+    if (!host || host.querySelector('video')) return;
+    var v = document.createElement('video');
+    v.muted = true; v.playsInline = true; v.preload = 'auto'; v.tabIndex = -1;
+    v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('aria-hidden', 'true');
+    v.disablePictureInPicture = true;
+    v.className = 'vt-clip';
+    v.addEventListener('playing', function () { v.classList.add('listo'); });
+    v.src = host.querySelector('img').getAttribute('src').replace('/img/', '/video/').replace('.webp', '.mp4');
+    host.appendChild(v);
   }
-  function scaleOne(it) { it.frame.style.transform = 'scale(' + (it.host.clientWidth / it.w) + ')'; }
-  function scaleAll() { frames.forEach(scaleOne); }
-
-  function load(it) {
-    return new Promise(function (resolve) {
-      var done = false;
-      function finish() { if (done) return; done = true; resolve(); }
-      it.frame.addEventListener('load', function () {
-        /* pequeña espera para que la página pinte su primera escena */
-        setTimeout(function () { it.live.classList.add('listo'); it.loaded = true; finish(); }, 700);
-      });
-      setTimeout(finish, 6000); /* si tarda, sigue con la siguiente sin esperarla */
-      it.frame.src = it.src;
-    });
-  }
-
-  function startLive() {
-    var small = window.matchMedia && matchMedia('(max-width: 760px), (max-width: 1000px) and (pointer: coarse)').matches;
-    if (small || reduce || ahorro || !window.Promise) return;
-    var queue = [];
+  /* En celulares y equipos modestos se mueve solo la ventana; el teléfono queda con su captura */
+  function hosts(i) { return lite ? [slides[i]] : [slides[i], phones[i]]; }
+  function syncClips(restart) {
+    if (!clips || !listo) return;
+    hosts(idx).forEach(clip);
     slides.forEach(function (s, i) {
-      var src = s.getAttribute('data-vivo');
-      if (!src) return;
-      queue.push({ i: i, item: makeLive(s, src, 1440, 900, 'web') });
-      if (phones[i]) queue.push({ i: i, item: makeLive(phones[i], src, 390, 844, 'movil') });
+      hosts(i).forEach(function (h) {
+        var v = h && h.querySelector('video');
+        if (!v) return;
+        if (i !== idx || !visible || document.hidden || userPaused) { v.pause(); return; }
+        if (restart) v.currentTime = 0;
+        if (!v.ended) { var p = v.play(); if (p) p.catch(function () {}); }
+      });
     });
-    if (window.ResizeObserver) new ResizeObserver(scaleAll).observe(box);
-    else window.addEventListener('resize', scaleAll);
-    /* orden: primero la muestra activa y las que vienen después */
-    queue.sort(function (a, b) { return ((a.i - idx + n) % n) - ((b.i - idx + n) % n); });
-    var k = 0;
-    (function next() {
-      if (k >= queue.length) return;
-      load(queue[k++].item).then(next);
-    })();
+    setTimeout(function () { hosts((idx + 1) % n).forEach(clip); }, 900);
   }
   function warm() {
-    slides.concat(phones).forEach(function (el) {
+    slides.concat(lite ? [] : phones).forEach(function (el) {
       var img = el.querySelector('img');
       if (img && img.loading === 'lazy') img.loading = 'eager';
     });
-    setTimeout(startLive, 400);
+    setTimeout(function () { listo = true; syncClips(true); }, 400);
   }
   if (document.readyState === 'complete') warm(); else window.addEventListener('load', warm);
+  document.addEventListener('visibilitychange', function () { syncClips(false); });
 
   paintLabel();
   paintPause();
