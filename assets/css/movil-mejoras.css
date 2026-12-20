@@ -178,3 +178,12 @@
   .px-fold>summary h3,.px-fold>summary .px-opt{white-space:nowrap}
   .toast{width:max-content;border-radius:14px}
 }
+
+/* Muestras más grandes en celular */
+@media (max-width:600px){
+  .vitrina{padding:0;border:0;background:none;box-shadow:none}
+  .vt-phone{width:28%}
+  .px-promo{margin-bottom:.75rem;padding:.75rem .9rem;border-radius:12px;font-size:.85rem}
+  .px-promo-btn{width:100%}
+  .px-own{margin-top:1rem}
+}

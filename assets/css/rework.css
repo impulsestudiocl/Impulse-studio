@@ -315,7 +315,7 @@ body::after{display:none}
 
 /* ---------- Planes: un verde por plan (claro → oscuro) ---------- */
 .px-plan.tone-claro{--pc-bg:#dcf2d6;--pc-text:#0f1f0e;--pc-muted:#405c3c;--pc-line:rgba(15,31,14,.14);--pc-dot:#12801a}
-.px-plan.tone-medio{--pc-bg:#3cc447;--pc-text:#071407;--pc-muted:#123d18;--pc-line:rgba(7,20,7,.2);--pc-dot:#071407}
+.px-plan.tone-medio{--pc-bg:#3fb94a;--pc-text:#071407;--pc-muted:#0f3315;--pc-line:rgba(7,20,7,.2);--pc-dot:#071407}
 .px-plan.tone-oscuro{--pc-bg:#0e4a16;--pc-text:#eef6ea;--pc-muted:#b6d4b1;--pc-line:rgba(238,246,234,.2);--pc-dot:#3fcf47}
 .px-plan{background:var(--pc-bg);color:var(--pc-text);border-color:transparent;transition:box-shadow .3s,transform .35s var(--ease)}
 .px-plan:hover{border-color:transparent;transform:translateY(-2px)}
@@ -412,7 +412,7 @@ body::after{display:none}
 @keyframes ftScan{0%{opacity:0;transform:translateX(-110%)}6%{opacity:1}30%{opacity:1;transform:translateX(520%)}34%,100%{opacity:0;transform:translateX(520%)}}
 /* brillo que cruza el logo (solo sobre la forma del logo) */
 .ft-shine{position:absolute;inset:0;pointer-events:none;
-  -webkit-mask:url(../img/marca/logo-pie.png) center/100% 100% no-repeat;mask:url(../img/marca/logo-pie.png) center/100% 100% no-repeat;
+  -webkit-mask:url(../img/marca/logo-pie.webp) center/100% 100% no-repeat;mask:url(../img/marca/logo-pie.webp) center/100% 100% no-repeat;
   background:linear-gradient(100deg,transparent 40%,rgba(255,255,255,.75) 50%,transparent 60%) no-repeat;background-size:250% 100%;background-position:130% 0;opacity:0}
 .ft-logo.is-in .ft-shine{animation:ftShine 7s ease-in-out 1.7s infinite}
 @keyframes ftShine{0%{opacity:1;background-position:130% 0}28%{opacity:1;background-position:-30% 0}29%,100%{opacity:0;background-position:-30% 0}}
@@ -573,3 +573,24 @@ body::after{display:none}
 .px-fold>summary{list-style:none}
 .px-fold>summary::-webkit-details-marker{display:none}
 @media (min-width:901px){.px-fold>summary{cursor:default}}
+
+/* ---------- V4.1 ---------- */
+@media (min-width:901px){:root{--section:clamp(5rem,8vw,7.5rem)}}
+.px-promo{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.75rem 1.5rem;margin-bottom:1.25rem;padding:.85rem 1.1rem;border:1px solid var(--accent);border-radius:14px;font-size:.92rem;line-height:1.45}
+.px-promo p{flex:1 1 18rem}
+.px-promo-btn{min-height:44px;padding:.5rem 1.1rem;border:1.5px solid var(--accent);border-radius:var(--r-pill);color:var(--accent);font-size:.88rem;font-weight:700}
+.px-promo-btn[aria-pressed="true"]{background:var(--accent);color:var(--on-accent)}
+.px-promo-note{margin-top:.6rem;font-size:.82rem;line-height:1.45;color:var(--muted)}
+.px-extras.is-short .px-x:nth-child(n+5):not(.is-on):not(.is-inc){display:none}
+.px-more{display:block;min-height:44px;margin-top:.5rem;color:var(--accent);font-size:.9rem;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.px-own{margin:1.25rem 0 .6rem;font-size:.85rem;font-weight:700;color:var(--muted)}
+.px-reset{display:block;min-height:44px;margin:.25rem auto 0;font-size:.85rem;color:var(--muted);text-decoration:underline;text-underline-offset:4px}
+.px-reset:hover{color:var(--text)}
+.px-bar-wa{display:grid;place-items:center;flex:none;width:2.75rem;height:2.75rem;border-radius:50%;background:#25d366;color:#fff}
+.px-bar-wa svg{width:1.45rem;height:1.45rem;fill:currentColor}
+/* Con la barra del cotizador a la vista, WhatsApp vive dentro de ella */
+@media (max-width:900px){
+  .px-bar{right:max(.75rem,env(safe-area-inset-right))}
+  .px-bar-txt{flex:1}
+  .px-bar-on .wa-float{visibility:hidden}
+}

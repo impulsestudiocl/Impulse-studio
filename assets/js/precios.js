@@ -33,7 +33,11 @@
       goalNeeds: 'Esto suma:',
       toast: 'Listo. Completa tu nombre y envía la solicitud.',
       msgPlan: 'Me interesa el plan {plan} ({price}).', msgExtras: 'Extras', msgCare: 'Mantención: {care} ({price}/mes).',
-      msgTotal: 'Total: {total} pago único', msgTotalCare: ' + {care}/mes', msgNote: '(impuestos incluidos)', spFrom: 'Desde', needs: '{x} necesita también: {list}. Ya lo sumamos.', spCta: 'Cotizar en 3D', spMsg: 'Me interesa una Experiencia 3D (desde {price}).'
+      msgTotal: 'Total: {total} pago único', msgTotalCare: ' + {care}/mes', msgNote: '(impuestos incluidos)', spFrom: 'Desde', needs: '{x} necesita también: {list}. Ya lo sumamos.', swapped: '{x} reemplaza a {old}: no se cobran los dos.',
+      upgrade: 'por la mejora', saves: 'Ahorras {x}.', reset: 'Empezar de nuevo', resetOk: 'Cotización reiniciada.', moreExtras: 'Ver las {n} opciones', ownSite: 'Si ya tienes una web',
+      promoTitle: 'Lanzamiento: {plan} por {price}', promoText: 'para los primeros {n} clientes, con permiso para mostrar el trabajo en nuestro portafolio.', promoBtn: 'Pedir mi cupo', promoOn: '✓ Cupo pedido',
+      promoTag: '(lanzamiento)', promoNote: 'Precio de lanzamiento sujeto a cupo: te lo confirmamos antes de empezar.',
+      q_landing: 'Cotiza tu Landing', q_negocio: 'Cotiza tu web de negocio', q_tienda: 'Cotiza tu tienda online', q_3d: 'Cuéntanos tu proyecto 3D', spCta: 'Cotizar en 3D', spMsg: 'Me interesa una Experiencia 3D (desde {price}).'
     },
     en: {
       choose: 'Choose your plan', oneOff: 'One-off payment', from: 'Total', recommended: 'Recommended',
@@ -53,7 +57,11 @@
       goalNeeds: 'This adds:',
       toast: 'Done. Add your name and send the request.',
       msgPlan: 'I am interested in the {plan} plan ({price}).', msgExtras: 'Extras', msgCare: 'Maintenance: {care} ({price}/month).',
-      msgTotal: 'Total: {total} one-off', msgTotalCare: ' + {care}/month', msgNote: '(taxes included)', spFrom: 'From', needs: '{x} also needs: {list}. We added it.', spCta: 'Get a 3D quote', spMsg: 'I am interested in a 3D Experience (from {price}).'
+      msgTotal: 'Total: {total} one-off', msgTotalCare: ' + {care}/month', msgNote: '(taxes included)', spFrom: 'From', needs: '{x} also needs: {list}. We added it.', swapped: '{x} replaces {old}: you only pay for one.',
+      upgrade: 'for the upgrade', saves: 'You save {x}.', reset: 'Start over', resetOk: 'Quote cleared.', moreExtras: 'See all {n} options', ownSite: 'If you already have a website',
+      promoTitle: 'Launch offer: {plan} for {price}', promoText: 'for the first {n} clients, with permission to show the work in our portfolio.', promoBtn: 'Request my spot', promoOn: '✓ Spot requested',
+      promoTag: '(launch offer)', promoNote: 'Launch price subject to availability: we confirm it before starting.',
+      q_landing: 'Quote your Landing', q_negocio: 'Quote your business site', q_tienda: 'Quote your online store', q_3d: 'Tell us about your 3D project', spCta: 'Get a 3D quote', spMsg: 'I am interested in a 3D Experience (from {price}).'
     }
   };
   function t(k, vars) {
@@ -67,7 +75,27 @@
   var plans = P.planes || [], extras = P.extras || [], cats = P.categorias || [], cares = P.mantenciones || [];
   var goals = P.objetivos || [];
   var rec = plans.filter(function (p) { return p.recomendado; })[0] || plans[0];
-  var state = { plan: rec.id, qty: {}, care: '', cat: (cats[0] || {}).id, goal: '' };
+  var state = { plan: rec.id, qty: {}, care: '', cat: (cats[0] || {}).id, goal: '', promo: false, all: {} };
+  var promo = P.lanzamiento && P.lanzamiento.activo ? P.lanzamiento : null;
+  /* La selección se guarda solo durante la visita (sin nombre, correo ni mensaje) */
+  var KEY = 'impulse-cotizacion';
+  function save() {
+    try { sessionStorage.setItem(KEY, JSON.stringify({ plan: state.plan, qty: state.qty, care: state.care, promo: state.promo })); } catch (e) {}
+  }
+  function restore() {
+    var d; try { d = JSON.parse(sessionStorage.getItem(KEY)); } catch (e) {}
+    if (!d || !plan(d.plan)) return;
+    state.plan = d.plan;
+    if (care(d.care)) state.care = d.care;
+    extras.forEach(function (x) {
+      var q = Math.floor(Number((d.qty || {})[x.id]));
+      if (q > 0) state.qty[x.id] = x.porUnidad ? Math.min(20, q) : 1;
+    });
+    state.promo = !!(d.promo && promo && promo.plan === state.plan);
+    extras.forEach(function (x) { if (x.mejora && has(x.id)) state.qty[x.mejora] = 0; });
+    complete();
+  }
+  function reset() { state.plan = rec.id; state.qty = {}; state.care = ''; state.promo = false; }
   function N(o) { return o ? L(o.nombre) : ''; }
   var lastMsg = '';
 
@@ -75,21 +103,30 @@
   function extra(id) { return extras.filter(function (x) { return x.id === id; })[0]; }
   function care(id) { return cares.filter(function (c) { return c.id === id; })[0]; }
   function included(xid, pid) { return (plan(pid).incluyeExtras || []).indexOf(xid) > -1; }
+  function has(id) { return state.qty[id] > 0; }
+  /* Un requisito se cumple con el extra básico, con su versión mejorada o si el plan lo trae */
+  function met(id) { return included(id) || has(id) || extras.some(function (x) { return x.mejora === id && has(x.id); }); }
   /* Agrega un extra junto con lo que necesita (carrito → catálogo y Webpay). Devuelve lo agregado de más. */
   function need(id) {
     var more = [];
     (extra(id).requiere || []).forEach(function (r) {
-      if (included(r)) return;
-      if (!(state.qty[r] > 0)) { state.qty[r] = 1; more.push(r); }
+      if (met(r)) return;
+      state.qty[r] = 1; more.push(r);
       more = more.concat(need(r));
     });
     return more;
   }
-  /* Quita los extras que dependían del que se sacó */
-  function drop(id) {
-    extras.forEach(function (x) {
-      if (state.qty[x.id] > 0 && (x.requiere || []).indexOf(id) > -1 && !included(id)) { state.qty[x.id] = 0; drop(x.id); }
-    });
+  /* Quita los extras que se quedaron sin lo que necesitan */
+  function prune() {
+    var again = extras.filter(function (x) { return has(x.id) && !included(x.id) && (x.requiere || []).some(function (r) { return !met(r); }); });
+    again.forEach(function (x) { state.qty[x.id] = 0; });
+    if (again.length) prune();
+  }
+  /* La versión básica y la mejorada no se cobran juntas. Devuelve la que se reemplazó. */
+  function swap(id) {
+    var old = extras.filter(function (x) { return has(x.id) && !included(x.id) && (x.id === extra(id).mejora || x.mejora === id); });
+    old.forEach(function (x) { state.qty[x.id] = 0; });
+    return old[0];
   }
   /* Al cambiar de plan, completa lo que el plan nuevo ya no trae */
   function complete() { extras.forEach(function (x) { if (state.qty[x.id] > 0 && !included(x.id)) need(x.id); }); }
@@ -98,8 +135,11 @@
   function charged(pid) {
     return extras.filter(function (x) { return state.qty[x.id] > 0 && !included(x.id, pid); });
   }
+  /* Una mejora sobre algo que el plan ya trae cuesta solo la diferencia */
+  function priceOf(x, pid) { return x.mejora && included(x.mejora, pid) ? x.precio - extra(x.mejora).precio : x.precio; }
+  function planPrice(pid) { var p = plan(pid); return state.promo && promo && promo.plan === p.id && p.id === state.plan ? promo.precio : p.precio; }
   function totalFor(pid) {
-    return charged(pid).reduce(function (s, x) { return s + x.precio * state.qty[x.id]; }, plan(pid).precio);
+    return charged(pid).reduce(function (s, x) { return s + priceOf(x, pid) * state.qty[x.id]; }, planPrice(pid));
   }
   /* Costo de cambiarse a un plan: las páginas que ya trae no se vuelven a cobrar */
   function pagesSaved(pid) { return Math.min(state.qty.pagina || 0, Math.max(0, (plan(pid).paginasExtra || 0) - (plan().paginasExtra || 0))); }
@@ -155,14 +195,15 @@
   function extraRow(x) {
     var inc = included(x.id), q = state.qty[x.id] || 0, on = q > 0 && !inc;
     var sug = suggested().indexOf(x.id) > -1 ? ' is-sug' : '';
-    var price = '<span class="px-x-price">' + esc(money(x.precio)) + (x.porUnidad ? ' <small>' + esc(t('each')) + '</small>' : '') + '</span>';
+    var pr = priceOf(x);
+    var price = '<span class="px-x-price">' + esc(money(pr)) + (x.porUnidad ? ' <small>' + esc(t('each')) + '</small>' : pr < x.precio ? ' <small>' + esc(t('upgrade')) + '</small>' : '') + '</span>';
     var txt = '<span class="px-x-txt"><span class="px-x-name">' + esc(L(x.nombre)) + '</span>' +
       (x.simple ? '<small class="px-x-simple">' + esc(L(x.simple)) + '</small>' : '') + '</span>';
     if (inc) {
       return '<li class="px-x is-inc' + sug + '" data-x="' + esc(x.id) + '"><span class="px-x-main"><span class="px-box" aria-hidden="true"></span>' +
         txt + '<span class="px-x-inc">' + esc(t('included')) + '</span></span></li>';
     }
-    return '<li class="px-x' + (on ? ' is-on' : '') + sug + '" data-x="' + esc(x.id) + '"' + '>' +
+    return '<li class="px-x' + (on ? ' is-on' : '') + sug + '" data-x="' + esc(x.id) + '" data-p="' + pr + '">' +
       '<label class="px-x-main"><input class="px-check" type="checkbox" value="' + esc(x.id) + '"' + (on ? ' checked' : '') + '>' +
       '<span class="px-box" aria-hidden="true"></span>' + txt + price + '</label>' +
       (x.porUnidad ? '<div class="px-qty"' + (on ? '' : ' hidden') + ' role="group" aria-label="' + esc(t('qty') + ': ' + L(x.nombre)) + '">' +
@@ -183,6 +224,8 @@
     app.innerHTML =
       '<div class="px-block px-block-plans">' +
         '<div class="px-block-head"><h3>' + esc(t('choose')) + '</h3><span class="px-opt">' + esc(t('oneOff')) + '</span></div>' +
+        (promo ? '<div class="px-promo"><p><b>' + esc(t('promoTitle', { plan: N(plan(promo.plan)), price: money(promo.precio) })) + '</b> ' + esc(t('promoText', { n: promo.cupos })) + '</p>' +
+          '<button class="px-promo-btn" type="button" id="pxPromo" aria-pressed="false"></button></div>' : '') +
         '<div class="px-plans" role="radiogroup" aria-label="' + esc(t('choose')) + '">' + plans.map(planCard).join('') + '</div>' +
         '<details class="px-all"><summary></summary><ul class="px-all-list"></ul></details>' +
         (P.especial ? '<div class="px-special"><div><h4>' + esc(N(P.especial)) + '</h4><p>' + esc(L(P.especial.texto)) + '</p></div>' +
@@ -207,8 +250,12 @@
                 esc(L(c.nombre)) + '<span class="px-count" hidden></span></button>';
             }).join('') + '</div>' +
             cats.map(function (c) {
-              return '<ul class="px-extras" role="tabpanel" id="pxPanel-' + esc(c.id) + '" aria-labelledby="pxCat-' + esc(c.id) + '"' + (c.id === state.cat ? '' : ' hidden') + '>' +
-                extras.filter(function (x) { return x.categoria === c.id; }).map(extraRow).join('') + '</ul>';
+              var mine = extras.filter(function (x) { return x.categoria === c.id; });
+              var fresh = mine.filter(function (x) { return !x.webActual; }), own = mine.filter(function (x) { return x.webActual; });
+              return '<div class="px-panel" role="tabpanel" id="pxPanel-' + esc(c.id) + '" aria-labelledby="pxCat-' + esc(c.id) + '"' + (c.id === state.cat ? '' : ' hidden') + '>' +
+                '<ul class="px-extras' + (fresh.length > 5 && !state.all[c.id] ? ' is-short' : '') + '">' + fresh.map(extraRow).join('') + '</ul>' +
+                (fresh.length > 5 && !state.all[c.id] ? '<button class="px-more" type="button" data-more="' + esc(c.id) + '">' + esc(t('moreExtras', { n: fresh.length })) + '</button>' : '') +
+                (own.length ? '<p class="px-own">' + esc(t('ownSite')) + '</p><ul class="px-extras">' + own.map(extraRow).join('') + '</ul>' : '') + '</div>';
             }).join('') +
           '</details>' +
           '<details class="px-block px-fold"' + foldAttr('care') + '>' +
@@ -217,17 +264,19 @@
             '<p class="px-care-inc" aria-live="polite"></p>' +
           '</details>' +
         '</div>' +
-        '<aside class="px-sum" id="pxSum" aria-labelledby="pxSumTitle">' +
+        '<section class="px-sum" id="pxSum" aria-labelledby="pxSumTitle">' +
           '<h3 class="px-sum-title" id="pxSumTitle" tabindex="-1">' + esc(t('summary')) + '</h3>' +
           '<ul class="px-lines"></ul>' +
           '<div class="px-total"><span>' + esc(t('totalOnce')) + '</span><strong id="pxTotal"></strong></div>' +
           '<div class="px-monthly" hidden><span></span><strong></strong></div>' +
+          '<p class="px-promo-note" hidden>' + esc(t('promoNote')) + '</p>' +
           '<div class="px-hint" hidden><p></p><button type="button" class="px-hint-btn"></button></div>' +
           '<button class="btn px-cta" type="button" id="pxCta"><span>' + esc(t('cta')) + '</span></button>' +
           (wpTest || wpLive ? '<button type="button" id="pxWebpay" style="display:block;width:100%;border:0;border-radius:30px;padding:15px;margin-top:12px;background:#48187a;color:white;font:600 16px system-ui;cursor:pointer">Webpay Plus · CLP' + (wpLive ? '' : wpText(' (prueba)',' (test)')) + '</button>' : '') +
           '<a class="px-wa" id="pxWa" href="#" target="_blank" rel="noopener noreferrer" data-track="whatsapp_click" data-label="precios">' + esc(t('wa')) + '</a>' +
           '<details class="px-terms"><summary>' + esc(t('terms')) + '</summary><ul>' + (P.condiciones || []).map(function (c) { return '<li>' + esc(L(c)) + '</li>'; }).join('') + '</ul></details>' +
-        '</aside>' +
+          '<button class="px-reset" type="button" id="pxReset">' + esc(t('reset')) + '</button>' +
+        '</section>' +
       '</div>';
     paintBar();
     update();
@@ -247,6 +296,7 @@
     var a = e.target.closest('[data-plan-link]');
     if (!a) return;
     state.plan = a.getAttribute('data-plan-link');
+    if (promo && state.plan !== promo.plan) state.promo = false;
     complete(); update();
   });
 
@@ -259,7 +309,12 @@
       card.classList.toggle('is-on', on);
       card.querySelector('.px-plan-radio').checked = on;
       card.querySelector('.px-pick-txt').textContent = on ? t('picked') : t('pick');
+      card.querySelector('.px-plan-price strong').textContent = money(planPrice(card.getAttribute('data-plan')));
     });
+    var pb = app.querySelector('#pxPromo');
+    if (pb) { pb.setAttribute('aria-pressed', String(state.promo)); pb.textContent = state.promo ? t('promoOn') : t('promoBtn'); }
+    app.querySelector('.px-promo-note').hidden = !state.promo;
+    app.querySelector('#pxReset').hidden = state.plan === rec.id && !state.care && !state.promo && !extras.some(function (x) { return has(x.id); });
     var all = app.querySelector('.px-all');
     all.querySelector('summary').innerHTML = esc(t('allIn', { plan: N(p) })).replace(esc(N(p)), '<b>' + esc(N(p)) + '</b>');
     all.querySelector('.px-all-list').innerHTML = (p.incluye || []).map(function (d) { return '<li>' + esc(L(d)) + '</li>'; }).join('');
@@ -269,7 +324,7 @@
       var li = app.querySelector('.px-x[data-x="' + x.id + '"]');
       if (!li) return;
       var inc = included(x.id), on = !inc && state.qty[x.id] > 0;
-      if (inc !== li.classList.contains('is-inc') || on !== li.classList.contains('is-on')) {
+      if (inc !== li.classList.contains('is-inc') || on !== li.classList.contains('is-on') || (!inc && Number(li.getAttribute('data-p')) !== priceOf(x))) {
         var tmp = document.createElement('ul'); tmp.innerHTML = extraRow(x); li.replaceWith(tmp.firstChild);
       }
     });
@@ -287,13 +342,13 @@
 
     /* resumen */
     var list = charged(state.plan);
-    app.querySelector('[data-sum="extras"]').textContent = list.length ? list.length + (list.length === 1 ? ' extra · ' : ' extras · ') + money(totalFor(state.plan) - p.precio) : t('optional');
+    app.querySelector('[data-sum="extras"]').textContent = list.length ? list.length + (list.length === 1 ? ' extra · ' : ' extras · ') + money(totalFor(state.plan) - planPrice()) : t('optional');
     app.querySelector('[data-sum="care"]').textContent = cr ? money(cr.precio) + t('month') : t('optional');
     app.querySelector('.px-lines').innerHTML =
-      '<li class="px-line-plan"><span>' + esc(N(p)) + '</span><span>' + esc(money(p.precio)) + '</span></li>' +
+      '<li class="px-line-plan"><span>' + esc(N(p)) + (state.promo ? ' <small>' + esc(t('promoTag')) + '</small>' : '') + '</span><span>' + esc(money(planPrice())) + '</span></li>' +
       list.map(function (x) {
         var q = state.qty[x.id];
-        return '<li><span>' + esc(L(x.nombre)) + (q > 1 ? ' <small>× ' + q + '</small>' : '') + '</span><span>' + esc(money(x.precio * q)) + '</span></li>';
+        return '<li><span>' + esc(L(x.nombre)) + (q > 1 ? ' <small>× ' + q + '</small>' : '') + '</span><span>' + esc(money(priceOf(x) * q)) + '</span></li>';
       }).join('');
     var total = totalFor(state.plan);
     app.querySelector('#pxTotal').textContent = money(total);
@@ -314,7 +369,8 @@
       }).slice(0, 3);
       var shown = names.join(', ');
       try { shown = new Intl.ListFormat(en() ? 'en' : 'es', { type: 'conjunction' }).format(names); } catch (err) {}
-      hint.querySelector('p').textContent = t('hint', { plan: N(better), list: shown || '…' });
+      var saved = total - switchCost(better.id);
+      hint.querySelector('p').textContent = t('hint', { plan: N(better), list: shown || '…' }) + (saved > 0 ? ' ' + t('saves', { x: money(saved) }) : '');
       var hb = hint.querySelector('.px-hint-btn');
       hb.textContent = t('hintBtn', { plan: N(better) });
       hb.setAttribute('data-plan', better.id);
@@ -324,17 +380,20 @@
     var saludo = I.sitio && I.sitio.whatsapp ? L(I.sitio.whatsapp.saludo) : '';
     var wa = app.querySelector('#pxWa');
     if (I.waUrl) wa.href = I.waUrl((saludo ? saludo + '\n\n' : '') + message());
+    var bw = bar.querySelector('a'); if (bw && wa) bw.href = wa.href;
+    save();
 
     paintBar();
   }
 
   function message() {
     var p = plan(), cr = care(state.care), list = charged(state.plan), total = totalFor(state.plan);
-    var lines = [t('msgPlan', { plan: N(p), price: money(p.precio) })];
+    var lines = [t('msgPlan', { plan: N(p) + (state.promo ? ' ' + t('promoTag') : ''), price: money(planPrice()) })];
+    if (state.promo) lines.push(t('promoNote'));
     if (list.length) {
       lines.push(t('msgExtras') + ': ' + list.map(function (x) {
         var q = state.qty[x.id];
-        return L(x.nombre) + (q > 1 ? ' ×' + q : '') + ' (' + money(x.precio * q) + ')';
+        return L(x.nombre) + (q > 1 ? ' ×' + q : '') + ' (' + money(priceOf(x) * q) + ')';
       }).join(', ') + '.');
     }
     if (cr) lines.push(t('msgCare', { care: N(cr), price: money(cr.precio) }));
@@ -346,7 +405,9 @@
   var bar = document.createElement('div');
   bar.className = 'px-bar';
   bar.setAttribute('inert', '');
-  bar.innerHTML = '<div class="px-bar-txt"><small></small><strong></strong></div><button class="btn btn-sm" type="button"></button>';
+  bar.innerHTML = '<div class="px-bar-txt"><small></small><strong></strong></div><button class="btn btn-sm" type="button"></button><a class="px-bar-wa" target="_blank" rel="noopener noreferrer" data-track="whatsapp_click" data-label="barra_precios"></a>';
+  var waIcon = document.querySelector('#waFloat svg');
+  if (waIcon) bar.querySelector('a').appendChild(waIcon.cloneNode(true));
   document.body.appendChild(bar);
   bar.querySelector('button').addEventListener('click', function () {
     var title = document.getElementById('pxSumTitle');
@@ -360,6 +421,7 @@
     bar.querySelector('small').textContent = n ? t(n === 1 ? 'barOne' : 'bar', { plan: N(p), n: n }) : N(p);
     bar.querySelector('strong').textContent = money(totalFor(state.plan));
     bar.querySelector('button').textContent = t('see');
+    bar.querySelector('a').setAttribute('aria-label', t('wa'));
   }
   if ('IntersectionObserver' in window) {
     var appIn = false, sumIn = false;
@@ -394,16 +456,18 @@
   });
   app.addEventListener('change', function (e) {
     var el = e.target;
-    if (el.name === 'pxPlan') { state.plan = el.value; complete(); update(); if (I.track) I.track('servicio_consultado', { ubicacion: 'precios', plan: el.value }); return; }
+    if (el.name === 'pxPlan') { state.plan = el.value; if (promo && el.value !== promo.plan) state.promo = false; complete(); prune(); update(); if (I.track) I.track('servicio_consultado', { ubicacion: 'precios', plan: el.value }); return; }
     if (el.name === 'pxCare') { state.care = el.value; update(); return; }
     if (el.classList.contains('px-check')) {
       var id = el.value, li = el.closest('.px-x');
       state.qty[id] = el.checked ? Math.max(1, state.qty[id] || 0) : 0;
       li.classList.toggle('is-on', el.checked);
       if (el.checked) {
-        var more = need(id);
-        if (more.length && I.toast) I.toast(t('needs', { x: L(extra(id).nombre), list: more.map(function (m) { return L(extra(m).nombre); }).join(', ') }));
-      } else drop(id);
+        var old = swap(id), more = need(id);
+        prune();
+        if (old && I.toast) I.toast(t('swapped', { x: L(extra(id).nombre), old: L(old.nombre) }));
+        else if (more.length && I.toast) I.toast(t('needs', { x: L(extra(id).nombre), list: more.map(function (m) { return L(extra(m).nombre); }).join(', ') }));
+      } else prune();
       var qb = li.querySelector('.px-qty');
       if (qb) { qb.hidden = !el.checked; syncQty(li, id); }
       update();
@@ -452,7 +516,7 @@
     if (hb) {
       var to = hb.getAttribute('data-plan');
       if (state.qty.pagina) { state.qty.pagina -= pagesSaved(to); refreshRow(extra('pagina')); }
-      state.plan = to; complete(); update();
+      state.plan = to; state.promo = false; complete(); update();
       var card = app.querySelector('.px-plan[data-plan="' + state.plan + '"] .px-plan-radio');
       if (card) card.focus({ preventScroll: true });
       return;
@@ -463,8 +527,27 @@
       webpay({plan:state.plan, extras:qty, clp:totalFor(state.plan)},N(plan()));
       return;
     }
-    if (e.target.closest('#pxCta')) { requestQuote(); return; }
-    if (e.target.closest('#pxSpecial')) { requestQuote(t('spMsg', { price: money(P.especial.precio) })); return; }
+    var mb = e.target.closest('[data-more]');
+    if (mb) {
+      var list = mb.previousElementSibling, next = list.children[4];
+      state.all[mb.getAttribute('data-more')] = true;
+      list.classList.remove('is-short'); mb.remove();
+      var first4 = next && next.querySelector('input'); if (first4) first4.focus({ preventScroll: true });
+      return;
+    }
+    if (e.target.closest('#pxPromo')) {
+      state.promo = !state.promo;
+      if (state.promo) { state.plan = promo.plan; complete(); if (I.toast) I.toast(t('promoNote')); }
+      update(); return;
+    }
+    if (e.target.closest('#pxReset')) {
+      reset(); update();
+      var r0 = app.querySelector('#pxPlan-' + rec.id); if (r0) r0.focus({ preventScroll: true });
+      if (I.toast) I.toast(t('resetOk'));
+      return;
+    }
+    if (e.target.closest('#pxCta')) { topic(state.plan); requestQuote(); return; }
+    if (e.target.closest('#pxSpecial')) { topic('3d'); requestQuote(t('spMsg', { price: money(P.especial.precio) })); return; }
     if (e.target.closest('#pxWa') && I.track) I.track('cta_click', { ubicacion: 'precios_whatsapp', plan: state.plan, total: totalFor(state.plan) });
   });
   app.addEventListener('keydown', function (e) {
@@ -484,8 +567,20 @@
       var on = b.getAttribute('data-cat') === id;
       b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1;
     });
-    app.querySelectorAll('.px-extras').forEach(function (u) { u.hidden = u.id !== 'pxPanel-' + id; });
+    app.querySelectorAll('.px-panel').forEach(function (u) { u.hidden = u.id !== 'pxPanel-' + id; });
   }
+
+  /* Título del formulario según lo que se pidió; desde el menú vuelve al general */
+  var quoteTopic = '', quoteH = document.getElementById('quoteTitle');
+  function topic(id) {
+    quoteTopic = id;
+    if (!quoteH) return;
+    var s = id ? t('q_' + id) : en() ? I.textos.en.quoteTitle : '¿Tienes un proyecto diferente?';
+    quoteH.textContent = s;
+  }
+  document.addEventListener('click', function (e) {
+    if (quoteTopic && e.target.closest('a[href="#cotizar"]')) topic('');
+  });
 
   /* Lleva el resumen al formulario de cotización rápida */
   function requestQuote(custom) {
@@ -585,6 +680,7 @@
   }
   if (wpReturn) wpReceipt();
 
+  restore();
   render();
-  if (I.onLang) I.onLang(function () { render(); });
+  if (I.onLang) I.onLang(function () { render(); if (quoteTopic) topic(quoteTopic); });
 })();

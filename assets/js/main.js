@@ -546,10 +546,10 @@
     document.addEventListener('pointermove', function (e) {
       if (e.pointerType !== 'mouse') return;
       tx = e.clientX; ty = e.clientY;
-      cur.classList.add('on');
       var el = e.target;
+      /* Nunca sobre texto, precios, formularios ni botones */
+      cur.classList.toggle('on', !!(el.closest && el.closest('.vt-stage, .compare-box')));
       cur.classList.toggle('drag', !!(el.closest && el.closest('.carousel, .compare-box')) && !el.closest('button,a'));
-      cur.classList.toggle('hover', !!(el.closest && el.closest('a,button,label,summary,input,select,textarea')));
       if (!running) { running = true; requestAnimationFrame(loop); }
     }, { passive: true });
     document.addEventListener('pointerleave', function () { cur.classList.remove('on'); });

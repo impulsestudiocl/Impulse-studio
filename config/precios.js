@@ -12,6 +12,10 @@
      porUnidad: true = se puede elegir cantidad (+ / −).
      paginasExtra: páginas que el plan trae sobre Landing (para comparar planes).
      requiere: ids de extras que necesita; se agregan solos si el plan no los trae.
+     mejora: id del extra que reemplaza. No se pueden elegir los dos; si el plan ya
+     trae el básico, se descuenta su valor.
+     webActual: servicio para quien ya tiene una web.
+   - lanzamiento: oferta con cupos; se confirma a mano. activo: false la quita.
    - especial: trabajo que siempre se cotiza (no se suma al total).
    - objetivos: atajos «¿Qué quieres lograr?» que sugieren extras.
    - mantenciones: planes mensuales opcionales.
@@ -29,7 +33,7 @@ IMPULSE.precios = {
       nombre: { es: "Landing", en: "Landing" },
       precio: 129990,
       tono: "claro",
-      para: { es: "Para empezar y recibir consultas.", en: "To get started and receive enquiries." },
+      para: { es: "Una sola página con todo tu negocio, para recibir consultas.", en: "A single page with your whole business, to receive enquiries." },
       destacados: [
         { es: "1 página con hasta 5 secciones", en: "1 page with up to 5 sections" },
         { es: "Diseño personalizado", en: "Custom design" },
@@ -55,7 +59,7 @@ IMPULSE.precios = {
       precio: 249990,
       tono: "medio",
       recomendado: true,
-      para: { es: "Para mostrar bien tu empresa y lo que ofreces.", en: "To present your company and what you offer." },
+      para: { es: "Varias páginas para mostrar tus servicios y productos.", en: "Several pages to show your services and products." },
       destacados: [
         { es: "Todo lo de Landing", en: "Everything in Landing" },
         { es: "Hasta 5 páginas", en: "Up to 5 pages" },
@@ -91,7 +95,7 @@ IMPULSE.precios = {
         { es: "30 productos cargados", en: "30 products uploaded" },
         { es: "Carrito de compras", en: "Shopping cart" },
         { es: "Pago con tarjeta por Webpay", en: "Card payments through Webpay" },
-        { es: "Panel para administrar productos y ver pedidos", en: "Panel to manage products and view orders" },
+        { es: "Panel para editar productos y ver pedidos (el stock automático es un extra)", en: "Panel to edit products and view orders (automatic stock is an add-on)" },
         { es: "Capacitación de uso", en: "Training on how to use it" },
         { es: "4 rondas de modificaciones", en: "4 rounds of revisions" }
       ],
@@ -139,12 +143,11 @@ IMPULSE.precios = {
       simple: { es: "Una página aparte dentro de tu sitio, con su propio enlace.", en: "A separate page on your site, with its own link." }
     },
     {
-      id: "banner",
+      id: "logo",
       categoria: "diseno",
-      precio: 15000,
-      porUnidad: true,
-      nombre: { es: "Banner personalizado", en: "Custom banner" },
-      simple: { es: "Una imagen grande para destacar una oferta o novedad.", en: "A large image to highlight an offer or news." }
+      precio: 40000,
+      nombre: { es: "Diseño de logotipo", en: "Logo design" },
+      simple: { es: "El símbolo de tu marca, listo para tu web, redes y local.", en: "Your brand's symbol, ready for your website, social media and shop." }
     },
     {
       id: "animaciones",
@@ -154,11 +157,12 @@ IMPULSE.precios = {
       simple: { es: "Movimientos y efectos al bajar por la página que la hacen memorable.", en: "Motion and effects as you scroll that make the page memorable." }
     },
     {
-      id: "logo",
+      id: "banner",
       categoria: "diseno",
-      precio: 40000,
-      nombre: { es: "Diseño de logotipo", en: "Logo design" },
-      simple: { es: "El símbolo de tu marca, listo para tu web, redes y local.", en: "Your brand's symbol, ready for your website, social media and shop." }
+      precio: 15000,
+      porUnidad: true,
+      nombre: { es: "Banner personalizado", en: "Custom banner" },
+      simple: { es: "Una imagen grande para destacar una oferta o novedad.", en: "A large image to highlight an offer or news." }
     },
     {
       id: "catalogo",
@@ -168,29 +172,11 @@ IMPULSE.precios = {
       simple: { es: "Una vitrina con tus productos, fotos y precios.", en: "A showcase with your products, photos and prices." }
     },
     {
-      id: "productos10",
-      categoria: "comercio",
-      precio: 15000,
-      porUnidad: true,
-      nombre: { es: "Carga de 10 productos adicionales", en: "Upload of 10 extra products" },
-      simple: { es: "Subimos 10 productos más, con foto, descripción y precio.", en: "We upload 10 more products, with photo, description and price." },
-      requiere: [
-        "catalogo"
-      ]
-    },
-    {
       id: "webpay",
       categoria: "comercio",
       precio: 50000,
       nombre: { es: "Integración Webpay estándar", en: "Standard Webpay integration" },
       simple: { es: "Que te paguen con tarjeta de débito o crédito. Sirve también en una Landing.", en: "Get paid by debit or credit card. It also works on a Landing." }
-    },
-    {
-      id: "webpayMedida",
-      categoria: "comercio",
-      precio: 100000,
-      nombre: { es: "Integración Webpay a medida", en: "Custom Webpay integration" },
-      simple: { es: "Pagos con tarjeta ajustados a una forma de cobro especial de tu negocio.", en: "Card payments adapted to a special way your business charges." }
     },
     {
       id: "carrito",
@@ -204,11 +190,22 @@ IMPULSE.precios = {
       ]
     },
     {
+      id: "productos10",
+      categoria: "comercio",
+      precio: 15000,
+      porUnidad: true,
+      nombre: { es: "Carga de 10 productos adicionales", en: "Upload of 10 extra products" },
+      simple: { es: "Subimos 10 productos más, con foto, descripción y precio.", en: "We upload 10 more products, with photo, description and price." },
+      requiere: [
+        "catalogo"
+      ]
+    },
+    {
       id: "inventario",
       categoria: "comercio",
       precio: 50000,
       nombre: { es: "Gestión de inventario", en: "Inventory management" },
-      simple: { es: "Lleva la cuenta de tu stock y avisa cuando algo se agota.", en: "Keeps track of your stock and warns you when something sells out." },
+      simple: { es: "El stock se descuenta solo con cada venta y avisa cuando algo se agota.", en: "Stock updates itself with each sale and warns you when something sells out." },
       requiere: [
         "catalogo"
       ]
@@ -218,7 +215,7 @@ IMPULSE.precios = {
       categoria: "comercio",
       precio: 110000,
       nombre: { es: "Gestión de pedidos", en: "Order management" },
-      simple: { es: "Un panel para ver, preparar y seguir cada compra que llega.", en: "A panel to see, prepare and follow every order." },
+      simple: { es: "Un panel para ver, preparar y seguir cada compra.", en: "A panel to view, prepare and follow every order." },
       requiere: [
         "carrito"
       ]
@@ -234,6 +231,14 @@ IMPULSE.precios = {
       ]
     },
     {
+      id: "webpayMedida",
+      categoria: "comercio",
+      precio: 100000,
+      nombre: { es: "Integración Webpay a medida", en: "Custom Webpay integration" },
+      simple: { es: "Pagos con tarjeta ajustados a tu forma de cobrar. Reemplaza al Webpay estándar.", en: "Card payments adapted to how you charge. Replaces standard Webpay." },
+      mejora: "webpay"
+    },
+    {
       id: "reservas",
       categoria: "funciones",
       precio: 50000,
@@ -241,39 +246,11 @@ IMPULSE.precios = {
       simple: { es: "Tus clientes reservan hora o mesa desde la web, sin llamar.", en: "Customers book a time or table online, without calling." }
     },
     {
-      id: "panel",
-      categoria: "funciones",
-      precio: 80000,
-      nombre: { es: "Panel administrativo personalizado", en: "Custom admin panel" },
-      simple: { es: "Un panel hecho a tu medida para manejar lo que tu negocio necesite.", en: "A panel made for you to manage whatever your business needs." }
-    },
-    {
-      id: "login",
-      categoria: "funciones",
-      precio: 50000,
-      nombre: { es: "Registro e inicio de sesión", en: "Sign-up and log-in" },
-      simple: { es: "Tus clientes crean una cuenta para guardar sus datos y pedidos.", en: "Customers create an account to save their details and orders." }
-    },
-    {
-      id: "cotizador",
-      categoria: "funciones",
-      precio: 60000,
-      nombre: { es: "Cotizador automático", en: "Automatic quote builder" },
-      simple: { es: "Tus clientes calculan un precio solos, como aquí.", en: "Customers work out a price on their own, like here." }
-    },
-    {
       id: "chatbot",
       categoria: "funciones",
       precio: 30000,
       nombre: { es: "Chatbot básico", en: "Basic chatbot" },
       simple: { es: "Un asistente que responde las preguntas frecuentes a toda hora.", en: "An assistant that answers common questions around the clock." }
-    },
-    {
-      id: "chatbotIA",
-      categoria: "funciones",
-      precio: 100000,
-      nombre: { es: "Chatbot con inteligencia artificial", en: "AI chatbot" },
-      simple: { es: "Un asistente que conversa y responde con la información de tu negocio.", en: "An assistant that chats and answers using your business information." }
     },
     {
       id: "correos",
@@ -290,18 +267,33 @@ IMPULSE.precios = {
       simple: { es: "Tu web en otro idioma, para turistas o clientes de afuera.", en: "Your site in another language, for tourists or customers abroad." }
     },
     {
-      id: "auditoria",
-      categoria: "optimizacion",
-      precio: 20000,
-      nombre: { es: "Auditoría web", en: "Website audit" },
-      simple: { es: "Revisamos tu web actual y te decimos qué mejorar y por qué.", en: "We review your current site and tell you what to improve and why." }
+      id: "login",
+      categoria: "funciones",
+      precio: 50000,
+      nombre: { es: "Registro e inicio de sesión", en: "Sign-up and log-in" },
+      simple: { es: "Tus clientes crean una cuenta para guardar sus datos y pedidos.", en: "Customers create an account to save their details and orders." }
     },
     {
-      id: "velocidad",
-      categoria: "optimizacion",
-      precio: 30000,
-      nombre: { es: "Optimización de velocidad", en: "Speed optimisation" },
-      simple: { es: "Para una web que ya tienes: la dejamos más rápida.", en: "For a site you already have: we make it faster." }
+      id: "cotizador",
+      categoria: "funciones",
+      precio: 60000,
+      nombre: { es: "Cotizador automático", en: "Automatic quote builder" },
+      simple: { es: "Tus clientes calculan un precio solos, como aquí.", en: "Customers work out a price on their own, like here." }
+    },
+    {
+      id: "panel",
+      categoria: "funciones",
+      precio: 80000,
+      nombre: { es: "Panel administrativo personalizado", en: "Custom admin panel" },
+      simple: { es: "Un panel hecho a tu medida para manejar lo que tu negocio necesite.", en: "A panel made for you to manage whatever your business needs." }
+    },
+    {
+      id: "chatbotIA",
+      categoria: "funciones",
+      precio: 100000,
+      nombre: { es: "Chatbot con inteligencia artificial", en: "AI chatbot" },
+      simple: { es: "Conversa y responde con la información de tu negocio. El uso mensual de la IA se cobra aparte.", en: "Chats and answers with your business information. Monthly AI usage is charged separately." },
+      mejora: "chatbot"
     },
     {
       id: "seo",
@@ -311,11 +303,28 @@ IMPULSE.precios = {
       simple: { es: "Que tu negocio aparezca más arriba cuando lo buscan en Google.", en: "Your business shows up higher when people search on Google." }
     },
     {
+      id: "auditoria",
+      categoria: "optimizacion",
+      precio: 20000,
+      nombre: { es: "Auditoría web", en: "Website audit" },
+      simple: { es: "Revisamos tu web actual y te decimos qué mejorar y por qué.", en: "We review your current site and tell you what to improve and why." },
+      webActual: true
+    },
+    {
+      id: "velocidad",
+      categoria: "optimizacion",
+      precio: 30000,
+      nombre: { es: "Optimización de velocidad", en: "Speed optimisation" },
+      simple: { es: "Para una web que ya tienes: la dejamos más rápida.", en: "For a site you already have: we make it faster." },
+      webActual: true
+    },
+    {
       id: "migracion",
       categoria: "optimizacion",
       precio: 30000,
       nombre: { es: "Migración de sitio web", en: "Website migration" },
-      simple: { es: "Pasamos tu web actual a una nueva sin perder contenido.", en: "We move your current site to a new one without losing content." }
+      simple: { es: "Pasamos tu web actual a una nueva sin perder contenido.", en: "We move your current site to a new one without losing content." },
+      webActual: true
     }
   ],
   objetivos: [],
@@ -367,5 +376,11 @@ IMPULSE.precios = {
     nombre: { es: "Experiencia 3D", en: "3D Experience" },
     precio: 790000,
     texto: { es: "Tu producto en 3D, con animaciones al bajar, como Selvática. Cada proyecto se cotiza.", en: "Your product in 3D with scroll animations, like Selvática. Each project is quoted." }
+  },
+  lanzamiento: {
+    activo: true,
+    plan: "landing",
+    precio: 99990,
+    cupos: 5
   }
 };

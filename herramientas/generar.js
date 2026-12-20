@@ -78,7 +78,7 @@ const ids = [];
   };
   const crumbs = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
     { '@type': 'ListItem', position: 1, name: S.nombre, item: DOM },
-    { '@type': 'ListItem', position: 2, name: 'Proyectos', item: DOM + '#trabajo' },
+    { '@type': 'ListItem', position: 2, name: 'Proyectos', item: DOM + '#inicio' },
     { '@type': 'ListItem', position: 3, name: p.titulo, item: url }] };
   const html = header
     .replace(/{{TITLE}}/g, esc(title))
@@ -97,6 +97,6 @@ const ids = [];
 console.log('Sitemap y robots');
 const today = new Date().toISOString().slice(0, 10);
 write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<!-- Generado por herramientas/generar.js · no editar a mano -->\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-  ['', ...ids.map((id) => 'proyectos/' + id + '/')].map((u, i) => '  <url>\n    <loc>' + DOM + u + '</loc>\n    <lastmod>' + today + '</lastmod>\n    <priority>' + (i ? '0.7' : '1.0') + '</priority>\n  </url>').join('\n') + '\n</urlset>\n');
+  [''].map((u, i) => '  <url>\n    <loc>' + DOM + u + '</loc>\n    <lastmod>' + today + '</lastmod>\n    <priority>' + (i ? '0.7' : '1.0') + '</priority>\n  </url>').join('\n') + '\n</urlset>\n');
 write('robots.txt', 'User-agent: *\nAllow: /\n\n# Generado por herramientas/generar.js\nSitemap: ' + DOM + 'sitemap.xml\n');
 console.log('Listo.');

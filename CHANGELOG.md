@@ -1,5 +1,15 @@
 # Registro de cambios
 
+## V4.1 · 2026-12-20 · Correcciones de la auditoría cruzada
+
+- **Cotizador:** Webpay y chatbot se eligen en una sola versión; si el plan ya trae la básica, la mejora cuesta la diferencia. Guarda la selección durante la visita, tiene «Empezar de nuevo» y muestra el ahorro al sugerir un plan.
+- **Lanzamiento:** botón propio para la Landing de $99.990, sujeto a confirmación manual. Ya no pide reseña a cambio.
+- **Extras:** listas más cortas con «Ver las opciones»; los servicios para webs existentes van aparte.
+- **Formulario:** el título cambia según el plan. La confirmación por correo usa un mensaje fijo (hay que desplegar `enviar-solicitud`).
+- **Cursor:** solo sobre la vitrina y el comparador. **WhatsApp:** pasa a la barra del cotizador en celular.
+- **SEO:** las tres páginas antiguas corrigen sus enlaces y salen del buscador y del mapa del sitio.
+- **Velocidad y accesibilidad:** capturas más livianas en celular y lista de extras legible para lectores de pantalla.
+
 ## V4.0 · 2026-12-19 · Planes nuevos y dominio corregido
 
 - **Planes:** Landing $129.990, Negocio $249.990 y Tienda $449.990, precio total con dominio y hosting del primer año. Experiencia 3D desde $790.000, siempre a cotizar.

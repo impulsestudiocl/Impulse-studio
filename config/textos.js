@@ -213,16 +213,16 @@ IMPULSE.textos = {
     dSending: { es: 'Enviando…', en: 'Sending…' },
     dSentBtn: { es: 'Solicitud enviada', en: 'Request sent' },
     dEmail: { es: 'Tu correo', en: 'Your email' },
-    dEmailHint: { es: '(te enviamos una copia)', en: '(we\'ll send you a copy)' },
+    dEmailHint: { es: '(te confirmamos ahí)', en: '(we\'ll confirm there)' },
     dEmailPh: { es: 'nombre@correo.com', en: 'name@email.com' },
     dConsent: { es: 'Acepto que Impulse Studio guarde estos datos para responder mi solicitud.', en: 'I agree that Impulse Studio may store this information to answer my request.' },
     dConsentLink: { es: 'Ver privacidad', en: 'See privacy' },
     dConsentErr: { es: 'Marca la casilla para poder enviar la solicitud.', en: 'Tick the box so we can send your request.' },
-    dIntroFull: { es: 'Envíala directo desde aquí: te llega una copia por correo y nosotros recibimos el aviso al instante.', en: 'Send it straight from here: you get a copy by email and we\'re notified right away.' },
-    dNoteQuick: { es: '«Enviar solicitud» la envía desde el sitio y te manda una copia por correo. También puedes usar WhatsApp o tu aplicación de correo.', en: '“Send request” sends it from the site and emails you a copy. You can also use WhatsApp or your email app.' },
+    dIntroFull: { es: 'Envíala directo desde aquí: te llega una confirmación por correo y nosotros recibimos el aviso al instante.', en: 'Send it straight from here: you get a confirmation by email and we\'re notified right away.' },
+    dNoteQuick: { es: '«Enviar solicitud» la envía desde el sitio y te confirma por correo. También puedes usar WhatsApp o tu aplicación de correo.', en: '“Send request” sends it from the site and confirms by email. You can also use WhatsApp or your email app.' },
     dNoteFull: { es: 'También puedes enviarla por WhatsApp o desde tu aplicación de correo. Los rangos de presupuesto son orientativos.', en: 'You can also send it via WhatsApp or from your email app. Budget ranges are indicative.' },
-    dOk: { es: 'Listo. Recibimos tu solicitud y te enviamos una copia a {mail}. Si no la ves, revisa la carpeta de spam.', en: 'Done. We received your request and sent a copy to {mail}. If you can\'t see it, check your spam folder.' },
-    dOkNoCopy: { es: 'Recibimos tu solicitud, pero no pudimos enviarte la copia por correo. Te responderemos igual.', en: 'We received your request, but couldn\'t email you a copy. We\'ll still get back to you.' },
+    dOk: { es: 'Listo. Recibimos tu solicitud y te enviamos una confirmación a {mail}. Si no la ves, revisa la carpeta de spam.', en: 'Done. We received your request and sent a confirmation to {mail}. If you can\'t see it, check your spam folder.' },
+    dOkNoCopy: { es: 'Recibimos tu solicitud, pero no pudimos enviarte la confirmación por correo. Te responderemos igual.', en: 'We received your request, but couldn\'t email you a confirmation. We\'ll still get back to you.' },
     dErrLimit: { es: 'Recibimos varias solicitudes seguidas desde aquí. Espera un rato o escríbenos por WhatsApp.', en: 'We received several requests in a row from here. Please wait a while or write to us on WhatsApp.' },
     dErrData: { es: 'Revisa tu nombre, tu correo y el mensaje, y vuelve a intentarlo.', en: 'Check your name, email and message, and try again.' },
     dErrGeneric: { es: 'No pudimos enviar la solicitud desde el sitio. Envíala por WhatsApp ({wa}) o con «Preparar correo»; tus datos siguen aquí.', en: 'We couldn\'t send the request from the site. Send it via WhatsApp ({wa}) or with “Prepare email”; your details are still here.' }
@@ -464,4 +464,11 @@ Object.assign(IMPULSE.textos.en, {
   heroKicker: 'Custom websites · Chilean studio', heroPlans: 'See plans from CLP 129,990',
   pxIntro: 'Total prices, with taxes plus first-year domain and hosting included. Launch offer: the first 5 clients pay CLP 99,990 for their Landing, in exchange for a review and permission to show the work.',
   faqTitle: 'Before we start<span class="accent">.</span>'
+});
+
+/* V4.1 */
+Object.assign(IMPULSE.textos.en, {
+  navFaq: 'FAQ',
+  pxIntro: 'Total prices, with taxes plus first-year domain and hosting included. Choose a plan and add only what you need.',
+  cmpIntro: 'Our own demo with a fictional brand: the same perfume shop with a generic template and with a custom design. Drag to compare.'
 });

@@ -28,7 +28,7 @@ const PROVEEDOR = env("CORREO_PROVEEDOR").toLowerCase();
 const EQUIPO = env("CORREO_EQUIPO", CORREO_OFICIAL);
 const ORIGENES = env(
   "ORIGENES_PERMITIDOS",
-  "https://impulsestudiocl.github.io,http://localhost:8080,http://127.0.0.1:8080",
+  "https://impulsestudio.cl",
 ).split(",").map((s) => s.trim().replace(/\/$/, "")).filter(Boolean);
 
 // Límites anti-abuso (por hora / por día)
@@ -154,23 +154,23 @@ ${bloque(s.resumen)}
 function correoCliente(s: Registro): Correo {
   const en = s.idioma === "en";
   const asunto = en ? "We received your request · Impulse Studio" : "Recibimos tu solicitud · Impulse Studio";
-  const hola = en ? `Hi ${s.nombre},` : `Hola, ${s.nombre}:`;
+  // Mensaje fijo: no repite nombre ni texto escrito en el formulario. Así nadie puede
+  // usar este correo para enviar contenido propio a la dirección de otra persona.
+  const hola = en ? "Hi," : "Hola:";
   const p1 = en
     ? "Thanks for writing to Impulse Studio. We received your request and will reply personally by email or WhatsApp."
     : "Gracias por escribir a Impulse Studio. Recibimos tu solicitud y te responderemos personalmente por correo o WhatsApp.";
-  const p2 = en ? "This is what you sent us:" : "Esto es lo que nos enviaste:";
   const p3 = en
     ? `If you need to add something, just reply to this email or write to us on WhatsApp (${WHATSAPP_VISIBLE}).`
     : `Si quieres agregar algo, responde este correo o escríbenos por WhatsApp (${WHATSAPP_VISIBLE}).`;
   const p4 = en
     ? "You received this message because you used the form on our website. If it wasn't you, you can ignore it."
     : "Recibes este mensaje porque usaste el formulario de nuestro sitio. Si no fuiste tú, puedes ignorarlo.";
-  const texto = `${hola}\n\n${p1}\n\n${p2}\n\n${s.resumen}\n\n${p3}\n\n${p4}\n\nImpulse Studio`;
+  const texto = `${hola}\n\n${p1}\n\n${p3}\n\n${p4}\n\nImpulse Studio`;
   const html = marco(
     esc(en ? "We received your request" : "Recibimos tu solicitud"),
     `<p style="font-size:15px;line-height:1.6;margin:0 0 12px">${esc(hola)}</p>
 <p style="font-size:15px;line-height:1.6;margin:0 0 16px">${esc(p1)}</p>
-<p style="font-size:13px;color:#575b51;margin:0 0 6px">${esc(p2)}</p>${bloque(s.resumen)}
 <p style="font-size:15px;line-height:1.6;margin:16px 0 0">${esc(p3)}</p>
 <p style="font-size:12px;color:#575b51;margin:16px 0 0">${esc(p4)}</p>`,
   );

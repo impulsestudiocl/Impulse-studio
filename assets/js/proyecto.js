@@ -51,13 +51,13 @@
     }).join('') + '</div>' : '';
     var stats = (c.resultados || []).length ? '<div class="case-stats">' + c.resultados.map(function (r) { return '<div><strong>' + esc(r.valor) + '</strong>' + esc(L(r.texto)) + '</div>'; }).join('') + '</div>' : '';
     var svc = services.length ? '<ul class="pj-services">' + services.map(function (s) {
-      return '<li><a href="./#servicio-' + esc(s.id) + '"><span>' + esc(s.numero) + '</span><b>' + esc(L(s.nombre)) + '</b><small>' + esc(L(s.resumen)) + '</small></a></li>';
+      return '<li><a href="./#cotizar"><span>' + esc(s.numero) + '</span><b>' + esc(L(s.nombre)) + '</b><small>' + esc(L(s.resumen)) + '</small></a></li>';
     }).join('') + '</ul>' : '';
 
     return '<header class="pj-hero" style="--c:' + esc(p.color || '#171a15') + '">' +
         '<div class="wrap pj-hero-grid">' +
           '<div class="pj-hero-copy">' +
-            '<a class="pj-back" href="./#trabajo">← ' + esc(t('pAllProjects')) + '</a>' +
+            '<a class="pj-back" href="./#inicio">← ' + esc(t('pAllProjects')) + '</a>' +
             '<p class="kicker">' + esc(p.conceptual ? t('conceptualProject') : t('pCaseStudy')) + '</p>' +
             '<h1 class="pj-title">' + esc(p.titulo) + '</h1>' +
             '<p class="pj-sub">' + esc(L(p.subtitulo)) + '</p>' +
