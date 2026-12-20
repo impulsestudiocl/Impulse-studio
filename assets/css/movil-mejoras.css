@@ -187,3 +187,5 @@
   .px-promo-btn{width:100%}
   .px-own{margin-top:1rem}
 }
+/* La vitrina se pinta apenas llega su imagen, sin esperar a los scripts */
+@media (max-width:900px){.js .vitrina{opacity:1;transform:none;transition:none}}
