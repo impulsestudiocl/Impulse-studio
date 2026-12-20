@@ -309,6 +309,34 @@ body::after{display:none}
 .improvements li{display:block}
 
 /* =====================================================================
+   CLIENTE REAL · franja secundaria
+   ===================================================================== */
+.vt-note{margin-top:.75rem;font-size:.82rem;color:var(--muted)}
+.vt-note a{display:inline-block;padding:.35rem 0;font-weight:600;color:var(--text);text-decoration:underline;text-underline-offset:4px}
+.cl{padding:clamp(2.5rem,6vw,5rem) 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.cl-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(1.5rem,5vw,5rem);align-items:center}
+.cl-title{font-size:clamp(1.9rem,1.2rem + 2.4vw,3.4rem);line-height:.98;text-wrap:balance}
+.cl-copy p{margin:1rem 0 1.5rem;max-width:34ch;color:var(--muted)}
+.cl-shots{position:relative;padding-right:clamp(1.5rem,4vw,3.5rem)}
+.cl-shots img{display:block;width:100%;height:auto;border:1px solid var(--line-strong);border-radius:12px}
+.cl-shots .cl-phone{position:absolute;right:0;bottom:-1.25rem;width:20%;border:3px solid #0b0d0a;border-radius:14px}
+@media (max-width:900px){.cl-grid{grid-template-columns:minmax(0,1fr)}.cl-shots{order:-1}}
+
+/* =====================================================================
+   FUNDADORES
+   ===================================================================== */
+.tm{padding:var(--section) 0}
+.tm-copy .section-intro{margin-top:1.25rem}
+.tm-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2rem,6vw,6rem);align-items:center}
+.tm-people{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(.75rem,2vw,1.5rem)}
+.tm-people .member{margin:0}
+.tm-people img,.tm-empty{display:grid;place-items:center;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:12px}
+.tm-empty{border:1.5px dashed var(--line-strong);font-size:.85rem;color:var(--muted)}
+.tm-people h3{margin-top:.85rem;font-size:1.1rem;font-weight:700}
+.tm-people p{color:var(--muted);font-size:.9rem}
+@media (max-width:900px){.tm-grid{grid-template-columns:minmax(0,1fr)}}
+
+/* =====================================================================
    4 · CÓMO TRABAJAMOS
    ===================================================================== */
 .pr{padding:var(--section) 0}

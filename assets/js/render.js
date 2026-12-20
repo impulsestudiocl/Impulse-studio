@@ -175,11 +175,13 @@
     if (al) al.innerHTML = rows.map(function (r) { return '<div data-reveal><dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd></div>'; }).join('');
 
     var team = (e.equipo || []).filter(function (m) { return m && m.nombre; });
+    /* Sin todas las fotos la sección no se publica; ?equipo=ver la muestra con el espacio reservado */
+    if (!/[?&]equipo=ver\b/.test(location.search) && !team.every(function (m) { return m.foto; })) team = [];
     var tg = $('#teamGrid'), tw = $('#teamWrap');
     if (tg && tw) {
       tg.innerHTML = team.map(function (m) {
-        return '<figure class="member" data-reveal>' + (m.foto ? '<img src="' + esc(m.foto) + '" alt="' + esc(m.nombre) + '" loading="lazy">' : '') +
-          '<h4>' + esc(m.nombre) + '</h4><p>' + esc(L(m.rol)) + (m.especialidades ? ' · ' + esc(m.especialidades.map(L).join(', ')) : '') + '</p>' +
+        return '<figure class="member" data-reveal>' + (m.foto ? '<img src="' + esc(m.foto) + '" alt="' + esc(m.nombre) + '" loading="lazy">' : '<span class="tm-empty">' + esc(t('photoSoon')) + '</span>') +
+          '<h3>' + esc(m.nombre) + '</h3><p>' + esc(L(m.rol)) + (m.especialidades ? ' · ' + esc(m.especialidades.map(L).join(', ')) : '') + '</p>' +
           (m.enlaces || []).filter(function (l) { return l.url; }).map(function (l) { return '<a class="link" href="' + esc(l.url) + '" target="_blank" rel="noopener noreferrer">' + esc(l.red) + '</a> '; }).join('') +
           '</figure>';
       }).join('');

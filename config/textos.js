@@ -151,7 +151,7 @@ IMPULSE.textos = {
     qfMore: { es: '¿Algo más que debamos saber? (opcional)', en: 'Anything else we should know? (optional)' },
     qfMoreP: { es: 'Nombre de tu negocio, fechas, páginas que te gustan…', en: 'Your business name, dates, pages you like…' },
     qfOwnP: { es: 'Pega el enlace de tu web y cuéntanos qué quieres mejorar.', en: 'Paste the link to your website and tell us what you want to improve.' },
-    generalEnquiry: { es: 'Consulta general', en: 'General enquiry' }, clientNote: { es: 'Mensaje', en: 'Message' },
+    photoSoon: { es: 'Aquí va la foto', en: 'Photo goes here' }, generalEnquiry: { es: 'Consulta general', en: 'General enquiry' }, clientNote: { es: 'Mensaje', en: 'Message' },
     mailOpened: { es: 'Se abrió tu aplicación de correo con el mensaje listo. Si no se abrió, escríbenos a {mail}.', en: 'Your email app opened with the message ready. If it didn\'t, write to {mail}.' },
     requestCopied: { es: 'Solicitud copiada al portapapeles.', en: 'Request copied to clipboard.' },
     errService: { es: 'Elige al menos un servicio para continuar.', en: 'Choose at least one service to continue.' },
@@ -446,6 +446,9 @@ Object.assign(IMPULSE.textos.en, {
     '<li data-reveal><div><h3>We design</h3><p>Before writing any code we show you how your site will look, and we fine-tune it with you until it feels like your brand.</p></div><span class="pr-tag">Revision rounds based on your plan</span></li>' +
     '<li data-reveal><div><h3>We build</h3><p>We bring the design to life: fast, easy to use on a phone and ready to be found on Google.</p></div><span class="pr-tag">Phone, tablet and computer</span></li>' +
     '<li data-reveal><div><h3>We launch</h3><p>We put your website online, ready for customers. If you like, we look after it every month with a maintenance plan.</p></div><span class="pr-tag">Optional maintenance</span></li>',
+  clTitle: 'Solucar Más, a real client.', clText: 'Car parts in Chile. The site is live: go in and try it.', clBtn: 'Visit solucarmas.cl', clNav: 'Real client', clAlt: 'Solucar Más home page: car parts search by licence plate',
+  vtNote: 'Concept projects by our studio.', vtReal: 'See a real client',
+  tmTitle: 'You talk directly with us.', tmText: 'We are Alonso and Cristóbal, the founders of Impulse Studio. You talk with the people who build your website, from start to finish.',
   quoteTitle: 'Have a different project?'
 });
 Object.assign(IMPULSE.textos.ui, {

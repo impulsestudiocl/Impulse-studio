@@ -42,7 +42,7 @@ IMPULSE.servicios = [
   },
   {
     id: 'video',
-    activo: true,
+    activo: false,
     numero: '02',
     etiqueta: { es: 'Movimiento', en: 'Motion' },
     nombre: { es: 'Edición de video', en: 'Video editing' },
@@ -72,7 +72,7 @@ IMPULSE.servicios = [
   },
   {
     id: 'contenido',
-    activo: true,
+    activo: false,
     numero: '03',
     etiqueta: { es: 'Dirección', en: 'Direction' },
     nombre: { es: 'Contenido digital', en: 'Digital content' },
@@ -102,7 +102,7 @@ IMPULSE.servicios = [
   },
   {
     id: 'marca',
-    activo: true,
+    activo: false,
     numero: '04',
     etiqueta: { es: 'Identidad', en: 'Identity' },
     nombre: { es: 'Imagen de marca', en: 'Brand image' },
