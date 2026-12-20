@@ -469,7 +469,7 @@ Object.assign(IMPULSE.textos.en, {
 
 /* Planes 2027 */
 Object.assign(IMPULSE.textos.en, {
-  heroKicker: '<span>Custom websites</span> <span class="hv-k2">· Chilean studio</span>', heroPlans: 'See plans from CLP 129,990',
+  heroKicker: '<span>Custom websites</span> <span class="hv-k2">· Chilean studio</span>', heroPlans: 'See plans from CLP 99,990',
   pxIntro: 'Total prices, with taxes plus first-year domain and hosting included. Launch offer: the first 5 clients pay CLP 99,990 for their Landing, in exchange for a review and permission to show the work.',
   faqTitle: 'Before we start<span class="accent">.</span>'
 });

@@ -17,7 +17,7 @@
 
   var T = {
     es: {
-      choose: 'Elige tu plan', oneOff: 'Pago único', from: 'Total', recommended: 'Recomendado',
+      choose: 'Elige tu plan', oneOff: 'Pago único', cuotas: 'o hasta {n} cuotas{si} de {x} con Webpay', cuotasSi: ' sin interés', cuotasSum: 'Con tarjeta de crédito puedes pagarlo en hasta {n} cuotas{si} de {x}. Las eliges dentro de Webpay.', payWp: 'Pagar con Webpay', payWpSub: 'Débito o crédito', from: 'Total', recommended: 'Recomendado',
       pick: 'Elegir', picked: 'Elegido', pickSr: 'Elegir {plan}, {price}',
       allIn: 'Todo lo que incluye {plan}',
       extras: 'Suma extras', optional: 'Opcional', each: 'c/u', included: 'Incluido en tu plan',
@@ -44,7 +44,7 @@
       q_actual: 'Mejoremos tu web', q_landing: 'Cotiza tu Landing', q_negocio: 'Cotiza tu web de negocio', q_tienda: 'Cotiza tu tienda online', q_360: 'Cotiza tu experiencia 360°', spCta: 'Cotizar', spDemo: 'Probar el ejemplo', spMsg: 'Me interesa una Experiencia 360° (desde {price}).'
     },
     en: {
-      choose: 'Choose your plan', oneOff: 'One-off payment', from: 'Total', recommended: 'Recommended',
+      choose: 'Choose your plan', oneOff: 'One-off payment', cuotas: 'or up to {n}{si} instalments of {x} with Webpay', cuotasSi: ' interest-free', cuotasSum: 'With a credit card you can pay in up to {n}{si} instalments of {x}. You choose them inside Webpay.', payWp: 'Pay with Webpay', payWpSub: 'Debit or credit', from: 'Total', recommended: 'Recommended',
       pick: 'Choose', picked: 'Selected', pickSr: 'Choose {plan}, {price}',
       allIn: 'Everything in {plan}',
       extras: 'Add extras', optional: 'Optional', each: 'each', included: 'Included in your plan',
@@ -77,6 +77,13 @@
     return s;
   }
   function money(n) { return en() ? 'CLP ' + n.toLocaleString('en-US') : '$' + n.toLocaleString('es-CL'); }
+  /* Webpay Plus: modo y cuotas desde config/precios.js → pago.webpay */
+  var WP = (P.pago && P.pago.webpay) || {};
+  var wpTest = new URLSearchParams(location.search).get('webpay') === 'test';
+  var wpLive = WP.modo === 'produccion';
+  /* Las cuotas se muestran solo si están habilitadas y se puede pagar con Webpay */
+  function cuotasN() { var c = WP.cuotas || {}; var n = Math.floor(Number(c.maximo)); return c.activo && (wpLive || wpTest) && n > 1 ? Math.min(n, 48) : 0; }
+  function cuotasTxt(k, total) { var n = cuotasN(); return n ? t(k, { n: n, si: WP.cuotas.sinInteres ? t('cuotasSi') : '', x: money(Math.ceil(total / n)) }) : ''; }
 
   /* ---------- estado ---------- */
   var plans = P.planes || [], extras = P.extras || [], cats = P.categorias || [], cares = P.mantenciones || [];
@@ -205,6 +212,7 @@
       '<div class="px-plan-top"><h4 class="px-plan-name">' + esc(N(p)) + '</h4>' + (p.recomendado ? '<span class="px-badge">' + esc(t('recommended')) + '</span>' : '') + '</div>' +
       '<p class="px-plan-for">' + esc(L(p.para)) + '</p>' +
       '<p class="px-plan-price"><small>' + esc(t('from')) + '</small><strong>' + esc(money(p.precio)) + '</strong></p>' +
+      (cuotasN() ? '<p class="px-plan-cuotas">' + esc(cuotasTxt('cuotas', p.precio)) + '</p>' : '') +
       '<ul class="px-plan-list">' + (p.destacados || []).map(function (d) { return '<li>' + esc(L(d)) + '</li>'; }).join('') + '</ul>' +
       '<span class="px-plan-pick" aria-hidden="true"><span class="px-radio-dot"></span><span class="px-pick-txt">' + esc(on ? t('picked') : t('pick')) + '</span></span>' +
       '</article>';
@@ -301,10 +309,11 @@
           '<div class="px-total"><span>' + esc(t('totalOnce')) + '</span><strong id="pxTotal"></strong></div>' +
           '<div class="px-monthly" hidden><span></span><strong></strong></div>' +
           '<p class="px-promo-note" hidden>' + esc(t('promoNote')) + '</p>' +
+          '<p class="px-cuotas" hidden></p>' +
           '<p class="px-ext" hidden></p>' +
           '<div class="px-hint" hidden><p></p><button type="button" class="px-hint-btn"></button></div>' +
           '<button class="btn px-cta" type="button" id="pxCta"><span></span></button>' +
-          (!own && (wpTest || wpLive) ? '<button type="button" id="pxWebpay" style="display:block;width:100%;border:0;border-radius:30px;padding:15px;margin-top:12px;background:#48187a;color:white;font:600 16px system-ui;cursor:pointer">Webpay Plus · CLP' + (wpLive ? '' : wpText(' (prueba)',' (test)')) + '</button>' : '') +
+          (!own && (wpTest || wpLive) ? '<button type="button" id="pxWebpay" class="px-webpay"><span>' + esc(t('payWp')) + (wpLive ? '' : wpText(' (prueba)',' (test)')) + '</span><small>' + esc(t('payWpSub')) + (cuotasN() ? ' · ' + esc(wpText('hasta ' + cuotasN() + ' cuotas','up to ' + cuotasN() + ' instalments')) : '') + '</small></button>' : '') +
           '<a class="px-wa" id="pxWa" href="#" target="_blank" rel="noopener noreferrer" data-track="whatsapp_click" data-label="precios">' + esc(t('wa')) + '</a>' +
           '<details class="px-terms"><summary>' + esc(t('terms')) + '</summary><ul>' + (P.condiciones || []).filter(function (c) { return !own || !c.soloPlan; }).map(function (c) { return '<li>' + esc(L(c)) + '</li>'; }).join('') + '</ul></details>' +
           '<button class="px-reset" type="button" id="pxReset">' + esc(t('reset')) + '</button>' +
@@ -370,6 +379,9 @@
     app.querySelector('.px-lines').innerHTML = linesHTML();
     app.querySelector('.px-total').hidden = !ok || !total;
     app.querySelector('#pxTotal').textContent = money(total);
+    var cq = app.querySelector('.px-cuotas');
+    var wb = app.querySelector('#pxWebpay'); if (wb) wb.hidden = !ok || !total;
+    if (cq) { var ctx = !own && ok && total ? cuotasTxt('cuotasSum', total) : ''; cq.hidden = !ctx; cq.textContent = ctx; }
     app.querySelector('#pxCta span').textContent = t(ok ? 'cta' : own ? 'goOwn' : 'goPlans');
     var m = app.querySelector('.px-monthly');
     m.hidden = !cr || !ok;
@@ -698,8 +710,6 @@
   }
 
   // Webpay Plus. El simulador solo se muestra al abrir el enlace de pruebas.
-  const wpTest = new URLSearchParams(location.search).get('webpay') === 'test';
-  const wpLive = false;
   const wpText = (es, english) => en() ? english : es;
   const wpBox = document.createElement('dialog');
   wpBox.className = 'wp-box';
@@ -768,7 +778,9 @@
       if (!status) throw Error();
       history.replaceState(null,'',location.pathname+(row.live?'':'?webpay=test')+'#precios');
       wpShow(wpMode(row.live)+status+ref+'\n'+row.amount.toLocaleString('es-CL')+' CLP'+
-        (row.state==='paid'?'\n'+wpText('Autorización ','Authorization ')+row.authorization+'\n'+new Date(row.paid_at).toLocaleString(en()?'en-US':'es-CL'):''));
+        (row.state==='paid'?'\n'+wpText('Autorización ','Authorization ')+row.authorization+
+        (row.installments>1?'\n'+wpText(row.installments+' cuotas',row.installments+' instalments'):'')+
+        '\n'+new Date(row.paid_at).toLocaleString(en()?'en-US':'es-CL'):''));
     } catch { wpShow(unknown,wpReceipt,wpText('Volver a verificar','Check again')); }
   }
   if (wpReturn) wpReceipt();

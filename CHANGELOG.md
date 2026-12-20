@@ -1,5 +1,12 @@
 # Registro de cambios
 
+## V4.2 · 2026-12-20 · Nuevos planes y pago con Webpay en cuotas
+
+- **Planes:** Impulse Landing $99.990, Impulse Negocio $179.990 (recomendado) e Impulse Prime $299.990, con descripciones en palabras simples (ES/EN).
+- **Sin cobros dobles:** Negocio trae Catálogo y Webpay; Prime además trae Carrito, Gestión de pedidos, Correos automatizados y Panel administrativo. En el cotizador aparecen como «Incluido».
+- **Lanzamiento:** apagado, porque el precio normal de Landing ya es $99.990.
+- **Webpay Plus:** `config/precios.js → pago.webpay`. `modo: "produccion"` muestra «Pagar con Webpay»; las cuotas se muestran solo con `cuotas.activo: true`. El comprobante muestra las cuotas. Nueva migración `20261220000100_webpay_cuotas.sql` y catálogos de Webpay y PayPal regenerados.
+
 ## V4.1 · 2026-12-20 · Correcciones de la auditoría cruzada
 
 - **Cotizador:** Webpay y chatbot se eligen en una sola versión; si el plan ya trae la básica, la mejora cuesta la diferencia. Guarda la selección durante la visita, tiene «Empezar de nuevo» y muestra el ahorro al sugerir un plan.
