@@ -241,6 +241,32 @@ body::after{display:none}
 .px-terms li{position:relative;padding-left:.9rem}
 .px-terms li::before{content:'';position:absolute;left:0;top:.68em;width:.4rem;height:1px;background:currentColor}
 
+/* Recorridos: necesito una web / ya tengo una web */
+.px-mode{display:inline-flex;gap:.3rem;margin:0 0 clamp(1.5rem,3vw,2.25rem);padding:.3rem;border:1px solid var(--line-strong);border-radius:var(--r-pill);background:var(--surface)}
+.px-mode-opt{position:relative;cursor:pointer}
+.px-mode-opt input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.px-mode-opt span{display:block;padding:.7rem 1.35rem;border-radius:var(--r-pill);font-size:.95rem;font-weight:600;color:var(--muted);transition:color .2s,background .2s}
+.px-mode-opt:hover span{color:var(--text)}
+.px-mode-opt input:checked+span{background:var(--text);color:var(--bg)}
+.px-mode-opt input:focus-visible+span{outline:2px solid var(--accent);outline-offset:3px}
+.px-mode+.px-config{margin-top:0}
+.px-none{font-size:.95rem;color:var(--muted)}
+.px-none:not([hidden])+.px-lines:empty{display:none}
+.px-none:not([hidden])+.px-lines:not(:empty){margin-top:.9rem}
+.px-ext{margin-top:.9rem;padding-left:.8rem;border-left:2px solid var(--accent);font-size:.82rem;line-height:1.5;color:var(--muted)}
+.px-total[hidden],.px-monthly[hidden],.px-all[hidden]{display:none}
+#pxOwnTitle:focus{outline:none}
+
+/* La cotización dentro del formulario */
+.qq{margin-bottom:1.5rem;padding:1.15rem 1.25rem;border:1px solid color-mix(in srgb,var(--accent) 45%,var(--line));border-radius:12px;background:color-mix(in srgb,var(--accent) 6%,transparent)}
+.qq-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.25rem 1rem;margin-bottom:.6rem}
+.qq-head h3{font-size:1rem;font-weight:700}
+.qq-head>span{display:flex;gap:.35rem;margin-right:-.6rem}
+.qq-head a,.qq-head button{display:inline-flex;align-items:center;min-height:2.5rem;padding:0 .6rem;font-size:.85rem;font-weight:600;color:var(--muted);text-decoration:underline;text-underline-offset:4px}
+.qq-head a:hover,.qq-head button:hover{color:var(--text)}
+.qq .px-total strong{font-size:1.5rem}
+.field[hidden]{display:none}
+
 /* Barra inferior (móvil): total siempre a la vista mientras eliges */
 .px-bar{position:fixed;left:max(.75rem,env(safe-area-inset-left));right:calc(max(1rem,env(safe-area-inset-right)) + 4rem);bottom:max(.85rem,env(safe-area-inset-bottom));z-index:79;display:none;align-items:center;justify-content:space-between;gap:.75rem;padding:.5rem .5rem .5rem 1.1rem;border-radius:var(--r-pill);background:var(--text);color:var(--bg);box-shadow:0 18px 40px -16px rgba(0,0,0,.5);transform:translateY(160%);transition:transform .45s var(--ease)}
 .px-bar.show{transform:none}
@@ -258,6 +284,10 @@ body::after{display:none}
   .px-plans{grid-template-columns:minmax(0,1fr)}
   /* En una columna, solo el plan elegido muestra su lista */
   .px-plan:not(.is-on) .px-plan-list{display:none}
+  .px-plans:not(:has(.is-on)) .is-rec .px-plan-list{display:grid}
+  .px-mode{display:flex}
+  .px-mode-opt{flex:1;text-align:center}
+  .px-mode-opt span{padding:.75rem .5rem;font-size:.9rem}
   .px-plan{gap:.6rem}
   .px-config{grid-template-columns:minmax(0,1fr)}
   .px-sum{position:static}
@@ -583,7 +613,7 @@ body::after{display:none}
 .px-promo-note{margin-top:.6rem;font-size:.82rem;line-height:1.45;color:var(--muted)}
 .px-extras.is-short .px-x:nth-child(n+5):not(.is-on):not(.is-inc){display:none}
 .px-more{display:block;min-height:44px;margin-top:.5rem;color:var(--accent);font-size:.9rem;font-weight:700;text-decoration:underline;text-underline-offset:4px}
-.px-own{margin:1.25rem 0 .6rem;font-size:.85rem;font-weight:700;color:var(--muted)}
+.px-own{margin:0 0 .6rem;font-size:.85rem;font-weight:700;color:var(--muted)}
 .px-reset{display:block;min-height:44px;margin:.25rem auto 0;font-size:.85rem;color:var(--muted);text-decoration:underline;text-underline-offset:4px}
 .px-reset:hover{color:var(--text)}
 .px-bar-wa{display:grid;place-items:center;flex:none;width:2.75rem;height:2.75rem;border-radius:50%;background:#25d366;color:#fff}

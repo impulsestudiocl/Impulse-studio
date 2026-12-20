@@ -14,12 +14,16 @@
      requiere: ids de extras que necesita; se agregan solos si el plan no los trae.
      mejora: id del extra que reemplaza. No se pueden elegir los dos; si el plan ya
      trae el básico, se descuenta su valor.
-     webActual: servicio para quien ya tiene una web.
+     webActual: servicio para quien ya tiene una web. 'solo' = solo en ese recorrido;
+     'tambien' = en los dos (web nueva y web actual).
+     costoExterno: gasto que no cobra el estudio; se avisa en todos los resúmenes.
+   - aCotizar: lo que se puede pedir para una web que ya existe, sin precio fijo.
    - lanzamiento: oferta con cupos; se confirma a mano. activo: false la quita.
    - especial: trabajo que siempre se cotiza (no se suma al total).
    - objetivos: atajos «¿Qué quieres lograr?» que sugieren extras.
    - mantenciones: planes mensuales opcionales.
    - condiciones: notas que se muestran bajo el resumen.
+     soloPlan: true = no aplica a quien ya tiene una web.
 
    Textos bilingües: { es: '…', en: '…' }.
    ===================================================================== */
@@ -292,11 +296,13 @@ IMPULSE.precios = {
       categoria: "funciones",
       precio: 100000,
       nombre: { es: "Chatbot con inteligencia artificial", en: "AI chatbot" },
-      simple: { es: "Conversa y responde con la información de tu negocio. El uso mensual de la IA se cobra aparte.", en: "Chats and answers with your business information. Monthly AI usage is charged separately." },
-      mejora: "chatbot"
+      simple: { es: "Conversa y responde con la información de tu negocio. El consumo mensual de la IA se paga aparte, directo al proveedor.", en: "Chats and answers with your business information. Monthly AI usage is paid separately, directly to the provider." },
+      mejora: "chatbot",
+      costoExterno: { es: "La instalación del chatbot con IA se paga una sola vez. El consumo mensual de la IA lo pagas directo al proveedor, con un límite de gasto que acordamos contigo.", en: "Setting up the AI chatbot is a one-off payment. You pay the monthly AI usage directly to the provider, with a spending limit we agree with you." }
     },
     {
       id: "seo",
+      webActual: "tambien",
       categoria: "optimizacion",
       precio: 50000,
       nombre: { es: "SEO avanzado inicial", en: "Advanced initial SEO" },
@@ -308,7 +314,7 @@ IMPULSE.precios = {
       precio: 20000,
       nombre: { es: "Auditoría web", en: "Website audit" },
       simple: { es: "Revisamos tu web actual y te decimos qué mejorar y por qué.", en: "We review your current site and tell you what to improve and why." },
-      webActual: true
+      webActual: "solo"
     },
     {
       id: "velocidad",
@@ -316,7 +322,7 @@ IMPULSE.precios = {
       precio: 30000,
       nombre: { es: "Optimización de velocidad", en: "Speed optimisation" },
       simple: { es: "Para una web que ya tienes: la dejamos más rápida.", en: "For a site you already have: we make it faster." },
-      webActual: true
+      webActual: "solo"
     },
     {
       id: "migracion",
@@ -324,9 +330,13 @@ IMPULSE.precios = {
       precio: 30000,
       nombre: { es: "Migración de sitio web", en: "Website migration" },
       simple: { es: "Pasamos tu web actual a una nueva sin perder contenido.", en: "We move your current site to a new one without losing content." },
-      webActual: true
+      webActual: "tambien"
     }
   ],
+  aCotizar: {
+    nombre: { es: "Mejoras o funciones nuevas", en: "Improvements or new features" },
+    simple: { es: "Rediseño, reservas, Webpay u otra cosa. El precio depende de cómo está hecha tu web: te lo damos antes de empezar.", en: "Redesign, bookings, Webpay or something else. The price depends on how your site is built: we give it to you before starting." }
+  },
   objetivos: [],
   mantenciones: [
     {
@@ -365,12 +375,14 @@ IMPULSE.precios = {
     }
   ],
   condiciones: [
+    { es: "El plazo, la forma de pago y la garantía dependen de cada proyecto y quedan por escrito en tu cotización, antes de empezar.", en: "Timeline, payment method and warranty depend on each project and are written in your quote before we start." },
+    { es: "El dominio queda registrado a tu nombre.", en: "The domain is registered in your name.", soloPlan: true },
     { es: "Precios totales en pesos chilenos, con impuestos incluidos.", en: "Total prices in Chilean pesos, taxes included." },
     { es: "Planes y extras son pagos únicos. La mantención es mensual y opcional.", en: "Plans and add-ons are one-off payments. Maintenance is monthly and optional." },
     { es: "El precio cubre lo que aparece en el plan. Si necesitas algo más, lo cotizamos antes de empezar.", en: "The price covers what is listed in the plan. Anything else is quoted before we start." },
-    { es: "El dominio y el hosting están incluidos el primer año; después se renuevan aparte.", en: "Domain and hosting are included for the first year and renewed separately afterwards." },
+    { es: "El dominio y el hosting están incluidos el primer año; después se renuevan aparte.", en: "Domain and hosting are included for the first year and renewed separately afterwards.", soloPlan: true },
     { es: "Las comisiones de Webpay y los servicios externos los cobra cada proveedor.", en: "Webpay fees and external services are charged by each provider." },
-    { es: "Cada mantención incluye una cantidad limitada de trabajo al mes, definida en la cotización.", en: "Each maintenance plan includes a limited amount of work per month, defined in the quote." }
+    { es: "Cada mantención incluye una cantidad limitada de trabajo al mes, definida en la cotización.", en: "Each maintenance plan includes a limited amount of work per month, defined in the quote.", soloPlan: true }
   ],
   especial: {
     nombre: { es: "Experiencia 3D", en: "3D Experience" },

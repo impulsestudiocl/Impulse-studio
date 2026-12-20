@@ -146,7 +146,12 @@ IMPULSE.textos = {
     mailSubjectMeet: { es: 'Solicitud de reunión de {name}', en: 'Meeting request from {name}' },
     mailSubjectDiag: { es: 'Mi diagnóstico de marca', en: 'My brand check-up' },
     waOpened: { es: 'WhatsApp se abrió con tu solicitud. Si no se abrió, usa «Copiar solicitud» y envíala al {wa}.', en: 'WhatsApp opened with your request. If it didn\'t, use “Copy request” and send it to {wa}.' },
-    waOpenedShort: { es: 'WhatsApp se ha abierto con tu mensaje listo para enviar.', en: 'WhatsApp has opened with your message ready to send.' },
+    waOpenedShort: { es: 'Termina de enviar tu mensaje en WhatsApp.', en: 'Finish sending your message on WhatsApp.' },
+    qfIdeaL: { es: 'Cuéntanos tu idea', en: 'Tell us your idea' }, qfIdeaP: { es: '¿Qué te gustaría crear?', en: 'What would you like to create?' },
+    qfMore: { es: '¿Algo más que debamos saber? (opcional)', en: 'Anything else we should know? (optional)' },
+    qfMoreP: { es: 'Nombre de tu negocio, fechas, páginas que te gustan…', en: 'Your business name, dates, pages you like…' },
+    qfOwnP: { es: 'Pega el enlace de tu web y cuéntanos qué quieres mejorar.', en: 'Paste the link to your website and tell us what you want to improve.' },
+    generalEnquiry: { es: 'Consulta general', en: 'General enquiry' }, clientNote: { es: 'Mensaje', en: 'Message' },
     mailOpened: { es: 'Se abrió tu aplicación de correo con el mensaje listo. Si no se abrió, escríbenos a {mail}.', en: 'Your email app opened with the message ready. If it didn\'t, write to {mail}.' },
     requestCopied: { es: 'Solicitud copiada al portapapeles.', en: 'Request copied to clipboard.' },
     errService: { es: 'Elige al menos un servicio para continuar.', en: 'Choose at least one service to continue.' },
@@ -233,7 +238,7 @@ IMPULSE.textos = {
 Object.assign(IMPULSE.textos.en, {
   "navCollections": "Collections",
   "navPricing": "Web plans",
-  "heroLead": "We design websites that elevate your brand and bring your products closer to new customers.",
+  "heroLead": "We create custom websites and online stores so your customers can find you, message you and buy from you.",
   "heroCta": "Explore designs",
   "heroWork": "Get a quote",
   "impIntro": "Selected work and design concepts from our studio. Explore our sites and discover our approach.",
@@ -469,6 +474,6 @@ Object.assign(IMPULSE.textos.en, {
 /* V4.1 */
 Object.assign(IMPULSE.textos.en, {
   navFaq: 'FAQ',
-  pxIntro: 'Total prices, with taxes plus first-year domain and hosting included. Choose a plan and add only what you need.',
+  pxIntro: 'Total prices, taxes included. Plans come with domain and hosting for the first year; you choose the add-ons.',
   cmpIntro: 'Our own demo with a fictional brand: the same perfume shop with a generic template and with a custom design. Drag to compare.'
 });

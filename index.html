@@ -52,12 +52,12 @@ if(seen||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matc
 <link rel="stylesheet" href="assets/css/interfaz.css?v=2">
 <link rel="stylesheet" href="assets/css/natural.css">
 <link rel="stylesheet" href="assets/css/pulido.css">
-<link rel="stylesheet" href="assets/css/rework.css?v=6">
+<link rel="stylesheet" href="assets/css/rework.css?v=50">
 <!-- Navidad: fechas en config/navidad.js (se lee antes de pintar) -->
 <script src="config/navidad.js"></script>
 <link rel="stylesheet" href="assets/css/navidad.css?v=8">
 <link rel="stylesheet" href="assets/css/movil-herramientas.css">
-<link rel="stylesheet" href="assets/css/movil-mejoras.css?v=5">
+<link rel="stylesheet" href="assets/css/movil-mejoras.css?v=50">
 
 <script type="application/ld+json" id="ldOrg">
 {
@@ -163,7 +163,7 @@ if(seen||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matc
       <div class="hv-copy">
         <p class="hv-kicker" data-i18n="heroKicker">Páginas web a medida · Estudio chileno</p>
         <h1 class="hv-title" id="heroTitle"><span class="hv-mask"><span class="hv-in" data-i18n="heroTitle">Ideas que se<br>hacen notar.</span></span></h1>
-        <p class="hv-lead" data-i18n="heroLead">Diseñamos sitios web que elevan tu marca y acercan tus productos a nuevos clientes.</p>
+        <p class="hv-lead" data-i18n="heroLead">Creamos páginas web y tiendas online a medida para que tus clientes te conozcan, te escriban y te compren.</p>
         <p class="hv-cta"><a class="btn" href="#precios" data-track="cta_click" data-label="portada_planes"><span data-i18n="heroPlans">Ver planes desde $129.990</span></a></p>
       </div>
 
@@ -247,7 +247,7 @@ if(seen||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matc
     <div class="wrap">
       <header class="px-head">
         <h2 class="px-title display" id="pricingTitle" data-i18n="pxTitle">Regálale a tu marca un nuevo comienzo.</h2>
-        <p class="px-intro" data-i18n="pxIntro">Precios totales, con impuestos, dominio y hosting del primer año incluidos. Elige un plan y súmale solo lo que necesitas.</p>
+        <p class="px-intro" data-i18n="pxIntro">Precios totales, con impuestos incluidos. Los planes traen dominio y hosting el primer año; los extras los eliges tú.</p>
       </header>
       <div class="px-app" id="preciosApp">
         <noscript><p>El cotizador de planes necesita JavaScript. Escríbenos por <a href="https://wa.me/56999438916">WhatsApp al +56 9 9943 8916</a> o a <a href="mailto:impulse.studio.cl@gmail.com">impulse.studio.cl@gmail.com</a>.</p></noscript>
@@ -349,36 +349,22 @@ if(seen||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matc
         <h2 class="display h2" id="quoteTitle" data-split data-i18n="quoteTitle">¿Tienes un proyecto diferente?</h2>
         <p class="section-intro" data-reveal data-i18n="quoteIntro">Envíalo por WhatsApp o correo. Nada se envía sin tu confirmación.</p>
       </div>
-      <div class="mode-pick" role="tablist" aria-label="Tipo de cotización" data-i18n-attr="aria-label:quoteMode" data-reveal>
-        <button class="mode-card" type="button" role="tab" id="tabRapida" aria-selected="true" aria-controls="panelRapida" data-quote-mode="rapida">
-          <b data-i18n="quickName">Cotización rápida</b>
-          <small data-i18n="quickDesc">Servicio, presupuesto opcional y una idea breve.</small>
-        </button>
-        <button class="mode-card" type="button" role="tab" id="tabDetallada" aria-selected="false" aria-controls="panelDetallada" tabindex="-1" data-quote-mode="detallada">
-          <b data-i18n="fullName">Cotización detallada</b>
-          <small data-i18n="fullDesc">Detalles por servicio para una propuesta más precisa.</small>
-        </button>
-      </div>
-
-      <div class="quote-card" id="panelRapida" role="tabpanel" aria-labelledby="tabRapida">
-        <!-- Cotización rápida (amplía el «mensaje rápido» original: nombre + idea → WhatsApp) -->
+      <div class="quote-card" id="panelRapida">
+        <!-- Un solo formulario. Si hay una cotización armada en #precios, aparece aquí arriba y se envía junto con el mensaje. -->
         <form class="quick-form" id="contactForm" novalidate>
+          <div class="qq" id="qfQuote" hidden></div>
           <div class="qf-grid">
             <div class="field">
               <label for="name" data-i18n="qfName">Tu nombre</label>
               <input id="name" name="name" required autocomplete="name" placeholder="¿Cómo te llamas?" data-i18n-attr="placeholder:qfNamePh" aria-describedby="nameError">
               <p class="field-error" id="nameError" hidden data-i18n="qfNameErr">Escribe tu nombre.</p>
             </div>
-            <div class="field">
-              <label for="qfService" data-i18n="qfService">Servicio</label>
-              <select id="qfService" name="service"></select>
-            </div>
-            <div class="field">
+            <div class="field" id="qfBudgetField">
               <label for="qfBudget"><span data-i18n="qfBudget">Presupuesto</span> <small data-i18n="optional">(opcional)</small></label>
               <select id="qfBudget" name="budget"></select>
             </div>
             <div class="field full">
-              <label for="message" data-i18n="qfIdea">Cuéntanos tu idea</label>
+              <label for="message" id="messageLabel" data-i18n="qfIdea">Cuéntanos tu idea</label>
               <textarea id="message" name="message" required rows="3" placeholder="¿Qué te gustaría crear?" data-i18n-attr="placeholder:qfIdeaPh" aria-describedby="messageError"></textarea>
               <p class="field-error" id="messageError" hidden data-i18n="qfIdeaErr">Cuéntanos brevemente tu idea.</p>
             </div>
@@ -392,11 +378,6 @@ if(seen||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matc
         </form>
       </div>
 
-      <div class="quote-card" id="panelDetallada" role="tabpanel" aria-labelledby="tabDetallada" hidden>
-        <div id="quoteApp">
-          <noscript><p>El cotizador necesita JavaScript. Escríbenos directamente por <a href="https://wa.me/56999438916">WhatsApp al +56 9 9943 8916</a> o a <a href="mailto:impulse.studio.cl@gmail.com">impulse.studio.cl@gmail.com</a>.</p></noscript>
-        </div>
-      </div>
     </div>
   </section>
 </main>
@@ -546,32 +527,30 @@ if(seen||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matc
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <!-- Configuración editable -->
-<script src="config/sitio.js?v=v41" defer></script>
-<script src="config/textos.js?v=v41" defer></script>
-<script src="config/servicios.js" defer></script>
+<script src="config/sitio.js?v=v50" defer></script>
+<script src="config/textos.js?v=v50" defer></script>
+<script src="config/servicios.js?v=v50" defer></script>
 <script src="config/proyectos.js" defer></script>
 <script src="config/videos.js" defer></script>
 <script src="config/planes.js" defer></script>
 <script src="config/cotizador.js" defer></script>
-<script src="config/diagnostico.js" defer></script>
-<script src="config/impulsadas.js" defer></script>
-<script src="config/contenido.js?v=v41" defer></script>
-<script src="config/precios.js?v=2" defer></script>
+<script src="config/impulsadas.js?v=v50" defer></script>
+<script src="config/contenido.js?v=v50" defer></script>
+<script src="config/precios.js?v=v50" defer></script>
 <!-- Lógica -->
 <script src="assets/js/nucleo.js" defer></script>
 <script src="assets/js/vistas.js" defer></script>
 <script src="assets/js/analitica.js" defer></script>
 <script src="assets/js/render.js" defer></script>
 <script src="assets/js/envio.js" defer></script>
-<script src="assets/js/cotizador.js" defer></script>
-<script src="assets/js/contacto.js?v=v41" defer></script>
+<script src="assets/js/contacto.js?v=v50" defer></script>
 <script src="assets/js/medios.js" defer></script>
-<script src="assets/js/main.js?v=v41" defer></script>
-<script src="assets/js/vivo.js?v=v41" defer></script>
-<script src="assets/js/vitrina.js?v=v41" defer></script>
-<script src="assets/js/precios.js?v=v41" defer></script>
+<script src="assets/js/main.js?v=v50" defer></script>
+<script src="assets/js/vivo.js?v=v50" defer></script>
+<script src="assets/js/vitrina.js?v=v50" defer></script>
+<script src="assets/js/precios.js?v=v50" defer></script>
 <script src="assets/js/pie.js" defer></script>
-<script src="assets/js/navidad.js?v=v41" defer></script>
+<script src="assets/js/navidad.js?v=v50" defer></script>
 <script src="assets/js/interfaz.js" defer></script>
 </body>
 </html>

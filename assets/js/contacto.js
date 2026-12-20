@@ -13,27 +13,41 @@
   /* ---------- Cotización rápida ---------- */
   var form = $('#contactForm');
   var lastSend = 'whatsapp';
+  /* La cotización la arma assets/js/precios.js. Aquí solo se lee, nunca se copia al mensaje:
+     así el formulario pide siempre lo mismo que muestra el resumen. */
+  function quote() { var q = I.cotizacion; return q && q.activa() ? q : null; }
   function fillSelects() {
-    var sv = $('#qfService'), bg = $('#qfBudget');
-    if (!sv) return;
-    var cur = sv.value, curB = bg.value;
-    sv.innerHTML = I.serviciosActivos().map(function (s) { return '<option value="' + esc(s.id) + '">' + esc(L(s.nombre)) + '</option>'; }).join('') +
-      '<option value="varios">' + esc(t('severalServices')) + '</option><option value="nose">' + esc(t('notSureYet')) + '</option>';
+    var bg = $('#qfBudget');
+    if (!bg) return;
+    var curB = bg.value;
     bg.innerHTML = '<option value="">' + esc(t('noBudget')) + '</option>' + (C.presupuestos || []).map(function (p, i) { return '<option value="' + i + '">' + esc(L(p)) + '</option>'; }).join('');
-    if (cur) sv.value = cur;
     if (curB) bg.value = curB;
   }
+  function paintQuote() {
+    var q = quote(), box = $('#qfQuote');
+    if (!box) return;
+    box.hidden = !q;
+    box.innerHTML = q ? q.html() : '';
+    $('#qfBudgetField').hidden = !!q;
+    $('#messageLabel').textContent = t(q ? 'qfMore' : 'qfIdeaL');
+    $('#message').placeholder = t(!q ? 'qfIdeaP' : q.tipo() === 'actual' ? 'qfOwnP' : 'qfMoreP');
+    $('#message').required = !q;
+    if (q) { $('#message').removeAttribute('aria-invalid'); $('#messageError').hidden = true; }
+  }
+  function budget() { var bg = $('#qfBudget'); return !quote() && bg.value !== '' ? L(C.presupuestos[+bg.value]) : ''; }
+  function topicName() { var q = quote(); return q ? q.nombre() : t('generalEnquiry'); }
   function quickText(name, message) {
-    var sv = $('#qfService'), bg = $('#qfBudget');
-    var sName = sv.value === 'varios' ? t('severalServices') : sv.value === 'nose' ? t('notSureYet') : L((I.servicio(sv.value) || {}).nombre);
-    var lines = [t('quickHello', { name: name }), '', message, '', t('service') + ': ' + sName];
-    if (bg.value !== '') lines.push(t('budgetRef') + ': ' + L(C.presupuestos[+bg.value]));
+    var q = quote(), b = budget();
+    var lines = [t('quickHello', { name: name })];
+    if (q) lines.push('', q.texto());
+    if (message) lines.push('', q ? t('clientNote') + ':\n' + message : message);
+    if (b) lines.push('', t('budgetRef') + ': ' + b);
     lines.push('', '(' + t('generatedQuick') + ')');
     return lines.join('\n');
   }
   function validQuick() {
     var name = $('#name').value.trim(), message = $('#message').value.trim();
-    var okN = name.length > 0, okM = message.length > 0;
+    var okN = name.length > 0, okM = message.length > 0 || !!quote();
     $('#name').setAttribute('aria-invalid', String(!okN)); $('#nameError').hidden = okN;
     $('#message').setAttribute('aria-invalid', String(!okM)); $('#messageError').hidden = okM;
     if (!okN || !okM) { (okN ? $('#message') : $('#name')).focus(); return null; }
@@ -61,21 +75,20 @@
   }
   function sendDirect(v, btn) {
     var d = E.leer('qf'); if (!d) return;
-    var sv = $('#qfService'), bg = $('#qfBudget');
-    var sName = sv.value === 'varios' ? t('severalServices') : sv.value === 'nose' ? t('notSureYet') : L((I.servicio(sv.value) || {}).nombre);
+    var sName = topicName();
     E.ocupado(btn, true);
     $('#formNote').textContent = t('dSending');
     E.enviar({
       tipo: 'rapida', nombre: v.name, correo: d.correo, sitio_web: d.sitio_web,
-      servicio: sName, presupuesto: bg.value !== '' ? L(C.presupuestos[+bg.value]) : '',
+      servicio: sName, presupuesto: budget(),
       resumen: I.plain(quickText(v.name, v.message))
     }).then(function (res) {
       E.ocupado(btn, false);
       $('#formNote').textContent = E.mensaje(res, d.correo);
       $('#formNote').classList.toggle('is-ok', res.ok);
       $('#formNote').classList.toggle('is-error', !res.ok);
-      I.track('cotizacion_solicitada', { tipo: 'rapida', canal: 'envio_directo', servicio: sv.value, verificada: res.ok });
-      if (res.ok) { $('#message').value = ''; $('#qf-ok').checked = false; }
+      I.track('cotizacion_solicitada', { tipo: 'rapida', canal: 'envio_directo', servicio: sName, verificada: res.ok });
+      if (res.ok) { $('#message').value = ''; $('#qf-ok').checked = false; if (quote()) I.cotizacion.enviada(); }
     });
   }
 
@@ -100,7 +113,7 @@
         $('#formNote').textContent = t('waOpenedShort');
         I.track('whatsapp_click', { ubicacion: 'cotizacion_rapida' });
       }
-      I.track('cotizacion_solicitada', { tipo: 'rapida', canal: send === 'email' ? 'correo' : 'whatsapp', servicio: $('#qfService').value, verificada: false });
+      I.track('cotizacion_solicitada', { tipo: 'rapida', canal: send === 'email' ? 'correo' : 'whatsapp', servicio: topicName(), verificada: false });
     });
     $('#qfCopy').addEventListener('click', function () {
       var v = validQuick(); if (!v) return;
@@ -109,10 +122,33 @@
         if (ok) I.track('cotizacion_copiada', { tipo: 'rapida' });
       });
     });
-    I.onLang(function () { fillSelects(); directBlock(); });
+    I.onLang(function () { fillSelects(); directBlock(); paintQuote(); });
+    paintQuote();
+    document.addEventListener('cotizacion:lista', function () { I.cotizacion.alCambiar(paintQuote); });
+    form.addEventListener('click', function (e) {
+      if (!e.target.closest('[data-qq-drop]')) return;
+      I.cotizacion.quitar(); $('#message').focus({ preventScroll: true });
+    });
   }
-  /* Preselección del servicio en la cotización rápida */
-  I.quickPreselect = function (id) { var sv = $('#qfService'); if (sv && id) sv.value = id; };
+  /* Enlaces de otras secciones y páginas que llevan al formulario (antes abrían la cotización detallada) */
+  function addNote(text) {
+    var m = $('#message');
+    if (m && text && m.value.indexOf(text) < 0) m.value = text + (m.value.trim() ? '\n' + m.value : '\n');
+  }
+  if (!I.quote) I.quote = {
+    setMode: function () {},
+    preselect: function (o) {
+      addNote((o || {}).nota);
+      var sec = document.getElementById('cotizar');
+      if (sec) sec.scrollIntoView({ behavior: I.reduce ? 'auto' : 'smooth', block: 'start' });
+    }
+  };
+  var from = /[?&]servicios=/.test(location.search) && /[?&]proyecto=([a-z0-9-]+)/.exec(location.search);
+  if (form && /[?&]servicios=/.test(location.search)) {
+    var pr = from && I.proyecto && I.proyecto(from[1]);
+    if (pr) addNote(t('similarTo', { p: pr.titulo }));
+    if (history.replaceState) history.replaceState(null, '', location.pathname + '#cotizar');
+  }
 
   /* ---------- Solicitud de reunión ---------- */
   var cal = (I.sitio || {}).calendario || {};
