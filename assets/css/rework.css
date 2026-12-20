@@ -671,7 +671,7 @@ body::after{display:none}
 @media (max-height:460px) and (orientation:landscape){.px-bar{padding:.3rem .3rem .3rem 1rem}.px-bar-txt{display:flex;align-items:baseline;gap:.6rem}}
 .hv-k2{margin-left:-.3rem}
 
-/* =====================================================================
+/* ==============================================================
    V5 · PROYECTOS, PLANES ALINEADOS Y SECCIONES CON FORMA PROPIA
    ===================================================================== */
 .logo-d,[data-theme="dark"] .logo-l,.on-dark .logo-l,.menu-open .site-header .logo-l{display:none}
@@ -810,3 +810,13 @@ body::after{display:none}
 
 /* Formulario: sin sombra de tarjeta */
 .quote-card{box-shadow:none}
+=======
+/* Webpay Plus: botón de pago y cuotas (solo cuando están habilitadas en config/precios.js) */
+.px-plan-cuotas{margin:-.35rem 0 0;font-size:.82rem;line-height:1.4;color:inherit;opacity:.85}
+.px-cuotas{margin:.6rem 0 0;font-size:.82rem;line-height:1.45;color:var(--muted)}
+.px-webpay{display:flex;flex-direction:column;align-items:center;gap:.1rem;width:100%;min-height:2.75rem;margin-top:.75rem;padding:.75rem 1rem;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--text);font:600 .95rem/1.2 var(--sans);cursor:pointer;transition:border-color .2s,background .2s}
+.px-webpay small{font-weight:500;font-size:.75rem;color:var(--muted)}
+.px-webpay:hover{border-color:var(--accent)}
+.px-webpay:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.px-webpay[hidden]{display:none}
+@media(max-width:620px){.px-plan-cuotas{grid-column:1/-1}}

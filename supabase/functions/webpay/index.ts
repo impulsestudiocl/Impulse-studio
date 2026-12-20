@@ -2,30 +2,33 @@
 const catalog = [
   {
     "id": "landing",
-    "name": "Landing",
-    "price": 129990,
+    "name": "Impulse Landing",
+    "price": 99990,
     "max": 1,
     "included": []
   },
   {
     "id": "negocio",
-    "name": "Negocio",
-    "price": 249990,
+    "name": "Impulse Negocio",
+    "price": 179990,
     "max": 1,
     "included": [
-      "catalogo"
+      "catalogo",
+      "webpay"
     ]
   },
   {
     "id": "tienda",
-    "name": "Tienda",
-    "price": 449990,
+    "name": "Impulse Prime",
+    "price": 299990,
     "max": 1,
     "included": [
       "catalogo",
       "webpay",
       "carrito",
-      "pedidos"
+      "pedidos",
+      "correos",
+      "panel"
     ]
   },
   {
@@ -255,7 +258,8 @@ async function handler(req){
         catch{tx=await tbk('GET',token);}
         if(tx.buy_order===order.buy_order && tx.session_id===order.session_id && tx.amount===order.amount){
           if(tx.status==='AUTHORIZED' && tx.response_code===0 && tx.authorization_code){
-            await db(filter+'&state=eq.processing','PATCH',{state:'paid',authorization:tx.authorization_code,paid_at:tx.transaction_date||new Date().toISOString()});
+            await db(filter+'&state=eq.processing','PATCH',{state:'paid',authorization:tx.authorization_code,paid_at:tx.transaction_date||new Date().toISOString(),
+              installments:Number.isInteger(tx.installments_number)?tx.installments_number:0,payment_type:typeof tx.payment_type_code==='string'?tx.payment_type_code.slice(0,4):null});
           }else if(tx.status==='FAILED'){
             await db(filter+'&state=eq.processing','PATCH',{state:'failed'});
           }
@@ -268,8 +272,8 @@ async function handler(req){
     if(input?.action==='status' && /^[0-9a-f-]{36}$/.test(input.id)){
       const row=await db('session_id=eq.'+input.id);
       if(!row) return send({},404);
-      const {state,amount,buy_order,authorization,paid_at,live}=row;
-      return send({state,amount,buy_order,authorization,paid_at,live});
+      const {state,amount,buy_order,authorization,paid_at,live,installments}=row;
+      return send({state,amount,buy_order,authorization,paid_at,live,installments});
     }
     if(!input || !quote(input)) return send({},400);
     const {plan,extras,clp:amount}=input;
