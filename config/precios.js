@@ -35,80 +35,89 @@ IMPULSE.precios = {
   planes: [
     {
       id: "landing",
-      nombre: { es: "Landing", en: "Landing" },
-      precio: 129990,
+      nombre: { es: "Impulse Landing", en: "Impulse Landing" },
+      precio: 99990,
       tono: "claro",
-      para: { es: "Una sola página con todo tu negocio, para recibir consultas.", en: "A single page with your whole business, to receive enquiries." },
+      para: { es: "Tu negocio en una sola página, clara y bonita, para que te encuentren y te escriban.", en: "Your business on one clear, good-looking page, so people find you and get in touch." },
       destacados: [
-        { es: "1 página con hasta 5 secciones", en: "1 page with up to 5 sections" },
-        { es: "Diseño personalizado", en: "Custom design" },
-        { es: "Dominio y hosting por 1 año", en: "Domain and hosting for 1 year" },
-        { es: "Botón de WhatsApp y formulario", en: "WhatsApp button and contact form" }
+        { es: "Una página con hasta 5 secciones", en: "One page with up to 5 sections" },
+        { es: "Dominio y hosting por un año", en: "Domain and hosting for one year" },
+        { es: "WhatsApp, formulario y Google Maps", en: "WhatsApp, contact form and Google Maps" },
+        { es: "2 rondas de modificaciones", en: "2 rounds of revisions" }
       ],
       incluye: [
-        { es: "1 página con hasta 5 secciones", en: "1 page with up to 5 sections" },
-        { es: "Diseño personalizado", en: "Custom design" },
-        { es: "Dominio y hosting por 1 año", en: "Domain and hosting for 1 year" },
-        { es: "Se adapta a celular, tablet y computador", en: "Works on phone, tablet and computer" },
-        { es: "Botón de WhatsApp y formulario", en: "WhatsApp button and contact form" },
-        { es: "Redes sociales y Google Maps", en: "Social media and Google Maps" },
-        { es: "SEO básico (que Google entienda tu web)", en: "Basic SEO (so Google understands your site)" },
-        { es: "2 rondas de modificaciones", en: "2 rounds of revisions" }
+        { es: "Una página con hasta 5 secciones, por ejemplo: inicio, servicios, nosotros, opiniones y contacto", en: "One page with up to 5 sections, for example: home, services, about, reviews and contact" },
+        { es: "Diseño hecho para tu marca, no una plantilla genérica", en: "A design made for your brand, not a generic template" },
+        { es: "Se ve bien en celular, tablet y computador", en: "Looks good on phone, tablet and computer" },
+        { es: "Dominio (tu dirección web) y hosting (donde vive tu web) por un año", en: "Domain (your web address) and hosting (where your site lives) for one year" },
+        { es: "Botón de WhatsApp y formulario de contacto para recibir consultas", en: "WhatsApp button and contact form to receive enquiries" },
+        { es: "Mapa de Google para que lleguen a tu local y enlaces a tus redes sociales", en: "Google map so people can find you, plus links to your social media" },
+        { es: "Candado de seguridad (HTTPS) y SEO básico para que Google entienda tu web", en: "Security padlock (HTTPS) and basic SEO so Google understands your site" },
+        { es: "2 rondas de modificaciones para dejarla a tu gusto", en: "2 rounds of revisions to get it just right" }
       ],
       incluyeExtras: []
     },
     {
       id: "negocio",
       paginasExtra: 4,
-      nombre: { es: "Negocio", en: "Business" },
-      precio: 249990,
+      nombre: { es: "Impulse Negocio", en: "Impulse Business" },
+      precio: 179990,
       tono: "medio",
       recomendado: true,
-      para: { es: "Varias páginas para mostrar tus servicios y productos.", en: "Several pages to show your services and products." },
+      para: { es: "Un sitio completo para mostrar tus productos y cobrar con tarjeta, sin complicarte.", en: "A complete site to show your products and take card payments, without the hassle." },
       destacados: [
         { es: "Todo lo de Landing", en: "Everything in Landing" },
-        { es: "Hasta 5 páginas", en: "Up to 5 pages" },
-        { es: "Catálogo simple de hasta 20 productos", en: "Simple catalogue with up to 20 products" },
+        { es: "Hasta 5 páginas y catálogo de 20 productos", en: "Up to 5 pages and a 20-product catalogue" },
+        { es: "Cobro con tarjeta por Webpay", en: "Card payments through Webpay" },
         { es: "3 rondas de modificaciones", en: "3 rounds of revisions" }
       ],
       incluye: [
-        { es: "Todo lo de Landing", en: "Everything in Landing" },
-        { es: "Hasta 5 páginas", en: "Up to 5 pages" },
-        { es: "Catálogo simple de hasta 20 productos, con consulta por WhatsApp", en: "Simple catalogue with up to 20 products and WhatsApp enquiries" },
-        { es: "Google Analytics (cuántos te visitan y desde dónde)", en: "Google Analytics (how many visit you and from where)" },
+        { es: "Todo lo que trae Impulse Landing", en: "Everything in Impulse Landing" },
+        { es: "Hasta 5 páginas independientes, cada una con su propio enlace", en: "Up to 5 separate pages, each with its own link" },
+        { es: "Catálogo con hasta 20 productos, con foto, descripción y precio", en: "Catalogue with up to 20 products, with photo, description and price" },
+        { es: "Webpay: tus clientes pagan cada producto o servicio con débito o crédito", en: "Webpay: customers pay for each product or service by debit or credit card" },
+        { es: "Google Analytics para saber cuántas personas te visitan y desde dónde", en: "Google Analytics to see how many people visit you and from where" },
+        { es: "Animaciones y transiciones suaves que hacen tu web más agradable", en: "Smooth animations and transitions that make your site more pleasant" },
         { es: "3 rondas de modificaciones", en: "3 rounds of revisions" }
       ],
       incluyeExtras: [
-        "catalogo"
+        "catalogo",
+        "webpay"
       ]
     },
     {
       id: "tienda",
       paginasExtra: 4,
-      nombre: { es: "Tienda", en: "Store" },
-      precio: 449990,
+      nombre: { es: "Impulse Prime", en: "Impulse Prime" },
+      precio: 299990,
       tono: "oscuro",
-      para: { es: "Para vender y cobrar por internet.", en: "To sell and get paid online." },
+      para: { es: "Tu tienda online lista para vender sola: carrito, pagos, pedidos y correos automáticos.", en: "Your online store ready to sell on its own: cart, payments, orders and automatic emails." },
       destacados: [
         { es: "Todo lo de Negocio", en: "Everything in Business" },
-        { es: "30 productos cargados", en: "30 products uploaded" },
-        { es: "Carrito y pago con Webpay", en: "Cart and Webpay payments" },
-        { es: "Panel de productos y pedidos", en: "Product and order panel" }
+        { es: "Carrito con Webpay y 30 productos", en: "Cart with Webpay and 30 products" },
+        { es: "Panel para tus productos y pedidos", en: "Panel for your products and orders" },
+        { es: "Capacitación y 4 rondas de modificaciones", en: "Training and 4 rounds of revisions" }
       ],
       incluye: [
-        { es: "Todo lo de Negocio", en: "Everything in Business" },
-        { es: "30 productos cargados", en: "30 products uploaded" },
-        { es: "Carrito de compras", en: "Shopping cart" },
-        { es: "Pago con tarjeta por Webpay", en: "Card payments through Webpay" },
-        { es: "Panel para editar productos y ver pedidos (el stock automático es un extra)", en: "Panel to edit products and view orders (automatic stock is an add-on)" },
-        { es: "Capacitación de uso", en: "Training on how to use it" },
+        { es: "Todo lo que trae Impulse Negocio", en: "Everything in Impulse Business" },
+        { es: "Catálogo con hasta 30 productos", en: "Catalogue with up to 30 products" },
+        { es: "Carrito de compras: tus clientes juntan varios productos y pagan todo de una vez", en: "Shopping cart: customers gather several products and pay for everything at once" },
+        { es: "Webpay conectado al carrito, para pagar con débito o crédito", en: "Webpay connected to the cart, for debit or credit card payments" },
+        { es: "Panel administrativo con base de datos: agregas, editas y ordenas tus productos tú mismo", en: "Admin panel with a database: you add, edit and organise your products yourself" },
+        { es: "Gestión de pedidos: ves cada compra, su estado y los datos del cliente", en: "Order management: see every purchase, its status and the customer's details" },
+        { es: "Correos automáticos de compra para ti y para tu cliente", en: "Automatic purchase emails for you and your customer" },
+        { es: "Buscador y filtros para que encuentren rápido lo que buscan", en: "Search and filters so customers quickly find what they want" },
+        { es: "Configuración básica de entregas: retiro, zonas y costos de envío", en: "Basic delivery setup: pickup, zones and shipping costs" },
+        { es: "Capacitación para que manejes tu tienda sin depender de nadie", en: "Training so you can run your store on your own" },
         { es: "4 rondas de modificaciones", en: "4 rounds of revisions" }
       ],
       incluyeExtras: [
         "catalogo",
         "webpay",
         "carrito",
-        "pedidos"
+        "pedidos",
+        "correos",
+        "panel"
       ]
     }
   ],
@@ -383,6 +392,7 @@ IMPULSE.precios = {
     { es: "El precio cubre lo que aparece en el plan. Si necesitas algo más, lo cotizamos antes de empezar.", en: "The price covers what is listed in the plan. Anything else is quoted before we start." },
     { es: "El dominio y el hosting están incluidos el primer año; después se renuevan aparte.", en: "Domain and hosting are included for the first year and renewed separately afterwards.", soloPlan: true },
     { es: "Las comisiones de Webpay y los servicios externos los cobra cada proveedor.", en: "Webpay fees and external services are charged by each provider." },
+    { es: "Lo que ya trae tu plan aparece como «Incluido» y no se cobra otra vez.", en: "Anything your plan already includes shows as \"Included\" and is never charged again." },
     { es: "Cada mantención incluye una cantidad limitada de trabajo al mes, definida en la cotización.", en: "Each maintenance plan includes a limited amount of work per month, defined in the quote.", soloPlan: true }
   ],
   especial: {
@@ -391,8 +401,20 @@ IMPULSE.precios = {
     precio: 790000,
     texto: { es: "Tus clientes giran tu producto con el dedo, como el frasco de Selvática. Cada proyecto se cotiza.", en: "Your customers spin your product with a finger, like the Selvática bottle. Each project is quoted." }
   },
+  /* Pago de los planes con Webpay Plus.
+     modo: 'apagado' | 'produccion'. En 'produccion' aparece el botón de pago (requiere las
+     credenciales de Transbank cargadas en Supabase con WEBPAY_MODE=live).
+     cuotas: se muestran solo con activo: true y Webpay en producción, y solo si tu contrato
+     con Transbank las tiene habilitadas. sinInteres: true solo si Transbank las ofrece así. */
+  pago: {
+    webpay: {
+      modo: "apagado",
+      cuotas: { activo: false, maximo: 3, sinInteres: true }
+    }
+  },
+  /* El precio normal de Landing ya es $99.990: la oferta de lanzamiento queda apagada. */
   lanzamiento: {
-    activo: true,
+    activo: false,
     plan: "landing",
     precio: 99990,
     cupos: 5

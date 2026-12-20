@@ -1,35 +1,34 @@
 // Generado con node herramientas/catalogo-paypal.cjs
 export default [
   {
-    "id": "basico",
-    "name": "Impulse Básico",
-    "price": 80000,
+    "id": "landing",
+    "name": "Impulse Landing",
+    "price": 99990,
     "max": 1,
     "included": []
   },
   {
-    "id": "semiprime",
-    "name": "Semi-Prime",
-    "price": 180000,
+    "id": "negocio",
+    "name": "Impulse Negocio",
+    "price": 179990,
     "max": 1,
     "included": [
       "catalogo",
-      "velocidad"
+      "webpay"
     ]
   },
   {
-    "id": "elite",
-    "name": "Prime",
-    "price": 400000,
+    "id": "tienda",
+    "name": "Impulse Prime",
+    "price": 299990,
     "max": 1,
     "included": [
       "catalogo",
-      "velocidad",
       "webpay",
       "carrito",
-      "inventario",
       "pedidos",
-      "correos"
+      "correos",
+      "panel"
     ]
   },
   {
@@ -45,10 +44,10 @@ export default [
     "max": 20
   },
   {
-    "id": "banner",
-    "name": "Banner personalizado",
-    "price": 15000,
-    "max": 20
+    "id": "logo",
+    "name": "Diseño de logotipo",
+    "price": 40000,
+    "max": 1
   },
   {
     "id": "animaciones",
@@ -57,26 +56,26 @@ export default [
     "max": 1
   },
   {
-    "id": "logo",
-    "name": "Diseño de logotipo",
-    "price": 40000,
-    "max": 1
-  },
-  {
-    "id": "modelado3d",
-    "name": "Modelado 3D por producto",
-    "price": 30000,
+    "id": "banner",
+    "name": "Banner personalizado",
+    "price": 15000,
     "max": 20
-  },
-  {
-    "id": "visor3d",
-    "name": "Visor interactivo 3D",
-    "price": 60000,
-    "max": 1
   },
   {
     "id": "catalogo",
     "name": "Catálogo digital básico",
+    "price": 50000,
+    "max": 1
+  },
+  {
+    "id": "webpay",
+    "name": "Integración Webpay estándar",
+    "price": 50000,
+    "max": 1
+  },
+  {
+    "id": "carrito",
+    "name": "Carrito de compras",
     "price": 50000,
     "max": 1
   },
@@ -87,24 +86,6 @@ export default [
     "max": 20
   },
   {
-    "id": "webpay",
-    "name": "Integración Webpay estándar",
-    "price": 30000,
-    "max": 1
-  },
-  {
-    "id": "webpayMedida",
-    "name": "Integración Webpay a medida",
-    "price": 100000,
-    "max": 1
-  },
-  {
-    "id": "carrito",
-    "name": "Carrito de compras",
-    "price": 50000,
-    "max": 1
-  },
-  {
     "id": "inventario",
     "name": "Gestión de inventario",
     "price": 50000,
@@ -113,7 +94,7 @@ export default [
   {
     "id": "pedidos",
     "name": "Gestión de pedidos",
-    "price": 80000,
+    "price": 110000,
     "max": 1
   },
   {
@@ -123,39 +104,21 @@ export default [
     "max": 1
   },
   {
+    "id": "webpayMedida",
+    "name": "Integración Webpay a medida",
+    "price": 100000,
+    "max": 1
+  },
+  {
     "id": "reservas",
     "name": "Sistema de reservas",
     "price": 50000,
     "max": 1
   },
   {
-    "id": "panel",
-    "name": "Panel administrativo personalizado",
-    "price": 80000,
-    "max": 1
-  },
-  {
-    "id": "login",
-    "name": "Registro e inicio de sesión",
-    "price": 50000,
-    "max": 1
-  },
-  {
-    "id": "cotizador",
-    "name": "Cotizador automático",
-    "price": 60000,
-    "max": 1
-  },
-  {
     "id": "chatbot",
     "name": "Chatbot básico",
     "price": 30000,
-    "max": 1
-  },
-  {
-    "id": "chatbotIA",
-    "name": "Chatbot con inteligencia artificial",
-    "price": 100000,
     "max": 1
   },
   {
@@ -171,6 +134,36 @@ export default [
     "max": 1
   },
   {
+    "id": "login",
+    "name": "Registro e inicio de sesión",
+    "price": 50000,
+    "max": 1
+  },
+  {
+    "id": "cotizador",
+    "name": "Cotizador automático",
+    "price": 60000,
+    "max": 1
+  },
+  {
+    "id": "panel",
+    "name": "Panel administrativo personalizado",
+    "price": 80000,
+    "max": 1
+  },
+  {
+    "id": "chatbotIA",
+    "name": "Chatbot con inteligencia artificial",
+    "price": 100000,
+    "max": 1
+  },
+  {
+    "id": "seo",
+    "name": "SEO avanzado inicial",
+    "price": 50000,
+    "max": 1
+  },
+  {
     "id": "auditoria",
     "name": "Auditoría web",
     "price": 20000,
@@ -180,12 +173,6 @@ export default [
     "id": "velocidad",
     "name": "Optimización de velocidad",
     "price": 30000,
-    "max": 1
-  },
-  {
-    "id": "seo",
-    "name": "SEO avanzado inicial",
-    "price": 50000,
     "max": 1
   },
   {
