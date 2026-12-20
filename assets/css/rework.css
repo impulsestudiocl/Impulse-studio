@@ -348,12 +348,12 @@ body::after{display:none}
 .pr-steps li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.75rem 2rem;align-items:start;padding:clamp(1.4rem,2.6vw,2.1rem) 0;border-bottom:1px solid var(--line)}
 .pr-steps h3{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(1.8rem,1.3rem + 1.4vw,2.75rem);line-height:1}
 .pr-steps p{margin-top:.65rem;max-width:46ch;color:var(--muted)}
-.pr-tag{margin-top:.25rem;padding:.4rem .8rem;border:1px solid var(--line-strong);border-radius:var(--r-pill);font-size:.78rem;font-weight:600;color:var(--muted);white-space:nowrap}
+.pr-tag{margin-top:.5rem;max-width:16ch;font-size:.82rem;font-weight:600;line-height:1.4;color:var(--muted);text-align:right}
 @media (max-width:900px){
   .pr-grid{grid-template-columns:minmax(0,1fr)}
   .pr-head{position:static}
   .pr-steps li{grid-template-columns:minmax(0,1fr)}
-  .pr-tag{justify-self:start}
+  .pr-tag{justify-self:start;max-width:none;margin:0;text-align:left}
 }
 
 /* ---------- Movimiento reducido ---------- */
@@ -652,3 +652,20 @@ body::after{display:none}
   .px-bar-txt{flex:1}
   .px-bar-on .wa-float{visibility:hidden}
 }
+
+/* =====================================================================
+   V4 · AJUSTES DE TAMAÑO
+   ===================================================================== */
+/* El nombre de La Madriguera ocupa todo el ancho: en esa muestra el celular se aparta */
+.vt-phone{transition:opacity .5s var(--ease)}
+.vt-stage:has(#vtSlide2.is-on) .vt-phone{opacity:0}
+.hv-k2{white-space:nowrap}
+@media (max-width:350px), (max-width:1000px) and (max-height:460px) and (orientation:landscape){.hv-k2{display:none}}
+/* El botón flotante de WhatsApp no tapa «Volver arriba» */
+@media (min-width:901px) and (max-width:1620px){.footer-bottom{padding-right:4.75rem}}
+/* Pantallas grandes: se aprovecha más ancho */
+@media (min-width:1700px){.wrap{width:min(1540px,100% - 2*var(--gutter))}}
+@media (min-width:2200px){.wrap{width:min(1760px,100% - 2*var(--gutter))}.hv-title{font-size:clamp(5rem,4.6vw,7.4rem)}}
+/* Barra del total más baja en celular horizontal */
+@media (max-height:460px) and (orientation:landscape){.px-bar{padding:.3rem .3rem .3rem 1rem}.px-bar-txt{display:flex;align-items:baseline;gap:.6rem}}
+.hv-k2{margin-left:-.3rem}
