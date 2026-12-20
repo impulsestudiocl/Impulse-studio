@@ -41,7 +41,7 @@
       msgOwn: 'Ya tengo una web y necesito:', msgAsk: '{x} (por cotizar)', plusQuote: 'Más lo que quede por cotizar.', edit: 'Cambiar', drop: 'Quitar',
       promoTitle: 'Lanzamiento: {plan} por {price}', promoText: 'para los primeros {n} clientes, con permiso para mostrar el trabajo en nuestro portafolio.', promoBtn: 'Usar precio de lanzamiento', promoOn: '✓ Precio aplicado', promoSent: '✓ Solicitud enviada',
       promoTag: '(lanzamiento)', promoNote: 'Precio de lanzamiento sujeto a cupo. Envía tu solicitud y te confirmamos si queda disponible.', waOpen: 'Termina de enviar tu mensaje en WhatsApp.',
-      q_actual: 'Mejoremos tu web', q_landing: 'Cotiza tu Landing', q_negocio: 'Cotiza tu web de negocio', q_tienda: 'Cotiza tu tienda online', q_3d: 'Cuéntanos tu proyecto 3D', spCta: 'Cotizar en 3D', spMsg: 'Me interesa una Experiencia 3D (desde {price}).'
+      q_actual: 'Mejoremos tu web', q_landing: 'Cotiza tu Landing', q_negocio: 'Cotiza tu web de negocio', q_tienda: 'Cotiza tu tienda online', q_360: 'Cotiza tu experiencia 360°', spCta: 'Cotizar', spDemo: 'Probar el ejemplo', spMsg: 'Me interesa una Experiencia 360° (desde {price}).'
     },
     en: {
       choose: 'Choose your plan', oneOff: 'One-off payment', from: 'Total', recommended: 'Recommended',
@@ -68,7 +68,7 @@
       msgOwn: 'I already have a website and I need:', msgAsk: '{x} (to be quoted)', plusQuote: 'Plus anything still to be quoted.', edit: 'Change', drop: 'Remove',
       promoTitle: 'Launch offer: {plan} for {price}', promoText: 'for the first {n} clients, with permission to show the work in our portfolio.', promoBtn: 'Use launch price', promoOn: '✓ Price applied', promoSent: '✓ Request sent',
       promoTag: '(launch offer)', promoNote: 'Launch price subject to availability. Send your request and we will confirm whether it is still available.', waOpen: 'Finish sending your message on WhatsApp.',
-      q_actual: 'Let\'s improve your website', q_landing: 'Quote your Landing', q_negocio: 'Quote your business site', q_tienda: 'Quote your online store', q_3d: 'Tell us about your 3D project', spCta: 'Get a 3D quote', spMsg: 'I am interested in a 3D Experience (from {price}).'
+      q_actual: 'Let\'s improve your website', q_landing: 'Quote your Landing', q_negocio: 'Quote your business site', q_tienda: 'Quote your online store', q_360: 'Quote your 360° experience', spCta: 'Get a quote', spDemo: 'Try the example', spMsg: 'I am interested in a 360° Experience (from {price}).'
     }
   };
   function t(k, vars) {
@@ -83,13 +83,13 @@
   var goals = P.objetivos || [];
   var rec = plans.filter(function (p) { return p.recomendado; })[0] || plans[0];
   /* mode: 'nueva' (plan + extras) o 'actual' (servicios para una web que ya existe).
-     plan: '' hasta que la persona elige uno. tema3d: pidió la Experiencia 3D. */
-  var state = { mode: 'nueva', plan: '', qty: {}, care: '', ask: false, tema3d: false, sent: false, cat: (cats[0] || {}).id, goal: '', promo: false, all: {} };
+     plan: '' hasta que la persona elige uno. tema360: pidió la Experiencia 360°. */
+  var state = { mode: 'nueva', plan: '', qty: {}, care: '', ask: false, tema360: false, sent: false, cat: (cats[0] || {}).id, goal: '', promo: false, all: {} };
   var promo = P.lanzamiento && P.lanzamiento.activo ? P.lanzamiento : null;
   /* La selección se guarda solo durante la visita (sin nombre, correo ni mensaje) */
   var KEY = 'impulse-cotizacion';
   function save() {
-    try { sessionStorage.setItem(KEY, JSON.stringify({ v: 4, mode: state.mode, plan: state.plan, qty: state.qty, care: state.care, promo: state.promo, ask: state.ask, tema3d: state.tema3d })); } catch (e) {}
+    try { sessionStorage.setItem(KEY, JSON.stringify({ v: 4, mode: state.mode, plan: state.plan, qty: state.qty, care: state.care, promo: state.promo, ask: state.ask, tema360: state.tema360 })); } catch (e) {}
   }
   function restore() {
     var d; try { d = JSON.parse(sessionStorage.getItem(KEY)); } catch (e) {}
@@ -98,7 +98,7 @@
     var old = d.v !== 4 && d.plan === rec.id && !d.care && !Object.keys(d.qty || {}).some(function (k) { return d.qty[k] > 0; });
     state.plan = !old && plans.some(function (p) { return p.id === d.plan; }) ? d.plan : '';
     state.mode = d.mode === 'actual' ? 'actual' : 'nueva';
-    state.ask = !!d.ask; state.tema3d = !!(d.tema3d && P.especial);
+    state.ask = !!d.ask; state.tema360 = !!(d.tema360 && P.especial);
     if (care(d.care)) state.care = d.care;
     extras.forEach(function (x) {
       var q = Math.floor(Number((d.qty || {})[x.id]));
@@ -108,7 +108,7 @@
     extras.forEach(function (x) { if (x.mejora && has(x.id)) state.qty[x.mejora] = 0; });
     complete();
   }
-  function reset() { state.plan = ''; state.qty = {}; state.care = ''; state.promo = state.ask = state.tema3d = state.sent = false; }
+  function reset() { state.plan = ''; state.qty = {}; state.care = ''; state.promo = state.ask = state.tema360 = state.sent = false; }
   function N(o) { return o ? L(o.nombre) : ''; }
 
   /* Sin argumento: el plan elegido. Es undefined si no hay, o si se cotiza una web que ya existe. */
@@ -256,7 +256,7 @@
           '<button class="px-promo-btn" type="button" id="pxPromo" aria-pressed="false"></button></div>' : '') +
         '<div class="px-plans" role="radiogroup" aria-label="' + esc(t('choose')) + '">' + plans.map(planCard).join('') + '</div>' +
         '<details class="px-all"><summary></summary><ul class="px-all-list"></ul></details>' +
-        (P.especial ? '<div class="px-special"><div><h4>' + esc(N(P.especial)) + '</h4><p>' + esc(L(P.especial.texto)) + '</p></div>' +
+        (P.especial ? '<div class="px-special"><div><h4>' + esc(N(P.especial)) + '</h4><p>' + esc(L(P.especial.texto)) + (P.especial.enlace ? ' <a href="' + esc(P.especial.enlace) + (en() ? '?lang=en' : '') + '">' + esc(t('spDemo')) + '</a>' : '') + '</p></div>' +
           '<p class="px-plan-price"><small>' + esc(t('spFrom')) + '</small><strong>' + esc(money(P.especial.precio)) + '</strong></p>' +
           '<button class="btn" type="button" id="pxSpecial"><span>' + esc(t('spCta')) + '</span></button></div>' : '') +
       '</div>') +
@@ -334,8 +334,8 @@
   });
 
   /* ---------- actualización sin perder el foco ---------- */
-  /* La persona cambió algo: deja de ser la cotización enviada y ya no es «solo 3D» */
-  function touched() { state.sent = false; state.tema3d = false; }
+  /* La persona cambió algo: deja de ser la cotización enviada y ya no es «solo 360°» */
+  function touched() { state.sent = false; state.tema360 = false; }
   function update() {
     var p = plan(), own = state.mode === 'actual', ok = ready();
     if (!own) paintPlans(p);
@@ -442,7 +442,7 @@
       (state.mode === 'actual' && state.ask ? '<li><span>' + esc(L(P.aCotizar.nombre)) + '</span><span>' + esc(t('toQuote')) + '</span></li>' : '');
   }
   function message() {
-    if (state.tema3d) return t('spMsg', { price: money(P.especial.precio) });
+    if (state.tema360) return t('spMsg', { price: money(P.especial.precio) });
     if (!ready()) return '';
     var p = plan(), cr = activeCare(), list = charged(state.plan), total = totalFor(state.plan), lines = [];
     var names = list.map(function (x) {
@@ -466,12 +466,12 @@
     /* Texto listo para enviar; '' si no hay nada elegido */
     texto: message,
     activa: function () { return !!message(); },
-    tipo: function () { return state.tema3d ? '3d' : state.mode; },
-    nombre: function () { return state.tema3d ? N(P.especial) : state.mode === 'actual' ? t('modeOwn') : N(plan()); },
+    tipo: function () { return state.tema360 ? '360' : state.mode; },
+    nombre: function () { return state.tema360 ? N(P.especial) : state.mode === 'actual' ? t('modeOwn') : N(plan()); },
     html: function () {
       if (!message()) return '';
       var total = totalFor(state.plan), cr = activeCare(), ext = outside();
-      var body = state.tema3d ? '<ul class="px-lines"><li class="px-line-plan"><span>' + esc(N(P.especial)) + '</span><span>' + esc(t('spFrom') + ' ' + money(P.especial.precio)) + '</span></li></ul>' :
+      var body = state.tema360 ? '<ul class="px-lines"><li class="px-line-plan"><span>' + esc(N(P.especial)) + '</span><span>' + esc(t('spFrom') + ' ' + money(P.especial.precio)) + '</span></li></ul>' :
         '<ul class="px-lines">' + linesHTML() + '</ul>' +
         (total ? '<div class="px-total"><span>' + esc(t('totalOnce')) + '</span><strong>' + esc(money(total)) + '</strong></div>' : '') +
         (cr ? '<div class="px-monthly"><span>' + esc(t('plusMonth') + ' ' + N(cr)) + '</span><strong>' + esc(money(cr.precio) + t('month')) + '</strong></div>' : '') +
@@ -648,13 +648,13 @@
       return;
     }
     if (e.target.closest('#pxCta')) {
-      if (ready()) { state.tema3d = false; update(); requestQuote(); return; }
+      if (ready()) { state.tema360 = false; update(); requestQuote(); return; }
       var go = app.querySelector(state.mode === 'actual' ? '#pxOwnTitle' : '[name="pxPlan"]');
       app.scrollIntoView({ behavior: I.reduce ? 'auto' : 'smooth', block: 'start' });
       go.focus({ preventScroll: true });
       return;
     }
-    if (e.target.closest('#pxSpecial')) { state.tema3d = true; state.sent = false; update(); requestQuote(); return; }
+    if (e.target.closest('#pxSpecial')) { state.tema360 = true; state.sent = false; update(); requestQuote(); return; }
     if (e.target.closest('#pxWa') && I.toast) I.toast(t('waOpen'));
     if (e.target.closest('#pxWa') && I.track) I.track('cta_click', { ubicacion: 'precios_whatsapp', plan: state.plan, total: totalFor(state.plan) });
   });
@@ -681,7 +681,7 @@
   /* Título del formulario: siempre el de la cotización vigente */
   var shownTitle = '', quoteH = document.getElementById('quoteTitle');
   function paintTitle(force) {
-    var key = state.tema3d ? '3d' : !ready() ? '' : plan() ? state.plan : 'actual';
+    var key = state.tema360 ? '360' : !ready() ? '' : plan() ? state.plan : 'actual';
     if (!quoteH || (!force && key === shownTitle)) return;
     shownTitle = key;
     quoteH.textContent = key ? t('q_' + key) : en() ? I.textos.en.quoteTitle : '¿Tienes un proyecto diferente?';
@@ -694,7 +694,7 @@
     var name = document.getElementById('name');
     if (name) setTimeout(function () { name.focus({ preventScroll: true }); }, I.reduce ? 0 : 700);
     if (I.toast) I.toast(t('toast'));
-    if (I.track) I.track('cta_click', { ubicacion: 'precios', plan: state.tema3d ? '3d' : state.plan || state.mode, total: totalFor(state.plan), mantencion: (activeCare() || {}).id || 'no' });
+    if (I.track) I.track('cta_click', { ubicacion: 'precios', plan: state.tema360 ? '360' : state.plan || state.mode, total: totalFor(state.plan), mantencion: (activeCare() || {}).id || 'no' });
   }
 
   // Webpay Plus. El simulador solo se muestra al abrir el enlace de pruebas.
@@ -774,6 +774,9 @@
   if (wpReturn) wpReceipt();
 
   restore();
+  /* Desde la página de la Experiencia 360° */
+  var fromDemo = P.especial && /[?&]tema=360\b/.test(location.search);
+  if (fromDemo) { state.tema360 = true; if (history.replaceState) history.replaceState(null, '', location.pathname + '#cotizar'); }
   render();
   document.dispatchEvent(new Event('cotizacion:lista'));
   if (I.onLang) I.onLang(function () { render(); if (shownTitle) paintTitle(true); });

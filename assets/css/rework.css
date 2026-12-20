@@ -615,6 +615,7 @@ body::after{display:none}
 /* Experiencia 3D: siempre se cotiza, por eso va aparte de los planes */
 .px-special{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:1rem 2rem;margin-top:1.5rem;padding:clamp(1.25rem,2.2vw,1.85rem);border:1px solid var(--line-strong);border-radius:14px;background:var(--bg-2)}
 .px-special h4{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(1.6rem,1.2rem + 1vw,2.15rem);line-height:1}
+.px-special p a{display:inline-block;padding:.25rem 0;font-weight:700;color:var(--text);text-decoration:underline;text-underline-offset:4px}
 .px-special h4+p{margin-top:.5rem;max-width:52ch;color:var(--muted);font-size:.92rem}
 @media (max-width:900px){.px-special{grid-template-columns:minmax(0,1fr)}.px-special .btn{justify-content:center}}
 

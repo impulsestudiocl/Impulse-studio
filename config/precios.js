@@ -20,6 +20,7 @@
    - aCotizar: lo que se puede pedir para una web que ya existe, sin precio fijo.
    - lanzamiento: oferta con cupos; se confirma a mano. activo: false la quita.
    - especial: trabajo que siempre se cotiza (no se suma al total).
+     enlace: página con el ejemplo.
    - objetivos: atajos «¿Qué quieres lograr?» que sugieren extras.
    - mantenciones: planes mensuales opcionales.
    - condiciones: notas que se muestran bajo el resumen.
@@ -385,9 +386,10 @@ IMPULSE.precios = {
     { es: "Cada mantención incluye una cantidad limitada de trabajo al mes, definida en la cotización.", en: "Each maintenance plan includes a limited amount of work per month, defined in the quote.", soloPlan: true }
   ],
   especial: {
-    nombre: { es: "Experiencia 3D", en: "3D Experience" },
+    enlace: "experiencia-360/",
+    nombre: { es: "Experiencia 360°", en: "360° Experience" },
     precio: 790000,
-    texto: { es: "Tu producto en 3D, con animaciones al bajar, como Selvática. Cada proyecto se cotiza.", en: "Your product in 3D with scroll animations, like Selvática. Each project is quoted." }
+    texto: { es: "Tus clientes giran tu producto con el dedo, como el frasco de Selvática. Cada proyecto se cotiza.", en: "Your customers spin your product with a finger, like the Selvática bottle. Each project is quoted." }
   },
   lanzamiento: {
     activo: true,

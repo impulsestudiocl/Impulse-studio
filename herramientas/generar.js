@@ -97,6 +97,6 @@ const ids = [];
 console.log('Sitemap y robots');
 const today = new Date().toISOString().slice(0, 10);
 write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<!-- Generado por herramientas/generar.js · no editar a mano -->\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-  [''].map((u, i) => '  <url>\n    <loc>' + DOM + u + '</loc>\n    <lastmod>' + today + '</lastmod>\n    <priority>' + (i ? '0.7' : '1.0') + '</priority>\n  </url>').join('\n') + '\n</urlset>\n');
+  ['', 'experiencia-360/'].map((u, i) => '  <url>\n    <loc>' + DOM + u + '</loc>\n    <lastmod>' + today + '</lastmod>\n    <priority>' + (i ? '0.7' : '1.0') + '</priority>\n  </url>').join('\n') + '\n</urlset>\n');
 write('robots.txt', 'User-agent: *\nAllow: /\n\n# Generado por herramientas/generar.js\nSitemap: ' + DOM + 'sitemap.xml\n');
 console.log('Listo.');
