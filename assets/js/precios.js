@@ -111,8 +111,8 @@
   function reset() { state.plan = ''; state.qty = {}; state.care = ''; state.promo = state.ask = state.tema360 = state.sent = false; }
   function N(o) { return o ? L(o.nombre) : ''; }
 
-  /* Sin argumento: el plan elegido. Es undefined si no hay, o si se cotiza una web que ya existe. */
-  function plan(id) { if (!id) { if (state.mode === 'actual') return; id = state.plan; } return plans.filter(function (p) { return p.id === id; })[0]; }
+  /* Sin argumento: el plan elegido, o undefined si no hay. Para una web que ya existe nunca hay plan. */
+  function plan(id) { if (state.mode === 'actual') return; id = id || state.plan; return plans.filter(function (p) { return p.id === id; })[0]; }
   /* ¿Este extra corresponde al recorrido actual? */
   function fits(x) { return state.mode === 'actual' ? !!x.webActual : x.webActual !== 'solo'; }
   /* Hay algo que cotizar: un plan, o al menos un servicio para la web actual */
@@ -141,9 +141,9 @@
   }
   /* La versión básica y la mejorada no se cobran juntas. Devuelve la que se reemplazó. */
   function swap(id) {
-    var old = extras.filter(function (x) { return has(x.id) && !included(x.id) && (x.id === extra(id).mejora || x.mejora === id); });
+    var old = extras.filter(function (x) { return has(x.id) && (x.id === extra(id).mejora || x.mejora === id); });
     old.forEach(function (x) { state.qty[x.id] = 0; });
-    return old[0];
+    return old.filter(function (x) { return !included(x.id); })[0];
   }
   /* Al cambiar de plan, completa lo que el plan nuevo ya no trae */
   function complete() { extras.forEach(function (x) { if (state.qty[x.id] > 0 && !included(x.id)) need(x.id); }); }

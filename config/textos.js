@@ -434,7 +434,7 @@ Object.assign(IMPULSE.textos.en, {
   pxTitle: 'Give your brand a fresh start.',
   cmpTitle: 'Before and after<span class="accent">.</span>',
   cmpIntro: 'A perfume brand: a page made from a generic template and the one we designed from scratch. Drag to compare.',
-  cmpList: '<li><span><b>The product takes centre stage.</b> A 3D bottle that turns and opens as you scroll, instead of a photo with text on top.</span></li>' +
+  cmpList: '<li><span><b>The product takes centre stage.</b> A bottle that turns and opens as you scroll, instead of a photo with text on top.</span></li>' +
     '<li><span><b>An identity of its own.</b> Black, jungle green and a fine typeface, instead of flat gold and emojis.</span></li>' +
     '<li><span><b>Less noise.</b> No free-shipping banners, carts or help pop-ups competing for attention.</span></li>' +
     '<li><span><b>A story to explore.</b> The fragrance, the campaign, the bottle and the sizes unfold as you scroll.</span></li>',
