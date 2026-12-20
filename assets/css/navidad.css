@@ -57,9 +57,11 @@ html:is([data-holiday="active"],[data-holiday="preview"]) [data-navidad]{display
 }
 
 /* Reserva el espacio del cable, el cristal y su halo. */
-.xm-host{position:relative;isolation:isolate;--xm-space:calc(min(8.5vw,51px) + 50px)}
+:root{--xm-space:calc(min(8.5vw,51px) + 50px)}
+.xm-host{position:relative;isolation:isolate}
 #contenido>.xm-host:not(.hv){padding-top:max(var(--section),var(--xm-space))}
-#contenido>.hv.xm-host{padding-top:calc(var(--header-h) + var(--xm-space))}
+/* Reserva el espacio de las luces desde el primer pintado: la portada no salta al cargar */
+:is([data-holiday="active"],[data-holiday="preview"]) #contenido>.hv,#contenido>.hv.xm-host{padding-top:calc(var(--header-h) + var(--xm-space))}
 #pie.xm-host{padding-top:max(clamp(4rem,9vw,7.5rem),var(--xm-space))}
 .xm-layer{
   position:absolute;top:0;left:0;z-index:1;width:100%;height:var(--xm-space);
@@ -69,7 +71,7 @@ html:is([data-holiday="active"],[data-holiday="preview"]) [data-navidad]{display
 .xm-wire{fill:none;stroke:#262429;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 :is([data-theme="dark"],.ft) .xm-wire{stroke:#797780}
 @media(max-width:600px){
-  .xm-host{--xm-space:calc(8.5vw + 40px)}
+  :root{--xm-space:calc(8.5vw + 40px)}
   .xm-wire{stroke-width:1.65}
 }
 @media(prefers-reduced-motion:no-preference){
