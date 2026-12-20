@@ -219,7 +219,7 @@
       for (var k = max; k < extra.length; k++) extra[k].hidden = true;
       var more = document.createElement('button');
       more.type = 'button'; more.className = 'btn-line faq-more'; more.id = 'faqMore';
-      more.textContent = t('faqMore', { n: extra.length - max });
+      more.textContent = t(extra.length - max === 1 ? 'faqMoreOne' : 'faqMore', { n: extra.length - max });
       more.addEventListener('click', function () {
         for (var j = max; j < extra.length; j++) extra[j].hidden = false;
         var q = extra[max].querySelector('.acc-q'); if (q) q.focus();

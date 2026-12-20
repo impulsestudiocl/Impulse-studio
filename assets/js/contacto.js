@@ -88,7 +88,7 @@
       $('#formNote').classList.toggle('is-ok', res.ok);
       $('#formNote').classList.toggle('is-error', !res.ok);
       I.track('cotizacion_solicitada', { tipo: 'rapida', canal: 'envio_directo', servicio: sName, verificada: res.ok });
-      if (res.ok) { $('#message').value = ''; $('#qf-ok').checked = false; if (quote()) I.cotizacion.enviada(); }
+      if (res.ok) { $('#message').value = ''; try { sessionStorage.removeItem('impulse-mensaje'); } catch (e) {} $('#qf-ok').checked = false; if (quote()) I.cotizacion.enviada(); }
     });
   }
 
@@ -123,6 +123,10 @@
       });
     });
     I.onLang(function () { fillSelects(); directBlock(); paintQuote(); });
+    /* El mensaje se guarda solo en esta pestaña (sin nombre ni correo), por si la página se recarga. Se borra al enviarlo. */
+    var DRAFT = 'impulse-mensaje', msgEl = $('#message');
+    try { if (!msgEl.value) msgEl.value = sessionStorage.getItem(DRAFT) || ''; } catch (e) {}
+    msgEl.addEventListener('input', function () { try { if (msgEl.value.trim()) sessionStorage.setItem(DRAFT, msgEl.value); else sessionStorage.removeItem(DRAFT); } catch (e) {} });
     paintQuote();
     document.addEventListener('cotizacion:lista', function () { I.cotizacion.alCambiar(paintQuote); });
     form.addEventListener('click', function (e) {

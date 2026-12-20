@@ -4,16 +4,19 @@
   'use strict';
   var N = 48, P = (window.IMPULSE || {}).precios || {}, sp = P.especial;
   var view = document.getElementById('gView'), canvas = document.getElementById('gCanvas'), poster = document.getElementById('gPoster');
-  var play = document.getElementById('gPlay'), tip = document.getElementById('gTip'), langBtn = document.getElementById('gLang');
+  var play = document.getElementById('gPlay'), tip = document.getElementById('gTip'), langBtn = document.getElementById('gLang'), again = document.getElementById('gAgain');
   var ctx = canvas.getContext('2d'), frames = [], at = 0, stateMsg = '', loaded = 0;
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var T = {
-    es: { play: 'Girar el frasco', size: 'Descarga 0,6 MB', loading: 'Cargando {p} %', drag: 'Arrastra hacia los lados o usa las flechas del teclado.', fail: 'No se pudo cargar. Revisa tu conexión e inténtalo de nuevo.', turn: 'Girar el frasco', deg: '{d} grados' },
-    en: { play: 'Spin the bottle', size: '0.6 MB download', loading: 'Loading {p}%', drag: 'Drag sideways or use the arrow keys.', fail: 'It could not load. Check your connection and try again.', turn: 'Spin the bottle', deg: '{d} degrees',
+    es: { play: 'Girar el frasco', size: 'Descarga 0,6 MB', loading: 'Cargando {p} %', drag: 'Arrastra hacia los lados o usa las flechas del teclado.', again: 'Dar otra vuelta', fail: 'No se pudo cargar. Revisa tu conexión e inténtalo de nuevo.', turn: 'Girar el frasco', deg: '{d} grados' },
+    en: { play: 'Spin the bottle', size: '0.6 MB download', loading: 'Loading {p}%', drag: 'Drag sideways or use the arrow keys.', again: 'Spin it again', fail: 'It could not load. Check your connection and try again.', turn: 'Spin the bottle', deg: '{d} degrees',
       h1: 'Spin the product with your finger.', lead: 'Your customers see every side before buying, on any phone and with nothing to install.', from: 'From', cta: 'Quote my product',
-      h2a: 'How it is made', pa: 'We prepare 48 images of the product, one per angle. As you drag, the page shows the right one. That keeps it light and working on simple devices.',
-      h2b: 'What it can do', pb: 'A full turn around the product. It does not change colours or materials live: if your product needs that, we will discuss another solution.',
-      h2c: 'What it costs', pc: 'Each project is quoted, because it depends on the product and the page around it. You get the price and scope in writing before we start.',
+      back: 'Back to projects', h2: 'What you are hiring',
+      d1: 'How it works', p1: 'We prepare 48 images of the product, one per angle. As you drag, the page shows the right one. That keeps it light and working on simple devices.',
+      d2: 'What we need from you', p2: 'The product or clear photos of every side, its measurements and the logo. If you already have a 3D model, that works too.',
+      d3: 'What sets the price', p3: 'The shape of the product, its materials (glass, metal or stones take more work), how many products there are and the animations around them.',
+      d4: 'What it does not do', p4: 'It does not change colour or material live, and it has no unlimited zoom. That requires real-time 3D, which is assessed separately.',
+      d5: 'How to request it', p5: 'Tell us what the product is. We reply with a written proposal: price, timeline and whether it includes the whole website or only the spin.',
       note: 'Selvática is a concept project by Impulse Studio.', alt: 'Green Selvática bottle with a golden cap' }
   };
   var lang = 'es'; var m = /[?&]lang=(es|en)\b/.exec(location.search);
@@ -26,7 +29,7 @@
   function paintText() {
     document.documentElement.lang = lang;
     document.querySelectorAll('[data-t]').forEach(function (el) { el.textContent = T[lang][el.getAttribute('data-t')]; });
-    poster.alt = t('alt'); play.textContent = t('play');
+    poster.alt = t('alt'); play.textContent = t('play'); again.textContent = t('again');
     langBtn.textContent = lang === 'en' ? 'Español' : 'English'; langBtn.lang = lang === 'en' ? 'es' : 'en';
     if (sp) document.getElementById('gPrice').textContent = lang === 'en' ? 'CLP ' + sp.precio.toLocaleString('en-US') : '$' + sp.precio.toLocaleString('es-CL');
     if (stateMsg) say(stateMsg[0], stateMsg[1]);
@@ -54,7 +57,7 @@
   }
   function start() {
     canvas.width = frames[0].naturalWidth; canvas.height = frames[0].naturalHeight;
-    poster.hidden = true; canvas.hidden = false; play.hidden = true;
+    poster.hidden = true; canvas.hidden = false; play.hidden = true; again.hidden = false;
     view.classList.add('is-on'); view.tabIndex = 0;
     view.setAttribute('role', 'slider'); view.setAttribute('aria-valuemin', 0); view.setAttribute('aria-valuemax', 359);
     draw(); say('drag'); view.focus({ preventScroll: true });
@@ -74,5 +77,6 @@
     e.preventDefault(); stop(); at = Math.round(at) + s; draw();
   });
   play.addEventListener('click', load);
+  again.addEventListener('click', function () { stop(); at = 0; intro(); });
   play.hidden = false; say('size'); paintText();
 })();

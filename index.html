@@ -12,8 +12,8 @@
 <!-- SEO:inicio (generado por herramientas/generar.js desde config/sitio.js) -->
 <link rel="canonical" href="https://impulsestudio.cl/">
 <meta property="og:url" content="https://impulsestudio.cl/">
-<meta property="og:image" content="https://impulsestudio.cl/assets/img/og-impulse-studio-2.jpg">
-<meta name="twitter:image" content="https://impulsestudio.cl/assets/img/og-impulse-studio-2.jpg">
+<meta property="og:image" content="https://impulsestudio.cl/assets/img/og-impulse-studio-2.jpg?v=981ecd28">
+<meta name="twitter:image" content="https://impulsestudio.cl/assets/img/og-impulse-studio-2.jpg?v=981ecd28">
 <!-- SEO:fin -->
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_CL">
@@ -35,7 +35,7 @@
 
 <link rel="preload" href="assets/fonts/anton-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/img/vitrina/selvatica.webp" imagesrcset="assets/img/vitrina/selvatica-780.webp 780w, assets/img/vitrina/selvatica.webp 1440w" imagesizes="(max-width:760px) 88vw, (max-width:1100px) 80vw, 720px" as="image" type="image/webp" fetchpriority="high">
+<link rel="preload" href="assets/img/vitrina/selvatica.webp?v=1ab9de8f" imagesrcset="assets/img/vitrina/selvatica-780.webp 780w, assets/img/vitrina/selvatica.webp 1440w" imagesizes="(max-width:760px) 88vw, (max-width:1100px) 80vw, 720px" as="image" type="image/webp" fetchpriority="high">
 
 <script>
 /* Tema, idioma y pantalla de carga: se resuelven antes de pintar. */
@@ -48,16 +48,10 @@ if(l==='en'){r.lang='en';r.classList.add('i18n-wait');setTimeout(function(){r.cl
 var seen=false;try{seen=sessionStorage.getItem('impulse-intro')==='1';sessionStorage.setItem('impulse-intro','1')}catch(e){}
 if(seen||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))r.classList.add('no-intro');})(document);
 </script>
-<link rel="stylesheet" href="assets/css/styles.css">
-<link rel="stylesheet" href="assets/css/interfaz.css?v=2">
-<link rel="stylesheet" href="assets/css/natural.css">
-<link rel="stylesheet" href="assets/css/pulido.css">
-<link rel="stylesheet" href="assets/css/rework.css?v=53">
+<!-- assets/css/sitio.css lo arma herramientas/generar.js uniendo los estilos de assets/css. Editar los originales y volver a generar. -->
+<link rel="stylesheet" href="assets/css/sitio.css?v=fa56b3bd">
 <!-- Navidad: fechas en config/navidad.js (se lee antes de pintar) -->
-<script src="config/navidad.js"></script>
-<link rel="stylesheet" href="assets/css/navidad.css?v=10">
-<link rel="stylesheet" href="assets/css/movil-herramientas.css">
-<link rel="stylesheet" href="assets/css/movil-mejoras.css?v=51">
+<script src="config/navidad.js?v=c350f5e5"></script>
 
 <script type="application/ld+json" id="ldOrg">
 {
@@ -68,7 +62,7 @@ if(seen||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matc
   "description": "Estudio independiente en Chile: páginas web y tiendas online a medida.",
   "url": "https://impulsestudio.cl/",
   "image": "https://impulsestudio.cl/assets/img/og-impulse-studio-2.jpg",
-  "logo": "https://impulsestudio.cl/assets/img/marca/logo-claro-web.png?v=2",
+  "logo": "https://impulsestudio.cl/assets/img/marca/logo-claro-web.png",
   "telephone": "+56999438916",
   "email": "impulse.studio.cl@gmail.com",
   "areaServed": { "@type": "Country", "name": "Chile" },
@@ -78,9 +72,10 @@ if(seen||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matc
     "@type": "OfferCatalog",
     "name": "Servicios",
     "itemListElement": [
-      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Diseño y desarrollo web" } },
-      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Tiendas online" } },
-      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Auditoría y mejora de sitios web" } }
+      { "@type": "Offer", "price": "129990", "priceCurrency": "CLP", "url": "https://impulsestudio.cl/#precios", "itemOffered": { "@type": "Service", "name": "Plan Landing", "description": "Una sola página con todo tu negocio, para recibir consultas." } },
+      { "@type": "Offer", "price": "249990", "priceCurrency": "CLP", "url": "https://impulsestudio.cl/#precios", "itemOffered": { "@type": "Service", "name": "Plan Negocio", "description": "Varias páginas para mostrar tus servicios y productos." } },
+      { "@type": "Offer", "price": "449990", "priceCurrency": "CLP", "url": "https://impulsestudio.cl/#precios", "itemOffered": { "@type": "Service", "name": "Plan Tienda", "description": "Para vender y cobrar por internet." } },
+      { "@type": "Offer", "priceSpecification": { "@type": "PriceSpecification", "minPrice": "790000", "priceCurrency": "CLP" }, "url": "https://impulsestudio.cl/experiencia-360/", "itemOffered": { "@type": "Service", "name": "Experiencia 360°" } }
     ]
   }
 }
@@ -101,7 +96,7 @@ if(seen||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matc
 <a class="skip" href="#contenido" data-i18n="skip">Saltar al contenido</a>
 
 <div class="intro" aria-hidden="true">
-  <div class="intro-logo"><img class="intro-logo-img" src="assets/img/marca/logo-oscuro-web.png?v=2" alt="" width="600" height="96"></div>
+  <div class="intro-logo"><img class="intro-logo-img" src="assets/img/marca/logo-oscuro.webp?v=8dcbcb24" alt="" width="480" height="86"></div>
   <span class="intro-line"></span>
 </div>
 
@@ -111,12 +106,13 @@ if(seen||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matc
 <header class="site-header" id="siteHeader">
   <div class="wrap header-inner">
     <a class="logo" href="#inicio" aria-label="Impulse Studio, ir al inicio" data-i18n-attr="aria-label:logoHome">
-      <img id="brandLogo" src="assets/img/marca/logo-claro-web.png?v=2" data-light-logo="assets/img/marca/logo-claro-web.png?v=2" data-dark-logo="assets/img/marca/logo-oscuro-web.png?v=2" alt="Impulse Studio" width="600" height="96">
+      <img class="logo-l" src="assets/img/marca/logo-claro.webp?v=8c4eef06" alt="Impulse Studio" width="480" height="86"><img class="logo-d" src="assets/img/marca/logo-oscuro.webp?v=8dcbcb24" alt="" width="480" height="86">
+      <span class="logo-hat" data-navidad aria-hidden="true"></span>
     </a>
     <nav class="nav" aria-label="Navegación principal" data-i18n-attr="aria-label:navMain">
       <ul class="nav-list" id="navList">
+        <li><a href="#proyectos" data-nav data-i18n="navWork">Proyectos</a></li>
         <li><a href="#precios" data-nav data-i18n="navPricing">Planes</a></li>
-        <li><a href="#antes-despues" data-nav data-i18n="navCompare">Antes y después</a></li>
         <li><a href="#proceso" data-nav data-i18n="navProcess">Cómo trabajamos</a></li>
         <li><a href="#faq" data-nav data-i18n="navFaq">Preguntas</a></li>
       </ul>
@@ -140,8 +136,8 @@ if(seen||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matc
 <div class="mobile-menu" id="mobileMenu" role="dialog" aria-modal="true" aria-label="Menú" data-i18n-attr="aria-label:menu" hidden>
   <div class="mm-inner wrap">
     <ol class="mm-list">
+      <li><a href="#proyectos"><b data-i18n="navWork">Proyectos</b></a></li>
       <li><a href="#precios"><b data-i18n="navPricing">Planes</b></a></li>
-      <li><a href="#antes-despues"><b data-i18n="navCompare">Antes y después</b></a></li>
       <li><a href="#proceso"><b data-i18n="navProcess">Cómo trabajamos</b></a></li>
       <li><a href="#faq"><b data-i18n="navFaq">Preguntas</b></a></li>
       <li><a href="#cotizar" class="mm-accent"><b data-i18n="ctaQuote">Cotizar</b></a></li>
@@ -161,9 +157,9 @@ if(seen||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matc
     <div class="wrap hv-grid">
       <div class="hv-copy">
         <p class="hv-kicker" data-i18n="heroKicker"><span>Páginas web a medida</span> <span class="hv-k2">· Estudio chileno</span></p>
-        <h1 class="hv-title" id="heroTitle"><span class="hv-mask"><span class="hv-in" data-i18n="heroTitle">Ideas que se<br>hacen notar.</span></span></h1>
+        <h1 class="hv-title" id="heroTitle"><span class="hv-mask"><span class="hv-in" data-i18n="heroTitle">Ideas que se<br>hacen notar<span class="nv-dot">.<i class="nv-star" data-navidad aria-hidden="true"></i></span></span></span></h1>
         <p class="hv-lead" data-i18n="heroLead">Creamos páginas web y tiendas online a medida para que tus clientes te conozcan, te escriban y te compren.</p>
-        <p class="hv-cta"><a class="btn" href="#precios" data-track="cta_click" data-label="portada_planes"><span data-i18n="heroPlans">Ver planes desde $129.990</span></a></p>
+        <p class="hv-cta"><a class="btn" href="#precios" data-track="cta_click" data-label="portada_planes"><span data-i18n="heroPlans">Ver planes desde $129.990</span></a> <a class="hv-more" href="#proyectos" data-track="cta_click" data-label="portada_proyectos"><span data-i18n="heroWork">Explorar proyectos</span> <span aria-hidden="true">→</span></a></p>
       </div>
 
       <!-- Vitrina: muestras de páginas diseñadas por el estudio. No son enlaces. -->
@@ -177,52 +173,26 @@ if(seen||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matc
             </div>
             <div class="vt-screen">
               <figure class="vt-slide is-on" id="vtSlide0" role="group" aria-roledescription="diapositiva" aria-label="1 / 4">
-                <img src="assets/img/vitrina/selvatica.webp" srcset="assets/img/vitrina/selvatica-780.webp 780w, assets/img/vitrina/selvatica.webp 1440w" sizes="(max-width:760px) 88vw, (max-width:1100px) 80vw, 720px" alt="Página de inicio de Selvática, una perfumería: el nombre en letras finas y un frasco verde en 3D" width="1440" height="900" decoding="async" fetchpriority="high">
+                <img src="assets/img/vitrina/selvatica.webp?v=1ab9de8f" srcset="assets/img/vitrina/selvatica-780.webp 780w, assets/img/vitrina/selvatica.webp 1440w" sizes="(max-width:760px) 88vw, (max-width:1100px) 80vw, 720px" alt="Página de inicio de Selvática, una perfumería: el nombre en letras finas y un frasco verde en 3D" width="1440" height="900" decoding="async" fetchpriority="high">
               </figure>
               <figure class="vt-slide" id="vtSlide1" role="group" aria-roledescription="diapositiva" aria-label="2 / 4" aria-hidden="true">
-                <img src="assets/img/vitrina/ramces.webp" srcset="assets/img/vitrina/ramces-780.webp 780w, assets/img/vitrina/ramces.webp 1440w" sizes="(max-width:760px) 88vw, (max-width:1100px) 80vw, 720px" alt="Página de inicio de Orión, una joyería: fondo azul noche y unos aros de oro con perla" width="1440" height="900" decoding="async" loading="lazy">
+                <img src="assets/img/vitrina/ramces.webp?v=75727c1a" srcset="assets/img/vitrina/ramces-780.webp 780w, assets/img/vitrina/ramces.webp 1440w" sizes="(max-width:760px) 88vw, (max-width:1100px) 80vw, 720px" alt="Página de inicio de Orión, una joyería: fondo azul noche y unos aros de oro con perla" width="1440" height="900" decoding="async" loading="lazy">
               </figure>
               <figure class="vt-slide" id="vtSlide2" role="group" aria-roledescription="diapositiva" aria-label="3 / 4" aria-hidden="true">
-                <img src="assets/img/vitrina/madriguera.webp" srcset="assets/img/vitrina/madriguera-780.webp 780w, assets/img/vitrina/madriguera.webp 1440w" sizes="(max-width:760px) 88vw, (max-width:1100px) 80vw, 720px" alt="Página de inicio de La Madriguera, un café de especialidad: tonos crema y el logotipo de un tejón con una taza" width="1440" height="900" decoding="async" loading="lazy">
+                <img src="assets/img/vitrina/madriguera.webp?v=6c511ec9" srcset="assets/img/vitrina/madriguera-780.webp 780w, assets/img/vitrina/madriguera.webp 1440w" sizes="(max-width:760px) 88vw, (max-width:1100px) 80vw, 720px" alt="Página de inicio de La Madriguera, un café de especialidad: tonos crema y el logotipo de un tejón con una taza" width="1440" height="900" decoding="async" loading="lazy">
               </figure>
               <figure class="vt-slide" id="vtSlide3" role="group" aria-roledescription="diapositiva" aria-label="4 / 4" aria-hidden="true">
-                <img src="assets/img/vitrina/dejavu.webp" srcset="assets/img/vitrina/dejavu-780.webp 780w, assets/img/vitrina/dejavu.webp 1440w" sizes="(max-width:760px) 88vw, (max-width:1100px) 80vw, 720px" alt="Página de inicio de Déjà vu, una pastelería: letras manuscritas y una torta de chocolate con frambuesas" width="1440" height="900" decoding="async" loading="lazy">
+                <img src="assets/img/vitrina/dejavu.webp?v=210a3dd1" srcset="assets/img/vitrina/dejavu-780.webp 780w, assets/img/vitrina/dejavu.webp 1440w" sizes="(max-width:760px) 88vw, (max-width:1100px) 80vw, 720px" alt="Página de inicio de Déjà vu, una pastelería: letras manuscritas y una torta de chocolate con frambuesas" width="1440" height="900" decoding="async" loading="lazy">
               </figure>
             </div>
           </div>
           <div class="vt-phone" aria-hidden="true">
             <div class="vt-phone-screen">
-              <div class="vt-phone-shot is-on"><img src="assets/img/vitrina/selvatica-movil.webp" alt="" width="390" height="844" decoding="async" loading="lazy"></div>
-              <div class="vt-phone-shot"><img src="assets/img/vitrina/ramces-movil.webp" alt="" width="390" height="844" decoding="async" loading="lazy"></div>
-              <div class="vt-phone-shot"><img src="assets/img/vitrina/madriguera-movil.webp" alt="" width="390" height="844" decoding="async" loading="lazy"></div>
-              <div class="vt-phone-shot"><img src="assets/img/vitrina/dejavu-movil.webp" alt="" width="390" height="844" decoding="async" loading="lazy"></div>
+              <div class="vt-phone-shot is-on"><img src="assets/img/vitrina/selvatica-movil.webp?v=723d0d88" alt="" width="390" height="844" decoding="async" loading="lazy"></div>
+              <div class="vt-phone-shot"><img src="assets/img/vitrina/ramces-movil.webp?v=049a4815" alt="" width="390" height="844" decoding="async" loading="lazy"></div>
+              <div class="vt-phone-shot"><img src="assets/img/vitrina/madriguera-movil.webp?v=3c07c78f" alt="" width="390" height="844" decoding="async" loading="lazy"></div>
+              <div class="vt-phone-shot"><img src="assets/img/vitrina/dejavu-movil.webp?v=a7e2fa0a" alt="" width="390" height="844" decoding="async" loading="lazy"></div>
             </div>
-          </div>
-          <!-- Navidad: árbol junto a la vitrina (solo durante la campaña, ver config/navidad.js) -->
-          <div class="vt-tree" data-navidad aria-hidden="true">
-            <svg viewBox="40 0 480 470" fill="none" focusable="false">
-              <defs>
-                <linearGradient id="arbolOro" x1="260" y1="27" x2="300" y2="90" gradientUnits="userSpaceOnUse"><stop stop-color="#fbe7a1"/><stop offset="1" stop-color="#e8a93a"/></linearGradient>
-                <linearGradient id="arbolCinta" x1="100" y1="60" x2="440" y2="440" gradientUnits="userSpaceOnUse"><stop stop-color="#f3f1ea"/><stop offset=".38" stop-color="#3fcf47"/><stop offset=".7" stop-color="#dbe9d2"/><stop offset="1" stop-color="#12801a"/></linearGradient>
-                <radialGradient id="arbolHalo"><stop stop-color="#3fcf47" stop-opacity=".22"/><stop offset="1" stop-color="#3fcf47" stop-opacity="0"/></radialGradient>
-                <radialGradient id="arbolBrillo"><stop stop-color="#ffe7a3" stop-opacity=".9"/><stop offset="1" stop-color="#ffe7a3" stop-opacity="0"/></radialGradient>
-              </defs>
-              <ellipse class="t-halo" cx="280" cy="230" rx="220" ry="205" fill="url(#arbolHalo)"/>
-              <ellipse cx="280" cy="427" rx="150" ry="16" fill="#000" opacity=".28"/>
-              <circle class="t-star-glow" cx="280" cy="57" r="46" fill="url(#arbolBrillo)"/>
-              <path class="t-star" d="M280 27l8 22 23 8-23 8-8 22-8-22-23-8 23-8z" fill="url(#arbolOro)"/>
-              <path class="t-spiral" pathLength="1" d="M280 91C258 124 234 151 202 166c44 7 96-6 130-31-6 33-71 74-160 93 65 13 151-5 195-47-14 48-99 93-228 116 95 15 193-11 244-53-12 50-107 99-244 120 105 15 204-4 282-57" stroke="url(#arbolCinta)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
-              <g class="t-balls">
-                <circle cx="228" cy="164" r="6" fill="#d7263d"/><circle cx="305" cy="193" r="6" fill="#f4c95d"/><circle cx="168" cy="232" r="5" fill="#f4c95d"/>
-                <circle cx="318" cy="228" r="5" fill="#d7263d"/><circle cx="211" cy="270" r="7" fill="#d7263d"/><circle cx="344" cy="273" r="6" fill="#f4c95d"/>
-                <circle cx="275" cy="320" r="7" fill="#d7263d"/><circle cx="262" cy="118" r="3.5" fill="#f3f1ea"/>
-              </g>
-              <g class="t-sparks" stroke="#cfe6c6" stroke-width="1.6" stroke-linecap="round">
-                <path d="M104 174v18m-9-9h18"/><path d="M443 87v20m-10-10h20"/><path d="M475 202v14m-7-7h14"/><path d="M80 340v18m-9-9h18"/><path d="M363 72v12m-6-6h12"/>
-              </g>
-              <g class="t-gift"><g transform="translate(170 348)"><rect y="14" width="100" height="65" rx="3" fill="#d7263d"/><rect x="-4" width="108" height="19" rx="3" fill="#b81e32"/><path d="M50 0v79" stroke="#f3f1ea" stroke-width="11"/><path d="M50 1C12-1 12-33 30-23c12 7 20 24 20 24Zm0 0c37-1 38-34 20-24C58-16 50 1 50 1Z" stroke="#f3f1ea" stroke-width="3"/></g></g>
-              <g class="t-gift t-gift-b"><g transform="translate(278 372)"><rect y="11" width="83" height="43" rx="3" fill="#efede5"/><rect x="-3" width="89" height="15" rx="3" fill="#f3f1ea"/><path d="M42 0v54" stroke="#12801a" stroke-width="9"/><path d="M42 1C14-1 14-24 28-17c8 4 14 18 14 18Zm0 0c28-1 28-24 14-17C48-13 42 1 42 1Z" stroke="#12801a" stroke-width="3"/></g></g>
-            </svg>
           </div>
         </div>
         <div class="vt-nav">
@@ -237,35 +207,45 @@ if(seen||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matc
             <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
           </button>
         </div>
-        <p class="vt-note"><span data-i18n="vtNote">Proyectos conceptuales del estudio.</span> <a href="#cliente" data-i18n="vtReal">Ver un cliente real</a></p>
+        <p class="vt-note" data-i18n="vtNote">Proyectos conceptuales del estudio.</p>
       </div>
     </div>
   </section>
 
-  <!-- ============ 2. PRECIOS (config/precios.js) ============ -->
-  <section class="px" id="precios" aria-labelledby="pricingTitle">
-    <div class="wrap">
-      <header class="px-head">
-        <h2 class="px-title display" id="pricingTitle" data-i18n="pxTitle">Regálale a tu marca un nuevo comienzo.</h2>
-        <p class="px-intro" data-i18n="pxIntro">Precios totales, con impuestos incluidos. Los planes traen dominio y hosting el primer año; los extras los eliges tú.</p>
-      </header>
-      <div class="px-app" id="preciosApp">
-        <noscript><p>El cotizador de planes necesita JavaScript. Escríbenos por <a href="https://wa.me/56999438916">WhatsApp al +56 9 9943 8916</a> o a <a href="mailto:impulse.studio.cl@gmail.com">impulse.studio.cl@gmail.com</a>.</p></noscript>
-      </div>
+  <!-- ============ 2. PROYECTOS ============
+       Orión y Déjà vu no enlazan a su demo: usan datos de contacto de negocios reales.
+       Las demos de Selvática y La Madriguera se abren en el visor del sitio (assets/js/interfaz.js). -->
+  <section class="wk" id="proyectos" aria-labelledby="wkTitle">
+    <div class="wrap wk-head">
+      <h2 class="display h2" id="wkTitle" data-i18n="wkTitle">Cada marca, su propio mundo.</h2>
+      <p data-i18n="wkIntro">Cuatro sitios que diseñamos y programamos por iniciativa propia, para mostrar hasta dónde podemos llegar. Son conceptuales, no encargos.</p>
     </div>
-  </section>
 
-  <!-- ============ 3. ANTES / DESPUÉS ============ -->
-  <section class="compare compare-web" id="antes-despues" aria-labelledby="compareTitle">
-    <div class="wrap compare-grid">
-      <div class="compare-copy">
-        <h2 class="display h2" id="compareTitle" data-split data-i18n="cmpTitle">Antes y después<span class="accent">.</span></h2>
-        <p class="section-intro" data-reveal data-i18n="cmpIntro">Demostración nuestra con una marca ficticia: la misma perfumería con una plantilla genérica y con un diseño a medida. Desliza para comparar.</p>
-        <div class="seg" role="tablist" aria-label="Tipo de comparación" data-i18n-attr="aria-label:cmpMode" data-reveal hidden>
-          <button class="seg-btn" type="button" role="tab" id="cmpTabImg" aria-selected="true" aria-controls="cmpPanelImg" data-i18n="cmpImage">Imagen</button>
-          <button class="seg-btn" type="button" role="tab" id="cmpTabVid" aria-selected="false" aria-controls="cmpPanelVid" tabindex="-1" data-i18n="cmpVideo">Video</button>
+    <article class="wrap wk-item wk-selvatica compare-web" id="antes-despues">
+      <div class="compare-stage" id="cmpPanelImg">
+        <div class="compare-box" id="compareBox" style="--pos:50%">
+          <picture>
+            <img class="cmp-img" src="assets/img/antes-despues/selvatica-antes.webp?v=0acc30d8" alt="Antes: página genérica de la perfumería, con una franja dorada de envío gratis, una foto con texto encima y tarjetas con emojis" data-i18n-attr="alt:cmpAltBefore" width="1440" height="900" loading="lazy" decoding="async">
+          </picture>
+          <div class="cmp-after">
+            <picture>
+              <img class="cmp-img" src="assets/img/antes-despues/selvatica-despues.webp?v=1ab9de8f" alt="Después: página de Selvática, con fondo negro, el nombre en letras finas y el frasco verde en 3D al centro" data-i18n-attr="alt:cmpAltAfter" width="1440" height="900" loading="lazy" decoding="async">
+            </picture>
+            <!-- Grabación de la página real, encima de la captura (assets/js/vivo.js). No es un enlace. -->
+            <div class="cmp-vivo" data-vivo-src="assets/video/vitrina/selvatica-portada.mp4" aria-hidden="true"></div>
+          </div>
+          <span class="cmp-tag cmp-tag-a" aria-hidden="true" data-i18n="before">Antes</span>
+          <span class="cmp-tag cmp-tag-b" aria-hidden="true" data-i18n="after">Después</span>
+          <div class="cmp-handle" aria-hidden="true"><span>⟷</span></div>
+          <label class="sr-only" for="compareRange" data-i18n="cmpRange">Posición del comparador entre antes y después</label>
+          <input class="cmp-range" id="compareRange" type="range" min="0" max="100" value="50" step="1">
         </div>
-        <details class="more" data-reveal><summary data-i18n="cmpMore">Qué cambió</summary>
+      </div>
+      <div class="wk-copy">
+        <h3 class="wk-name">Selvática</h3>
+        <p class="wk-type" data-i18n="wkSelType">Perfumería</p>
+        <p data-i18n="wkSelText">Un perfume no se puede oler en una pantalla, así que el frasco hace el trabajo: gira, se abre y cuenta la historia al bajar. Arrastra la línea para ver la misma marca con una plantilla común.</p>
+        <details class="more"><summary data-i18n="cmpMore">Qué cambió</summary>
           <ol class="improvements" data-i18n="cmpList">
           <li><span><b>El producto, protagonista.</b> Un frasco que gira y se abre al bajar, en lugar de una foto con texto encima.</span></li>
           <li><span><b>Una identidad propia.</b> Negro, verde selva y una tipografía fina, en vez de dorados planos y emojis.</span></li>
@@ -273,64 +253,83 @@ if(seen||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matc
           <li><span><b>Una historia que se recorre.</b> La fragancia, la campaña, el frasco y los formatos se descubren al bajar.</span></li>
         </ol>
         </details>
+        <p class="wk-links"><a href="https://impulsestudiocl.github.io/Selvatica/" data-interfaz data-i18n="wkOpen">Recorrer el sitio</a> <a href="experiencia-360/" data-i18n="wkSpin">Girar el frasco</a></p>
       </div>
-      <div class="compare-stage" data-reveal="mask">
-        <div id="cmpPanelImg" role="tabpanel" aria-labelledby="cmpTabImg">
-          <div class="compare-box" id="compareBox" style="--pos:50%">
-            <picture>
-              <img class="cmp-img" src="assets/img/antes-despues/selvatica-antes.webp" alt="Antes: página genérica de la perfumería, con una franja dorada de envío gratis, una foto con texto encima y tarjetas con emojis" data-i18n-attr="alt:cmpAltBefore" width="1440" height="900" loading="lazy" decoding="async">
-            </picture>
-            <div class="cmp-after">
-              <picture>
-                <img class="cmp-img" src="assets/img/antes-despues/selvatica-despues.webp" alt="Después: página de Selvática, con fondo negro, el nombre en letras finas y el frasco verde en 3D al centro" data-i18n-attr="alt:cmpAltAfter" width="1440" height="900" loading="lazy" decoding="async">
-              </picture>
-              <!-- Grabación de la página real, encima de la captura (assets/js/vivo.js). No es un enlace. -->
-              <div class="cmp-vivo" data-vivo-src="assets/video/vitrina/selvatica-portada.mp4" aria-hidden="true"></div>
-            </div>
-            <span class="cmp-tag cmp-tag-a" aria-hidden="true" data-i18n="before">Antes</span>
-            <span class="cmp-tag cmp-tag-b" aria-hidden="true" data-i18n="after">Después</span>
-            <div class="cmp-handle" aria-hidden="true"><span>⟷</span></div>
-            <label class="sr-only" for="compareRange" data-i18n="cmpRange">Posición del comparador entre antes y después</label>
-            <input class="cmp-range" id="compareRange" type="range" min="0" max="100" value="50" step="1">
-          </div>
+    </article>
+
+    <article class="wk-item wk-orion">
+      <picture>
+        <source media="(max-width:700px)" srcset="assets/img/proyectos-v5/orion-movil.webp" width="620" height="824">
+        <img src="assets/img/proyectos-v5/orion.webp?v=649cdb1b" srcset="assets/img/proyectos-v5/orion-1100.webp 1100w, assets/img/proyectos-v5/orion.webp 1800w" sizes="100vw" width="1800" height="1067" loading="lazy" decoding="async" alt="Página de Orión: un anillo de oro con una piedra azul gira junto a su ficha de material, peso y talla" data-i18n-attr="alt:wkOriAlt">
+      </picture>
+      <div class="wrap"><div class="wk-copy">
+        <h3 class="wk-name">Orión</h3>
+        <p class="wk-type" data-i18n="wkOriType">Joyería</p>
+        <p data-i18n="wkOriText">Comprar una joya sin tocarla da desconfianza. Aquí cada anillo se ve de cerca, gira sobre fondo oscuro y muestra su material, peso y talla al lado.</p>
+      </div></div>
+    </article>
+
+    <div class="wrap wk-pair">
+      <article class="wk-item wk-madriguera">
+        <img src="assets/img/proyectos-v5/madriguera-720.webp?v=ff03738f" srcset="assets/img/proyectos-v5/madriguera-720.webp 720w, assets/img/proyectos-v5/madriguera.webp 1240w" sizes="(max-width:900px) 78vw, 58vw" width="1240" height="774" loading="lazy" decoding="async" alt="Carta de La Madriguera: lista de cafés con precio y una lámina que muestra las capas de un cappuccino" data-i18n-attr="alt:wkMadAlt">
+        <div class="wk-copy">
+          <h3 class="wk-name">La Madriguera</h3>
+          <p class="wk-type" data-i18n="wkMadType">Cafetería</p>
+          <p data-i18n="wkMadText">La carta no es una foto del menú. Tocas un café y ves qué lleva, capa por capa, con su precio y su leche.</p>
+          <p class="wk-links"><a href="https://impulsestudiocl.github.io/Madriguera-Premium/" data-interfaz data-i18n="wkOpen">Recorrer el sitio</a></p>
         </div>
-        <div id="cmpPanelVid" role="tabpanel" aria-labelledby="cmpTabVid" hidden data-sin-uso>
-          <div class="compare-box vcompare" id="vCompare" style="--pos:50%">
-            <video class="cmp-img" id="vBefore" muted playsinline loop preload="none" aria-hidden="true"></video>
-            <div class="cmp-after"><video class="cmp-img" id="vAfter" muted playsinline loop preload="none" aria-hidden="true"></video></div>
-            <span class="cmp-tag cmp-tag-a" aria-hidden="true" data-i18n="before">Antes</span>
-            <span class="cmp-tag cmp-tag-b" aria-hidden="true" data-i18n="after">Después</span>
-            <div class="cmp-handle" aria-hidden="true"><span>⟷</span></div>
-            <label class="sr-only" for="vCompareRange" data-i18n="cmpRange">Posición del comparador entre antes y después</label>
-            <input class="cmp-range" id="vCompareRange" type="range" min="0" max="100" value="50" step="1">
-          </div>
-          <div class="vc-controls">
-            <button class="chip-btn solid" type="button" id="vcPlay" data-i18n="play">Reproducir</button>
-            <button class="chip-btn solid" type="button" id="vcRestart" data-i18n="restart">Reiniciar</button>
-            <span class="vc-time" id="vcTime" aria-hidden="true">0:00 / 0:08</span>
-          </div>
-          
+      </article>
+      <article class="wk-item wk-dejavu">
+        <img src="assets/img/proyectos-v5/dejavu-460.webp?v=350199cb" srcset="assets/img/proyectos-v5/dejavu-460.webp 460w, assets/img/proyectos-v5/dejavu.webp 760w" sizes="(max-width:900px) 60vw, 32vw" width="760" height="889" loading="lazy" decoding="async" alt="Formulario de Déjà vu para armar una torta: sabor, relleno, tamaño, fecha y entrega" data-i18n-attr="alt:wkDejAlt">
+        <div class="wk-copy">
+          <h3 class="wk-name">Déjà vu</h3>
+          <p class="wk-type" data-i18n="wkDejType">Pastelería</p>
+          <p data-i18n="wkDejText">Encargar una torta suele tomar diez mensajes. Aquí el cliente elige sabor, tamaño y fecha, y el pedido llega completo por WhatsApp.</p>
         </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Trabajo para un cliente. Las funciones desarrolladas se detallan cuando los fundadores las confirmen. -->
+  <section class="cl" id="cliente" aria-labelledby="clienteTitle">
+    <div class="wrap cl-grid">
+      <div class="cl-copy">
+        <h2 class="cl-title display" id="clienteTitle">Solucar Más</h2>
+        <p class="wk-type" data-i18n="clType">Comercio electrónico de repuestos automotrices</p>
+        <p data-i18n="clText">Una plataforma para encontrar repuestos por patente, explorar productos y gestionar compras en línea. Está funcionando hoy.</p>
+        <p class="wk-links"><a href="https://solucarmas.cl/" target="_blank" rel="noopener" data-track="cta_click" data-label="cliente_solucar"><span data-i18n="clBtn">Explorar proyecto</span> <span aria-hidden="true">↗</span></a></p>
+      </div>
+      <div class="cl-shots">
+        <img src="assets/img/clientes/solucar-720.webp?v=ea991dec" srcset="assets/img/clientes/solucar-720.webp 720w, assets/img/clientes/solucar.webp 1200w" sizes="(max-width:900px) 92vw, 680px" width="1200" height="717" loading="lazy" decoding="async" alt="Portada de Solucar Más: buscador de repuestos por patente" data-i18n-attr="alt:clAlt">
+        <img class="cl-phone" src="assets/img/clientes/solucar-movil.webp?v=95079d70" width="360" height="779" loading="lazy" decoding="async" alt="">
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 3. PRECIOS (config/precios.js) ============ -->
+  <section class="px" id="precios" aria-labelledby="pricingTitle">
+    <div class="wrap">
+      <header class="px-head">
+        <h2 class="px-title display" id="pricingTitle" data-i18n="pxTitle">Regálale a tu marca un nuevo comienzo.</h2>
+        <p class="px-intro" data-i18n="pxIntro">Precios totales, con impuestos incluidos. Los planes traen dominio y hosting el primer año; los extras los eliges tú.</p>
+      </header>
+      <div class="px-app" id="preciosApp">
+        <!-- PLANES:inicio -->
+        <div class="px-static">
+          <section><h3>Landing</h3><p>Una sola página con todo tu negocio, para recibir consultas.</p><p><strong>$129.990</strong> pago único</p><ul><li>1 página con hasta 5 secciones</li><li>Diseño personalizado</li><li>Dominio y hosting por 1 año</li><li>Se adapta a celular, tablet y computador</li><li>Botón de WhatsApp y formulario</li><li>Redes sociales y Google Maps</li><li>SEO básico (que Google entienda tu web)</li><li>2 rondas de modificaciones</li></ul></section>
+          <section><h3>Negocio</h3><p>Varias páginas para mostrar tus servicios y productos.</p><p><strong>$249.990</strong> pago único</p><ul><li>Todo lo de Landing</li><li>Hasta 5 páginas</li><li>Catálogo simple de hasta 20 productos, con consulta por WhatsApp</li><li>Google Analytics (cuántos te visitan y desde dónde)</li><li>3 rondas de modificaciones</li></ul></section>
+          <section><h3>Tienda</h3><p>Para vender y cobrar por internet.</p><p><strong>$449.990</strong> pago único</p><ul><li>Todo lo de Negocio</li><li>30 productos cargados</li><li>Carrito de compras</li><li>Pago con tarjeta por Webpay</li><li>Panel para editar productos y ver pedidos (el stock automático es un extra)</li><li>Capacitación de uso</li><li>4 rondas de modificaciones</li></ul></section>
+          <section><h3>Experiencia 360°</h3><p>Tus clientes giran tu producto con el dedo, como el frasco de Selvática. Cada proyecto se cotiza.</p><p>Desde <strong>$790.000</strong></p></section>
+          <section><h3>Si ya tienes una web</h3><ul><li>SEO avanzado inicial: $50.000</li><li>Auditoría web: $20.000</li><li>Optimización de velocidad: $30.000</li><li>Migración de sitio web: $30.000</li></ul></section>
+        </div>
+        <!-- PLANES:fin -->
+        <noscript><p>El cotizador de planes necesita JavaScript. Escríbenos por <a href="https://wa.me/56999438916">WhatsApp al +56 9 9943 8916</a> o a <a href="mailto:impulse.studio.cl@gmail.com">impulse.studio.cl@gmail.com</a>.</p></noscript>
       </div>
     </div>
   </section>
 
   <!-- ============ 4. CÓMO TRABAJAMOS ============ -->
-  <!-- Cliente real. Las funciones se agregan cuando los fundadores confirmen qué desarrollaron. -->
-  <section class="cl" id="cliente" aria-labelledby="clienteTitle">
-    <div class="wrap cl-grid">
-      <div class="cl-copy" data-reveal>
-        <h2 class="cl-title display" id="clienteTitle" data-i18n="clTitle">Solucar Más, un cliente real.</h2>
-        <p data-i18n="clText">Repuestos automotrices en Chile. Su sitio está en línea: entra y pruébalo.</p>
-        <a class="btn btn-ghost" href="https://solucarmas.cl/" target="_blank" rel="noopener" data-track="cta_click" data-label="cliente_solucar"><span data-i18n="clBtn">Visitar solucarmas.cl</span> <span aria-hidden="true">↗</span></a>
-      </div>
-      <div class="cl-shots" data-reveal>
-        <img src="assets/img/clientes/solucar-720.webp" srcset="assets/img/clientes/solucar-720.webp 720w, assets/img/clientes/solucar.webp 1200w" sizes="(max-width:900px) 92vw, 680px" width="1200" height="717" loading="lazy" decoding="async" alt="Portada de Solucar Más: buscador de repuestos por patente" data-i18n-attr="alt:clAlt">
-        <img class="cl-phone" src="assets/img/clientes/solucar-movil.webp" width="360" height="779" loading="lazy" decoding="async" alt="">
-      </div>
-    </div>
-  </section>
-
+  <!-- ============ 4. CÓMO TRABAJAMOS ============ -->
   <section class="pr" id="proceso" aria-labelledby="processTitle">
     <div class="wrap pr-grid">
       <div class="pr-head">
@@ -338,10 +337,10 @@ if(seen||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matc
         <p class="pr-intro" data-reveal data-i18n="procIntro">Sin tecnicismos ni sorpresas: sabes qué pasa en cada etapa y qué necesitamos de ti.</p>
       </div>
       <ol class="pr-steps" data-i18n="procSteps">
-        <li data-reveal><div><h3>Conversamos</h3><p>Nos cuentas qué vendes, a quién le vendes y qué necesitas que haga tu web. Te recomendamos el plan que de verdad te sirve.</p></div><span class="pr-tag">Por WhatsApp o videollamada</span></li>
-        <li data-reveal><div><h3>Diseñamos</h3><p>Antes de programar te mostramos cómo se verá tu sitio y lo ajustamos contigo hasta que represente a tu marca.</p></div><span class="pr-tag">Rondas de cambios según tu plan</span></li>
-        <li data-reveal><div><h3>Construimos</h3><p>Damos vida al diseño: rápido, cómodo de usar en el celular y listo para que te encuentren en Google.</p></div><span class="pr-tag">Celular, tablet y computador</span></li>
-        <li data-reveal><div><h3>Publicamos</h3><p>Dejamos tu web en línea y lista para recibir clientes. Si quieres, la cuidamos cada mes con un plan de mantención.</p></div><span class="pr-tag">Mantención opcional</span></li>
+        <li><div><h3>Conversamos</h3><p>Nos cuentas qué vendes, a quién le vendes y qué necesitas que haga tu web. Te recomendamos el plan que de verdad te sirve.</p></div><span class="pr-tag">Por WhatsApp o videollamada</span></li>
+        <li><div><h3>Diseñamos</h3><p>Antes de programar te mostramos cómo se verá tu sitio y lo ajustamos contigo hasta que represente a tu marca.</p><figure class="pr-fig pr-logos"><img src="assets/img/proceso/logo-antes.webp?v=7896ec8a" width="480" height="77" loading="lazy" alt="Logo anterior de Impulse Studio"><img src="assets/img/marca/logo-claro.webp?v=8c4eef06" width="480" height="86" loading="lazy" alt="Logo actual de Impulse Studio"><figcaption>Nuestro propio logo, antes y después de corregirlo.</figcaption></figure></div><span class="pr-tag">Rondas de cambios según tu plan</span></li>
+        <li><div><h3>Construimos</h3><p>Damos vida al diseño: rápido, cómodo de usar en el celular y listo para que te encuentren en Google.</p><figure class="pr-fig"><img src="assets/img/proceso/giro.webp?v=d15a8add" width="1200" height="284" loading="lazy" alt="El frasco de Selvática en ocho ángulos"><figcaption>Ocho de las 48 imágenes que hacen girar el frasco de Selvática.</figcaption></figure></div><span class="pr-tag">Celular, tablet y computador</span></li>
+        <li><div><h3>Publicamos</h3><p>Dejamos tu web en línea y lista para recibir clientes. Si quieres, la cuidamos cada mes con un plan de mantención.</p></div><span class="pr-tag">Mantención opcional</span></li>
       </ol>
     </div>
   </section>
@@ -365,7 +364,16 @@ if(seen||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matc
         <h2 class="display h2" id="faqTitle" data-split data-i18n="faqTitle">Antes de empezar<span class="accent">.</span></h2>
         <p class="section-intro"><span data-i18n="faqAsk">¿No encuentras tu respuesta?</span> <a class="link" href="#" data-wa data-track="whatsapp_click" data-label="faq" data-i18n="faqWa">Escríbenos por WhatsApp</a>.</p>
       </div>
-      <div class="accordion" id="faqList"></div>
+      <div class="accordion" id="faqList"><!-- FAQ:inicio -->
+<h3>¿El precio publicado es el total?</h3><p>Sí. Incluye impuestos y todo lo que aparece en el plan. Si necesitas algo más, te lo cotizamos antes de empezar.</p>
+<h3>¿Qué pasa con el dominio y el hosting?</h3><p>El dominio es tu dirección, como tunegocio.cl, y el hosting es el lugar donde vive tu web. Los dos están incluidos el primer año. Después se renuevan aparte. El dominio queda registrado a tu nombre.</p>
+<h3>¿Cuánto demora mi página?</h3><p>Depende del plan y de cuándo tengamos tus textos y fotos. Acordamos la fecha de entrega en la cotización, antes de empezar.</p>
+<h3>¿Qué necesitan de mí?</h3><p>Tu logo, fotos, textos y los datos de tu negocio. Si todavía no tienes logo, puedes sumarlo como extra.</p>
+<h3>¿Puedo pedir cambios?</h3><p>Sí. Cada plan trae rondas de modificaciones: 2 en Landing, 3 en Negocio y 4 en Tienda.</p>
+<h3>¿La mantención es obligatoria?</h3><p>No. El plan es un pago único y la mantención es opcional. Puedes sumarla cuando quieras.</p>
+<h3>¿Cómo se paga y qué garantía tengo?</h3><p>Depende de tu proyecto. La forma de pago, el plazo y la garantía quedan por escrito en tu cotización, antes de empezar.</p>
+<h3>Ya tengo una web. ¿Me pueden ayudar?</h3><p>Sí. En Planes elige «Ya tengo una web» y pide una revisión, más velocidad o funciones nuevas, sin contratar un plan.</p>
+<!-- FAQ:fin --></div>
     </div>
   </section>
 
@@ -413,6 +421,8 @@ if(seen||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matc
 <footer class="site-footer ft" id="pie" data-tone="dark">
   <div class="ft-glow" aria-hidden="true"></div>
   <div class="wrap">
+    <!-- Detalle de temporada (config/navidad.js) -->
+    <svg class="nv-pine" data-navidad viewBox="0 0 330 190" fill="none" aria-hidden="true" focusable="false"><path d="M330-12C250 30 150 34 34 128"/><path class="nv-needles" d="M323.1 -8.5L312.0 22.3M323.1 -8.5L292.0 -18.7M316.1 -5.1L306.6 19.6M316.1 -5.1L291.1 -14.1M309.0 -2.0L295.8 26.4M309.0 -2.0L279.3 -11.8M301.8 1.1L287.4 27.1M301.8 1.1L273.3 -7.3M294.5 4.0L281.3 26.3M294.5 4.0L269.7 -3.3M287.1 6.9L271.9 34.1M287.1 6.9L257.7 -3.6M279.6 9.7L267.7 33.5M279.6 9.7L255.2 -1.0M272.1 12.4L260.6 35.8M272.1 12.4L248.4 1.2M264.4 15.0L250.1 41.4M264.4 15.0L237.0 3.0M256.6 17.7L243.8 38.2M256.6 17.7L234.0 9.1M248.8 20.3L233.9 42.6M248.8 20.3L223.5 11.4M240.8 23.0L226.1 46.4M240.8 23.0L215.0 13.0M232.8 25.6L221.9 45.5M232.8 25.6L212.1 16.3M224.7 28.4L212.5 52.5M224.7 28.4L200.3 16.5M216.4 31.1L204.9 53.2M216.4 31.1L193.8 20.8M208.1 34.0L196.9 53.1M208.1 34.0L187.4 26.1M199.7 37.0L185.6 59.4M199.7 37.0L174.5 28.7M191.2 40.1L179.9 59.0M191.2 40.1L170.2 33.1M182.7 43.3L172.4 63.2M182.7 43.3L161.7 35.4M174.0 46.7L163.9 69.5M174.0 46.7L150.9 37.1M165.3 50.2L157.4 68.6M165.3 50.2L146.6 42.9M156.4 53.9L146.7 74.5M156.4 53.9L134.8 47.0M147.5 57.9L137.2 78.1M147.5 57.9L125.5 52.5M138.5 62.1L130.1 79.0M138.5 62.1L120.1 58.0M129.4 66.5L120.7 87.4M129.4 66.5L107.5 61.0M120.2 71.2L113.9 90.3M120.2 71.2L100.9 65.6M111.0 76.1L105.7 93.9M111.0 76.1L93.2 71.2M101.6 81.4L95.1 102.1M101.6 81.4L80.4 76.9M92.2 86.9L86.3 103.7M92.2 86.9L74.6 84.6M82.7 92.9L76.5 110.4M82.7 92.9L64.2 91.2M73.1 99.1L67.6 118.4M73.1 99.1L53.2 97.1M63.5 105.7L60.3 121.5M63.5 105.7L47.6 103.5M53.7 112.7L50.9 131.1M53.7 112.7L35.4 110.1M43.9 120.2L41.1 137.8M43.9 120.2L26.1 118.6"/><path class="nv-thread" d="M150 58V132"/><path class="nv-gold" d="M150 130c1.6 9.600 4.400 12.400 14 14-9.600 1.600-12.400 4.400-14 14-1.600-9.600-4.400-12.400-14-14 9.600-1.600 12.400-4.400 14-14z"/></svg>
     <div class="ft-cta">
       <h2 class="ft-title display" data-i18n="ftTitle">¿Listo para que tu marca se haga notar?</h2>
       <div class="ft-actions">
@@ -424,11 +434,11 @@ if(seen||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matc
     <!-- Logo real, armado por sus dos mitades (assets/js/pie.js) -->
     <div class="ft-logo" id="ftLogo">
       <div class="ft-logo-art">
-        <img class="ft-half ft-top" src="assets/img/marca/logo-pie.webp?v=2" alt="Impulse Studio" width="1219" height="195" loading="lazy" decoding="async">
-        <img class="ft-half ft-bot" src="assets/img/marca/logo-pie.webp?v=2" alt="" width="1219" height="195" loading="lazy" decoding="async" aria-hidden="true">
+        <img class="ft-half ft-top" src="assets/img/marca/logo-pie.webp?v=78db092c" alt="Impulse Studio" width="1219" height="195" loading="lazy" decoding="async">
+        <img class="ft-half ft-bot" src="assets/img/marca/logo-pie.webp?v=78db092c" alt="" width="1219" height="195" loading="lazy" decoding="async" aria-hidden="true">
         <span class="ft-scan" aria-hidden="true"></span>
         <span class="ft-shine" aria-hidden="true"></span>
-        <img class="ft-hat" data-navidad src="assets/img/marca/gorro.webp" alt="" width="420" height="291" loading="lazy" decoding="async" aria-hidden="true">
+        <img class="ft-hat" data-navidad src="assets/img/marca/gorro.webp?v=f195ed44" alt="" width="420" height="291" loading="lazy" decoding="async" aria-hidden="true">
       </div>
     </div>
 
@@ -444,9 +454,9 @@ if(seen||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matc
       <nav class="ft-explore" aria-label="Navegación secundaria" data-i18n-attr="aria-label:navSecondary">
         <p class="footer-label" data-i18n="footExplore">Explorar</p>
         <ul id="footerNav">
+          <li><a href="#proyectos" data-i18n="navWork">Proyectos</a></li>
           <li><a href="#precios" data-i18n="navPricing">Planes</a></li>
-          <li><a href="#antes-despues" data-i18n="navCompare">Antes y después</a></li>
-          <li><a href="#cliente" data-i18n="clNav">Cliente real</a></li>
+          <li><a href="experiencia-360/" data-i18n="nav360">Experiencia 360°</a></li>
           <li><a href="#proceso" data-i18n="navProcess">Cómo trabajamos</a></li>
           <li><a href="#cotizar" data-i18n="footQuote">Cotizador en línea</a></li>
         </ul>
@@ -555,30 +565,29 @@ if(seen||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matc
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <!-- Configuración editable -->
-<script src="config/sitio.js?v=v51" defer></script>
-<script src="config/textos.js?v=v51" defer></script>
-<script src="config/servicios.js?v=v51" defer></script>
-<script src="config/proyectos.js" defer></script>
-<script src="config/videos.js" defer></script>
-<script src="config/planes.js" defer></script>
-<script src="config/cotizador.js" defer></script>
-<script src="config/impulsadas.js?v=v51" defer></script>
-<script src="config/contenido.js?v=v51" defer></script>
-<script src="config/precios.js?v=v51" defer></script>
+<script src="config/sitio.js?v=ff90b788" defer></script>
+<script src="config/textos.js?v=ae10c2c2" defer></script>
+<script src="config/servicios.js?v=7d894791" defer></script>
+<script src="config/proyectos.js?v=9dae411f" defer></script>
+<script src="config/videos.js?v=210d07e6" defer></script>
+<script src="config/planes.js?v=df6a160f" defer></script>
+<script src="config/cotizador.js?v=cf882f3f" defer></script>
+<script src="config/impulsadas.js?v=c20f1771" defer></script>
+<script src="config/contenido.js?v=256c32db" defer></script>
+<script src="config/precios.js?v=11575258" defer></script>
 <!-- Lógica -->
-<script src="assets/js/nucleo.js" defer></script>
-<script src="assets/js/vistas.js" defer></script>
-<script src="assets/js/analitica.js" defer></script>
-<script src="assets/js/render.js?v=v51" defer></script>
-<script src="assets/js/envio.js" defer></script>
-<script src="assets/js/contacto.js?v=v51" defer></script>
-<script src="assets/js/medios.js" defer></script>
-<script src="assets/js/main.js?v=v51" defer></script>
-<script src="assets/js/vivo.js?v=v51" defer></script>
-<script src="assets/js/vitrina.js?v=v51" defer></script>
-<script src="assets/js/precios.js?v=v51" defer></script>
-<script src="assets/js/pie.js" defer></script>
-<script src="assets/js/navidad.js?v=v52" defer></script>
-<script src="assets/js/interfaz.js" defer></script>
+<script src="assets/js/nucleo.js?v=ae95c51f" defer></script>
+<script src="assets/js/vistas.js?v=4c731bfc" defer></script>
+<script src="assets/js/analitica.js?v=47a1ef91" defer></script>
+<script src="assets/js/render.js?v=0a36393f" defer></script>
+<script src="assets/js/envio.js?v=594e1bbe" defer></script>
+<script src="assets/js/contacto.js?v=5c26595e" defer></script>
+<script src="assets/js/medios.js?v=46c3b07e" defer></script>
+<script src="assets/js/main.js?v=9bf4d27e" defer></script>
+<script src="assets/js/vivo.js?v=a5069019" defer></script>
+<script src="assets/js/vitrina.js?v=336a721d" defer></script>
+<script src="assets/js/precios.js?v=22a44932" defer></script>
+<script src="assets/js/pie.js?v=acc01005" defer></script>
+<script src="assets/js/interfaz.js?v=dbc6840d" defer></script>
 </body>
 </html>

@@ -82,7 +82,7 @@ IMPULSE.sitio = {
     pildoras: false,      // botones de servicios bajo el texto de la portada
     capitulos: false,     // capítulos del showreel bajo el video de portada
     nosotros: 'auto',     // 'auto' = aparece sola cuando config/contenido.js tenga equipo real; true = siempre
-    faqVisibles: 7,       // preguntas frecuentes visibles antes de «Ver más»
+    faqVisibles: 6,       // preguntas frecuentes visibles antes de «Ver más»
     filtrosDesde: 6       // los filtros del portafolio aparecen desde esta cantidad de proyectos
   },
 

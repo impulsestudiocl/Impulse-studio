@@ -21,17 +21,20 @@
   setTimeout(function () { root.classList.add('is-ready'); }, introDelay);
 
   /* ---------- 1 · Tema ---------- */
-  var themeBtn = $('#themeToggle'), logo = $('#brandLogo'), header = $('#siteHeader');
+  var themeBtn = $('#themeToggle'), header = $('#siteHeader');
+  /* Páginas de proyectos: un solo logo que cambia de archivo. En la portada lo resuelve el CSS. */
+  var logo = $('#brandLogo');
   function paintLogo() {
+    if (!logo) return;
     var dark = root.dataset.theme === 'dark' || header.classList.contains('on-dark') || document.body.classList.contains('menu-open');
     var src = dark ? logo.dataset.darkLogo : logo.dataset.lightLogo;
     if (logo.getAttribute('src') !== src) logo.setAttribute('src', src);
   }
   function paintTheme() {
+    paintLogo();
     var dark = root.dataset.theme === 'dark';
     themeBtn.setAttribute('aria-label', t(dark ? 'themeLight' : 'themeDark'));
     themeBtn.setAttribute('aria-pressed', String(dark));
-    paintLogo();
   }
   function setTheme(t, persist) {
     root.dataset.theme = t;
@@ -275,7 +278,6 @@
     header.classList.add('on-dark');
     menuBtn.setAttribute('aria-expanded', 'true');
     paintMenuLabel();
-    paintLogo();
     setTimeout(function () {
       var a = $('a', menu);
       if (a && menuIsOpen() && document.activeElement === lastFocus) a.focus({ preventScroll: true });
@@ -288,7 +290,7 @@
     menu.setAttribute('inert', '');
     paintMenuLabel();
     setTimeout(function () { if (!menuIsOpen()) menu.hidden = true; }, reduce ? 0 : 760);
-    onScroll(); paintLogo();
+    onScroll();
     if (restore !== false) (lastFocus || menuBtn).focus({ preventScroll: true });
   }
   I.closeMenu = closeMenu;

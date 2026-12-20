@@ -38,7 +38,9 @@
       upgrade: 'por la mejora', saves: 'Ahorras {x}.', reset: 'Empezar de nuevo', resetOk: 'Cotización reiniciada.', moreExtras: 'Ver las {n} opciones',
       modeLabel: '¿Qué necesitas?', modeNew: 'Necesito una web', modeOwn: 'Ya tengo una web', ownTitle: '¿Qué quieres hacer con tu web?', ownHint: 'Elige uno o más servicios. No necesitas contratar un plan.', toQuote: 'Por cotizar',
       noPlan: 'Elige un plan para ver tu total.', noOwn: 'Elige un servicio para ver tu total.', goPlans: 'Elegir un plan', goOwn: 'Elegir un servicio', services: '{n} servicios', oneService: '1 servicio',
-      msgOwn: 'Ya tengo una web y necesito:', msgAsk: '{x} (por cotizar)', plusQuote: 'Más lo que quede por cotizar.', edit: 'Cambiar', drop: 'Quitar',
+      msgOwn: 'Ya tengo una web y necesito:', msgAsk: '{x} (por cotizar)', edit: 'Cambiar', drop: 'Quitar',
+      subtotal: 'Subtotal confirmado', totalWord: 'Total', pend: 'Hay servicios pendientes de valoración. Te informaremos el precio definitivo antes de comenzar.', msgSub: 'Subtotal confirmado: {total}', msgPend: 'Quedan servicios pendientes de valoración: el precio definitivo se informa antes de comenzar.', fromPrice: 'Desde {price}',
+      needPlan: 'Primero elige un plan. Después podrás sumar esto.', needHint: 'Elige un plan arriba para poder sumar extras y mantención.', cmpBtn: 'Comparar planes', cmpTitle: 'Comparar planes', cmpClose: 'Cerrar', cmpYes: 'Incluido', cmpNo: 'No incluido', cmpExtra: 'Se puede sumar', cmpFeature: 'Qué incluye', cmpPick: 'Elegir {plan}',
       promoTitle: 'Lanzamiento: {plan} por {price}', promoText: 'para los primeros {n} clientes, con permiso para mostrar el trabajo en nuestro portafolio.', promoBtn: 'Usar precio de lanzamiento', promoOn: '✓ Precio aplicado', promoSent: '✓ Solicitud enviada',
       promoTag: '(lanzamiento)', promoNote: 'Precio de lanzamiento sujeto a cupo. Envía tu solicitud y te confirmamos si queda disponible.', waOpen: 'Termina de enviar tu mensaje en WhatsApp.',
       q_actual: 'Mejoremos tu web', q_landing: 'Cotiza tu Landing', q_negocio: 'Cotiza tu web de negocio', q_tienda: 'Cotiza tu tienda online', q_360: 'Cotiza tu experiencia 360°', spCta: 'Cotizar', spDemo: 'Probar el ejemplo', spMsg: 'Me interesa una Experiencia 360° (desde {price}).'
@@ -65,7 +67,9 @@
       upgrade: 'for the upgrade', saves: 'You save {x}.', reset: 'Start over', resetOk: 'Quote cleared.', moreExtras: 'See all {n} options',
       modeLabel: 'What do you need?', modeNew: 'I need a website', modeOwn: 'I already have one', ownTitle: 'What do you want to do with your website?', ownHint: 'Choose one or more services. You don\'t need to buy a plan.', toQuote: 'To be quoted',
       noPlan: 'Choose a plan to see your total.', noOwn: 'Choose a service to see your total.', goPlans: 'Choose a plan', goOwn: 'Choose a service', services: '{n} services', oneService: '1 service',
-      msgOwn: 'I already have a website and I need:', msgAsk: '{x} (to be quoted)', plusQuote: 'Plus anything still to be quoted.', edit: 'Change', drop: 'Remove',
+      msgOwn: 'I already have a website and I need:', msgAsk: '{x} (to be quoted)', edit: 'Change', drop: 'Remove',
+      subtotal: 'Confirmed subtotal', totalWord: 'Total', pend: 'Some services are still to be priced. We will give you the final price before starting.', msgSub: 'Confirmed subtotal: {total}', msgPend: 'Some services are still to be priced: the final price is given before starting.', fromPrice: 'From {price}',
+      needPlan: 'Choose a plan first. Then you can add this.', needHint: 'Choose a plan above to add extras and maintenance.', cmpBtn: 'Compare plans', cmpTitle: 'Compare plans', cmpClose: 'Close', cmpYes: 'Included', cmpNo: 'Not included', cmpExtra: 'Can be added', cmpFeature: 'What it includes', cmpPick: 'Choose {plan}',
       promoTitle: 'Launch offer: {plan} for {price}', promoText: 'for the first {n} clients, with permission to show the work in our portfolio.', promoBtn: 'Use launch price', promoOn: '✓ Price applied', promoSent: '✓ Request sent',
       promoTag: '(launch offer)', promoNote: 'Launch price subject to availability. Send your request and we will confirm whether it is still available.', waOpen: 'Finish sending your message on WhatsApp.',
       q_actual: 'Let\'s improve your website', q_landing: 'Quote your Landing', q_negocio: 'Quote your business site', q_tienda: 'Quote your online store', q_360: 'Quote your 360° experience', spCta: 'Get a quote', spDemo: 'Try the example', spMsg: 'I am interested in a 360° Experience (from {price}).'
@@ -104,11 +108,12 @@
       var q = Math.floor(Number((d.qty || {})[x.id]));
       if (q > 0) state.qty[x.id] = x.porUnidad ? Math.min(20, q) : 1;
     });
+    if (state.mode === 'nueva' && !state.plan) { state.qty = {}; state.care = ''; }
     state.promo = !!(d.promo && promo && promo.plan === state.plan);
     extras.forEach(function (x) { if (x.mejora && has(x.id)) state.qty[x.mejora] = 0; });
     complete();
   }
-  function reset() { state.plan = ''; state.qty = {}; state.care = ''; state.promo = state.ask = state.tema360 = state.sent = false; }
+  function reset() { state.plan = ''; state.qty = {}; state.care = ''; state.promo = state.ask = state.tema360 = state.sent = false; stash = null; }
   function N(o) { return o ? L(o.nombre) : ''; }
 
   /* Sin argumento: el plan elegido, o undefined si no hay. Para una web que ya existe nunca hay plan. */
@@ -116,7 +121,7 @@
   /* ¿Este extra corresponde al recorrido actual? */
   function fits(x) { return state.mode === 'actual' ? !!x.webActual : x.webActual !== 'solo'; }
   /* Hay algo que cotizar: un plan, o al menos un servicio para la web actual */
-  function ready() { return state.mode === 'actual' ? state.ask || charged().length > 0 : !!plan(); }
+  function ready() { return state.tema360 || (state.mode === 'actual' ? state.ask || charged().length > 0 : !!plan()); }
   function extra(id) { return extras.filter(function (x) { return x.id === id; })[0]; }
   function care(id) { return cares.filter(function (c) { return c.id === id; })[0]; }
   function included(xid, pid) { var p = plan(pid); return !!p && (p.incluyeExtras || []).indexOf(xid) > -1; }
@@ -215,7 +220,7 @@
     var pr = priceOf(x);
     var price = '<span class="px-x-price">' + esc(money(pr)) + (x.porUnidad ? ' <small>' + esc(t('each')) + '</small>' : pr < x.precio ? ' <small>' + esc(t('upgrade')) + '</small>' : '') + '</span>';
     var txt = '<span class="px-x-txt"><span class="px-x-name">' + esc(L(x.nombre)) + '</span>' +
-      (x.simple ? '<small class="px-x-simple">' + esc(L(x.simple)) + '</small>' : '') + '</span>';
+      (x.simple ? '<small class="px-x-simple">' + esc(L(x.simple)) + '</small>' : '') + (state.mode === 'actual' && x.detalle ? '<small class="px-x-simple">' + esc(L(x.detalle)) + '</small>' : '') + '</span>';
     if (inc) {
       return '<li class="px-x is-inc' + sug + '" data-x="' + esc(x.id) + '"><span class="px-x-main"><span class="px-box" aria-hidden="true"></span>' +
         txt + '<span class="px-x-inc">' + esc(t('included')) + '</span></span></li>';
@@ -251,7 +256,7 @@
     app.innerHTML =
       '<fieldset class="px-mode"><legend class="sr-only">' + esc(t('modeLabel')) + '</legend>' + modeBtn('nueva', 'modeNew') + modeBtn('actual', 'modeOwn') + '</fieldset>' +
       (own ? '' : '<div class="px-block px-block-plans">' +
-        '<div class="px-block-head"><h3>' + esc(t('choose')) + '</h3><span class="px-opt">' + esc(t('oneOff')) + '</span></div>' +
+        '<div class="px-block-head"><h3>' + esc(t('choose')) + '</h3><span class="px-opt">' + esc(t('oneOff')) + '</span><button class="px-cmp-btn" type="button" id="pxCompare" aria-haspopup="dialog">' + esc(t('cmpBtn')) + '</button></div>' +
         (promo ? '<div class="px-promo"><p><b>' + esc(t('promoTitle', { plan: N(plan(promo.plan)), price: money(promo.precio) })) + '</b> ' + esc(t('promoText', { n: promo.cupos })) + '</p>' +
           '<button class="px-promo-btn" type="button" id="pxPromo" aria-pressed="false"></button></div>' : '') +
         '<div class="px-plans" role="radiogroup" aria-label="' + esc(t('choose')) + '">' + plans.map(planCard).join('') + '</div>' +
@@ -266,6 +271,7 @@
             '<p class="px-own">' + esc(t('ownHint')) + '</p>' +
             '<ul class="px-extras">' + extras.filter(fits).map(extraRow).join('') + askRow() + '</ul></div>'
           :
+          '<p class="px-need" hidden>' + esc(t('needHint')) + '</p>' +
           '<details class="px-block px-fold"' + foldAttr('extras') + '>' +
             '<summary class="px-block-head"><h3>' + esc(t('extras')) + '</h3><span class="px-opt" data-sum="extras"></span></summary>' +
             (goals.length ? '<div class="px-goals">' +
@@ -298,7 +304,8 @@
           '<h3 class="px-sum-title" id="pxSumTitle" tabindex="-1">' + esc(t('summary')) + '</h3>' +
           '<p class="px-none" hidden></p>' +
           '<ul class="px-lines"></ul>' +
-          '<div class="px-total"><span>' + esc(t('totalOnce')) + '</span><strong id="pxTotal"></strong></div>' +
+          '<div class="px-total"><span></span><strong id="pxTotal"></strong></div>' +
+          '<p class="px-pend" hidden>' + esc(t('pend')) + '</p>' +
           '<div class="px-monthly" hidden><span></span><strong></strong></div>' +
           '<p class="px-promo-note" hidden>' + esc(t('promoNote')) + '</p>' +
           '<p class="px-ext" hidden></p>' +
@@ -335,7 +342,26 @@
 
   /* ---------- actualización sin perder el foco ---------- */
   /* La persona cambió algo: deja de ser la cotización enviada y ya no es «solo 360°» */
-  function touched() { state.sent = false; state.tema360 = false; }
+  function touched() {
+    state.sent = false;
+    if (!state.tema360) return;
+    state.tema360 = false;
+    if (stash) { state.plan = stash.plan; state.qty = stash.qty; state.care = stash.care; state.promo = stash.promo; }
+    stash = null;
+  }
+  var stash = null;
+  function set360() {
+    if (state.mode === 'actual') setMode('nueva');
+    if (!state.tema360 && plan()) stash = { plan: state.plan, qty: state.qty, care: state.care, promo: state.promo };
+    state.plan = ''; state.qty = {}; state.care = ''; state.promo = state.sent = false; state.tema360 = true;
+  }
+  /* Lo que se muestra como total, en el resumen, el formulario y la barra */
+  function sumUp() {
+    var total = totalFor(state.plan), pend = state.mode === 'actual' && state.ask;
+    if (state.tema360) return { label: t('spFrom'), value: money(P.especial.precio), bar: t('fromPrice', { price: money(P.especial.precio) }) };
+    return { pend: pend, label: total && pend ? t('subtotal') : pend ? t('totalWord') : t('totalOnce'), value: total ? money(total) : t('toQuote'), bar: total ? money(total) : t('toQuote') };
+  }
+  function needPlan() { return state.mode === 'nueva' && !plan(); }
   function update() {
     var p = plan(), own = state.mode === 'actual', ok = ready();
     if (!own) paintPlans(p);
@@ -368,8 +394,13 @@
     var none = app.querySelector('.px-none');
     none.hidden = ok; none.textContent = t(own ? 'noOwn' : 'noPlan');
     app.querySelector('.px-lines').innerHTML = linesHTML();
-    app.querySelector('.px-total').hidden = !ok || !total;
-    app.querySelector('#pxTotal').textContent = money(total);
+    var sum = sumUp();
+    app.querySelector('.px-total').hidden = !ok;
+    app.querySelector('.px-total span').textContent = sum.label;
+    app.querySelector('#pxTotal').textContent = sum.value;
+    app.querySelector('.px-pend').hidden = !ok || !sum.pend;
+    var nh = app.querySelector('.px-need'); if (nh) nh.hidden = !needPlan();
+    var sp = app.querySelector('.px-special'); if (sp) sp.classList.toggle('is-on', state.tema360);
     app.querySelector('#pxCta span').textContent = t(ok ? 'cta' : own ? 'goOwn' : 'goPlans');
     var m = app.querySelector('.px-monthly');
     m.hidden = !cr || !ok;
@@ -396,7 +427,9 @@
       card.classList.toggle('is-on', on);
       card.querySelector('.px-plan-radio').checked = on;
       card.querySelector('.px-pick-txt').textContent = on ? t('picked') : t('pick');
-      card.querySelector('.px-plan-price strong').textContent = money(planPrice(card.getAttribute('data-plan')));
+      var id = card.getAttribute('data-plan'), price = money(planPrice(id));
+      card.querySelector('.px-plan-price strong').textContent = price;
+      card.querySelector('.px-plan-hit span').textContent = t('pickSr', { plan: N(plans.filter(function (q) { return q.id === id; })[0]), price: price });
     });
     var pb = app.querySelector('#pxPromo');
     if (pb) { pb.setAttribute('aria-pressed', String(state.promo)); pb.textContent = t(!state.promo ? 'promoBtn' : state.sent ? 'promoSent' : 'promoOn'); }
@@ -434,6 +467,7 @@
   function outside() { return charged(state.plan).filter(function (x) { return x.costoExterno; }).map(function (x) { return L(x.costoExterno); }); }
   function linesHTML() {
     var p = plan();
+    if (state.tema360) return '<li class="px-line-plan"><span>' + esc(N(P.especial)) + '</span></li>';
     return (p ? '<li class="px-line-plan"><span>' + esc(N(p)) + (promoOn() ? ' <small>' + esc(t('promoTag')) + '</small>' : '') + '</span><span>' + esc(money(planPrice())) + '</span></li>' : '') +
       charged(state.plan).map(function (x) {
         var q = state.qty[x.id];
@@ -458,7 +492,9 @@
       lines.push(t('msgOwn') + ' ' + names.join(', ') + '.');
     }
     if (cr) lines.push(t('msgCare', { care: N(cr), price: money(cr.precio) }));
-    if (total) lines.push(t('msgTotal', { total: money(total) }) + (cr ? t('msgTotalCare', { care: money(cr.precio) }) : '') + ' ' + t('msgNote') + '.' + (!p && state.ask ? ' ' + t('plusQuote') : ''));
+    var pend = !p && state.ask;
+    if (total) lines.push(t(pend ? 'msgSub' : 'msgTotal', { total: money(total) }) + (cr ? t('msgTotalCare', { care: money(cr.precio) }) : '') + ' ' + t('msgNote') + '.');
+    if (pend) lines.push(t('msgPend'));
     return lines.concat(outside()).join('\n');
   }
   var listeners = [];
@@ -470,16 +506,16 @@
     nombre: function () { return state.tema360 ? N(P.especial) : state.mode === 'actual' ? t('modeOwn') : N(plan()); },
     html: function () {
       if (!message()) return '';
-      var total = totalFor(state.plan), cr = activeCare(), ext = outside();
-      var body = state.tema360 ? '<ul class="px-lines"><li class="px-line-plan"><span>' + esc(N(P.especial)) + '</span><span>' + esc(t('spFrom') + ' ' + money(P.especial.precio)) + '</span></li></ul>' :
-        '<ul class="px-lines">' + linesHTML() + '</ul>' +
-        (total ? '<div class="px-total"><span>' + esc(t('totalOnce')) + '</span><strong>' + esc(money(total)) + '</strong></div>' : '') +
+      var sum = sumUp(), cr = activeCare(), ext = outside();
+      var body = '<ul class="px-lines">' + linesHTML() + '</ul>' +
+        '<div class="px-total"><span>' + esc(sum.label) + '</span><strong>' + esc(sum.value) + '</strong></div>' +
+        (sum.pend ? '<p class="px-pend">' + esc(t('pend')) + '</p>' : '') +
         (cr ? '<div class="px-monthly"><span>' + esc(t('plusMonth') + ' ' + N(cr)) + '</span><strong>' + esc(money(cr.precio) + t('month')) + '</strong></div>' : '') +
         (ext.length ? '<p class="px-ext">' + esc(ext.join(' ')) + '</p>' : '') +
         (promoOn() ? '<p class="px-promo-note">' + esc(t('promoNote')) + '</p>' : '');
       return '<div class="qq-head"><h3>' + esc(t('summary')) + '</h3><span><a href="#precios" data-qq-edit>' + esc(t('edit')) + '</a><button type="button" data-qq-drop>' + esc(t('drop')) + '</button></span></div>' + body;
     },
-    quitar: function () { reset(); update(); },
+    quitar: function () { if (state.tema360 && stash) touched(); else reset(); update(); },
     enviada: function () { state.sent = true; update(); },
     alCambiar: function (fn) { listeners.push(fn); fn(); }
   };
@@ -501,10 +537,10 @@
     }
   });
   function paintBar() {
-    var p = plan(), n = charged(state.plan).length, total = totalFor(state.plan);
+    var p = plan(), n = charged(state.plan).length;
     if (!p) n += state.ask ? 1 : 0;
-    bar.querySelector('small').textContent = !p ? (n === 1 ? t('oneService') : t('services', { n: n })) : n ? t(n === 1 ? 'barOne' : 'bar', { plan: N(p), n: n }) : N(p);
-    bar.querySelector('strong').textContent = total ? money(total) : t('toQuote');
+    bar.querySelector('small').textContent = state.tema360 ? N(P.especial) : !p ? (n === 1 ? t('oneService') : t('services', { n: n })) : n ? t(n === 1 ? 'barOne' : 'bar', { plan: N(p), n: n }) : N(p);
+    bar.querySelector('strong').textContent = sumUp().bar;
     syncBar();
     bar.querySelector('button').textContent = t('see');
     bar.querySelector('a').setAttribute('aria-label', t('wa'));
@@ -556,6 +592,12 @@
     touched();
     if (el.id === 'pxAsk') { state.ask = el.checked; el.closest('.px-x').classList.toggle('is-on', el.checked); update(); return; }
     if (el.name === 'pxPlan') { state.plan = el.value; if (promo && el.value !== promo.plan) state.promo = false; complete(); prune(); update(); if (I.track) I.track('servicio_consultado', { ubicacion: 'precios', plan: el.value }); return; }
+    if (needPlan()) {
+      if (el.classList.contains('px-check')) el.checked = false;
+      update(); if (I.toast) I.toast(t('needPlan'));
+      var nh = app.querySelector('.px-need'); nh.classList.remove('is-ping'); void nh.offsetWidth; nh.classList.add('is-ping');
+      return;
+    }
     if (el.name === 'pxCare') { state.care = el.value; update(); return; }
     if (el.classList.contains('px-check')) {
       var id = el.value, li = el.closest('.px-x');
@@ -608,6 +650,7 @@
     }
     if (e.target.closest('.px-goal-add')) {
       touched();
+      if (needPlan()) { if (I.toast) I.toast(t('needPlan')); return; }
       missing().forEach(function (x) { state.qty[x.id] = 1; refreshRow(x); });
       update();
       var ok = app.querySelector('.px-goal-ok'); if (ok) { ok.setAttribute('tabindex', '-1'); ok.focus({ preventScroll: true }); }
@@ -648,13 +691,14 @@
       return;
     }
     if (e.target.closest('#pxCta')) {
-      if (ready()) { state.tema360 = false; update(); requestQuote(); return; }
+      if (ready()) { requestQuote(); return; }
       var go = app.querySelector(state.mode === 'actual' ? '#pxOwnTitle' : '[name="pxPlan"]');
       app.scrollIntoView({ behavior: I.reduce ? 'auto' : 'smooth', block: 'start' });
       go.focus({ preventScroll: true });
       return;
     }
-    if (e.target.closest('#pxSpecial')) { state.tema360 = true; state.sent = false; update(); requestQuote(); return; }
+    if (e.target.closest('#pxSpecial')) { set360(); update(); requestQuote(); return; }
+    if (e.target.closest('#pxCompare')) { openCompare(); return; }
     if (e.target.closest('#pxWa') && I.toast) I.toast(t('waOpen'));
     if (e.target.closest('#pxWa') && I.track) I.track('cta_click', { ubicacion: 'precios_whatsapp', plan: state.plan, total: totalFor(state.plan) });
   });
@@ -676,6 +720,35 @@
       b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1;
     });
     app.querySelectorAll('.px-panel').forEach(function (u) { u.hidden = u.id !== 'pxPanel-' + id; });
+  }
+
+  /* ---------- comparar planes (mismos datos que el cotizador) ---------- */
+  var cmpDlg;
+  function cmpCell(row, p) {
+    var v = row[p.id];
+    if (v && v.extra) v = included(v.extra, p.id) ? true : v;
+    if (v === true) return '<span class="px-yes">' + esc(t('cmpYes')) + '</span>';
+    if (!v) return '<span class="px-no">' + esc(t('cmpNo')) + '</span>';
+    if (v.extra) return '<span class="px-add">' + esc(t('cmpExtra')) + '</span>';
+    return esc(L(v));
+  }
+  function openCompare() {
+    if (!cmpDlg) {
+      cmpDlg = document.createElement('dialog'); cmpDlg.className = 'px-cmp'; cmpDlg.setAttribute('aria-labelledby', 'pxCmpTitle');
+      document.body.appendChild(cmpDlg);
+      cmpDlg.addEventListener('click', function (e) {
+        var b = e.target.closest('[data-cmp-plan]');
+        if (b) { var r = app.querySelector('#pxPlan-' + b.getAttribute('data-cmp-plan')); cmpDlg.close(); r.checked = true; r.dispatchEvent(new Event('change', { bubbles: true })); r.focus({ preventScroll: true }); return; }
+        if (e.target === cmpDlg || e.target.closest('[data-cmp-close]')) cmpDlg.close();
+      });
+    }
+    cmpDlg.innerHTML = '<div class="px-cmp-in"><div class="px-cmp-head"><h3 id="pxCmpTitle">' + esc(t('cmpTitle')) + '</h3><button type="button" data-cmp-close>' + esc(t('cmpClose')) + '</button></div>' +
+      '<table role="table"><thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col"><span class="sr-only">' + esc(t('cmpFeature')) + '</span></th>' + plans.map(function (p) {
+        return '<th role="columnheader" scope="col"><b>' + esc(N(p)) + '</b><span>' + esc(money(planPrice(p.id))) + '</span></th>'; }).join('') + '</tr></thead><tbody role="rowgroup">' +
+      (P.comparacion || []).map(function (row) {
+        return '<tr role="row"><th role="rowheader" scope="row">' + esc(L(row.nombre)) + '</th>' + plans.map(function (p) { return '<td role="cell">' + cmpCell(row, p) + '</td>'; }).join('') + '</tr>'; }).join('') +
+      '</tbody><tfoot role="rowgroup"><tr role="row"><td role="cell"></td>' + plans.map(function (p) { return '<td role="cell"><button class="btn btn-sm" type="button" data-cmp-plan="' + esc(p.id) + '"><span>' + esc(t('cmpPick', { plan: N(p) })) + '</span></button></td>'; }).join('') + '</tr></tfoot></table></div>';
+    cmpDlg.showModal();
   }
 
   /* Título del formulario: siempre el de la cotización vigente */
@@ -776,7 +849,7 @@
   restore();
   /* Desde la página de la Experiencia 360° */
   var fromDemo = P.especial && /[?&]tema=360\b/.test(location.search);
-  if (fromDemo) { state.tema360 = true; if (history.replaceState) history.replaceState(null, '', location.pathname + '#cotizar'); }
+  if (fromDemo) { set360(); if (history.replaceState) history.replaceState(null, '', location.pathname + '#cotizar'); }
   render();
   document.dispatchEvent(new Event('cotizacion:lista'));
   if (I.onLang) I.onLang(function () { render(); if (shownTitle) paintTitle(true); });

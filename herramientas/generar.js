@@ -26,7 +26,7 @@ sandbox.window.IMPULSE = {};
 sandbox.IMPULSE = sandbox.window.IMPULSE;
 sandbox.global = sandbox;
 vm.createContext(sandbox);
-['config/sitio.js', 'config/textos.js', 'config/servicios.js', 'config/proyectos.js', 'config/videos.js'].forEach((f) => vm.runInContext(read(f), sandbox, { filename: f }));
+['config/sitio.js', 'config/textos.js', 'config/servicios.js', 'config/proyectos.js', 'config/videos.js', 'config/precios.js', 'config/contenido.js'].forEach((f) => vm.runInContext(read(f), sandbox, { filename: f }));
 const I = sandbox.IMPULSE;
 const TX = I.textos;
 I.lang = 'es';
@@ -55,8 +55,35 @@ const seo = '<!-- SEO:inicio (generado por herramientas/generar.js desde config/
 index = index.replace(/<!-- SEO:inicio[\s\S]*?<!-- SEO:fin -->/, seo);
 index = index.replace(/("url": ")[^"]*(")/, '$1' + DOM + '$2')
   .replace(/("image": ")[^"]*(")/, '$1' + abs('assets/img/og-impulse-studio-2.jpg') + '$2')
-  .replace(/("logo": ")[^"]*(")/, '$1' + abs('assets/img/marca/logo-claro-web.png?v=2') + '$2');
+  .replace(/("logo": ")[^"]*(")/, '$1' + abs('assets/img/marca/logo-claro-web.png') + '$2');
 if (S.correo) index = index.replace(/("email": ")[^"]*(")/, '$1' + S.correo + '$2');
+/* Planes y preguntas dentro del HTML: se leen sin JavaScript y coinciden siempre con config/ */
+const P = I.precios, peso = (n) => '$' + String(n).replace(/\B(?=(\d{3})+$)/g, '.');
+const planes = '\n        <div class="px-static">' + P.planes.map((p) => '\n          <section><h3>' + esc(p.nombre.es) + '</h3><p>' + esc(p.para.es) + '</p><p><strong>' + peso(p.precio) + '</strong> pago único</p><ul>' +
+  p.incluye.map((d) => '<li>' + esc(d.es) + '</li>').join('') + '</ul></section>').join('') +
+  '\n          <section><h3>' + esc(P.especial.nombre.es) + '</h3><p>' + esc(P.especial.texto.es) + '</p><p>Desde <strong>' + peso(P.especial.precio) + '</strong></p></section>' +
+  '\n          <section><h3>Si ya tienes una web</h3><ul>' + P.extras.filter((e) => e.webActual).map((e) => '<li>' + esc(e.nombre.es) + ': ' + peso(e.precio) + '</li>').join('') + '</ul></section>\n        </div>\n        ';
+const put = (k, v) => { const re = new RegExp('<!-- ' + k + ':inicio -->[\\s\\S]*?<!-- ' + k + ':fin -->'); if (!re.test(index)) throw new Error('Falta la marca ' + k); index = index.replace(re, () => '<!-- ' + k + ':inicio -->' + v + '<!-- ' + k + ':fin -->'); };
+put('PLANES', planes);
+put('FAQ', I.faq.filter((f) => f.activo).map((f) => '\n<h3>' + esc(f.pregunta.es) + '</h3><p>' + esc(f.respuesta.es) + '</p>').join('') + '\n');
+/* Ofertas con precio para Google */
+const ofertas = P.planes.map((p) => '      { "@type": "Offer", "price": "' + p.precio + '", "priceCurrency": "CLP", "url": "' + DOM + '#precios", "itemOffered": { "@type": "Service", "name": "Plan ' + p.nombre.es + '", "description": ' + JSON.stringify(p.para.es) + ' } }')
+  .concat('      { "@type": "Offer", "priceSpecification": { "@type": "PriceSpecification", "minPrice": "' + P.especial.precio + '", "priceCurrency": "CLP" }, "url": "' + DOM + 'experiencia-360/", "itemOffered": { "@type": "Service", "name": "' + P.especial.nombre.es + '" } }');
+index = index.replace(/("itemListElement": \[\n)[\s\S]*?(\n    \]\n  \}\n\})/, (m, a, b) => a + ofertas.join(',\n') + b);
+
+/* Estilos unidos en un archivo: menos esperas antes de mostrar la portada */
+const hojas = ['styles', 'interfaz', 'natural', 'pulido', 'rework', 'navidad', 'movil-herramientas', 'movil-mejoras'];
+const unido = hojas.map((h) => read('assets/css/' + h + '.css').replace(/\r/g, '').replace(/\/\*[\s\S]*?\*\//g, '').replace(/\n\s*/g, '\n').replace(/\n+/g, '\n').trim()).join('\n');
+write('assets/css/sitio.css', '/* Generado por herramientas/generar.js. Editar los originales en assets/css/ */\n' + unido + '\n');
+
+/* Versión de cada archivo según su contenido: si cambia, el navegador lo vuelve a bajar */
+const huella = (rel) => require('crypto').createHash('md5').update(fs.readFileSync(path.join(ROOT, rel))).digest('hex').slice(0, 8);
+const versionar = (html, base) => html.replace(/((?:src|href|content)="(?:https:\/\/impulsestudio\.cl\/)?)((?:\.\.\/)?(?:assets|config)\/[^"?]+\.(?:css|js|webp|png|jpg))(\?v=[^"]*)?"/g, (m, a, u) => {
+  const rel = /^https:/.test(a.split('"')[1] || '') ? u : path.posix.join(base, u);
+  return fs.existsSync(path.join(ROOT, rel)) ? a + u + '?v=' + huella(rel) + '"' : m;
+});
+index = versionar(index, '');
+write('experiencia-360/index.html', versionar(read('experiencia-360/index.html'), 'experiencia-360'));
 write('index.html', index);
 
 /* ---------- 2 · páginas de proyectos ---------- */

@@ -18,6 +18,9 @@
      'tambien' = en los dos (web nueva y web actual).
      costoExterno: gasto que no cobra el estudio; se avisa en todos los resúmenes.
    - aCotizar: lo que se puede pedir para una web que ya existe, sin precio fijo.
+     detalle: qué incluye el servicio; se muestra en «Ya tengo una web». CONFIRMAR con los fundadores.
+   - comparacion: filas de «Comparar planes». true = incluido, false = no incluido,
+     { extra: id } = se puede sumar si el plan no lo trae.
    - lanzamiento: oferta con cupos; se confirma a mano. activo: false la quita.
    - especial: trabajo que siempre se cotiza (no se suma al total).
      enlace: página con el ejemplo.
@@ -111,6 +114,17 @@ IMPULSE.precios = {
         "pedidos"
       ]
     }
+  ],
+  comparacion: [
+    { nombre: { es: "Páginas", en: "Pages" }, landing: { es: "1, con hasta 5 secciones", en: "1, with up to 5 sections" }, negocio: { es: "Hasta 5", en: "Up to 5" }, tienda: { es: "Hasta 5", en: "Up to 5" } },
+    { nombre: { es: "Productos", en: "Products" }, landing: { extra: "catalogo" }, negocio: { es: "Catálogo de hasta 20", en: "Catalogue of up to 20" }, tienda: { es: "30 cargados", en: "30 uploaded" } },
+    { nombre: { es: "Dominio y hosting, primer año", en: "Domain and hosting, first year" }, landing: true, negocio: true, tienda: true },
+    { nombre: { es: "WhatsApp y formulario", en: "WhatsApp and form" }, landing: true, negocio: true, tienda: true },
+    { nombre: { es: "Carrito y pago con Webpay", en: "Cart and Webpay payments" }, landing: { extra: "carrito" }, negocio: { extra: "carrito" }, tienda: true },
+    { nombre: { es: "Panel de productos y pedidos", en: "Product and order panel" }, landing: { extra: "pedidos" }, negocio: { extra: "pedidos" }, tienda: true },
+    { nombre: { es: "Google Analytics", en: "Google Analytics" }, landing: false, negocio: true, tienda: true },
+    { nombre: { es: "Capacitación de uso", en: "Training" }, landing: false, negocio: false, tienda: true },
+    { nombre: { es: "Rondas de cambios", en: "Rounds of revisions" }, landing: "2", negocio: "3", tienda: "4" }
   ],
   categorias: [
     {
@@ -304,10 +318,11 @@ IMPULSE.precios = {
     {
       id: "seo",
       webActual: "tambien",
+      detalle: { es: "Títulos y descripciones de cada página, datos de tu negocio para Google, mapa del sitio y alta en Search Console. Nadie puede garantizar una posición.", en: "Titles and descriptions for each page, business data for Google, sitemap and Search Console setup. Nobody can guarantee a position." },
       categoria: "optimizacion",
       precio: 50000,
       nombre: { es: "SEO avanzado inicial", en: "Advanced initial SEO" },
-      simple: { es: "Que tu negocio aparezca más arriba cuando lo buscan en Google.", en: "Your business shows up higher when people search on Google." }
+      simple: { es: "Preparamos tu web para que Google entienda qué vendes y dónde.", en: "We prepare your site so Google understands what you sell and where." }
     },
     {
       id: "auditoria",
@@ -315,6 +330,7 @@ IMPULSE.precios = {
       precio: 20000,
       nombre: { es: "Auditoría web", en: "Website audit" },
       simple: { es: "Revisamos tu web actual y te decimos qué mejorar y por qué.", en: "We review your current site and tell you what to improve and why." },
+      detalle: { es: "Miramos cómo se ve en celular, cuánto demora, si se entiende qué vendes y cómo aparece en Google. Recibes una lista ordenada por importancia.", en: "We look at how it works on phones, how long it takes, whether it is clear what you sell, and how it appears on Google. You get a list sorted by importance." },
       webActual: "solo"
     },
     {
@@ -323,6 +339,7 @@ IMPULSE.precios = {
       precio: 30000,
       nombre: { es: "Optimización de velocidad", en: "Speed optimisation" },
       simple: { es: "Para una web que ya tienes: la dejamos más rápida.", en: "For a site you already have: we make it faster." },
+      detalle: { es: "Aligeramos imágenes, código y carga inicial, y te mostramos la medición de antes y de después. No prometemos una nota exacta: depende de cómo está hecha.", en: "We lighten images, code and initial load, and show you the measurement before and after. We do not promise an exact score: it depends on how the site is built." },
       webActual: "solo"
     },
     {
@@ -331,6 +348,7 @@ IMPULSE.precios = {
       precio: 30000,
       nombre: { es: "Migración de sitio web", en: "Website migration" },
       simple: { es: "Pasamos tu web actual a una nueva sin perder contenido.", en: "We move your current site to a new one without losing content." },
+      detalle: { es: "Pasamos textos, imágenes y páginas. Las tiendas, bases de datos, correos y plataformas externas se evalúan aparte, antes de empezar.", en: "We move texts, images and pages. Stores, databases, email and external platforms are assessed separately before we start." },
       webActual: "tambien"
     }
   ],
