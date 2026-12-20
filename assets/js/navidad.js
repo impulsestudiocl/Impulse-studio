@@ -6,8 +6,8 @@
 
   var brand = document.getElementById('brandLogo');
   if (brand) {
-    brand.dataset.lightLogo = 'assets/img/marca/logo-gorro-claro.png';
-    brand.dataset.darkLogo = 'assets/img/marca/logo-gorro-oscuro.png';
+    brand.dataset.lightLogo = 'assets/img/marca/logo-gorro-claro.png?v=2';
+    brand.dataset.darkLogo = 'assets/img/marca/logo-gorro-oscuro.png?v=2';
     brand.setAttribute('width', '600');
     brand.setAttribute('height', '139');
     brand.classList.add('con-gorro');

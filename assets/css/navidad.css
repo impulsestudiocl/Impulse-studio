@@ -82,7 +82,7 @@ html:is([data-holiday="active"],[data-holiday="preview"]) [data-navidad]{display
 /* ---------- Gorro en el logo ---------- */
 /* El logo con gorro es más alto: se sube para que las letras queden donde estaban */
 .logo img.con-gorro{transform:translateY(-15.5%)}
-.ft-hat{position:absolute;left:87.43%;top:-37.06%;width:10.35%;height:auto;z-index:2;pointer-events:none;translate:calc(var(--slice,0)*-26px) 0;transform-origin:20% 90%;opacity:0;transform:translateY(-120%) rotate(-25deg)}
+.ft-hat{position:absolute;left:85.9%;top:-37.06%;width:10.35%;height:auto;z-index:2;pointer-events:none;translate:calc(var(--slice,0)*-26px) 0;transform-origin:20% 90%;opacity:0;transform:translateY(-120%) rotate(-25deg)}
 .ft-logo.is-in .ft-hat{animation:hatDrop 1s cubic-bezier(.3,1.5,.5,1) 1.4s forwards,hatWiggle 4.5s ease-in-out 3s infinite}
 @keyframes hatDrop{to{opacity:1;transform:none}}
 @keyframes hatWiggle{0%,82%,100%{transform:none;opacity:1}88%{transform:rotate(-8deg);opacity:1}94%{transform:rotate(5deg);opacity:1}}

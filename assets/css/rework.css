@@ -464,13 +464,13 @@ body::after{display:none}
 .js .ft-bot{opacity:0;transform:translateX(9%)}
 .ft-logo.is-in .ft-top,.ft-logo.is-in .ft-bot{opacity:1;transform:none;transition:transform 1.5s var(--ease) .1s,opacity .9s ease .1s}
 /* luz que recorre la línea de corte */
-.ft-scan{position:absolute;left:0;top:calc(47.7% - 3px);width:20%;height:6px;border-radius:6px;pointer-events:none;
+.ft-scan{position:absolute;left:0;top:calc(49% - 3px);width:20%;height:6px;border-radius:6px;pointer-events:none;
   background:radial-gradient(closest-side,#effff1,#3fcf47 45%,rgba(63,207,71,0));filter:drop-shadow(0 0 10px #3fcf47);opacity:0;transform:translateX(-110%)}
 .ft-logo.is-in .ft-scan{animation:ftScan 7s var(--ease-in-out) .35s infinite}
 @keyframes ftScan{0%{opacity:0;transform:translateX(-110%)}6%{opacity:1}30%{opacity:1;transform:translateX(520%)}34%,100%{opacity:0;transform:translateX(520%)}}
 /* brillo que cruza el logo (solo sobre la forma del logo) */
 .ft-shine{position:absolute;inset:0;pointer-events:none;
-  -webkit-mask:url(../img/marca/logo-pie.webp) center/100% 100% no-repeat;mask:url(../img/marca/logo-pie.webp) center/100% 100% no-repeat;
+  -webkit-mask:url(../img/marca/logo-pie.webp?v=2) center/100% 100% no-repeat;mask:url(../img/marca/logo-pie.webp?v=2) center/100% 100% no-repeat;
   background:linear-gradient(100deg,transparent 40%,rgba(255,255,255,.75) 50%,transparent 60%) no-repeat;background-size:250% 100%;background-position:130% 0;opacity:0}
 .ft-logo.is-in .ft-shine{animation:ftShine 7s ease-in-out 1.7s infinite}
 @keyframes ftShine{0%{opacity:1;background-position:130% 0}28%{opacity:1;background-position:-30% 0}29%,100%{opacity:0;background-position:-30% 0}}

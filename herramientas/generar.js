@@ -49,13 +49,13 @@ let index = read('index.html');
 const seo = '<!-- SEO:inicio (generado por herramientas/generar.js desde config/sitio.js) -->\n' +
   '<link rel="canonical" href="' + DOM + '">\n' +
   '<meta property="og:url" content="' + DOM + '">\n' +
-  '<meta property="og:image" content="' + abs('assets/img/og-impulse-studio.jpg') + '">\n' +
-  '<meta name="twitter:image" content="' + abs('assets/img/og-impulse-studio.jpg') + '">\n' +
+  '<meta property="og:image" content="' + abs('assets/img/og-impulse-studio-2.jpg') + '">\n' +
+  '<meta name="twitter:image" content="' + abs('assets/img/og-impulse-studio-2.jpg') + '">\n' +
   '<!-- SEO:fin -->';
 index = index.replace(/<!-- SEO:inicio[\s\S]*?<!-- SEO:fin -->/, seo);
 index = index.replace(/("url": ")[^"]*(")/, '$1' + DOM + '$2')
-  .replace(/("image": ")[^"]*(")/, '$1' + abs('assets/img/og-impulse-studio.jpg') + '$2')
-  .replace(/("logo": ")[^"]*(")/, '$1' + abs('assets/img/marca/logo-claro-web.png') + '$2');
+  .replace(/("image": ")[^"]*(")/, '$1' + abs('assets/img/og-impulse-studio-2.jpg') + '$2')
+  .replace(/("logo": ")[^"]*(")/, '$1' + abs('assets/img/marca/logo-claro-web.png?v=2') + '$2');
 if (S.correo) index = index.replace(/("email": ")[^"]*(")/, '$1' + S.correo + '$2');
 write('index.html', index);
 
@@ -69,7 +69,7 @@ const ids = [];
   const kind = p.conceptual ? 'Proyecto conceptual' : 'Caso de estudio';
   const title = p.titulo + ' · ' + kind + ' · Impulse Studio';
   const desc = I.L(p.seo && p.seo.descripcion) || I.L(p.subtitulo);
-  const ogImg = p.og && fs.existsSync(path.join(ROOT, p.og)) ? p.og : 'assets/img/og-impulse-studio.jpg';
+  const ogImg = p.og && fs.existsSync(path.join(ROOT, p.og)) ? p.og : 'assets/img/og-impulse-studio-2.jpg';
   const ld = {
     '@context': 'https://schema.org', '@type': 'CreativeWork', name: p.titulo, headline: I.L(p.subtitulo), description: desc,
     url: url, image: abs(ogImg), inLanguage: 'es', genre: p.conceptual ? 'Proyecto conceptual' : 'Caso de estudio',
