@@ -4,6 +4,7 @@
 
 - **Planes:** Landing $129.990, Negocio $249.990 y Tienda $449.990, precio total con dominio y hosting del primer año. Experiencia 3D desde $790.000, siempre a cotizar.
 - **Extras:** 25 opciones en 4 categorías; las que dependen de otras se suman solas. El 3D va en su propia tarjeta.
+- **Precios de extras:** Webpay estándar $50.000 y Gestión de pedidos $110.000, para que Tienda no salga más cara que armarla por partes.
 - **Celular:** planes compactos, extras y mantención plegables, formularios y pie más cortos.
 - **Rendimiento:** la vitrina y el comparador usan grabaciones cortas (`assets/video/vitrina/`) en vez de páginas completas; cambio de tema directo; modo liviano en equipos modestos.
 - **Mantención:** Básica, Media y Completa, mismos precios.

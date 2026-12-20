@@ -73,7 +73,7 @@ const catalog = [
   {
     "id": "webpay",
     "name": "Integración Webpay estándar",
-    "price": 30000,
+    "price": 50000,
     "max": 1
   },
   {
@@ -97,7 +97,7 @@ const catalog = [
   {
     "id": "pedidos",
     "name": "Gestión de pedidos",
-    "price": 80000,
+    "price": 110000,
     "max": 1
   },
   {

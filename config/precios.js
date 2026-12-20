@@ -181,7 +181,7 @@ IMPULSE.precios = {
     {
       id: "webpay",
       categoria: "comercio",
-      precio: 30000,
+      precio: 50000,
       nombre: { es: "Integración Webpay estándar", en: "Standard Webpay integration" },
       simple: { es: "Que te paguen con tarjeta de débito o crédito. Sirve también en una Landing.", en: "Get paid by debit or credit card. It also works on a Landing." }
     },
@@ -216,7 +216,7 @@ IMPULSE.precios = {
     {
       id: "pedidos",
       categoria: "comercio",
-      precio: 80000,
+      precio: 110000,
       nombre: { es: "Gestión de pedidos", en: "Order management" },
       simple: { es: "Un panel para ver, preparar y seguir cada compra que llega.", en: "A panel to see, prepare and follow every order." },
       requiere: [
