@@ -80,6 +80,7 @@ write('assets/css/sitio.css', '/* Generado por herramientas/generar.js. Editar l
 const huella = (rel) => require('crypto').createHash('md5').update(fs.readFileSync(path.join(ROOT, rel))).digest('hex').slice(0, 8);
 const versionar = (html, base) => html.replace(/((?:src|href|content)="(?:https:\/\/impulsestudio\.cl\/)?)((?:\.\.\/)?(?:assets|config)\/[^"?]+\.(?:css|js|webp|png|jpg))(\?v=[^"]*)?"/g, (m, a, u) => {
   const rel = /^https:/.test(a.split('"')[1] || '') ? u : path.posix.join(base, u);
+  if (rel.includes('img/giro/')) return a + u + '"'; /* giro.js las pide por nombre: deben coincidir */
   return fs.existsSync(path.join(ROOT, rel)) ? a + u + '?v=' + huella(rel) + '"' : m;
 });
 index = versionar(index, '');

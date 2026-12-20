@@ -11,7 +11,7 @@
     es: { play: 'Girar el frasco', size: 'Descarga 0,6 MB', loading: 'Cargando {p} %', drag: 'Arrastra hacia los lados o usa las flechas del teclado.', again: 'Dar otra vuelta', fail: 'No se pudo cargar. Revisa tu conexión e inténtalo de nuevo.', turn: 'Girar el frasco', deg: '{d} grados' },
     en: { play: 'Spin the bottle', size: '0.6 MB download', loading: 'Loading {p}%', drag: 'Drag sideways or use the arrow keys.', again: 'Spin it again', fail: 'It could not load. Check your connection and try again.', turn: 'Spin the bottle', deg: '{d} degrees',
       h1: 'Spin the product with your finger.', lead: 'Your customers see every side before buying, on any phone and with nothing to install.', from: 'From', cta: 'Quote my product',
-      back: 'Back to projects', h2: 'What you are hiring',
+      back: 'Back', back2: '\u00a0to projects', h2: 'What you are hiring',
       d1: 'How it works', p1: 'We prepare 48 images of the product, one per angle. As you drag, the page shows the right one. That keeps it light and working on simple devices.',
       d2: 'What we need from you', p2: 'The product or clear photos of every side, its measurements and the logo. If you already have a 3D model, that works too.',
       d3: 'What sets the price', p3: 'The shape of the product, its materials (glass, metal or stones take more work), how many products there are and the animations around them.',

@@ -687,7 +687,7 @@ body::after{display:none}
 /* Proyectos */
 .wk{padding:var(--section) 0 0}
 .wk-head{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:1.25rem clamp(2rem,6vw,6rem);align-items:end;margin-bottom:clamp(2rem,4.5vw,4rem)}
-.wk-head .h2{max-width:8.4em;text-wrap:balance;font-size:clamp(2.6rem,1.2rem + 4.6vw,6.4rem)}
+.wk-head .h2{font-size:clamp(2.6rem,1.2rem + 4.6vw,6.4rem)}
 .wk-head p{max-width:42ch;color:var(--muted);padding-bottom:.5rem}
 .wk-name{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(2.1rem,1.3rem + 2.6vw,4.2rem);line-height:.95}
 .wk-type{margin-top:.45rem;font-weight:600}

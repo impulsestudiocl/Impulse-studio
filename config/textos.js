@@ -338,7 +338,7 @@ Object.assign(IMPULSE.textos.en, {
     '<li><div><h3>We build</h3><p>We bring the design to life: fast, easy to use on a phone and ready to be found on Google.</p><figure class="pr-fig"><img src="assets/img/proceso/giro.webp" width="1200" height="284" loading="lazy" alt="The Selvática bottle at eight angles"><figcaption>Eight of the 48 images that make the Selvática bottle spin.</figcaption></figure></div><span class="pr-tag">Phone, tablet and computer</span></li>' +
     '<li><div><h3>We launch</h3><p>We put your website online, ready for customers. If you like, we look after it every month with a maintenance plan.</p></div><span class="pr-tag">Optional maintenance</span></li>',
   navWork: 'Projects', nav360: '360° Experience', heroWork: 'Explore projects',
-  wkTitle: 'Every brand, its own world.', wkIntro: 'Four sites we designed and built on our own initiative, to show how far we can go. They are concepts, not commissions.',
+  wkTitle: 'Every brand,<br>its own world.', wkIntro: 'Four sites we designed and built on our own initiative, to show how far we can go. They are concepts, not commissions.',
   wkOpen: 'Browse the site', wkSpin: 'Spin the bottle',
   wkSelType: 'Perfume', wkSelText: 'You cannot smell a perfume on a screen, so the bottle does the work: it spins, opens and tells the story as you scroll. Drag the line to see the same brand with a common template.',
   wkOriType: 'Jewellery', wkOriText: 'Buying a jewel you cannot touch feels risky. Here each ring is seen up close, turning on a dark background, with its material, weight and size beside it.', wkOriAlt: 'Orión page: a gold ring with a blue stone turns next to its material, weight and size',

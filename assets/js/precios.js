@@ -39,7 +39,7 @@
       modeLabel: '¿Qué necesitas?', modeNew: 'Necesito una web', modeOwn: 'Ya tengo una web', ownTitle: '¿Qué quieres hacer con tu web?', ownHint: 'Elige uno o más servicios. No necesitas contratar un plan.', toQuote: 'Por cotizar',
       noPlan: 'Elige un plan para ver tu total.', noOwn: 'Elige un servicio para ver tu total.', goPlans: 'Elegir un plan', goOwn: 'Elegir un servicio', services: '{n} servicios', oneService: '1 servicio',
       msgOwn: 'Ya tengo una web y necesito:', msgAsk: '{x} (por cotizar)', edit: 'Cambiar', drop: 'Quitar',
-      subtotal: 'Subtotal confirmado', totalWord: 'Total', pend: 'Hay servicios pendientes de valoración. Te informaremos el precio definitivo antes de comenzar.', msgSub: 'Subtotal confirmado: {total}', msgPend: 'Quedan servicios pendientes de valoración: el precio definitivo se informa antes de comenzar.', fromPrice: 'Desde {price}',
+      subtotal: 'Subtotal confirmado', barSub: 'Subtotal', totalWord: 'Total', pend: 'Hay servicios pendientes de valoración. Te informaremos el precio definitivo antes de comenzar.', msgSub: 'Subtotal confirmado: {total}', msgPend: 'Quedan servicios pendientes de valoración: el precio definitivo se informa antes de comenzar.', fromPrice: 'Desde {price}',
       needPlan: 'Primero elige un plan. Después podrás sumar esto.', needHint: 'Elige un plan arriba para poder sumar extras y mantención.', cmpBtn: 'Comparar planes', cmpTitle: 'Comparar planes', cmpClose: 'Cerrar', cmpYes: 'Incluido', cmpNo: 'No incluido', cmpExtra: 'Se puede sumar', cmpFeature: 'Qué incluye', cmpPick: 'Elegir {plan}',
       promoTitle: 'Lanzamiento: {plan} por {price}', promoText: 'para los primeros {n} clientes, con permiso para mostrar el trabajo en nuestro portafolio.', promoBtn: 'Usar precio de lanzamiento', promoOn: '✓ Precio aplicado', promoSent: '✓ Solicitud enviada',
       promoTag: '(lanzamiento)', promoNote: 'Precio de lanzamiento sujeto a cupo. Envía tu solicitud y te confirmamos si queda disponible.', waOpen: 'Termina de enviar tu mensaje en WhatsApp.',
@@ -68,7 +68,7 @@
       modeLabel: 'What do you need?', modeNew: 'I need a website', modeOwn: 'I already have one', ownTitle: 'What do you want to do with your website?', ownHint: 'Choose one or more services. You don\'t need to buy a plan.', toQuote: 'To be quoted',
       noPlan: 'Choose a plan to see your total.', noOwn: 'Choose a service to see your total.', goPlans: 'Choose a plan', goOwn: 'Choose a service', services: '{n} services', oneService: '1 service',
       msgOwn: 'I already have a website and I need:', msgAsk: '{x} (to be quoted)', edit: 'Change', drop: 'Remove',
-      subtotal: 'Confirmed subtotal', totalWord: 'Total', pend: 'Some services are still to be priced. We will give you the final price before starting.', msgSub: 'Confirmed subtotal: {total}', msgPend: 'Some services are still to be priced: the final price is given before starting.', fromPrice: 'From {price}',
+      subtotal: 'Confirmed subtotal', barSub: 'Subtotal', totalWord: 'Total', pend: 'Some services are still to be priced. We will give you the final price before starting.', msgSub: 'Confirmed subtotal: {total}', msgPend: 'Some services are still to be priced: the final price is given before starting.', fromPrice: 'From {price}',
       needPlan: 'Choose a plan first. Then you can add this.', needHint: 'Choose a plan above to add extras and maintenance.', cmpBtn: 'Compare plans', cmpTitle: 'Compare plans', cmpClose: 'Close', cmpYes: 'Included', cmpNo: 'Not included', cmpExtra: 'Can be added', cmpFeature: 'What it includes', cmpPick: 'Choose {plan}',
       promoTitle: 'Launch offer: {plan} for {price}', promoText: 'for the first {n} clients, with permission to show the work in our portfolio.', promoBtn: 'Use launch price', promoOn: '✓ Price applied', promoSent: '✓ Request sent',
       promoTag: '(launch offer)', promoNote: 'Launch price subject to availability. Send your request and we will confirm whether it is still available.', waOpen: 'Finish sending your message on WhatsApp.',
@@ -220,7 +220,7 @@
     var pr = priceOf(x);
     var price = '<span class="px-x-price">' + esc(money(pr)) + (x.porUnidad ? ' <small>' + esc(t('each')) + '</small>' : pr < x.precio ? ' <small>' + esc(t('upgrade')) + '</small>' : '') + '</span>';
     var txt = '<span class="px-x-txt"><span class="px-x-name">' + esc(L(x.nombre)) + '</span>' +
-      (x.simple ? '<small class="px-x-simple">' + esc(L(x.simple)) + '</small>' : '') + (state.mode === 'actual' && x.detalle ? '<small class="px-x-simple">' + esc(L(x.detalle)) + '</small>' : '') + '</span>';
+      (x.simple ? '<small class="px-x-simple">' + esc(L(state.mode === 'actual' && x.detalle || x.simple)) + '</small>' : '') + '</span>';
     if (inc) {
       return '<li class="px-x is-inc' + sug + '" data-x="' + esc(x.id) + '"><span class="px-x-main"><span class="px-box" aria-hidden="true"></span>' +
         txt + '<span class="px-x-inc">' + esc(t('included')) + '</span></span></li>';
@@ -539,7 +539,7 @@
   function paintBar() {
     var p = plan(), n = charged(state.plan).length;
     if (!p) n += state.ask ? 1 : 0;
-    bar.querySelector('small').textContent = state.tema360 ? N(P.especial) : !p ? (n === 1 ? t('oneService') : t('services', { n: n })) : n ? t(n === 1 ? 'barOne' : 'bar', { plan: N(p), n: n }) : N(p);
+    bar.querySelector('small').textContent = state.tema360 ? N(P.especial) : !p ? (sumUp().pend && totalFor(state.plan) ? t('barSub') + ', ' : '') + (n === 1 ? t('oneService') : t('services', { n: n })) : n ? t(n === 1 ? 'barOne' : 'bar', { plan: N(p), n: n }) : N(p);
     bar.querySelector('strong').textContent = sumUp().bar;
     syncBar();
     bar.querySelector('button').textContent = t('see');
