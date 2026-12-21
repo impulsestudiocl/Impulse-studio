@@ -62,7 +62,7 @@ IMPULSE.textos = {
     requestSimilar: 'Request something similar', viewProject: 'View project', prevReel: 'Previous reel', nextReel: 'Next reel', reelsKeys: 'Use ↑ ↓ or swipe',
     gallery: 'Gallery', zoomIn: 'Zoom in', closeGallery: 'Close gallery', prevImage: 'Previous image', nextImage: 'Next image', close: 'Close',
     privacy1: 'This site doesn\'t use advertising cookies. Answers to the quote forms and the check-up are stored only in your browser for the session. If you choose WhatsApp or your email app, the message is sent only when you confirm it.',
-    privacyDirect: 'If you use “Send request”, your name, email and the content of your request are stored in our database (Supabase) and sent by email (Gmail) so we can reply and send you a copy. We only use them to answer your request, we don\'t share them for advertising, and you can ask us to delete them by writing to impulse.studio.cl@gmail.com.',
+    privacyDirect: 'If you use “Send request”, your name, email and the content of your request are stored in our database (Supabase) and sent by email (Gmail) so we can reply and send you a copy. We only use them to answer your request, we don\'t share them for advertising, and you can ask us to delete them by writing to contacto@impulsestudio.cl.',
     privacy2: 'If you accept measurement, we use Google Analytics 4 to understand, in aggregate, how the page is used. You can change your decision at any time.',
     privacyReset: 'Change my measurement choice', privacy3: 'Your theme and language preferences are stored in your browser.',
     /* páginas de proyectos */
@@ -338,13 +338,7 @@ Object.assign(IMPULSE.textos.en, {
     '<li><div><h3>We build</h3><p>We bring the design to life: fast, easy to use on a phone and ready to be found on Google.</p><figure class="pr-fig"><img src="assets/img/proceso/giro.webp" width="1200" height="284" loading="lazy" alt="The Selvática bottle at eight angles"><figcaption>Eight of the 48 images that make the Selvática bottle spin.</figcaption></figure></div><span class="pr-tag">Phone, tablet and computer</span></li>' +
     '<li><div><h3>We launch</h3><p>We put your website online, ready for customers. If you like, we look after it every month with a maintenance plan.</p></div><span class="pr-tag">Optional maintenance</span></li>',
   navWork: 'Projects', nav360: '360° Experience', heroWork: 'Explore projects',
-  wkTitle: 'Every brand,<br>its own world.', wkIntro: 'Four sites we designed and built on our own initiative, to show how far we can go. They are concepts, not commissions.',
-  wkOpen: 'Browse the site', wkSpin: 'Spin the bottle',
-  wkSelType: 'Perfume', wkSelText: 'You cannot smell a perfume on a screen, so the bottle does the work: it spins, opens and tells the story as you scroll. Drag the line to see the same brand with a common template.',
-  wkOriType: 'Jewellery', wkOriText: 'Buying a jewel you cannot touch feels risky. Here each ring is seen up close, turning on a dark background, with its material, weight and size beside it.', wkOriAlt: 'Orión page: a gold ring with a blue stone turns next to its material, weight and size',
-  wkMadType: 'Coffee shop', wkMadText: 'The menu is not a photo of a menu. You tap a coffee and see what is in it, layer by layer, with its price and milk.', wkMadAlt: 'La Madriguera menu: coffees with prices and a plate showing the layers of a cappuccino',
-  wkDejType: 'Bakery', wkDejText: 'Ordering a cake usually takes ten messages. Here the customer picks flavour, size and date, and the order arrives complete on WhatsApp.', wkDejAlt: 'Déjà vu form to build a cake: flavour, filling, size, date and delivery',
-  clType: 'Online car parts store', clText: 'A platform to find car parts by licence plate, browse products and manage purchases online. It is live today.', clBtn: 'Explore project', clAlt: 'Solucar Más home page: car parts search by licence plate',
+  wkTitle: 'Selected projects.',
   vtNote: 'Concept projects by our studio.',
   tmTitle: 'You talk directly with us.', tmText: 'We are Alonso and Cristóbal, the founders of Impulse Studio. You talk with the people who build your website, from start to finish.',
   quoteTitle: 'Have a different project?'

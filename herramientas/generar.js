@@ -26,7 +26,7 @@ sandbox.window.IMPULSE = {};
 sandbox.IMPULSE = sandbox.window.IMPULSE;
 sandbox.global = sandbox;
 vm.createContext(sandbox);
-['config/sitio.js', 'config/textos.js', 'config/servicios.js', 'config/proyectos.js', 'config/videos.js', 'config/precios.js', 'config/contenido.js'].forEach((f) => vm.runInContext(read(f), sandbox, { filename: f }));
+['config/sitio.js', 'config/textos.js', 'config/servicios.js', 'config/proyectos.js', 'config/videos.js', 'config/precios.js', 'config/contenido.js', 'config/galeria.js'].forEach((f) => vm.runInContext(read(f), sandbox, { filename: f }));
 const I = sandbox.IMPULSE;
 const TX = I.textos;
 I.lang = 'es';
@@ -66,6 +66,13 @@ const planes = '\n        <div class="px-static">' + P.planes.map((p) => '\n    
 const put = (k, v) => { const re = new RegExp('<!-- ' + k + ':inicio -->[\\s\\S]*?<!-- ' + k + ':fin -->'); if (!re.test(index)) throw new Error('Falta la marca ' + k); index = index.replace(re, () => '<!-- ' + k + ':inicio -->' + v + '<!-- ' + k + ':fin -->'); };
 put('PLANES', planes);
 put('FAQ', I.faq.filter((f) => f.activo).map((f) => '\n<h3>' + esc(f.pregunta.es) + '</h3><p>' + esc(f.respuesta.es) + '</p>').join('') + '\n');
+/* Galería de proyectos y vitrina de la portada (config/galeria.js) */
+const gal = require('./galeria-html.js')(I.galeria, read);
+put('GALERIA', gal.galeria);
+put('VTSLIDES', gal.slides);
+put('VTPHONES', gal.phones);
+put('VTTABS', gal.tabs);
+
 /* Ofertas con precio para Google */
 const ofertas = P.planes.map((p) => '      { "@type": "Offer", "price": "' + p.precio + '", "priceCurrency": "CLP", "url": "' + DOM + '#precios", "itemOffered": { "@type": "Service", "name": "Plan ' + p.nombre.es + '", "description": ' + JSON.stringify(p.para.es) + ' } }')
   .concat('      { "@type": "Offer", "priceSpecification": { "@type": "PriceSpecification", "minPrice": "' + P.especial.precio + '", "priceCurrency": "CLP" }, "url": "' + DOM + 'experiencia-360/", "itemOffered": { "@type": "Service", "name": "' + P.especial.nombre.es + '" } }');

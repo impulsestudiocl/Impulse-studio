@@ -35,7 +35,7 @@
     dlg.querySelector('.ivw-load').textContent=tx('load');dlg.querySelector('.ivw-hint').textContent=tx('hint');
   }
   function titleFor(a){
-    var box=a.closest('.wk-item,.imp,.collection-card,figure,.transform-case');
+    var box=a.closest('.gl-item,.imp,.collection-card,figure,.transform-case');
     var cat=box&&box.classList.contains('collection-card')&&box.querySelector('.collection-chrome span,.collection-art strong');
     if(cat)return cat.textContent.trim();
     var h=box&&(box.querySelector('h3')||box.closest('.transform-case')&&box.closest('.transform-case').querySelector('h3'));
@@ -46,7 +46,7 @@
     if(!dlg)build();
     labels();last=a;
     var url=a.getAttribute('href'),title=titleFor(a);
-    titleEl.textContent=title;frame.title=title;openA.href=url;openA.hidden=!!a.closest('.wk-item');
+    titleEl.textContent=title;frame.title=title;openA.href=url;openA.hidden=!!a.closest('.gl-item');
     dlg.querySelector('.ivw-load').hidden=false;
     var small=window.matchMedia('(max-width:700px)').matches;
     dlg.classList.toggle('is-mobile',false);

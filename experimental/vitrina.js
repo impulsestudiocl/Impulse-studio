@@ -4,7 +4,7 @@
 
   var sitio = (window.IMPULSE && IMPULSE.sitio) || {};
   var WSP = 'https://wa.me/' + ((sitio.whatsapp && sitio.whatsapp.numero) || '56999438916') + '?text=';
-  var CORREO = sitio.correo || 'impulse.studio.cl@gmail.com';
+  var CORREO = sitio.correo || 'contacto@impulsestudio.cl';
   var quieto = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };

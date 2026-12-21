@@ -41,7 +41,7 @@ Límite: Gmail personal permite alrededor de 500 destinatarios al día; la funci
 
 ### Otros secrets opcionales
 
-- `CORREO_EQUIPO`: a quién llega el aviso (por defecto `impulse.studio.cl@gmail.com`).
+- `CORREO_EQUIPO`: a quién llega el aviso (por defecto `contacto@impulsestudio.cl`). La cuenta que envía sigue siendo `impulse.studio.cl@gmail.com`.
 - `GMAIL_USUARIO`: cuenta que envía (por defecto la misma).
 - `ORIGENES_PERMITIDOS`: dominios que pueden usar la función, separados por coma. Por defecto `https://impulsestudiocl.github.io,http://localhost:8080,http://127.0.0.1:8080`. **Si contratan un dominio propio, agréguenlo aquí** o el formulario dará error.
 

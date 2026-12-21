@@ -26,7 +26,7 @@ IMPULSE.sitio = {
 
   /* Correo oficial (aparece en contacto, menús, pie, cotizadores,
      diagnóstico y datos estructurados). Vacío = se oculta en todo el sitio. */
-  correo: 'impulse.studio.cl@gmail.com',
+  correo: 'contacto@impulsestudio.cl',
 
   /* Envío directo de solicitudes (cotización rápida y detallada).
      Usa la Edge Function «enviar-solicitud» de Supabase: guarda la

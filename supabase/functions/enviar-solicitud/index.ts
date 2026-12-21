@@ -21,7 +21,8 @@ import nodemailer from "npm:nodemailer@6.9.16";
 
 const env = (k: string, d = "") => (Deno.env.get(k) ?? d).trim();
 
-const CORREO_OFICIAL = "impulse.studio.cl@gmail.com";
+const CORREO_OFICIAL = "contacto@impulsestudio.cl"; // el que ven los clientes y recibe los avisos
+const CUENTA_GMAIL = "impulse.studio.cl@gmail.com"; // cuenta que envía por Gmail (no cambiar sin cambiar la contraseña de aplicación)
 const WHATSAPP_VISIBLE = "+56 9 9943 8916";
 const WHATSAPP_URL = "https://wa.me/56999438916";
 const PROVEEDOR = env("CORREO_PROVEEDOR").toLowerCase();
@@ -81,7 +82,7 @@ type Correo = { para: string; asunto: string; texto: string; html: string; respo
 let transporte: ReturnType<typeof nodemailer.createTransport> | null = null;
 async function enviar(c: Correo): Promise<void> {
   if (PROVEEDOR === "gmail") {
-    const usuario = env("GMAIL_USUARIO", CORREO_OFICIAL);
+    const usuario = env("GMAIL_USUARIO", CUENTA_GMAIL);
     transporte ??= nodemailer.createTransport({
       host: "smtp.gmail.com",
       port: 465, // Supabase bloquea 25 y 587; 465 (SSL) está permitido

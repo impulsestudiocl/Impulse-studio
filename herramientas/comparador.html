@@ -1,0 +1,18 @@
+<!-- Antes y después de Selvática. herramientas/generar.js lo inserta en la galería. -->
+<div class="compare-box" id="compareBox" style="--pos:50%">
+  <picture>
+    <img class="cmp-img" src="assets/img/antes-despues/selvatica-antes.webp" alt="Antes: página genérica de la perfumería, con una franja dorada de envío gratis, una foto con texto encima y tarjetas con emojis" data-i18n-attr="alt:cmpAltBefore" width="1440" height="900" loading="lazy" decoding="async">
+  </picture>
+  <div class="cmp-after">
+    <picture>
+      <img class="cmp-img" src="assets/img/antes-despues/selvatica-despues.webp" alt="Después: página de Selvática, con fondo negro, el nombre en letras finas y el frasco verde en 3D al centro" data-i18n-attr="alt:cmpAltAfter" width="1440" height="900" loading="lazy" decoding="async">
+    </picture>
+    <!-- Grabación de la página real, encima de la captura (assets/js/vivo.js). No es un enlace. -->
+    <div class="cmp-vivo" data-vivo-src="assets/video/vitrina/selvatica-portada.mp4" aria-hidden="true"></div>
+  </div>
+  <span class="cmp-tag cmp-tag-a" aria-hidden="true" data-i18n="before">Antes</span>
+  <span class="cmp-tag cmp-tag-b" aria-hidden="true" data-i18n="after">Después</span>
+  <div class="cmp-handle" aria-hidden="true"><span>⟷</span></div>
+  <label class="sr-only" for="compareRange" data-i18n="cmpRange">Posición del comparador entre antes y después</label>
+  <input class="cmp-range" id="compareRange" type="range" min="0" max="100" value="50" step="1">
+</div>
