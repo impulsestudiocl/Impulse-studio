@@ -39,7 +39,7 @@
       modeLabel: '¿Qué necesitas?', modeNew: 'Necesito una web', modeOwn: 'Ya tengo una web', ownTitle: '¿Qué quieres hacer con tu web?', ownHint: 'Elige uno o más servicios. No necesitas contratar un plan.', toQuote: 'Por cotizar',
       noPlan: 'Elige un plan para ver tu total.', noOwn: 'Elige un servicio para ver tu total.', goPlans: 'Elegir un plan', goOwn: 'Elegir un servicio', services: '{n} servicios', oneService: '1 servicio',
       msgOwn: 'Ya tengo una web y necesito:', msgAsk: '{x} (por cotizar)', edit: 'Cambiar', drop: 'Quitar',
-      subtotal: 'Subtotal confirmado', barSub: 'Subtotal', estimated: 'Total estimado, desde', from: 'Desde', estNote: 'Los valores «desde» son estimados: te confirmamos el precio final antes de empezar.', msgEst: 'Total estimado: desde {total}', msgEstNote: 'Los valores «desde» se confirman antes de empezar.', totalWord: 'Total', pend: 'Hay servicios pendientes de valoración. Te informaremos el precio definitivo antes de comenzar.', msgSub: 'Subtotal confirmado: {total}', msgPend: 'Quedan servicios pendientes de valoración: el precio definitivo se informa antes de comenzar.', fromPrice: 'Desde {price}',
+      subtotal: 'Subtotal confirmado', barSub: 'Subtotal', estimated: 'Total estimado, desde', fromX: 'Desde', estNote: 'Los valores «desde» son estimados: te confirmamos el precio final antes de empezar.', msgEst: 'Total estimado: desde {total}', msgEstNote: 'Los valores «desde» se confirman antes de empezar.', totalWord: 'Total', pend: 'Hay servicios pendientes de valoración. Te informaremos el precio definitivo antes de comenzar.', msgSub: 'Subtotal confirmado: {total}', msgPend: 'Quedan servicios pendientes de valoración: el precio definitivo se informa antes de comenzar.', fromPrice: 'Desde {price}',
       needPlan: 'Primero elige un plan. Después podrás sumar esto.', needHint: 'Elige un plan arriba para poder sumar extras y mantención.', cmpBtn: 'Comparar planes', cmpTitle: 'Comparar planes', cmpClose: 'Cerrar', cmpYes: 'Incluido', cmpNo: 'No incluido', cmpExtra: 'Se puede sumar', cmpFeature: 'Qué incluye', cmpPick: 'Elegir {plan}',
       promoTitle: 'Lanzamiento: {plan} por {price}', promoText: 'para los primeros {n} clientes, con permiso para mostrar el trabajo en nuestro portafolio.', promoBtn: 'Usar precio de lanzamiento', promoOn: '✓ Precio aplicado', promoSent: '✓ Solicitud enviada',
       promoTag: '(lanzamiento)', promoNote: 'Precio de lanzamiento sujeto a cupo. Envía tu solicitud y te confirmamos si queda disponible.', waOpen: 'Termina de enviar tu mensaje en WhatsApp.',
@@ -68,7 +68,7 @@
       modeLabel: 'What do you need?', modeNew: 'I need a website', modeOwn: 'I already have one', ownTitle: 'What do you want to do with your website?', ownHint: 'Choose one or more services. You don\'t need to buy a plan.', toQuote: 'To be quoted',
       noPlan: 'Choose a plan to see your total.', noOwn: 'Choose a service to see your total.', goPlans: 'Choose a plan', goOwn: 'Choose a service', services: '{n} services', oneService: '1 service',
       msgOwn: 'I already have a website and I need:', msgAsk: '{x} (to be quoted)', edit: 'Change', drop: 'Remove',
-      subtotal: 'Confirmed subtotal', barSub: 'Subtotal', estimated: 'Estimated total, from', from: 'From', estNote: '«From» prices are estimates: we confirm the final price before starting.', msgEst: 'Estimated total: from {total}', msgEstNote: '«From» prices are confirmed before starting.', totalWord: 'Total', pend: 'Some services are still to be priced. We will give you the final price before starting.', msgSub: 'Confirmed subtotal: {total}', msgPend: 'Some services are still to be priced: the final price is given before starting.', fromPrice: 'From {price}',
+      subtotal: 'Confirmed subtotal', barSub: 'Subtotal', estimated: 'Estimated total, from', fromX: 'From', estNote: '«From» prices are estimates: we confirm the final price before starting.', msgEst: 'Estimated total: from {total}', msgEstNote: '«From» prices are confirmed before starting.', totalWord: 'Total', pend: 'Some services are still to be priced. We will give you the final price before starting.', msgSub: 'Confirmed subtotal: {total}', msgPend: 'Some services are still to be priced: the final price is given before starting.', fromPrice: 'From {price}',
       needPlan: 'Choose a plan first. Then you can add this.', needHint: 'Choose a plan above to add extras and maintenance.', cmpBtn: 'Compare plans', cmpTitle: 'Compare plans', cmpClose: 'Close', cmpYes: 'Included', cmpNo: 'Not included', cmpExtra: 'Can be added', cmpFeature: 'What it includes', cmpPick: 'Choose {plan}',
       promoTitle: 'Launch offer: {plan} for {price}', promoText: 'for the first {n} clients, with permission to show the work in our portfolio.', promoBtn: 'Use launch price', promoOn: '✓ Price applied', promoSent: '✓ Request sent',
       promoTag: '(launch offer)', promoNote: 'Launch price subject to availability. Send your request and we will confirm whether it is still available.', waOpen: 'Finish sending your message on WhatsApp.',
@@ -226,7 +226,7 @@
     var inc = included(x.id), q = state.qty[x.id] || 0, on = q > 0 && !inc;
     var sug = suggested().indexOf(x.id) > -1 ? ' is-sug' : '';
     var pr = priceOf(x);
-    var price = '<span class="px-x-price">' + (x.desde ? '<small>' + esc(t('from')) + '</small> ' : '') + esc(money(pr)) + (x.porUnidad ? ' <small>' + esc(t('each')) + '</small>' : pr < x.precio ? ' <small>' + esc(t('upgrade')) + '</small>' : '') + '</span>';
+    var price = '<span class="px-x-price">' + (x.desde ? '<small>' + esc(t('fromX')) + '</small> ' : '') + esc(money(pr)) + (x.porUnidad ? ' <small>' + esc(t('each')) + '</small>' : pr < x.precio ? ' <small>' + esc(t('upgrade')) + '</small>' : '') + '</span>';
     var txt = '<span class="px-x-txt"><span class="px-x-name">' + esc(L(x.nombre)) + '</span>' +
       (x.simple ? '<small class="px-x-simple">' + esc(L(state.mode === 'actual' && x.detalle || x.simple)) + '</small>' : '') + '</span>';
     if (inc) {
@@ -267,7 +267,8 @@
         '<div class="px-block-head"><h3>' + esc(t('choose')) + '</h3><span class="px-opt">' + esc(t('oneOff')) + '</span><button class="px-cmp-btn" type="button" id="pxCompare" aria-haspopup="dialog">' + esc(t('cmpBtn')) + '</button></div>' +
         (promo ? '<div class="px-promo"><p><b>' + esc(t('promoTitle', { plan: N(plan(promo.plan)), price: money(promo.precio) })) + '</b> ' + esc(t('promoText', { n: promo.cupos })) + '</p>' +
           '<button class="px-promo-btn" type="button" id="pxPromo" aria-pressed="false"></button></div>' : '') +
-        '<div class="px-plans" role="radiogroup" aria-label="' + esc(t('choose')) + '">' + plans.map(planCard).join('') + '</div>' +
+        '<div class="px-plans-wrap"><div class="px-xmas" data-navidad aria-hidden="true"></div>' +
+        '<div class="px-plans" role="radiogroup" aria-label="' + esc(t('choose')) + '">' + plans.map(planCard).join('') + '</div></div>' +
         '<details class="px-all"><summary></summary><ul class="px-all-list"></ul></details>' +
         (P.especial ? '<div class="px-special"><div><h4>' + esc(N(P.especial)) + '</h4><p>' + esc(L(P.especial.texto)) + (P.especial.enlace ? ' <a href="' + esc(P.especial.enlace) + (en() ? '?lang=en' : '') + '">' + esc(t('spDemo')) + '</a>' : '') + '</p></div>' +
           '<p class="px-plan-price"><small>' + esc(t('spFrom')) + '</small><strong>' + esc(money(P.especial.precio)) + '</strong></p>' +
@@ -488,7 +489,7 @@
     return (p ? '<li class="px-line-plan"><span>' + esc(N(p)) + (promoOn() ? ' <small>' + esc(t('promoTag')) + '</small>' : '') + '</span><span>' + esc(money(planPrice())) + '</span></li>' : '') +
       charged(state.plan).map(function (x) {
         var q = state.qty[x.id];
-        return '<li><span>' + esc(L(x.nombre)) + (q > 1 ? ' <small>× ' + q + '</small>' : '') + '</span><span>' + (x.desde ? '<small>' + esc(t('from')) + '</small> ' : '') + esc(money(priceOf(x) * q)) + '</span></li>';
+        return '<li><span>' + esc(L(x.nombre)) + (q > 1 ? ' <small>× ' + q + '</small>' : '') + '</span><span>' + (x.desde ? '<small>' + esc(t('fromX')) + '</small> ' : '') + esc(money(priceOf(x) * q)) + '</span></li>';
       }).join('') +
       (state.mode === 'actual' && state.ask ? '<li><span>' + esc(L(P.aCotizar.nombre)) + '</span><span>' + esc(t('toQuote')) + '</span></li>' : '');
   }
@@ -498,7 +499,7 @@
     var p = plan(), cr = activeCare(), list = charged(state.plan), total = totalFor(state.plan), lines = [];
     var names = list.map(function (x) {
       var q = state.qty[x.id];
-      return L(x.nombre) + (q > 1 ? ' ×' + q : '') + ' (' + (x.desde ? t('from').toLowerCase() + ' ' : '') + money(priceOf(x) * q) + ')';
+      return L(x.nombre) + (q > 1 ? ' ×' + q : '') + ' (' + (x.desde ? t('fromX').toLowerCase() + ' ' : '') + money(priceOf(x) * q) + ')';
     });
     if (p) {
       lines.push(t('msgPlan', { plan: N(p) + (promoOn() ? ' ' + t('promoTag') : ''), price: money(planPrice()) }));
