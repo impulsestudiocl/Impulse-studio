@@ -62,7 +62,7 @@ const P = I.precios, peso = (n) => '$' + String(n).replace(/\B(?=(\d{3})+$)/g, '
 const planes = '\n        <div class="px-static">' + P.planes.map((p) => '\n          <section><h3>' + esc(p.nombre.es) + '</h3><p>' + esc(p.para.es) + '</p><p><strong>' + peso(p.precio) + '</strong> pago único</p><ul>' +
   p.incluye.map((d) => '<li>' + esc(d.es) + '</li>').join('') + '</ul></section>').join('') +
   '\n          <section><h3>' + esc(P.especial.nombre.es) + '</h3><p>' + esc(P.especial.texto.es) + '</p><p>Desde <strong>' + peso(P.especial.precio) + '</strong></p></section>' +
-  '\n          <section><h3>Si ya tienes una web</h3><ul>' + P.extras.filter((e) => e.webActual).map((e) => '<li>' + esc(e.nombre.es) + ': ' + peso(e.precio) + '</li>').join('') + '</ul></section>\n        </div>\n        ';
+  '\n          <section><h3>Si ya tienes una web</h3><ul>' + P.extras.filter((e) => e.webActual).map((e) => '<li>' + esc(e.nombre.es) + ': ' + (e.desde ? 'desde ' : '') + peso(e.precio) + '</li>').join('') + '</ul></section>\n        </div>\n        ';
 const put = (k, v) => { const re = new RegExp('<!-- ' + k + ':inicio -->[\\s\\S]*?<!-- ' + k + ':fin -->'); if (!re.test(index)) throw new Error('Falta la marca ' + k); index = index.replace(re, () => '<!-- ' + k + ':inicio -->' + v + '<!-- ' + k + ':fin -->'); };
 put('PLANES', planes);
 put('FAQ', I.faq.filter((f) => f.activo).map((f) => '\n<h3>' + esc(f.pregunta.es) + '</h3><p>' + esc(f.respuesta.es) + '</p>').join('') + '\n');

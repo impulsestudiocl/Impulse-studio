@@ -9,6 +9,7 @@
      aparecen como «Incluido» y no se cobran de nuevo.
    - extras: servicios adicionales (pago único), agrupados por categoría.
      simple: explicación en palabras simples, para quien no sabe de webs.
+     desde: true = precio estimado: se muestra «Desde» y se confirma antes de empezar.
      porUnidad: true = se puede elegir cantidad (+ / −).
      paginasExtra: páginas que el plan trae sobre Landing (para comparar planes).
      requiere: ids de extras que necesita; se agregan solos si el plan no los trae.
@@ -176,7 +177,7 @@ IMPULSE.precios = {
     {
       id: "logo",
       categoria: "diseno",
-      precio: 40000,
+      precio: 35000,
       nombre: { es: "Diseño de logotipo", en: "Logo design" },
       simple: { es: "El símbolo de tu marca, listo para tu web, redes y local.", en: "Your brand's symbol, ready for your website, social media and shop." }
     },
@@ -190,7 +191,7 @@ IMPULSE.precios = {
     {
       id: "banner",
       categoria: "diseno",
-      precio: 15000,
+      precio: 10000,
       porUnidad: true,
       nombre: { es: "Banner personalizado", en: "Custom banner" },
       simple: { es: "Una imagen grande para destacar una oferta o novedad.", en: "A large image to highlight an offer or news." }
@@ -198,7 +199,7 @@ IMPULSE.precios = {
     {
       id: "catalogo",
       categoria: "comercio",
-      precio: 50000,
+      precio: 40000,
       nombre: { es: "Catálogo digital básico", en: "Basic digital catalogue" },
       simple: { es: "Una vitrina con tus productos, fotos y precios.", en: "A showcase with your products, photos and prices." }
     },
@@ -244,7 +245,7 @@ IMPULSE.precios = {
     {
       id: "pedidos",
       categoria: "comercio",
-      precio: 110000,
+      precio: 80000,
       nombre: { es: "Gestión de pedidos", en: "Order management" },
       simple: { es: "Un panel para ver, preparar y seguir cada compra.", en: "A panel to view, prepare and follow every order." },
       requiere: [
@@ -255,6 +256,7 @@ IMPULSE.precios = {
       id: "despacho",
       categoria: "comercio",
       precio: 80000,
+      desde: true,
       nombre: { es: "Integración con empresa de despacho", en: "Shipping company integration" },
       simple: { es: "Tu tienda se conecta con la empresa de envíos para calcular y coordinar despachos.", en: "Your store connects with the courier to calculate and arrange deliveries." },
       requiere: [
@@ -265,6 +267,7 @@ IMPULSE.precios = {
       id: "webpayMedida",
       categoria: "comercio",
       precio: 100000,
+      desde: true,
       nombre: { es: "Integración Webpay a medida", en: "Custom Webpay integration" },
       simple: { es: "Pagos con tarjeta ajustados a tu forma de cobrar. Reemplaza al Webpay estándar.", en: "Card payments adapted to how you charge. Replaces standard Webpay." },
       mejora: "webpay"
@@ -315,6 +318,7 @@ IMPULSE.precios = {
       id: "panel",
       categoria: "funciones",
       precio: 80000,
+      desde: true,
       nombre: { es: "Panel administrativo personalizado", en: "Custom admin panel" },
       simple: { es: "Un panel hecho a tu medida para manejar lo que tu negocio necesite.", en: "A panel made for you to manage whatever your business needs." }
     },
@@ -322,6 +326,7 @@ IMPULSE.precios = {
       id: "chatbotIA",
       categoria: "funciones",
       precio: 100000,
+      desde: true,
       nombre: { es: "Chatbot con inteligencia artificial", en: "AI chatbot" },
       simple: { es: "Conversa y responde con la información de tu negocio. El consumo mensual de la IA se paga aparte, directo al proveedor.", en: "Chats and answers with your business information. Monthly AI usage is paid separately, directly to the provider." },
       mejora: "chatbot",
@@ -349,6 +354,7 @@ IMPULSE.precios = {
       id: "velocidad",
       categoria: "optimizacion",
       precio: 30000,
+      desde: true,
       nombre: { es: "Optimización de velocidad", en: "Speed optimisation" },
       simple: { es: "Para una web que ya tienes: la dejamos más rápida.", en: "For a site you already have: we make it faster." },
       detalle: { es: "Aligeramos imágenes, código y carga inicial, y te mostramos la medición de antes y de después. No prometemos una nota exacta: depende de cómo está hecha.", en: "We lighten images, code and initial load, and show you the measurement before and after. We do not promise an exact score: it depends on how the site is built." },
@@ -358,6 +364,7 @@ IMPULSE.precios = {
       id: "migracion",
       categoria: "optimizacion",
       precio: 30000,
+      desde: true,
       nombre: { es: "Migración de sitio web", en: "Website migration" },
       simple: { es: "Pasamos tu web actual a una nueva sin perder contenido.", en: "We move your current site to a new one without losing content." },
       detalle: { es: "Pasamos textos, imágenes y páginas. Las tiendas, bases de datos, correos y plataformas externas se evalúan aparte, antes de empezar.", en: "We move texts, images and pages. Stores, databases, email and external platforms are assessed separately before we start." },

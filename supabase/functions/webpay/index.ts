@@ -46,7 +46,7 @@ const catalog = [
   {
     "id": "logo",
     "name": "Diseño de logotipo",
-    "price": 40000,
+    "price": 35000,
     "max": 1
   },
   {
@@ -58,13 +58,13 @@ const catalog = [
   {
     "id": "banner",
     "name": "Banner personalizado",
-    "price": 15000,
+    "price": 10000,
     "max": 20
   },
   {
     "id": "catalogo",
     "name": "Catálogo digital básico",
-    "price": 50000,
+    "price": 40000,
     "max": 1
   },
   {
@@ -94,7 +94,7 @@ const catalog = [
   {
     "id": "pedidos",
     "name": "Gestión de pedidos",
-    "price": 110000,
+    "price": 80000,
     "max": 1
   },
   {
