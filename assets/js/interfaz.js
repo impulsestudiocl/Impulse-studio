@@ -45,8 +45,8 @@
   function open(a){
     if(!dlg)build();
     labels();last=a;
-    var url=a.getAttribute('href'),title=titleFor(a);
-    titleEl.textContent=title;frame.title=title;openA.href=url;openA.hidden=!!a.closest('.gl-item');
+    var url=a.getAttribute('href'),title=a.getAttribute('data-titulo')||titleFor(a);
+    titleEl.textContent=title;frame.title=title;openA.href=url;openA.hidden=a.hasAttribute('data-sin-enlace');
     dlg.querySelector('.ivw-load').hidden=false;
     var small=window.matchMedia('(max-width:700px)').matches;
     dlg.classList.toggle('is-mobile',false);
@@ -63,7 +63,8 @@
       var vis=e.target.closest('.imp-visual,.collection-visual');
       if(vis){var card=vis.closest('.imp,.collection-card');a=card&&card.querySelector('a[data-interfaz]');}
     }
-    if(!a||!/^https?:/.test(a.getAttribute('href')||''))return;
+    /* Direcciones completas o páginas del propio sitio (por ejemplo demos/orion/) */
+    if(!a||!/^(https?:|[a-z0-9-]+\/)/i.test(a.getAttribute('href')||''))return;
     e.preventDefault();open(a);
   });
 })();

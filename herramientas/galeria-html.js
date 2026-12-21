@@ -10,7 +10,8 @@ module.exports = function (lista, leer) {
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const duo = (v) => ' data-es="' + esc(v.es) + '" data-en="' + esc(v.en) + '">' + esc(v.es);
   const alt = (v) => 'alt="' + esc(v.es) + '" data-alt-es="' + esc(v.es) + '" data-alt-en="' + esc(v.en) + '"';
-  const activos = lista.filter((p) => p.activo);
+  const activos = lista.filter((p) => p.activo && p.galeria !== false);
+  const enVitrina = lista.filter((p) => p.activo && p.vitrina);
   const tipos = { conceptual: { es: 'Proyecto conceptual', en: 'Concept project' }, cliente: { es: 'Cliente real', en: 'Real client' } };
   const volver = { es: 'Volver', en: 'Back' };
 
@@ -47,7 +48,7 @@ module.exports = function (lista, leer) {
     '\n            </div>' +
     '\n          </div>';
 
-  const galeria = '\n      <div class="gl" id="galeria" tabindex="-1">' +
+  const galeria = '\n      <div class="gl' + (activos.length < 2 ? ' gl-solo' : '') + '" id="galeria" tabindex="-1">' +
     '\n        <div class="gl-bar">' +
     '\n          <div class="gl-tabs" role="tablist" aria-labelledby="wkTitle">' +
     activos.map((p, i) => '<button type="button" role="tab" id="glTab-' + p.id + '" aria-controls="gl-' + p.id + '" aria-selected="' + !i + '"' + (i ? ' tabindex="-1"' : '') + '>' + esc(p.nombre) + '</button>').join('') + '</div>' +
@@ -60,7 +61,7 @@ module.exports = function (lista, leer) {
     '\n        </div>' +
     '\n      </div>\n      ';
 
-  const vt = activos.filter((p) => p.vitrina).sort((a, b) => a.vitrina.orden - b.vitrina.orden);
+  const vt = enVitrina.sort((a, b) => a.vitrina.orden - b.vitrina.orden);
   const slides = vt.map((p, i) => {
     const im = 'assets/img/vitrina/' + p.vitrina.imagen;
     return '\n              <figure class="vt-slide' + (i ? '' : ' is-on') + '" id="vtSlide' + i + '" role="group" aria-roledescription="diapositiva" aria-label="' + (i + 1) + ' / ' + vt.length + '"' + (i ? ' aria-hidden="true"' : '') + '>' +
@@ -69,7 +70,9 @@ module.exports = function (lista, leer) {
   }).join('') + '\n              ';
   const phones = vt.map((p, i) => '\n              <div class="vt-phone-shot' + (i ? '' : ' is-on') + '"><img src="assets/img/vitrina/' + p.vitrina.imagen + '-movil.webp" alt="" width="390" height="844" decoding="async" loading="lazy"></div>').join('') + '\n              ';
   const tabs = vt.map((p, i) => '\n            <button class="vt-tab" type="button" role="tab" id="vtTab' + i + '" aria-controls="vtSlide' + i + '" aria-selected="' + !i + '"' + (i ? ' tabindex="-1"' : '') +
-    ' data-vt="' + i + '" data-brand="' + esc(p.nombre) + '"><span class="vt-tab-name"' + duo(p.rubro) + '</span><span class="vt-tab-bar" aria-hidden="true"><i></i></span></button>').join('') + '\n            ';
+    ' data-vt="' + i + '" data-brand="' + esc(p.nombre) + '"' + (p.demo ? ' data-demo="' + esc(p.demo) + '"' : '') + '><span class="vt-tab-name"' + duo(p.rubro) + '</span><span class="vt-tab-bar" aria-hidden="true"><i></i></span></button>').join('') + '\n            ';
 
-  return { galeria, slides, phones, tabs, total: vt.length };
+  const primero = vt.find((p) => p.demo);
+  const abrir = primero ? '<a class="vt-open" href="' + esc(primero.demo) + '" data-interfaz data-sin-enlace data-titulo="' + esc(primero.nombre) + '" data-track="cta_click" data-label="vitrina_recorrer"><span class="vt-open-es">Recorrer </span><span class="vt-open-en" hidden>Browse </span><b>' + esc(primero.nombre) + '</b> <span aria-hidden="true">→</span></a>' : '';
+  return { galeria, slides, phones, tabs, abrir, total: vt.length };
 };

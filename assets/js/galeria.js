@@ -31,6 +31,7 @@
     document.querySelectorAll('#proyectos [data-alt-es], #vitrina [data-alt-es]').forEach(function (el) {
       el.setAttribute('alt', el.getAttribute(en ? 'data-alt-en' : 'data-alt-es'));
     });
+    document.querySelectorAll('.vt-open-es, .vt-open-en').forEach(function (el) { el.hidden = el.classList.contains('vt-open-es') === en; });
     document.querySelectorAll('#proyectos [data-aria-es]').forEach(function (el) {
       el.setAttribute('aria-label', el.getAttribute(en ? 'data-aria-en' : 'data-aria-es'));
     });
@@ -39,7 +40,7 @@
   if (I.lang === 'en') paintLang();
 
   var gl = document.getElementById('galeria');
-  if (!gl) return;
+  if (!gl || gl.classList.contains('gl-solo') && gl.querySelectorAll('.gl-item').length < 2 && !gl.querySelector('.gl-ver')) return;
   var tabs = [].slice.call(gl.querySelectorAll('[role="tab"]'));
   var items = [].slice.call(gl.querySelectorAll('.gl-item'));
   var pos = gl.querySelector('.gl-pos');

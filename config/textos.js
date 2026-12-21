@@ -337,8 +337,8 @@ Object.assign(IMPULSE.textos.en, {
     '<li><div><h3>We design</h3><p>Before writing any code we show you how your site will look, and we fine-tune it with you until it feels like your brand.</p><figure class="pr-fig pr-logos"><img src="assets/img/proceso/logo-antes.webp" width="480" height="77" loading="lazy" alt="Previous Impulse Studio logo"><img src="assets/img/marca/logo-claro.webp" width="480" height="86" loading="lazy" alt="Current Impulse Studio logo"><figcaption>Our own logo, before and after we fixed it.</figcaption></figure></div><span class="pr-tag">Revision rounds based on your plan</span></li>' +
     '<li><div><h3>We build</h3><p>We bring the design to life: fast, easy to use on a phone and ready to be found on Google.</p><figure class="pr-fig"><img src="assets/img/proceso/giro.webp" width="1200" height="284" loading="lazy" alt="The Selvática bottle at eight angles"><figcaption>Eight of the 48 images that make the Selvática bottle spin.</figcaption></figure></div><span class="pr-tag">Phone, tablet and computer</span></li>' +
     '<li><div><h3>We launch</h3><p>We put your website online, ready for customers. If you like, we look after it every month with a maintenance plan.</p></div><span class="pr-tag">Optional maintenance</span></li>',
-  navWork: 'Projects', nav360: '360° Experience', heroWork: 'Explore projects',
-  wkTitle: 'Selected projects.',
+  navWork: 'Projects', nav360: '360° Experience', heroWork: 'See client work',
+  wkTitle: 'Made for clients.',
   vtNote: 'Concept projects by our studio.',
   tmTitle: 'You talk directly with us.', tmText: 'We are Alonso and Cristóbal, the founders of Impulse Studio. You talk with the people who build your website, from start to finish.',
   quoteTitle: 'Have a different project?'

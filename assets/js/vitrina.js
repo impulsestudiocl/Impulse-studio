@@ -55,7 +55,19 @@
     if (fromUser && I.track) I.track('portafolio_interaccion', { ubicacion: 'vitrina', pagina: tabs[idx].getAttribute('data-brand') });
   }
 
+  /* «Recorrer …»: abre en el visor la página completa de la muestra visible */
+  var openLink = document.querySelector('#vitrina .vt-open');
+  function paintOpen() {
+    if (!openLink) return;
+    var demo = tabs[idx].getAttribute('data-demo');
+    openLink.hidden = !demo;
+    if (!demo) return;
+    openLink.setAttribute('href', demo);
+    openLink.setAttribute('data-titulo', tabs[idx].getAttribute('data-brand'));
+    openLink.querySelector('b').textContent = tabs[idx].getAttribute('data-brand');
+  }
   function paintLabel() {
+    paintOpen();
     if (brand) brand.textContent = tabs[idx].getAttribute('data-brand') || '';
     if (rubro) rubro.textContent = tabs[idx].querySelector('.vt-tab-name').textContent;
   }

@@ -12,6 +12,8 @@
    - vista: segunda vista del mismo proyecto. Con comparador: true muestra
      el antes y después de Selvática.
    - enlaces: visor: true lo abre dentro del sitio, sin mostrar la dirección.
+   - galeria: false = solo aparece en la vitrina de la portada, no en Proyectos.
+   - demo: página completa que se abre en el visor desde la vitrina.
    - vitrina: su muestra en la portada (assets/img/vitrina/<imagen>.webp).
      Sin este dato no aparece ahí. La de orden 1 es la imagen principal:
      si cambia, actualizar también el «preload» al inicio de index.html.
@@ -20,7 +22,7 @@ window.IMPULSE = window.IMPULSE || {};
 
 IMPULSE.galeria = [
   {
-    id: 'orion', activo: true, tipo: 'conceptual',
+    id: 'orion', activo: true, galeria: false, tipo: 'conceptual', demo: 'demos/orion/',
     nombre: 'Orión', rubro: { es: 'Joyería', en: 'Jewellery' },
     texto: { es: 'Catálogo de joyas con visualización interactiva y fichas de producto detalladas.', en: 'A jewellery catalogue with interactive viewing and detailed product pages.' },
     imagen: 'assets/img/galeria/orion.webp', movil: 'assets/img/galeria/orion-movil.webp',
@@ -31,13 +33,12 @@ IMPULSE.galeria = [
       imagen: 'assets/img/galeria/orion-2.webp', movil: 'assets/img/galeria/orion-2-movil.webp',
       alt: { es: 'Catálogo de Orión con buscador, filtros y fotos de las joyas', en: 'Orión catalogue with search, filters and photos of the jewellery' }
     },
-    /* Sin enlace hasta confirmar el permiso: la demo muestra teléfono y dirección de una joyería real.
-       Para activarlo: enlaces: [{ texto: { es: 'Recorrer el sitio', en: 'Browse the site' }, url: 'https://impulsestudiocl.github.io/joyer-a-ramces/', visor: true }] */
+    /* Orión es una marca ficticia (demos/orion/). La demo anterior (joyer-a-ramces) usaba datos de una joyería real: no se enlaza. */
     enlaces: [],
-    vitrina: { orden: 2, imagen: 'ramces', alt: { es: 'Página de inicio de Orión, una joyería: fondo azul noche y unos aros de oro con perla', en: 'Orión home page, a jewellery shop: midnight blue background and gold pearl earrings' } }
+    vitrina: { orden: 2, imagen: 'orion', alt: { es: 'Página de inicio de Orión, una joyería: un anillo de oro con zafiro gira sobre un cielo nocturno', en: 'Orión home page, a jewellery brand: a gold sapphire ring turns against a night sky' } }
   },
   {
-    id: 'selvatica', activo: true, tipo: 'conceptual',
+    id: 'selvatica', activo: true, galeria: false, tipo: 'conceptual', demo: 'https://impulsestudiocl.github.io/Selvatica/',
     nombre: 'Selvática', rubro: { es: 'Perfumería', en: 'Perfume' },
     texto: { es: 'Una experiencia de producto que permite descubrir la fragancia y explorar el frasco en 360°.', en: 'A product experience to discover the fragrance and explore the bottle in 360°.' },
     imagen: 'assets/img/galeria/selvatica.webp', movil: 'assets/img/galeria/selvatica-movil.webp',
@@ -62,7 +63,10 @@ IMPULSE.galeria = [
       imagen: 'assets/img/galeria/solucar-2.webp', movil: 'assets/img/galeria/solucar-2-movil.webp',
       alt: { es: 'Tienda de Solucar Más con categorías, buscador y repuestos con su precio', en: 'Solucar Más store with categories, search and parts with their prices' }
     },
-    enlaces: [{ texto: { es: 'Explorar proyecto', en: 'Explore project' }, url: 'https://solucarmas.cl/' }]
+    enlaces: [
+      { texto: { es: 'Recorrer el sitio aquí', en: 'Browse the site here' }, url: 'https://solucarmas.cl/', visor: true },
+      { texto: { es: 'Abrir solucarmas.cl', en: 'Open solucarmas.cl' }, url: 'https://solucarmas.cl/' }
+    ]
   },
 
   /* ---------- Retirados por ahora. Sus archivos se conservan. ---------- */

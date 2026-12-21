@@ -72,6 +72,7 @@ put('GALERIA', gal.galeria);
 put('VTSLIDES', gal.slides);
 put('VTPHONES', gal.phones);
 put('VTTABS', gal.tabs);
+put('VTABRIR', gal.abrir);
 
 /* Ofertas con precio para Google */
 const ofertas = P.planes.map((p) => '      { "@type": "Offer", "price": "' + p.precio + '", "priceCurrency": "CLP", "url": "' + DOM + '#precios", "itemOffered": { "@type": "Service", "name": "Plan ' + p.nombre.es + '", "description": ' + JSON.stringify(p.para.es) + ' } }')

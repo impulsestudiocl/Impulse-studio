@@ -741,6 +741,16 @@ body::after{display:none}
   .gl-text{margin-top:.75rem}
   .gl-links{margin-top:.6rem}
 }
+/* Un solo proyecto: sin pestañas ni flechas */
+.gl-solo{grid-template-columns:minmax(0,1fr);grid-template-areas:"body"}
+.gl-solo :is(.gl-bar,.gl-step){display:none}
+.gl-solo .gl-item{visibility:visible}
+/* Vitrina: abrir la página completa en el visor */
+.vt-note{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.25rem 1rem}
+.vt-open{display:inline-flex;align-items:center;gap:.3rem;min-height:2.75rem;font-weight:600;color:var(--text);text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:5px}
+.vt-open b{font-weight:700}
+.vt-open:hover{color:var(--accent)}
+.vt-open[hidden]{display:none}
 /* Sin JavaScript: los proyectos uno debajo del otro */
 html:not(.js) .gl-item{grid-area:auto;visibility:visible;margin-bottom:2.5rem}
 html:not(.js) .gl-step{display:none}
