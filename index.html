@@ -49,7 +49,7 @@ var seen=false;try{seen=sessionStorage.getItem('impulse-intro')==='1';sessionSto
 if(seen||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))r.classList.add('no-intro');})(document);
 </script>
 <!-- assets/css/sitio.css lo arma herramientas/generar.js uniendo los estilos de assets/css. Editar los originales y volver a generar. -->
-<link rel="stylesheet" href="assets/css/sitio.css?v=c906b6a3">
+<link rel="stylesheet" href="assets/css/sitio.css?v=538177d8">
 <!-- Navidad: fechas en config/navidad.js (se lee antes de pintar) -->
 <script src="config/navidad.js?v=c350f5e5"></script>
 
@@ -274,10 +274,13 @@ if(seen||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matc
 
   <!-- ============ 3. PRECIOS (config/precios.js) ============ -->
   <section class="px" id="precios" aria-labelledby="pricingTitle">
+    <!-- Navidad (solo en temporada, config/navidad.js): cinta, árbol de líneas y destellos detrás de los precios -->
+    <div class="px-nv" data-navidad aria-hidden="true"><div class="px-nv-top"><svg class="px-nv-cinta" viewBox="0 0 1440 150" preserveAspectRatio="none" fill="none"><defs><linearGradient id="pxCintaLarga" x1="0" y1="0" x2="1440" y2="0" gradientUnits="userSpaceOnUse"><stop style="stop-color:var(--nv-c1)"/><stop offset=".3" stop-color="#3fcf47"/><stop offset=".62" style="stop-color:var(--nv-c3)"/><stop offset="1" stop-color="#12801a"/></linearGradient></defs><path d="M-30 62C120 18 230 118 380 92S610 20 760 58 980 128 1110 86 1290 30 1470 74" stroke="url(#pxCintaLarga)" stroke-width="5" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg><i class="px-nv-bola px-nv-r" style="left:15%;top:58%"></i><i class="px-nv-bola px-nv-o" style="left:33%;top:49%"></i><i class="px-nv-bola px-nv-r" style="left:55%;top:40%"></i><i class="px-nv-bola px-nv-o" style="left:71%;top:52%"></i></div><i class="px-nv-chispa" style="left:3%;top:28%;--d:0.0s"></i><i class="px-nv-chispa" style="left:96.5%;top:34%;--d:0.7s"></i><i class="px-nv-chispa" style="left:2%;top:52%;--d:1.4s"></i><i class="px-nv-chispa" style="left:97%;top:63%;--d:2.1s"></i><i class="px-nv-chispa" style="left:3.5%;top:78%;--d:2.8s"></i><i class="px-nv-chispa" style="left:96%;top:88%;--d:3.5s"></i><i class="px-nv-chispa" style="left:48%;top:4%;--d:4.2s"></i><i class="px-nv-chispa" style="left:22%;top:6%;--d:4.9s"></i><i class="px-nv-chispa" style="left:70%;top:3%;--d:5.6s"></i></div>
     <div class="wrap">
       <header class="px-head">
         <h2 class="px-title display" id="pricingTitle" data-i18n="pxTitle">Regálale a tu marca un nuevo comienzo.</h2>
         <p class="px-intro" data-i18n="pxIntro">Precios totales, con impuestos incluidos. Los planes traen dominio y hosting el primer año; los extras los eliges tú.</p>
+        <div class="px-nv-arbolbox" data-navidad aria-hidden="true"><svg class="px-nv-arbol" viewBox="40 0 480 470" fill="none" focusable="false"><defs><linearGradient id="pxOro" x1="260" y1="27" x2="300" y2="90" gradientUnits="userSpaceOnUse"><stop stop-color="#fbe7a1"/><stop offset="1" stop-color="#e8a93a"/></linearGradient><linearGradient id="pxCinta" x1="100" y1="60" x2="440" y2="440" gradientUnits="userSpaceOnUse"><stop style="stop-color:var(--nv-c1)"/><stop offset=".38" stop-color="#3fcf47"/><stop offset=".7" style="stop-color:var(--nv-c3)"/><stop offset="1" stop-color="#12801a"/></linearGradient><radialGradient id="pxHalo"><stop stop-color="#3fcf47" stop-opacity=".22"/><stop offset="1" stop-color="#3fcf47" stop-opacity="0"/></radialGradient><radialGradient id="pxBrillo"><stop stop-color="#ffe7a3" stop-opacity=".9"/><stop offset="1" stop-color="#ffe7a3" stop-opacity="0"/></radialGradient></defs><ellipse class="t-halo" cx="280" cy="230" rx="220" ry="205" fill="url(#pxHalo)"/><ellipse cx="280" cy="427" rx="150" ry="16" fill="#000" opacity=".28"/><circle class="t-star-glow" cx="280" cy="57" r="46" fill="url(#pxBrillo)"/><path class="t-star" d="M280 27l8 22 23 8-23 8-8 22-8-22-23-8 23-8z" fill="url(#pxOro)"/><path class="t-spiral" pathLength="1" d="M280 91C258 124 234 151 202 166c44 7 96-6 130-31-6 33-71 74-160 93 65 13 151-5 195-47-14 48-99 93-228 116 95 15 193-11 244-53-12 50-107 99-244 120 105 15 204-4 282-57" stroke="url(#pxCinta)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><g class="t-balls"><circle cx="228" cy="164" r="6" fill="#d7263d"/><circle cx="305" cy="193" r="6" fill="#f4c95d"/><circle cx="168" cy="232" r="5" fill="#f4c95d"/><circle cx="318" cy="228" r="5" fill="#d7263d"/><circle cx="211" cy="270" r="7" fill="#d7263d"/><circle cx="344" cy="273" r="6" fill="#f4c95d"/><circle cx="275" cy="320" r="7" fill="#d7263d"/><circle cx="262" cy="118" r="3.5" fill="#f3f1ea"/></g><g class="t-sparks" stroke="#cfe6c6" stroke-width="1.6" stroke-linecap="round"><path d="M104 174v18m-9-9h18"/><path d="M443 87v20m-10-10h20"/><path d="M475 202v14m-7-7h14"/><path d="M80 340v18m-9-9h18"/><path d="M363 72v12m-6-6h12"/></g><g class="t-gift"><g transform="translate(170 348)"><rect y="14" width="100" height="65" rx="3" fill="#d7263d"/><rect x="-4" width="108" height="19" rx="3" fill="#b81e32"/><path d="M50 0v79" stroke="#f3f1ea" stroke-width="11"/><path d="M50 1C12-1 12-33 30-23c12 7 20 24 20 24Zm0 0c37-1 38-34 20-24C58-16 50 1 50 1Z" stroke="#f3f1ea" stroke-width="3"/></g></g><g class="t-gift t-gift-b"><g transform="translate(278 372)"><rect y="11" width="83" height="43" rx="3" fill="#efede5"/><rect x="-3" width="89" height="15" rx="3" fill="#f3f1ea"/><path d="M42 0v54" stroke="#12801a" stroke-width="9"/><path d="M42 1C14-1 14-24 28-17c8 4 14 18 14 18Zm0 0c28-1 28-24 14-17C48-13 42 1 42 1Z" stroke="#12801a" stroke-width="3"/></g></g></svg></div>
       </header>
       <div class="px-app" id="preciosApp">
         <!-- PLANES:inicio -->
@@ -551,7 +554,7 @@ if(seen||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matc
 <script src="assets/js/vivo.js?v=a5069019" defer></script>
 <script src="assets/js/galeria.js?v=e5e92a51" defer></script>
 <script src="assets/js/vitrina.js?v=b02103bc" defer></script>
-<script src="assets/js/precios.js?v=3ed870a0" defer></script>
+<script src="assets/js/precios.js?v=fc22c497" defer></script>
 <script src="assets/js/pie.js?v=acc01005" defer></script>
 <script src="assets/js/interfaz.js?v=0cd44e40" defer></script>
 </body>

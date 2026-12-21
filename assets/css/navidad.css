@@ -23,9 +23,42 @@ html:is([data-holiday="active"],[data-holiday="preview"]) [data-navidad]{display
 @media (prefers-reduced-motion:reduce){.ft-hat{opacity:1;transform:none;animation:none!important}.logo-hat{transition:none}}
 @media print{[data-navidad]{display:none!important}}
 
-/* Guirnalda de pino sobre los planes: render 3D (assets/img/navidad). Su espacio se reserva arriba
-   para que nunca tape el texto de las tarjetas. Solo en temporada (config/navidad.js). */
-.px-plans-wrap{position:relative}
-html:is([data-holiday="active"],[data-holiday="preview"]) .px-plans-wrap{padding-top:calc(12.4% - 1.4rem)}
-.px-xmas{position:absolute;z-index:3;top:-.4rem;left:-1.5%;width:103%;max-width:none;height:auto;pointer-events:none;filter:drop-shadow(0 10px 10px rgba(0,0,0,.18))}
-@media (max-width:900px){html:is([data-holiday="active"],[data-holiday="preview"]) .px-plans-wrap{padding-top:calc(12.4% - .5rem)}.px-xmas{top:-.2rem}}
+/* Precios: cinta y árbol de líneas (el mismo trazo del árbol original), destellos en los costados.
+   Todo detrás del contenido y dentro de la sección. */
+.px{position:relative;isolation:isolate}
+.px-nv{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden;--nv-c1:#0d6614;--nv-c3:#7cc47f}
+[data-theme="dark"] .px-nv{--nv-c1:#f3f1ea;--nv-c3:#dbe9d2}
+.px-nv-top{position:absolute;left:0;right:0;top:0;height:var(--section)}
+.px-nv-cinta{position:absolute;inset:8% 0 auto;width:100%;height:84%}
+.px-nv-bola{position:absolute;width:11px;height:11px;margin:-5px 0 0 -5px;border-radius:50%;box-shadow:0 0 0 3px color-mix(in srgb,currentColor 18%,transparent)}
+.px-nv-r{color:#d7263d;background:#d7263d}
+.px-nv-o{color:#e8b54a;background:#f4c95d}
+.px-head{position:relative}
+.px-nv-arbolbox{position:absolute;right:0;top:calc(100% + .4rem);z-index:-1;pointer-events:none}
+.px-nv-arbol{display:block;width:auto;height:clamp(110px,10vw,150px);overflow:visible}
+.px-nv-arbol .t-halo{opacity:.7}
+.px-nv-chispa{position:absolute;width:16px;height:16px;opacity:.75}
+.px-nv-chispa::before,.px-nv-chispa::after{content:'';position:absolute;left:50%;top:50%;background:#e8b54a;border-radius:2px;translate:-50% -50%}
+.px-nv-chispa::before{width:1.6px;height:100%}.px-nv-chispa::after{width:100%;height:1.6px}
+@media (prefers-reduced-motion:no-preference){
+  .px-nv-cinta{clip-path:inset(0 100% 0 0)}
+  .px.nv-on .px-nv-cinta{animation:pxWipe 2.4s cubic-bezier(.4,0,.2,1) .2s forwards}
+  .px-nv-arbol .t-spiral{stroke-dasharray:1;stroke-dashoffset:1}
+  .px.nv-on .px-nv-arbol .t-spiral{animation:pxDraw 2.6s cubic-bezier(.4,0,.2,1) .5s forwards}
+  .px-nv .px-nv-bola,.px-nv-arbol .t-balls circle,.px-nv-arbol .t-gift,.px-nv-arbol .t-star{opacity:0;transform-box:fill-box;transform-origin:center}
+  .px.nv-on .px-nv-bola,.px.nv-on .px-nv-arbol :is(.t-balls circle,.t-gift,.t-star){animation:pxPop .6s cubic-bezier(.3,1.5,.5,1) forwards}
+  .px.nv-on .px-nv-bola{animation-delay:1.4s}.px.nv-on .px-nv-arbol .t-balls circle{animation-delay:2s}.px.nv-on .px-nv-arbol .t-gift{animation-delay:2.6s}.px.nv-on .px-nv-arbol .t-star{animation-delay:3s}
+  .px-nv-chispa,.px-nv-arbol .t-sparks path{animation:pxTwinkle 4.5s ease-in-out var(--d,0s) infinite;transform-box:fill-box;transform-origin:center}
+}
+@keyframes pxDraw{to{stroke-dashoffset:0}}
+@keyframes pxWipe{to{clip-path:inset(0 0 0 0)}}
+@keyframes pxPop{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:none}}
+@keyframes pxTwinkle{0%,100%{opacity:.15;scale:.6}50%{opacity:.85;scale:1}}
+@media (max-width:900px){
+  html:is([data-holiday="active"],[data-holiday="preview"]) .px{padding-top:calc(var(--section) + 2.5rem)}
+  .px-nv-top{height:calc(var(--section) + 2.5rem)}
+  .px-nv-arbolbox{top:auto;bottom:calc(100% + .2rem);right:-.4rem}
+  .px-nv-arbol{height:clamp(78px,24vw,104px)}
+  .px-nv-chispa:nth-of-type(n+7){display:none}
+}
+@media (max-width:600px){.px-nv-chispa{display:none}.px-nv-chispa:nth-of-type(-n+3){display:block}}
