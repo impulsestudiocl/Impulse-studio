@@ -61,8 +61,8 @@ IMPULSE.textos = {
     waFloat: 'Message us on WhatsApp', playPause: 'Play or pause', closePlayer: 'Close player', fullscreen: 'Full screen',
     requestSimilar: 'Request something similar', viewProject: 'View project', prevReel: 'Previous reel', nextReel: 'Next reel', reelsKeys: 'Use ↑ ↓ or swipe',
     gallery: 'Gallery', zoomIn: 'Zoom in', closeGallery: 'Close gallery', prevImage: 'Previous image', nextImage: 'Next image', close: 'Close',
-    privacy1: 'This site doesn\'t use advertising cookies. Answers to the quote forms and the check-up are stored only in your browser for the session. If you choose WhatsApp or your email app, the message is sent only when you confirm it.',
-    privacyDirect: 'If you use “Send request”, your name, email and the content of your request are stored in our database (Supabase) and sent by email (Gmail) so we can reply and send you a copy. We only use them to answer your request, we don\'t share them for advertising, and you can ask us to delete them by writing to contacto@impulsestudio.cl.',
+    privacy1: 'This site doesn\'t use advertising cookies. Your quote and the message you write are stored only in your browser for the session. If you choose WhatsApp or your email app, the message is sent only when you confirm it.',
+    privacyDirect: 'If you use “Send request”, your name, email and the content of your request are stored in our database (Supabase) and sent by email (Gmail) so we can reply and send you a copy. Emails you write to contacto@impulsestudio.cl pass through Cloudflare, which forwards them to our inbox. We only use them to answer your request, we don\'t share them for advertising, and you can ask us to delete them by writing to contacto@impulsestudio.cl.',
     privacy2: 'If you accept measurement, we use Google Analytics 4 to understand, in aggregate, how the page is used. You can change your decision at any time.',
     privacyReset: 'Change my measurement choice', privacy3: 'Your theme and language preferences are stored in your browser.',
     /* páginas de proyectos */
@@ -216,7 +216,7 @@ IMPULSE.textos = {
     /* Envío directo (assets/js/envio.js) */
     dSend: { es: 'Enviar solicitud', en: 'Send request' },
     dSending: { es: 'Enviando…', en: 'Sending…' },
-    dSentBtn: { es: 'Solicitud enviada', en: 'Request sent' },
+    dSentBtn: { es: 'Solicitud enviada', en: 'Request sent' }, sendAlt: { es: 'o envíala por', en: 'or send it by' },
     dEmail: { es: 'Tu correo', en: 'Your email' },
     dEmailHint: { es: '(te confirmamos ahí)', en: '(we\'ll confirm there)' },
     dEmailPh: { es: 'nombre@correo.com', en: 'name@email.com' },
@@ -339,6 +339,7 @@ Object.assign(IMPULSE.textos.en, {
     '<li><div><h3>We launch</h3><p>We put your website online, ready for customers. If you like, we look after it every month with a maintenance plan.</p></div><span class="pr-tag">Optional maintenance</span></li>',
   navWork: 'Projects', nav360: '360° Experience', heroWork: 'See client work',
   wkTitle: 'Made for clients.',
+  cmpIntro2: 'Selvática is a concept project by the studio. It is the same perfume brand, first with a common template and then with a custom design. Drag the line to compare.',
   vtNote: 'Concept projects by our studio.',
   tmTitle: 'You talk directly with us.', tmText: 'We are Alonso and Cristóbal, the founders of Impulse Studio. You talk with the people who build your website, from start to finish.',
   quoteTitle: 'Have a different project?'

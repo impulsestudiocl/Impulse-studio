@@ -175,16 +175,19 @@
     if (al) al.innerHTML = rows.map(function (r) { return '<div data-reveal><dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd></div>'; }).join('');
 
     var team = (e.equipo || []).filter(function (m) { return m && m.nombre; });
-    /* Sin todas las fotos la sección no se publica; ?equipo=ver la muestra con el espacio reservado */
-    if (!/[?&]equipo=ver\b/.test(location.search) && !team.every(function (m) { return m.foto; })) team = [];
+    /* Se publica solo con fotos reales: la de los dos juntos o un retrato de cada uno.
+       ?equipo=ver la muestra con los espacios reservados. */
+    var listo = e.fotoGrupal || (team.length && team.every(function (m) { return m.foto; }));
+    if (!/[?&]equipo=ver\b/.test(location.search) && !listo) team = [];
     var tg = $('#teamGrid'), tw = $('#teamWrap');
     if (tg && tw) {
-      tg.innerHTML = team.map(function (m) {
-        return '<figure class="member" data-reveal>' + (m.foto ? '<img src="' + esc(m.foto) + '" alt="' + esc(m.nombre) + '" loading="lazy">' : '<span class="tm-empty">' + esc(t('photoSoon')) + '</span>') +
-          '<h3>' + esc(m.nombre) + '</h3><p>' + esc(L(m.rol)) + (m.especialidades ? ' · ' + esc(m.especialidades.map(L).join(', ')) : '') + '</p>' +
-          (m.enlaces || []).filter(function (l) { return l.url; }).map(function (l) { return '<a class="link" href="' + esc(l.url) + '" target="_blank" rel="noopener noreferrer">' + esc(l.red) + '</a> '; }).join('') +
-          '</figure>';
-      }).join('');
+      var grupo = e.fotoGrupal || !team.some(function (m) { return m.foto; });
+      tg.className = 'tm-people' + (grupo ? ' is-group' : '');
+      tg.innerHTML = (grupo && team.length ? '<figure class="tm-photo">' + (e.fotoGrupal ? '<img src="' + esc(e.fotoGrupal) + '" alt="' + esc(team.map(function (m) { return m.nombre; }).join(' y ')) + '" loading="lazy">' : '<span class="tm-empty">' + esc(t('photoSoon')) + '</span>') + '</figure>' : '') +
+        team.map(function (m) {
+          return '<div class="member">' + (!grupo ? (m.foto ? '<img src="' + esc(m.foto) + '" alt="' + esc(m.nombre) + '" loading="lazy">' : '<span class="tm-empty">' + esc(t('photoSoon')) + '</span>') : '') +
+            '<h3>' + esc(m.nombre) + '</h3><p>' + esc(L(m.rol)) + '</p></div>';
+        }).join('');
       tw.hidden = !team.length;
     }
     /* V2.2: la sección aparece sola cuando hay equipo real (o si portada.nosotros = true) */

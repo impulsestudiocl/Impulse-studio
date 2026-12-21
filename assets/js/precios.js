@@ -374,6 +374,8 @@
   function update() {
     var p = plan(), own = state.mode === 'actual', ok = ready();
     if (!own) paintPlans(p);
+    var ask = app.querySelector('#pxAsk');
+    if (ask && ask.checked !== state.ask) { ask.checked = state.ask; ask.closest('.px-x').classList.toggle('is-on', state.ask); }
 
     /* extras: filas que cambian de «incluido» a «elegible» al cambiar de plan */
     extras.forEach(function (x) {

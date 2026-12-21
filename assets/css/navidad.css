@@ -1,7 +1,7 @@
 /* =====================================================================
    NAVIDAD · versión mínima (V5)
-   Tres detalles: gorro en el logo, una estrella sobre el punto final del
-   titular y una rama de pino en el pie. Ninguno ocupa espacio.
+   Tres detalles: gorro en el logo, una estrella quieta sobre el punto final
+   del titular. Ninguno ocupa espacio.
    Se encienden y apagan solo en config/navidad.js (enabled y fechas).
    ===================================================================== */
 [data-navidad]{display:none}
@@ -15,14 +15,7 @@ html:is([data-holiday="active"],[data-holiday="preview"]) [data-navidad]{display
 /* Estrella sobre el punto final */
 .nv-dot{position:relative}
 .nv-star{position:absolute;left:50%;bottom:.74em;width:clamp(10px,.19em,20px);aspect-ratio:1;translate:-42% 0;background:linear-gradient(160deg,#f0dcae,#c2974a);-webkit-mask:var(--nv) center/contain no-repeat;mask:var(--nv) center/contain no-repeat;--nv:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 0c1 8 4 11 12 12-8 1-11 4-12 12-1-8-4-11-12-12 8-1 11-4 12-12z'/%3E%3C/svg%3E")}
-@media (prefers-reduced-motion:no-preference){.nv-star{animation:nvGlint 9s ease-in-out 2.5s infinite}}
-@keyframes nvGlint{0%,88%,100%{transform:none;opacity:1}92%{transform:scale(1.35) rotate(18deg);opacity:1}96%{transform:scale(.85);opacity:.75}}
 
-/* Rama de pino en la esquina del pie */
-.nv-pine{position:absolute;z-index:-1;top:0;right:0;width:clamp(130px,22vw,330px);height:auto;stroke:#3fcf47;stroke-width:1.4;stroke-linecap:round;opacity:.62;pointer-events:none}
-.nv-pine .nv-needles{stroke-width:1.1;opacity:.75}
-.nv-pine .nv-thread{stroke:#d9b76e;stroke-width:.9}
-.nv-pine .nv-gold{fill:#e3c27c;stroke:none}
 /* El gorro del pie cae una sola vez */
 .ft-hat{position:absolute;left:85.9%;top:-37.06%;width:10.35%;height:auto;z-index:2;pointer-events:none;translate:calc(var(--slice,0)*-26px) 0;transform-origin:20% 90%;opacity:0;transform:translateY(-120%) rotate(-25deg)}
 .ft-logo.is-in .ft-hat{animation:hatDrop 1s cubic-bezier(.3,1.5,.5,1) 1.4s forwards}

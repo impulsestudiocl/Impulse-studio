@@ -162,11 +162,9 @@
   /* Enlaces antiguos: #antes-despues abre la transformación de Selvática; #cliente, Solucar Más */
   function fromHash() {
     var h = location.hash, k = -1;
-    if (h === '#antes-despues') k = items.findIndex(function (it) { return it.querySelector('.gl-cmp'); });
-    else if (h === '#cliente') k = items.findIndex(function (it) { return it.id === 'gl-solucar'; });
+    if (h === '#cliente') k = items.findIndex(function (it) { return it.id === 'gl-solucar'; });
     if (k < 0) return;
     go(k, 'enlace');
-    if (h === '#antes-despues') { var b = items[k].querySelector('.gl-ver'); if (b) toggleView(b, true); }
     document.getElementById('proyectos').scrollIntoView({ behavior: 'auto', block: 'start' });
   }
   window.addEventListener('hashchange', fromHash);

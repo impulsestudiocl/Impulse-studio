@@ -44,8 +44,9 @@ IMPULSE.faq = [
 /* ---------- El estudio y el equipo ----------
    Misión, visión y filosofía provienen del sitio original.
    «historia» y «equipo» quedan vacíos: complétalos con información real.
-   La sección de fundadores se muestra sola cuando TODAS las personas de «equipo»
-   tienen foto (cuadrada o vertical, 800 px o más). Vista previa: ?equipo=ver */
+   La sección de fundadores se muestra sola cuando hay foto de los dos juntos
+   (fotoGrupal, horizontal, 1600 px o más) o cuando cada persona de «equipo» tiene
+   su retrato (vertical, 800 px o más). Solo fotos reales. Vista previa: ?equipo=ver */
 IMPULSE.estudio = {
   historia: '', /* COMPLETAR: { es: '…', en: '…' } */
   mision: {
@@ -60,9 +61,10 @@ IMPULSE.estudio = {
     es: 'Un enfoque flexible y cercano, pensado para negocios que quieren crecer sin perder su esencia.',
     en: 'A flexible, hands-on approach for businesses that want to grow without losing their essence.'
   },
+  fotoGrupal: '', /* ej.: 'assets/img/equipo/fundadores.webp' */
   equipo: [
-    { nombre: 'Alonso', rol: { es: 'Cofundador', en: 'Co-founder' }, foto: '' },
-    { nombre: 'Cristóbal', rol: { es: 'Cofundador', en: 'Co-founder' }, foto: '' }
+    { nombre: 'Alonso Romero', rol: { es: 'Cofundador · Dirección comercial y estrategia', en: 'Co-founder · Sales and strategy' }, foto: '' },
+    { nombre: 'Cristóbal', rol: { es: 'Cofundador · Dirección creativa y tecnológica', en: 'Co-founder · Creative and technology direction' }, foto: '' }
     /* Formato completo (SOLO con datos reales):
     { nombre: 'Nombre Apellido',
       rol: { es: 'Dirección creativa', en: 'Creative direction' },

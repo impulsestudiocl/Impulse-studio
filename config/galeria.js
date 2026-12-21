@@ -22,7 +22,7 @@ window.IMPULSE = window.IMPULSE || {};
 
 IMPULSE.galeria = [
   {
-    id: 'orion', activo: true, galeria: false, tipo: 'conceptual', demo: 'demos/orion/',
+    id: 'orion', activo: true, galeria: false, tipo: 'conceptual',
     nombre: 'Orión', rubro: { es: 'Joyería', en: 'Jewellery' },
     texto: { es: 'Catálogo de joyas con visualización interactiva y fichas de producto detalladas.', en: 'A jewellery catalogue with interactive viewing and detailed product pages.' },
     imagen: 'assets/img/galeria/orion.webp', movil: 'assets/img/galeria/orion-movil.webp',
@@ -33,9 +33,10 @@ IMPULSE.galeria = [
       imagen: 'assets/img/galeria/orion-2.webp', movil: 'assets/img/galeria/orion-2-movil.webp',
       alt: { es: 'Catálogo de Orión con buscador, filtros y fotos de las joyas', en: 'Orión catalogue with search, filters and photos of the jewellery' }
     },
-    /* Orión es una marca ficticia (demos/orion/). La demo anterior (joyer-a-ramces) usaba datos de una joyería real: no se enlaza. */
+    /* Sin enlace: la demo publicada (joyer-a-ramces) muestra teléfono y dirección de una joyería real.
+       Una Orión ficticia más llamativa quedó guardada en la rama respaldo-orion-nueva (demos/orion). */
     enlaces: [],
-    vitrina: { orden: 2, imagen: 'orion', alt: { es: 'Página de inicio de Orión, una joyería: un anillo de oro con zafiro gira sobre un cielo nocturno', en: 'Orión home page, a jewellery brand: a gold sapphire ring turns against a night sky' } }
+    vitrina: { orden: 2, imagen: 'ramces', alt: { es: 'Página de inicio de Orión, una joyería: fondo azul noche y unos aros de oro con perla', en: 'Orión home page, a jewellery shop: midnight blue background and gold pearl earrings' } }
   },
   {
     id: 'selvatica', activo: true, galeria: false, tipo: 'conceptual', demo: 'https://impulsestudiocl.github.io/Selvatica/',
@@ -62,6 +63,18 @@ IMPULSE.galeria = [
       ver: { es: 'Ver la tienda', en: 'See the store' },
       imagen: 'assets/img/galeria/solucar-2.webp', movil: 'assets/img/galeria/solucar-2-movil.webp',
       alt: { es: 'Tienda de Solucar Más con categorías, buscador y repuestos con su precio', en: 'Solucar Más store with categories, search and parts with their prices' }
+    },
+    /* CONFIRMAR con los fundadores antes de cambiar a confirmado: true (no se muestra hasta entonces) */
+    caso: {
+      confirmado: false,
+      problema: { es: 'Vender repuestos por internet sin que el cliente tenga que saber el código exacto de la pieza.', en: 'Selling car parts online without customers needing the exact part code.' },
+      solucion: { es: 'Una tienda que busca por patente o por nombre, con cotización por WhatsApp y pago con Webpay.', en: 'A store that searches by licence plate or name, with WhatsApp quotes and Webpay payments.' },
+      funciones: [
+        { es: 'Búsqueda por patente', en: 'Search by licence plate' },
+        { es: 'Catálogo con filtros y buscador', en: 'Catalogue with filters and search' },
+        { es: 'Carrito y pago con Webpay Plus', en: 'Cart and Webpay Plus payments' },
+        { es: 'Cotización por WhatsApp', en: 'Quotes on WhatsApp' }
+      ]
     },
     enlaces: [
       { texto: { es: 'Recorrer el sitio aquí', en: 'Browse the site here' }, url: 'https://solucarmas.cl/', visor: true },

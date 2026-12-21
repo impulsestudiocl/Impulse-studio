@@ -66,9 +66,11 @@
     if (!direct) {
       row.insertAdjacentHTML('afterbegin', '<button class="btn" type="submit" data-send="direct"><span>' + esc(t('dSend')) + '</span> <span class="arrow" aria-hidden="true">→</span></button>');
       var wa = row.querySelector('[data-send="whatsapp"]'), em = row.querySelector('[data-send="email"]');
-      if (wa) wa.className = 'btn btn-ghost';
+      /* Una sola acción principal; WhatsApp, correo y copiar quedan como alternativas */
+      if (wa) { wa.className = 'btn-line'; wa.insertAdjacentHTML('beforebegin', '<span class="send-alt"></span>'); }
       if (em) em.className = 'btn-line';
     } else direct.firstElementChild.textContent = t('dSend');
+    var alt = row.querySelector('.send-alt'); if (alt) alt.textContent = t('sendAlt');
     $('#formNote').textContent = t('dNoteQuick');
     $('#formNote').classList.remove('is-ok', 'is-error');
     lastSend = 'direct';

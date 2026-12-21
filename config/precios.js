@@ -94,7 +94,7 @@ IMPULSE.precios = {
       nombre: { es: "Impulse Prime", en: "Impulse Prime" },
       precio: 299990,
       tono: "oscuro",
-      para: { es: "Tu tienda online lista para vender sola: carrito, pagos, pedidos y correos automáticos.", en: "Your online store ready to sell on its own: cart, payments, orders and automatic emails." },
+      para: { es: "Una tienda online completa: carrito, pagos, pedidos y correos de compra.", en: "A complete online store: cart, payments, orders and purchase emails." },
       destacados: [
         { es: "Todo lo de Negocio", en: "Everything in Business" },
         { es: "Carrito con Webpay y 30 productos", en: "Cart with Webpay and 30 products" },
@@ -130,6 +130,7 @@ IMPULSE.precios = {
     { nombre: { es: "Dominio y hosting, primer año", en: "Domain and hosting, first year" }, landing: true, negocio: true, tienda: true },
     { nombre: { es: "WhatsApp, formulario y Google Maps", en: "WhatsApp, form and Google Maps" }, landing: true, negocio: true, tienda: true },
     { nombre: { es: "Cobro con tarjeta por Webpay", en: "Card payments through Webpay" }, landing: { extra: "webpay" }, negocio: true, tienda: true },
+    { nombre: { es: "Cómo compra tu cliente", en: "How your customer buys" }, landing: { es: "Te escribe o te llama", en: "Messages or calls you" }, negocio: { es: "Paga un producto o servicio a la vez", en: "Pays for one product or service at a time" }, tienda: { es: "Junta varios productos y paga todo junto", en: "Adds several products and pays once" } },
     { nombre: { es: "Carrito de compras", en: "Shopping cart" }, landing: { extra: "carrito" }, negocio: { extra: "carrito" }, tienda: true },
     { nombre: { es: "Panel de productos y pedidos", en: "Product and order panel" }, landing: { extra: "pedidos" }, negocio: { extra: "pedidos" }, tienda: true },
     { nombre: { es: "Correos automáticos de compra", en: "Automatic purchase emails" }, landing: { extra: "correos" }, negocio: { extra: "correos" }, tienda: true },
@@ -418,7 +419,7 @@ IMPULSE.precios = {
   especial: {
     enlace: "experiencia-360/",
     nombre: { es: "Experiencia 360°", en: "360° Experience" },
-    precio: 790000,
+    precio: 499990,
     texto: { es: "Tus clientes giran tu producto con el dedo, como el frasco de Selvática. Cada proyecto se cotiza.", en: "Your customers spin your product with a finger, like the Selvática bottle. Each project is quoted." }
   },
   /* Pago de los planes con Webpay Plus.
