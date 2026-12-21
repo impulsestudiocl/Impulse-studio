@@ -45,14 +45,14 @@ const catalog = [
   },
   {
     "id": "logo",
-    "name": "Diseño de logotipo",
-    "price": 35000,
+    "name": "Diseño de logotipo básico",
+    "price": 10000,
     "max": 1
   },
   {
     "id": "animaciones",
     "name": "Animaciones avanzadas",
-    "price": 30000,
+    "price": 20000,
     "max": 1
   },
   {
@@ -64,7 +64,7 @@ const catalog = [
   {
     "id": "catalogo",
     "name": "Catálogo digital básico",
-    "price": 40000,
+    "price": 30000,
     "max": 1
   },
   {
@@ -82,7 +82,7 @@ const catalog = [
   {
     "id": "productos10",
     "name": "Carga de 10 productos adicionales",
-    "price": 15000,
+    "price": 10000,
     "max": 20
   },
   {
@@ -113,37 +113,37 @@ const catalog = [
   {
     "id": "reservas",
     "name": "Sistema de reservas",
-    "price": 50000,
+    "price": 40000,
     "max": 1
   },
   {
     "id": "chatbot",
     "name": "Chatbot básico",
-    "price": 30000,
+    "price": 20000,
     "max": 1
   },
   {
     "id": "correos",
     "name": "Correos automatizados",
-    "price": 30000,
+    "price": 20000,
     "max": 1
   },
   {
     "id": "multidioma",
     "name": "Sitio multidioma",
-    "price": 40000,
+    "price": 15000,
     "max": 1
   },
   {
     "id": "login",
     "name": "Registro e inicio de sesión",
-    "price": 50000,
+    "price": 40000,
     "max": 1
   },
   {
     "id": "cotizador",
     "name": "Cotizador automático",
-    "price": 60000,
+    "price": 50000,
     "max": 1
   },
   {
@@ -162,13 +162,13 @@ const catalog = [
   {
     "id": "seo",
     "name": "SEO avanzado inicial",
-    "price": 50000,
+    "price": 40000,
     "max": 1
   },
   {
     "id": "auditoria",
     "name": "Auditoría web",
-    "price": 20000,
+    "price": 15000,
     "max": 1
   },
   {

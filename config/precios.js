@@ -177,14 +177,14 @@ IMPULSE.precios = {
     {
       id: "logo",
       categoria: "diseno",
-      precio: 35000,
-      nombre: { es: "Diseño de logotipo", en: "Logo design" },
+      precio: 10000,
+      nombre: { es: "Diseño de logotipo básico", en: "Basic logo design" },
       simple: { es: "El símbolo de tu marca, listo para tu web, redes y local.", en: "Your brand's symbol, ready for your website, social media and shop." }
     },
     {
       id: "animaciones",
       categoria: "diseno",
-      precio: 30000,
+      precio: 20000,
       nombre: { es: "Animaciones avanzadas", en: "Advanced animations" },
       simple: { es: "Movimientos y efectos al bajar por la página que la hacen memorable.", en: "Motion and effects as you scroll that make the page memorable." }
     },
@@ -199,7 +199,7 @@ IMPULSE.precios = {
     {
       id: "catalogo",
       categoria: "comercio",
-      precio: 40000,
+      precio: 30000,
       nombre: { es: "Catálogo digital básico", en: "Basic digital catalogue" },
       simple: { es: "Una vitrina con tus productos, fotos y precios.", en: "A showcase with your products, photos and prices." }
     },
@@ -224,7 +224,7 @@ IMPULSE.precios = {
     {
       id: "productos10",
       categoria: "comercio",
-      precio: 15000,
+      precio: 10000,
       porUnidad: true,
       nombre: { es: "Carga de 10 productos adicionales", en: "Upload of 10 extra products" },
       simple: { es: "Subimos 10 productos más, con foto, descripción y precio.", en: "We upload 10 more products, with photo, description and price." },
@@ -275,42 +275,42 @@ IMPULSE.precios = {
     {
       id: "reservas",
       categoria: "funciones",
-      precio: 50000,
+      precio: 40000,
       nombre: { es: "Sistema de reservas", en: "Booking system" },
       simple: { es: "Tus clientes reservan hora o mesa desde la web, sin llamar.", en: "Customers book a time or table online, without calling." }
     },
     {
       id: "chatbot",
       categoria: "funciones",
-      precio: 30000,
+      precio: 20000,
       nombre: { es: "Chatbot básico", en: "Basic chatbot" },
       simple: { es: "Un asistente que responde las preguntas frecuentes a toda hora.", en: "An assistant that answers common questions around the clock." }
     },
     {
       id: "correos",
       categoria: "funciones",
-      precio: 30000,
+      precio: 20000,
       nombre: { es: "Correos automatizados", en: "Automated emails" },
       simple: { es: "Correos que se envían solos: confirmaciones, avisos o recordatorios.", en: "Emails that send themselves: confirmations, notices or reminders." }
     },
     {
       id: "multidioma",
       categoria: "funciones",
-      precio: 40000,
+      precio: 15000,
       nombre: { es: "Sitio multidioma", en: "Multilingual site" },
       simple: { es: "Tu web en otro idioma, para turistas o clientes de afuera.", en: "Your site in another language, for tourists or customers abroad." }
     },
     {
       id: "login",
       categoria: "funciones",
-      precio: 50000,
+      precio: 40000,
       nombre: { es: "Registro e inicio de sesión", en: "Sign-up and log-in" },
       simple: { es: "Tus clientes crean una cuenta para guardar sus datos y pedidos.", en: "Customers create an account to save their details and orders." }
     },
     {
       id: "cotizador",
       categoria: "funciones",
-      precio: 60000,
+      precio: 50000,
       nombre: { es: "Cotizador automático", en: "Automatic quote builder" },
       simple: { es: "Tus clientes calculan un precio solos, como aquí.", en: "Customers work out a price on their own, like here." }
     },
@@ -337,14 +337,14 @@ IMPULSE.precios = {
       webActual: "tambien",
       detalle: { es: "Títulos y descripciones de cada página, datos de tu negocio para Google, mapa del sitio y alta en Search Console. Nadie puede garantizar una posición.", en: "Titles and descriptions for each page, business data for Google, sitemap and Search Console setup. Nobody can guarantee a position." },
       categoria: "optimizacion",
-      precio: 50000,
+      precio: 40000,
       nombre: { es: "SEO avanzado inicial", en: "Advanced initial SEO" },
       simple: { es: "Preparamos tu web para que Google entienda qué vendes y dónde.", en: "We prepare your site so Google understands what you sell and where." }
     },
     {
       id: "auditoria",
       categoria: "optimizacion",
-      precio: 20000,
+      precio: 15000,
       nombre: { es: "Auditoría web", en: "Website audit" },
       simple: { es: "Revisamos tu web actual y te decimos qué mejorar y por qué.", en: "We review your current site and tell you what to improve and why." },
       detalle: { es: "Miramos cómo se ve en celular, cuánto demora, si se entiende qué vendes y cómo aparece en Google. Recibes una lista ordenada por importancia.", en: "We look at how it works on phones, how long it takes, whether it is clear what you sell, and how it appears on Google. You get a list sorted by importance." },
