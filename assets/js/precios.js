@@ -267,7 +267,7 @@
         '<div class="px-block-head"><h3>' + esc(t('choose')) + '</h3><span class="px-opt">' + esc(t('oneOff')) + '</span><button class="px-cmp-btn" type="button" id="pxCompare" aria-haspopup="dialog">' + esc(t('cmpBtn')) + '</button></div>' +
         (promo ? '<div class="px-promo"><p><b>' + esc(t('promoTitle', { plan: N(plan(promo.plan)), price: money(promo.precio) })) + '</b> ' + esc(t('promoText', { n: promo.cupos })) + '</p>' +
           '<button class="px-promo-btn" type="button" id="pxPromo" aria-pressed="false"></button></div>' : '') +
-        '<div class="px-plans-wrap"><div class="px-xmas" data-navidad aria-hidden="true"></div>' +
+        '<div class="px-plans-wrap"><img class="px-xmas" data-navidad src="assets/img/navidad/guirnalda-1200.webp" srcset="assets/img/navidad/guirnalda-1200.webp 1200w, assets/img/navidad/guirnalda.webp 2400w" sizes="(max-width:1400px) 100vw, 1400px" width="2400" height="290" alt="" aria-hidden="true" loading="lazy" decoding="async">' +
         '<div class="px-plans" role="radiogroup" aria-label="' + esc(t('choose')) + '">' + plans.map(planCard).join('') + '</div></div>' +
         '<details class="px-all"><summary></summary><ul class="px-all-list"></ul></details>' +
         (P.especial ? '<div class="px-special"><div><h4>' + esc(N(P.especial)) + '</h4><p>' + esc(L(P.especial.texto)) + (P.especial.enlace ? ' <a href="' + esc(P.especial.enlace) + (en() ? '?lang=en' : '') + '">' + esc(t('spDemo')) + '</a>' : '') + '</p></div>' +

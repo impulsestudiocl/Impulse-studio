@@ -49,7 +49,7 @@ var seen=false;try{seen=sessionStorage.getItem('impulse-intro')==='1';sessionSto
 if(seen||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))r.classList.add('no-intro');})(document);
 </script>
 <!-- assets/css/sitio.css lo arma herramientas/generar.js uniendo los estilos de assets/css. Editar los originales y volver a generar. -->
-<link rel="stylesheet" href="assets/css/sitio.css?v=a9452a2c">
+<link rel="stylesheet" href="assets/css/sitio.css?v=c906b6a3">
 <!-- Navidad: fechas en config/navidad.js (se lee antes de pintar) -->
 <script src="config/navidad.js?v=c350f5e5"></script>
 
@@ -250,22 +250,22 @@ if(seen||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matc
       </div>
       <div class="compare-stage" data-reveal="mask">
         <!-- COMPARADOR:inicio -->
-        <div class="compare-box" id="compareBox" style="--pos:50%">
-          <picture>
-            <img class="cmp-img" src="assets/img/antes-despues/selvatica-antes.webp?v=0acc30d8" alt="Antes: página genérica de la perfumería, con una franja dorada de envío gratis, una foto con texto encima y tarjetas con emojis" data-i18n-attr="alt:cmpAltBefore" width="1440" height="900" loading="lazy" decoding="async">
-          </picture>
-          <div class="cmp-after">
-            <picture>
-              <img class="cmp-img" src="assets/img/antes-despues/selvatica-despues.webp?v=1ab9de8f" alt="Después: página de Selvática, con fondo negro, el nombre en letras finas y el frasco verde en 3D al centro" data-i18n-attr="alt:cmpAltAfter" width="1440" height="900" loading="lazy" decoding="async">
-            </picture>
-            <!-- Grabación de la página real, encima de la captura (assets/js/vivo.js). No es un enlace. -->
-            <div class="cmp-vivo" data-vivo-src="assets/video/vitrina/selvatica-portada.mp4" aria-hidden="true"></div>
-          </div>
-          <span class="cmp-tag cmp-tag-a" aria-hidden="true" data-i18n="before">Antes</span>
-          <span class="cmp-tag cmp-tag-b" aria-hidden="true" data-i18n="after">Después</span>
-          <div class="cmp-handle" aria-hidden="true"><span>⟷</span></div>
-          <label class="sr-only" for="compareRange" data-i18n="cmpRange">Posición del comparador entre antes y después</label>
-          <input class="cmp-range" id="compareRange" type="range" min="0" max="100" value="50" step="1">
+        <div class="compare-box" id="compareBox" style="--pos:50%">        
+          <picture>        
+            <img class="cmp-img" src="assets/img/antes-despues/selvatica-antes.webp?v=0acc30d8" alt="Antes: página genérica de la perfumería, con una franja dorada de envío gratis, una foto con texto encima y tarjetas con emojis" data-i18n-attr="alt:cmpAltBefore" width="1440" height="900" loading="lazy" decoding="async">        
+          </picture>        
+          <div class="cmp-after">        
+            <picture>        
+              <img class="cmp-img" src="assets/img/antes-despues/selvatica-despues.webp?v=1ab9de8f" alt="Después: página de Selvática, con fondo negro, el nombre en letras finas y el frasco verde en 3D al centro" data-i18n-attr="alt:cmpAltAfter" width="1440" height="900" loading="lazy" decoding="async">        
+            </picture>        
+            <!-- Grabación de la página real, encima de la captura (assets/js/vivo.js). No es un enlace. -->        
+            <div class="cmp-vivo" data-vivo-src="assets/video/vitrina/selvatica-portada.mp4" aria-hidden="true"></div>        
+          </div>        
+          <span class="cmp-tag cmp-tag-a" aria-hidden="true" data-i18n="before">Antes</span>        
+          <span class="cmp-tag cmp-tag-b" aria-hidden="true" data-i18n="after">Después</span>        
+          <div class="cmp-handle" aria-hidden="true"><span>⟷</span></div>        
+          <label class="sr-only" for="compareRange" data-i18n="cmpRange">Posición del comparador entre antes y después</label>        
+          <input class="cmp-range" id="compareRange" type="range" min="0" max="100" value="50" step="1">        
         </div>
         <!-- COMPARADOR:fin -->
       </div>
@@ -529,8 +529,8 @@ if(seen||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matc
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <!-- Configuración editable -->
-<script src="config/sitio.js?v=942f03fe" defer></script>
-<script src="config/textos.js?v=6531e143" defer></script>
+<script src="config/sitio.js?v=72a6351f" defer></script>
+<script src="config/textos.js?v=86a02447" defer></script>
 <script src="config/servicios.js?v=7d894791" defer></script>
 <script src="config/proyectos.js?v=9dae411f" defer></script>
 <script src="config/videos.js?v=210d07e6" defer></script>
@@ -543,16 +543,16 @@ if(seen||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matc
 <script src="assets/js/nucleo.js?v=ae95c51f" defer></script>
 <script src="assets/js/vistas.js?v=4c731bfc" defer></script>
 <script src="assets/js/analitica.js?v=47a1ef91" defer></script>
-<script src="assets/js/render.js?v=afd1ae57" defer></script>
+<script src="assets/js/render.js?v=08eba6ef" defer></script>
 <script src="assets/js/envio.js?v=594e1bbe" defer></script>
-<script src="assets/js/contacto.js?v=2b0ab34a" defer></script>
+<script src="assets/js/contacto.js?v=128cef78" defer></script>
 <script src="assets/js/medios.js?v=46c3b07e" defer></script>
-<script src="assets/js/main.js?v=9bf4d27e" defer></script>
+<script src="assets/js/main.js?v=9a2e7792" defer></script>
 <script src="assets/js/vivo.js?v=a5069019" defer></script>
-<script src="assets/js/galeria.js?v=6cfbe490" defer></script>
+<script src="assets/js/galeria.js?v=e5e92a51" defer></script>
 <script src="assets/js/vitrina.js?v=b02103bc" defer></script>
-<script src="assets/js/precios.js?v=8e9dbc03" defer></script>
+<script src="assets/js/precios.js?v=3ed870a0" defer></script>
 <script src="assets/js/pie.js?v=acc01005" defer></script>
-<script src="assets/js/interfaz.js?v=c86358ee" defer></script>
+<script src="assets/js/interfaz.js?v=0cd44e40" defer></script>
 </body>
 </html>
