@@ -12,10 +12,13 @@ IMPULSE.sitio = {
   lema: { es: 'Ideas que se hacen notar', en: 'Ideas that get noticed' },
   ubicacion: { es: 'Chile', en: 'Chile' },
 
+  /* Datos legales: aparecen en el pie, en /condiciones/, en /privacidad/ y en los datos para Google.
+     Falta agregar aquí el domicilio si deciden publicarlo. */
+  empresa: { razonSocial: 'Impulse Studio SpA', rut: '78.580.608-5', pais: 'Chile' },
+
   /* Dirección pública del sitio, con https:// y barra final.
-     Hoy es la dirección de GitHub Pages. Si contratas un dominio propio,
-     cámbiala aquí y ejecuta «node herramientas/generar.js» para actualizar
-     sitemap.xml, robots.txt, etiquetas canónicas y páginas de proyectos. */
+     Si cambia, ejecuta «node herramientas/generar.js» para actualizar
+     sitemap.xml, robots.txt, etiquetas canónicas y las demás páginas. */
   dominio: 'https://impulsestudio.cl/',
 
   whatsapp: {
@@ -67,23 +70,11 @@ IMPULSE.sitio = {
     ]
   },
 
-  /* Portada (V2.2 minimalista): qué se muestra en la página principal.
-     Nada se borra: cambia a true para volver a mostrarlo. */
+  /* Portada: secciones que se pueden ocultar sin borrarlas (true = visible). */
   portada: {
-    planes: false,        // sección «Modalidades» (las modalidades siguen dentro de la cotización detallada)
-
-    /* V2.5 «menos enredado»: secciones que se ocultan de la portada.
-       Nada se borra; cambia a true para volver a mostrarlas. */
-    estudio: false,       // frase «No se trata de publicar más…»
-    conceptuales: 'auto', // carrusel de proyectos conceptuales: 'auto' = solo si no hay proyectos reales en config/impulsadas.js
-    antesDespues: true,   // antes y después de Ramce's Joyería (imágenes en assets/img/antes-despues/)
-    diagnostico: false,   // diagnóstico de marca
-    faq: true,           // preguntas frecuentes
-    pildoras: false,      // botones de servicios bajo el texto de la portada
-    capitulos: false,     // capítulos del showreel bajo el video de portada
-    nosotros: 'auto',     // 'auto' = aparece sola cuando config/contenido.js tenga equipo real; true = siempre
-    faqVisibles: 6,       // preguntas frecuentes visibles antes de «Ver más»
-    filtrosDesde: 6       // los filtros del portafolio aparecen desde esta cantidad de proyectos
+    antesDespues: true,   // antes y después de Selvática (herramientas/comparador.html)
+    faq: true,            // preguntas frecuentes
+    faqVisibles: 6        // cuántas se ven antes de «Ver más»
   },
 
   /* Idiomas. El primero es el principal. La preferencia se guarda en el

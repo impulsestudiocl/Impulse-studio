@@ -12,6 +12,8 @@
    - vista: segunda vista del mismo proyecto. Con comparador: true muestra
      el antes y después de Selvática.
    - enlaces: visor: true lo abre dentro del sitio, sin mostrar la dirección.
+   - caso: cuenta el proyecto en tres partes (desafío, solución y funciones). Solo para clientes
+     reales y solo con funciones comprobadas en el sitio publicado. Opcional.
    - galeria: false = solo aparece en la vitrina de la portada, no en Proyectos.
    - demo: página completa que se abre en el visor desde la vitrina.
    - vitrina: su muestra en la portada (assets/img/vitrina/<imagen>.webp).
@@ -41,14 +43,13 @@ IMPULSE.galeria = [
   {
     id: 'selvatica', activo: true, galeria: false, tipo: 'conceptual', demo: 'https://impulsestudiocl.github.io/Selvatica/',
     nombre: 'Selvática', rubro: { es: 'Perfumería', en: 'Perfume' },
-    texto: { es: 'Una experiencia de producto que permite descubrir la fragancia y explorar el frasco en 360°.', en: 'A product experience to discover the fragrance and explore the bottle in 360°.' },
+    texto: { es: 'Una página para descubrir la fragancia: el frasco gira y se abre al bajar.', en: 'A page to discover the fragrance: the bottle turns and opens as you scroll.' },
     imagen: 'assets/img/galeria/selvatica.webp', movil: 'assets/img/galeria/selvatica-movil.webp',
     clip: 'assets/video/galeria/selvatica.mp4', clipMovil: 'assets/video/galeria/selvatica-movil.mp4',
     alt: { es: 'Página de Selvática: el frasco verde gira y se abre mientras aparecen las notas de la fragancia', en: 'Selvática page: the green bottle turns and opens while the fragrance notes appear' },
     vista: { comparador: true, ver: { es: 'Ver transformación', en: 'See the transformation' } },
     enlaces: [
-      { texto: { es: 'Recorrer el sitio', en: 'Browse the site' }, url: 'https://impulsestudiocl.github.io/Selvatica/', visor: true },
-      { texto: { es: 'Girar el frasco en 360°', en: 'Spin the bottle in 360°' }, url: 'experiencia-360/' }
+      { texto: { es: 'Recorrer el sitio', en: 'Browse the site' }, url: 'https://impulsestudiocl.github.io/Selvatica/', visor: true }
     ],
     vitrina: { orden: 1, imagen: 'selvatica', alt: { es: 'Página de inicio de Selvática, una perfumería: el nombre en letras finas y un frasco verde al centro', en: 'Selvática home page, a perfume brand: the name in thin letters and a green bottle in the centre' } }
   },
@@ -64,16 +65,18 @@ IMPULSE.galeria = [
       imagen: 'assets/img/galeria/solucar-2.webp', movil: 'assets/img/galeria/solucar-2-movil.webp',
       alt: { es: 'Tienda de Solucar Más con categorías, buscador y repuestos con su precio', en: 'Solucar Más store with categories, search and parts with their prices' }
     },
-    /* CONFIRMAR con los fundadores antes de cambiar a confirmado: true (no se muestra hasta entonces) */
+    /* Solo funciones comprobadas en solucarmas.cl el 21-12-2026. El panel interno y los correos no se
+       pueden ver desde afuera, por eso no se nombran. Sin resultados ni cifras hasta tenerlos medidos. */
     caso: {
-      confirmado: false,
-      problema: { es: 'Vender repuestos por internet sin que el cliente tenga que saber el código exacto de la pieza.', en: 'Selling car parts online without customers needing the exact part code.' },
-      solucion: { es: 'Una tienda que busca por patente o por nombre, con cotización por WhatsApp y pago con Webpay.', en: 'A store that searches by licence plate or name, with WhatsApp quotes and Webpay payments.' },
+      desafio: { es: 'Vender repuestos por internet a personas que saben qué auto tienen, pero no el código de la pieza que buscan.', en: 'Selling car parts online to people who know what car they drive, but not the code of the part they need.' },
+      solucion: { es: 'Una tienda que parte por la patente: identifica el vehículo, muestra lo que hay y, si la pieza no está en el catálogo, la cotiza.', en: 'A store that starts with the licence plate: it identifies the car, shows what is available and, if the part is not in the catalogue, quotes it.' },
       funciones: [
-        { es: 'Búsqueda por patente', en: 'Search by licence plate' },
-        { es: 'Catálogo con filtros y buscador', en: 'Catalogue with filters and search' },
-        { es: 'Carrito y pago con Webpay Plus', en: 'Cart and Webpay Plus payments' },
-        { es: 'Cotización por WhatsApp', en: 'Quotes on WhatsApp' }
+        { es: 'Búsqueda por patente, nombre o código', en: 'Search by licence plate, name or code' },
+        { es: 'Catálogo con categorías y filtro por vehículo', en: 'Catalogue with categories and a filter by car' },
+        { es: 'Asistente para quien no sabe qué pieza necesita', en: 'A guide for people who don’t know which part they need' },
+        { es: 'Carrito y pago integrado con Webpay Plus', en: 'Cart and Webpay Plus checkout' },
+        { es: 'Retiro en tienda o despacho', en: 'Store pickup or delivery' },
+        { es: 'Cuenta con compras y vehículos guardados', en: 'Customer account with purchases and saved cars' }
       ]
     },
     enlaces: [

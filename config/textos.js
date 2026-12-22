@@ -1,6 +1,7 @@
 /* =====================================================================
    TEXTOS E IDIOMAS
-   - meta: título y descripción de la página principal por idioma.
+   - meta: título y descripción de la página principal por idioma
+           (el español también se escribe en index.html con generar.js).
    - en:   traducción al inglés de los textos fijos del HTML (atributo
            data-i18n="clave"). El español vive en el propio HTML.
    - ui:   textos de la interfaz generada con JavaScript, en ambos idiomas.
@@ -10,10 +11,10 @@ window.IMPULSE = window.IMPULSE || {};
 
 IMPULSE.textos = {
   meta: {
-    es: { title: 'Impulse Studio · Diseño web, e-commerce e identidad digital en Chile',
-          description: 'Diseñamos páginas web, tiendas online y experiencias digitales a medida en Chile. Explora nuestras colecciones web y cotiza un proyecto para tu negocio.' },
-    en: { title: 'Impulse Studio · Web design, e-commerce and digital identity in Chile',
-          description: 'We design websites, online stores and tailored digital experiences in Chile. Explore our web collections and request a quote for your business.' }
+    es: { title: 'Diseño de páginas web y tiendas online en Chile · Impulse Studio',
+          description: 'Diseñamos páginas web y tiendas online a medida para pequeños negocios en Chile. Planes desde $99.990, con dominio y hosting por un año. Cotiza en línea.' },
+    en: { title: 'Web design and online stores in Chile · Impulse Studio',
+          description: 'We design custom websites and online stores for small businesses in Chile. Plans from CLP 99,990, with domain and hosting for one year. Get a quote online.' }
   },
 
   en: {
@@ -49,7 +50,7 @@ IMPULSE.textos = {
     testiKicker: 'Trust', testiTitle: 'What <span class="accent">our clients say.</span>',
     faqKicker: 'Before we start', faqTitle: 'Frequently asked <span class="outline">questions.</span>', faqTitlePlain: 'FAQ', faqAsk: 'Can\'t find your answer?', faqWa: 'Message us on WhatsApp',
     quoteKicker: 'Quote', quoteTitle: 'Get a <span class="accent">quote.</span>', quoteMode: 'Quote type',
-    quoteIntro: 'Send it via WhatsApp or email. Nothing is sent without your confirmation.',
+    quoteIntro: 'Tell us what you need and we will reply by email.',
     quickTime: '30 seconds', quickName: 'Quick quote', quickDesc: 'Service, optional budget and a short idea.',
     fullTime: '6 steps · 2 minutes', fullName: 'Detailed quote', fullDesc: 'Details per service for a more accurate proposal.',
     qfName: 'Your name', qfNamePh: 'What\'s your name?', qfNameErr: 'Please enter your name.', qfService: 'Service', qfBudget: 'Indicative budget', optional: '(optional)',
@@ -61,8 +62,8 @@ IMPULSE.textos = {
     waFloat: 'Message us on WhatsApp', playPause: 'Play or pause', closePlayer: 'Close player', fullscreen: 'Full screen',
     requestSimilar: 'Request something similar', viewProject: 'View project', prevReel: 'Previous reel', nextReel: 'Next reel', reelsKeys: 'Use ↑ ↓ or swipe',
     gallery: 'Gallery', zoomIn: 'Zoom in', closeGallery: 'Close gallery', prevImage: 'Previous image', nextImage: 'Next image', close: 'Close',
-    privacy1: 'This site doesn\'t use advertising cookies. Your quote and the message you write are stored only in your browser for the session. If you choose WhatsApp or your email app, the message is sent only when you confirm it.',
-    privacyDirect: 'If you use “Send request”, your name, email and the content of your request are stored in our database (Supabase) and sent by email (Gmail) so we can reply and send you a copy. Emails you write to contacto@impulsestudio.cl pass through Cloudflare, which forwards them to our inbox. We only use them to answer your request, we don\'t share them for advertising, and you can ask us to delete them by writing to contacto@impulsestudio.cl.',
+    privacy1: 'This site doesn\'t use advertising cookies or measure your visit. What you write in the form and your quote stay in your browser until you decide to send them.',
+    privacyDirect: 'When you press “Send request” we store your name, email and request so we can reply. We don\'t sell your data or use it for advertising, and you can ask us to delete it by writing to contacto@impulsestudio.cl.',
     privacy2: 'If you accept measurement, we use Google Analytics 4 to understand, in aggregate, how the page is used. You can change your decision at any time.',
     privacyReset: 'Change my measurement choice', privacy3: 'Your theme and language preferences are stored in your browser.',
     /* páginas de proyectos */
@@ -151,7 +152,7 @@ IMPULSE.textos = {
     qfMore: { es: '¿Algo más que debamos saber? (opcional)', en: 'Anything else we should know? (optional)' },
     qfMoreP: { es: 'Nombre de tu negocio, fechas, páginas que te gustan…', en: 'Your business name, dates, pages you like…' },
     qfOwnP: { es: 'Pega el enlace de tu web y cuéntanos qué quieres mejorar.', en: 'Paste the link to your website and tell us what you want to improve.' },
-    photoSoon: { es: 'Aquí va la foto', en: 'Photo goes here' }, generalEnquiry: { es: 'Consulta general', en: 'General enquiry' }, clientNote: { es: 'Mensaje', en: 'Message' },
+    generalEnquiry: { es: 'Consulta general', en: 'General enquiry' }, clientNote: { es: 'Mensaje', en: 'Message' },
     mailOpened: { es: 'Se abrió tu aplicación de correo con el mensaje listo. Si no se abrió, escríbenos a {mail}.', en: 'Your email app opened with the message ready. If it didn\'t, write to {mail}.' },
     requestCopied: { es: 'Solicitud copiada al portapapeles.', en: 'Request copied to clipboard.' },
     errService: { es: 'Elige al menos un servicio para continuar.', en: 'Choose at least one service to continue.' },
@@ -216,7 +217,8 @@ IMPULSE.textos = {
     /* Envío directo (assets/js/envio.js) */
     dSend: { es: 'Enviar solicitud', en: 'Send request' },
     dSending: { es: 'Enviando…', en: 'Sending…' },
-    dSentBtn: { es: 'Solicitud enviada', en: 'Request sent' }, sendAlt: { es: 'o envíala por', en: 'or send it by' },
+    dSentBtn: { es: 'Solicitud enviada', en: 'Request sent' }, sendAlt: { es: 'o', en: 'or' },
+    dDup: { es: 'Ya recibimos esta misma solicitud. Si quieres agregar algo, cámbiala y vuelve a enviarla.', en: 'We already received this same request. If you want to add something, change it and send it again.' },
     dEmail: { es: 'Tu correo', en: 'Your email' },
     dEmailHint: { es: '(te confirmamos ahí)', en: '(we\'ll confirm there)' },
     dEmailPh: { es: 'nombre@correo.com', en: 'name@email.com' },
@@ -224,13 +226,13 @@ IMPULSE.textos = {
     dConsentLink: { es: 'Ver privacidad', en: 'See privacy' },
     dConsentErr: { es: 'Marca la casilla para poder enviar la solicitud.', en: 'Tick the box so we can send your request.' },
     dIntroFull: { es: 'Envíala directo desde aquí: te llega una confirmación por correo y nosotros recibimos el aviso al instante.', en: 'Send it straight from here: you get a confirmation by email and we\'re notified right away.' },
-    dNoteQuick: { es: '«Enviar solicitud» la envía desde el sitio y te confirma por correo. También puedes usar WhatsApp o tu aplicación de correo.', en: '“Send request” sends it from the site and confirms by email. You can also use WhatsApp or your email app.' },
+    dNoteQuick: { es: 'Te llega una confirmación a tu correo.', en: 'You will get a confirmation by email.' },
     dNoteFull: { es: 'También puedes enviarla por WhatsApp o desde tu aplicación de correo. Los rangos de presupuesto son orientativos.', en: 'You can also send it via WhatsApp or from your email app. Budget ranges are indicative.' },
     dOk: { es: 'Listo. Recibimos tu solicitud y te enviamos una confirmación a {mail}. Si no la ves, revisa la carpeta de spam.', en: 'Done. We received your request and sent a confirmation to {mail}. If you can\'t see it, check your spam folder.' },
     dOkNoCopy: { es: 'Recibimos tu solicitud, pero no pudimos enviarte la confirmación por correo. Te responderemos igual.', en: 'We received your request, but couldn\'t email you a confirmation. We\'ll still get back to you.' },
     dErrLimit: { es: 'Recibimos varias solicitudes seguidas desde aquí. Espera un rato o escríbenos por WhatsApp.', en: 'We received several requests in a row from here. Please wait a while or write to us on WhatsApp.' },
     dErrData: { es: 'Revisa tu nombre, tu correo y el mensaje, y vuelve a intentarlo.', en: 'Check your name, email and message, and try again.' },
-    dErrGeneric: { es: 'No pudimos enviar la solicitud desde el sitio. Envíala por WhatsApp ({wa}) o con «Preparar correo»; tus datos siguen aquí.', en: 'We couldn\'t send the request from the site. Send it via WhatsApp ({wa}) or with “Prepare email”; your details are still here.' }
+    dErrGeneric: { es: 'No pudimos enviar la solicitud. Tus datos siguen aquí: vuelve a intentarlo o mándala por WhatsApp ({wa}) o por correo.', en: 'We couldn\'t send the request. Your details are still here: try again, or send it via WhatsApp ({wa}) or email.' }
   }
 };
 
@@ -337,11 +339,11 @@ Object.assign(IMPULSE.textos.en, {
     '<li><div><h3>We design</h3><p>Before writing any code we show you how your site will look, and we fine-tune it with you until it feels like your brand.</p><figure class="pr-fig pr-logos"><img src="assets/img/proceso/logo-antes.webp" width="480" height="77" loading="lazy" alt="Previous Impulse Studio logo"><img src="assets/img/marca/logo-claro.webp" width="480" height="86" loading="lazy" alt="Current Impulse Studio logo"><figcaption>Our own logo, before and after we fixed it.</figcaption></figure></div><span class="pr-tag">Revision rounds based on your plan</span></li>' +
     '<li><div><h3>We build</h3><p>We bring the design to life: fast, easy to use on a phone and ready to be found on Google.</p><figure class="pr-fig"><img src="assets/img/proceso/giro.webp" width="1200" height="284" loading="lazy" alt="The Selvática bottle at eight angles"><figcaption>Eight of the 48 images that make the Selvática bottle spin.</figcaption></figure></div><span class="pr-tag">Phone, tablet and computer</span></li>' +
     '<li><div><h3>We launch</h3><p>We put your website online, ready for customers. If you like, we look after it every month with a maintenance plan.</p></div><span class="pr-tag">Optional maintenance</span></li>',
-  navWork: 'Projects', nav360: '360° Experience', heroWork: 'See client work',
+  navWork: 'Projects', heroWork: 'See client work',
   wkTitle: 'Made for clients.',
   cmpIntro2: 'Selvática is a concept project by the studio. It is the same perfume brand, first with a common template and then with a custom design. Drag the line to compare.',
   vtNote: 'Concept projects by our studio.',
-  tmTitle: 'You talk directly with us.', tmText: 'We are Alonso and Cristóbal, the founders of Impulse Studio. You talk with the people who build your website, from start to finish.',
+  tmTitle: 'Two founders. One vision.', tmText: 'We are Cristóbal and Alonso, the founders of Impulse Studio. We combine design, technology and strategy to help businesses grow online. You work directly with us, from the first conversation until your website is live.',
   quoteTitle: 'Have a different project?'
 });
 Object.assign(IMPULSE.textos.ui, {
@@ -369,6 +371,8 @@ Object.assign(IMPULSE.textos.en, {
 /* V4.1 */
 Object.assign(IMPULSE.textos.en, {
   navFaq: 'FAQ',
-  pxIntro: 'Total prices, taxes included. Plans come with domain and hosting for the first year; you choose the add-ons.',
+  pxIntro: 'The price you see is the total you pay. Every plan comes with domain and hosting for one year; you choose the add-ons.',
+  navAbout: 'About us', terms: 'Terms', faqTerms: 'Read the full terms', privacyFull: 'Read the full policy',
+  ftLegal: 'Impulse Studio SpA, Chilean tax ID (RUT) 78.580.608-5',
   cmpIntro: 'Our own demo with a fictional brand: the same perfume shop with a generic template and with a custom design. Drag to compare.'
 });

@@ -41,12 +41,13 @@
     if (persist) { try { localStorage.setItem('impulse-theme', t); } catch (e) {} }
     paintTheme();
   }
-  themeBtn.addEventListener('click', function (e) {
-    var next = root.dataset.theme === 'dark' ? 'light' : 'dark';
-    /* Sin transiciones mientras cambia: todos los colores pasan en un solo cuadro */
-    root.classList.add('theme-switch');
-    setTheme(next, true);
-    requestAnimationFrame(function () { requestAnimationFrame(function () { root.classList.remove('theme-switch'); }); });
+  themeBtn.addEventListener('click', function () {
+    I.despues(function () {
+      /* Sin transiciones mientras cambia: todos los colores pasan en un solo cuadro */
+      root.classList.add('theme-switch');
+      setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark', true);
+      requestAnimationFrame(function () { requestAnimationFrame(function () { root.classList.remove('theme-switch'); }); });
+    });
   });
   /* Sigue el tema del sistema mientras la persona no haya elegido uno */
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function (e) {
@@ -266,7 +267,9 @@
     menuBtn.setAttribute('aria-label', menuIsOpen() ? t('menuClose') : t('menuOpen'));
   }
   function openMenu() {
-    lastFocus = document.activeElement;
+    /* Safari no enfoca los botones al tocarlos: el foco parte del botón y vuelve a él */
+    menuBtn.focus({ preventScroll: true });
+    lastFocus = menuBtn;
     menu.hidden = false;
     menu.removeAttribute('inert');
     menu.scrollTop = 0;
@@ -334,11 +337,18 @@
     d.addEventListener('close', function () { document.body.style.overflow = ''; });
   });
   $$('dialog.reels [data-close]').forEach(function (b) { b.addEventListener('click', function () { b.closest('dialog').close(); }); });
-  var op = $('#openPrivacy');
-  if (op) op.addEventListener('click', function () {
+  /* Resumen de privacidad: se abre desde el formulario, sin perder lo escrito */
+  document.addEventListener('click', function (e) {
+    if (!e.target.closest('[data-open-privacy]')) return;
     if (I.analitica && I.analitica.activa) { $('#privacyAnalytics').hidden = false; $('#resetConsent').hidden = false; }
     openDialog($('#privacyDialog'));
   });
+  /* Las páginas legales se abren en el idioma elegido */
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a[data-legal]');
+    if (a && I.lang === 'en') a.href = a.getAttribute('href').replace(/\?.*$/, '') + '?lang=en';
+    else if (a) a.href = a.getAttribute('href').replace(/\?.*$/, '');
+  }, true);
   var rc = $('#resetConsent'); if (rc) rc.addEventListener('click', function () { I.analitica.reiniciar(); });
 
   /* ---------- 8 · Portafolio (carrusel horizontal) ---------- */

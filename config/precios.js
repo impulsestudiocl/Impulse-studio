@@ -1,7 +1,7 @@
 /* =====================================================================
    IMPULSE STUDIO · PLANES, EXTRAS Y MANTENCIONES
    Datos del cotizador interactivo de la sección «Precios» (#precios).
-   Todos los valores son en pesos chilenos (CLP) y son precios totales, con impuestos incluidos.
+   Todos los valores son en pesos chilenos (CLP) y son el importe total que paga el cliente.
 
    - planes: planes de desarrollo web (pago único).
      tono: color de la tarjeta ('claro', 'medio' u 'oscuro').
@@ -9,6 +9,7 @@
      aparecen como «Incluido» y no se cobran de nuevo.
    - extras: servicios adicionales (pago único), agrupados por categoría.
      simple: explicación en palabras simples, para quien no sabe de webs.
+     alcance: qué incluye, qué entrega el cliente y qué queda fuera («Qué incluye» y /condiciones/).
      desde: true = precio estimado: se muestra «Desde» y se confirma antes de empezar.
      porUnidad: true = se puede elegir cantidad (+ / −).
      paginasExtra: páginas que el plan trae sobre Landing (para comparar planes).
@@ -19,12 +20,9 @@
      'tambien' = en los dos (web nueva y web actual).
      costoExterno: gasto que no cobra el estudio; se avisa en todos los resúmenes.
    - aCotizar: lo que se puede pedir para una web que ya existe, sin precio fijo.
-     detalle: qué incluye el servicio; se muestra en «Ya tengo una web». CONFIRMAR con los fundadores.
    - comparacion: filas de «Comparar planes». true = incluido, false = no incluido,
      { extra: id } = se puede sumar si el plan no lo trae.
    - lanzamiento: oferta con cupos; se confirma a mano. activo: false la quita.
-   - especial: trabajo que siempre se cotiza (no se suma al total).
-     enlace: página con el ejemplo.
    - objetivos: atajos «¿Qué quieres lograr?» que sugieren extras.
    - mantenciones: planes mensuales opcionales.
    - condiciones: notas que se muestran bajo el resumen.
@@ -164,7 +162,11 @@ IMPULSE.precios = {
       precio: 10000,
       porUnidad: true,
       nombre: { es: "Sección adicional", en: "Extra section" },
-      simple: { es: "Un bloque más en tu página, como «Nosotros», «Preguntas» u «Opiniones».", en: "One more block on your page, like \"About us\", \"FAQ\" or \"Reviews\"." }
+      simple: { es: "Un bloque más en tu página, como «Nosotros», «Preguntas» u «Opiniones».", en: "One more block on your page, like \"About us\", \"FAQ\" or \"Reviews\"." },
+      alcance: [
+        { es: "Un bloque con el texto y las imágenes que nos entregas, en el mismo estilo de tu página.", en: "One block with the text and images you send us, in the same style as your page." },
+        { es: "No incluye funciones como formularios, pagos o reservas.", en: "Does not include features such as forms, payments or bookings." }
+      ]
     },
     {
       id: "pagina",
@@ -172,21 +174,34 @@ IMPULSE.precios = {
       precio: 15000,
       porUnidad: true,
       nombre: { es: "Página adicional", en: "Extra page" },
-      simple: { es: "Una página aparte dentro de tu sitio, con su propio enlace.", en: "A separate page on your site, with its own link." }
+      simple: { es: "Una página aparte dentro de tu sitio, con su propio enlace.", en: "A separate page on your site, with its own link." },
+      alcance: [
+        { es: "Hasta 4 secciones, con el mismo diseño del sitio y su lugar en el menú.", en: "Up to 4 sections, with the same design as the site and its own place in the menu." },
+        { es: "Tú entregas los textos y las fotos.", en: "You provide the texts and photos." }
+      ]
     },
     {
       id: "logo",
       categoria: "diseno",
       precio: 10000,
       nombre: { es: "Diseño de logotipo básico", en: "Basic logo design" },
-      simple: { es: "El símbolo de tu marca, listo para tu web, redes y local.", en: "Your brand's symbol, ready for your website, social media and shop." }
+      simple: { es: "El símbolo de tu marca, listo para tu web, redes y local.", en: "Your brand's symbol, ready for your website, social media and shop." },
+      alcance: [
+        { es: "Una propuesta sencilla y una ronda de ajustes.", en: "One simple proposal and one round of changes." },
+        { es: "Recibes los archivos para web e impresión (SVG y PNG), en versión clara y oscura.", en: "You get the files for web and print (SVG and PNG), in light and dark versions." },
+        { es: "No incluye manual de marca ni el registro de la marca.", en: "Does not include a brand manual or trademark registration." }
+      ]
     },
     {
       id: "animaciones",
       categoria: "diseno",
       precio: 20000,
       nombre: { es: "Animaciones avanzadas", en: "Advanced animations" },
-      simple: { es: "Movimientos y efectos al bajar por la página que la hacen memorable.", en: "Motion and effects as you scroll that make the page memorable." }
+      simple: { es: "Movimientos y efectos al bajar por la página que la hacen memorable.", en: "Motion and effects as you scroll that make the page memorable." },
+      alcance: [
+        { es: "Hasta 3 animaciones en una página: al bajar, al pasar el mouse o en las imágenes.", en: "Up to 3 animations on one page: on scroll, on hover or on images." },
+        { es: "No incluye video ni modelos 3D.", en: "Does not include video or 3D models." }
+      ]
     },
     {
       id: "banner",
@@ -194,21 +209,35 @@ IMPULSE.precios = {
       precio: 10000,
       porUnidad: true,
       nombre: { es: "Banner personalizado", en: "Custom banner" },
-      simple: { es: "Una imagen grande para destacar una oferta o novedad.", en: "A large image to highlight an offer or news." }
+      simple: { es: "Una imagen grande para destacar una oferta o novedad.", en: "A large image to highlight an offer or news." },
+      alcance: [
+        { es: "Un diseño para computador y su versión para celular, con una ronda de ajustes.", en: "One design for desktop and its phone version, with one round of changes." },
+        { es: "Tú entregas las fotos y el texto de la oferta.", en: "You provide the photos and the offer text." }
+      ]
     },
     {
       id: "catalogo",
       categoria: "comercio",
       precio: 30000,
       nombre: { es: "Catálogo digital básico", en: "Basic digital catalogue" },
-      simple: { es: "Una vitrina con tus productos, fotos y precios.", en: "A showcase with your products, photos and prices." }
+      simple: { es: "Una vitrina con tus productos, fotos y precios.", en: "A showcase with your products, photos and prices." },
+      alcance: [
+        { es: "Hasta 20 productos con foto, nombre, descripción y precio.", en: "Up to 20 products with photo, name, description and price." },
+        { es: "Tú entregas las fotos y los datos de cada producto; nosotros los subimos.", en: "You provide the photos and details of each product; we upload them." },
+        { es: "Tus clientes preguntan por WhatsApp. Para cobrar en línea, suma Webpay.", en: "Customers ask on WhatsApp. To take payments online, add Webpay." }
+      ]
     },
     {
       id: "webpay",
       categoria: "comercio",
       precio: 50000,
       nombre: { es: "Integración Webpay estándar", en: "Standard Webpay integration" },
-      simple: { es: "Que te paguen con tarjeta de débito o crédito. Sirve también en una Landing.", en: "Get paid by debit or credit card. It also works on a Landing." }
+      simple: { es: "Que te paguen con tarjeta de débito o crédito. Sirve también en una Landing.", en: "Get paid by debit or credit card. It also works on a Landing." },
+      alcance: [
+        { es: "Webpay Plus de Transbank, para pagar un producto o servicio a la vez.", en: "Transbank's Webpay Plus, to pay for one product or service at a time." },
+        { es: "Incluye las pruebas que pide Transbank para activarlo.", en: "Includes the tests Transbank requires to activate it." },
+        { es: "El contrato con Transbank va a tu nombre y sus comisiones se las pagas a ellos.", en: "The Transbank contract is in your name and you pay their fees directly." }
+      ]
     },
     {
       id: "carrito",
@@ -216,6 +245,10 @@ IMPULSE.precios = {
       precio: 50000,
       nombre: { es: "Carrito de compras", en: "Shopping cart" },
       simple: { es: "Tus clientes juntan varios productos y pagan todo de una vez.", en: "Customers gather several products and pay for everything at once." },
+      alcance: [
+        { es: "Agregar, quitar, cambiar cantidades y pagar todo junto con Webpay.", en: "Add, remove, change quantities and pay for everything together with Webpay." },
+        { es: "Necesita catálogo y Webpay. Si tu plan no los trae, se suman solos.", en: "Needs the catalogue and Webpay. If your plan doesn't include them, they are added automatically." }
+      ],
       requiere: [
         "catalogo",
         "webpay"
@@ -228,6 +261,10 @@ IMPULSE.precios = {
       porUnidad: true,
       nombre: { es: "Carga de 10 productos adicionales", en: "Upload of 10 extra products" },
       simple: { es: "Subimos 10 productos más, con foto, descripción y precio.", en: "We upload 10 more products, with photo, description and price." },
+      alcance: [
+        { es: "Subimos 10 productos con las fotos y los datos que nos entregas.", en: "We upload 10 products with the photos and details you send us." },
+        { es: "No incluye tomar ni retocar fotos, ni escribir las descripciones.", en: "Does not include taking or editing photos, or writing descriptions." }
+      ],
       requiere: [
         "catalogo"
       ]
@@ -237,7 +274,12 @@ IMPULSE.precios = {
       categoria: "comercio",
       precio: 50000,
       nombre: { es: "Gestión de inventario", en: "Inventory management" },
-      simple: { es: "El stock se descuenta solo con cada venta y avisa cuando algo se agota.", en: "Stock updates itself with each sale and warns you when something sells out." },
+      simple: { es: "Controla cuánto te queda de cada producto y avisa cuando algo se agota.", en: "Keeps track of how many units you have left and warns you when something sells out." },
+      alcance: [
+        { es: "Un lugar para ver y cambiar cuánto te queda de cada producto, con aviso cuando se agota.", en: "A place to see and change how many units of each product you have left, with a warning when it sells out." },
+        { es: "Si vendes con Webpay, el stock baja solo con cada compra.", en: "If you sell with Webpay, stock goes down by itself with each purchase." },
+        { es: "No incluye conexión con tu caja u otro sistema.", en: "Does not include connecting to your till or another system." }
+      ],
       requiere: [
         "catalogo"
       ]
@@ -248,6 +290,10 @@ IMPULSE.precios = {
       precio: 80000,
       nombre: { es: "Gestión de pedidos", en: "Order management" },
       simple: { es: "Un panel para ver, preparar y seguir cada compra.", en: "A panel to view, prepare and follow every order." },
+      alcance: [
+        { es: "Ves cada compra, los datos de quien compró y cambias su estado.", en: "See every purchase, the buyer's details, and change its status." },
+        { es: "No emite boletas ni se conecta con otros sistemas.", en: "Does not issue receipts or connect to other systems." }
+      ],
       requiere: [
         "carrito"
       ]
@@ -259,6 +305,11 @@ IMPULSE.precios = {
       desde: true,
       nombre: { es: "Integración con empresa de despacho", en: "Shipping company integration" },
       simple: { es: "Tu tienda se conecta con la empresa de envíos para calcular y coordinar despachos.", en: "Your store connects with the courier to calculate and arrange deliveries." },
+      alcance: [
+        { es: "Una empresa de envíos que permita conectarse con tu tienda.", en: "One courier that allows connecting to your store." },
+        { es: "La cuenta con esa empresa va a tu nombre y sus tarifas se las pagas a ellos.", en: "The courier account is in your name and you pay their rates directly." },
+        { es: "El precio final depende de lo que esa empresa permita. Te lo damos por escrito antes de empezar.", en: "The final price depends on what that courier allows. We give it to you in writing before starting." }
+      ],
       requiere: [
         "carrito"
       ]
@@ -270,6 +321,11 @@ IMPULSE.precios = {
       desde: true,
       nombre: { es: "Integración Webpay a medida", en: "Custom Webpay integration" },
       simple: { es: "Pagos con tarjeta ajustados a tu forma de cobrar. Reemplaza al Webpay estándar.", en: "Card payments adapted to how you charge. Replaces standard Webpay." },
+      alcance: [
+        { es: "Para cobros que no son un pago simple, como abonos o montos que cambian.", en: "For charges that are not a simple payment, such as deposits or variable amounts." },
+        { es: "Depende de lo que permita tu contrato con Transbank.", en: "Depends on what your Transbank contract allows." },
+        { es: "Te damos el precio final por escrito antes de empezar.", en: "We give you the final price in writing before starting." }
+      ],
       mejora: "webpay"
     },
     {
@@ -277,42 +333,67 @@ IMPULSE.precios = {
       categoria: "funciones",
       precio: 40000,
       nombre: { es: "Sistema de reservas", en: "Booking system" },
-      simple: { es: "Tus clientes reservan hora o mesa desde la web, sin llamar.", en: "Customers book a time or table online, without calling." }
+      simple: { es: "Tus clientes reservan hora o mesa desde la web, sin llamar.", en: "Customers book a time or table online, without calling." },
+      alcance: [
+        { es: "Un calendario con tus horarios y hasta 5 servicios. Cada reserva te llega por correo.", en: "One calendar with your hours and up to 5 services. Every booking reaches you by email." },
+        { es: "No incluye cobrar la reserva ni conectarse con otra agenda.", en: "Does not include charging for the booking or connecting to another calendar." }
+      ]
     },
     {
       id: "chatbot",
       categoria: "funciones",
       precio: 20000,
       nombre: { es: "Chatbot básico", en: "Basic chatbot" },
-      simple: { es: "Un asistente que responde las preguntas frecuentes a toda hora.", en: "An assistant that answers common questions around the clock." }
+      simple: { es: "Un asistente que responde las preguntas frecuentes a toda hora.", en: "An assistant that answers common questions around the clock." },
+      alcance: [
+        { es: "Hasta 15 preguntas con respuestas escritas de antemano.", en: "Up to 15 questions with answers written in advance." },
+        { es: "No usa inteligencia artificial: si no tiene la respuesta, ofrece tu WhatsApp.", en: "It doesn't use AI: if it doesn't have the answer, it offers your WhatsApp." }
+      ]
     },
     {
       id: "correos",
       categoria: "funciones",
       precio: 20000,
       nombre: { es: "Correos automatizados", en: "Automated emails" },
-      simple: { es: "Correos que se envían solos: confirmaciones, avisos o recordatorios.", en: "Emails that send themselves: confirmations, notices or reminders." }
+      simple: { es: "Correos que se envían solos: confirmaciones, avisos o recordatorios.", en: "Emails that send themselves: confirmations, notices or reminders." },
+      alcance: [
+        { es: "Hasta 3 tipos de correo, por ejemplo: aviso para ti, confirmación y recordatorio.", en: "Up to 3 types of email, for example: a notice for you, a confirmation and a reminder." },
+        { es: "No incluye campañas masivas.", en: "Does not include mass campaigns." }
+      ]
     },
     {
       id: "multidioma",
       categoria: "funciones",
       precio: 15000,
       nombre: { es: "Sitio multidioma", en: "Multilingual site" },
-      simple: { es: "Tu web en otro idioma, para turistas o clientes de afuera.", en: "Your site in another language, for tourists or customers abroad." }
+      simple: { es: "Tu web en otro idioma, para turistas o clientes de afuera.", en: "Your site in another language, for tourists or customers abroad." },
+      alcance: [
+        { es: "Un idioma más para una página de hasta 5 secciones.", en: "One more language for a page with up to 5 sections." },
+        { es: "Tú revisas y apruebas la traducción.", en: "You review and approve the translation." },
+        { es: "Si tu sitio tiene más páginas, lo cotizamos aparte.", en: "If your site has more pages, we quote it separately." }
+      ]
     },
     {
       id: "login",
       categoria: "funciones",
       precio: 40000,
       nombre: { es: "Registro e inicio de sesión", en: "Sign-up and log-in" },
-      simple: { es: "Tus clientes crean una cuenta para guardar sus datos y pedidos.", en: "Customers create an account to save their details and orders." }
+      simple: { es: "Tus clientes crean una cuenta para guardar sus datos.", en: "Customers create an account to save their details." },
+      alcance: [
+        { es: "Crear una cuenta, entrar y recuperar la contraseña con el correo.", en: "Create an account, log in and recover the password by email." },
+        { es: "No incluye entrar con Google ni con redes sociales.", en: "Does not include logging in with Google or social media." }
+      ]
     },
     {
       id: "cotizador",
       categoria: "funciones",
       precio: 50000,
       nombre: { es: "Cotizador automático", en: "Automatic quote builder" },
-      simple: { es: "Tus clientes calculan un precio solos, como aquí.", en: "Customers work out a price on their own, like here." }
+      simple: { es: "Tus clientes calculan un precio solos, como aquí.", en: "Customers work out a price on their own, like here." },
+      alcance: [
+        { es: "Hasta 20 opciones con precio fijo. El resumen llega a tu WhatsApp o correo.", en: "Up to 20 fixed-price options. The summary reaches your WhatsApp or email." },
+        { es: "Si los precios siguen reglas más complejas, lo cotizamos aparte.", en: "If your prices follow more complex rules, we quote it separately." }
+      ]
     },
     {
       id: "panel",
@@ -320,7 +401,11 @@ IMPULSE.precios = {
       precio: 80000,
       desde: true,
       nombre: { es: "Panel administrativo personalizado", en: "Custom admin panel" },
-      simple: { es: "Un panel hecho a tu medida para manejar lo que tu negocio necesite.", en: "A panel made for you to manage whatever your business needs." }
+      simple: { es: "Un panel hecho a tu medida para manejar lo que tu negocio necesite.", en: "A panel made for you to manage whatever your business needs." },
+      alcance: [
+        { es: "El precio depende de los módulos que necesites, como productos, clientes o contenidos.", en: "The price depends on the modules you need, such as products, customers or content." },
+        { es: "La cotización detalla cada módulo y su precio antes de empezar.", en: "The quote lists each module and its price before we start." }
+      ]
     },
     {
       id: "chatbotIA",
@@ -328,18 +413,27 @@ IMPULSE.precios = {
       precio: 100000,
       desde: true,
       nombre: { es: "Chatbot con inteligencia artificial", en: "AI chatbot" },
-      simple: { es: "Conversa y responde con la información de tu negocio. El consumo mensual de la IA se paga aparte, directo al proveedor.", en: "Chats and answers with your business information. Monthly AI usage is paid separately, directly to the provider." },
+      simple: { es: "Conversa y responde con la información de tu negocio.", en: "Chats and answers with your business information." },
+      alcance: [
+        { es: "Responde con la información que nos entregas y ofrece hablar con una persona cuando no sabe.", en: "It answers with the information you give us and offers to talk to a person when it doesn't know." },
+        { es: "El consumo mensual de la IA se paga aparte, directo al proveedor y con un tope acordado.", en: "Monthly AI usage is paid separately, directly to the provider and with an agreed limit." },
+        { es: "Te damos el precio final por escrito antes de empezar.", en: "We give you the final price in writing before starting." }
+      ],
       mejora: "chatbot",
       costoExterno: { es: "La instalación del chatbot con IA se paga una sola vez. El consumo mensual de la IA lo pagas directo al proveedor, con un límite de gasto que acordamos contigo.", en: "Setting up the AI chatbot is a one-off payment. You pay the monthly AI usage directly to the provider, with a spending limit we agree with you." }
     },
     {
       id: "seo",
       webActual: "tambien",
-      detalle: { es: "Títulos y descripciones de cada página, datos de tu negocio para Google, mapa del sitio y alta en Search Console. Nadie puede garantizar una posición.", en: "Titles and descriptions for each page, business data for Google, sitemap and Search Console setup. Nobody can guarantee a position." },
       categoria: "optimizacion",
       precio: 40000,
       nombre: { es: "SEO avanzado inicial", en: "Advanced initial SEO" },
-      simple: { es: "Preparamos tu web para que Google entienda qué vendes y dónde.", en: "We prepare your site so Google understands what you sell and where." }
+      simple: { es: "Preparamos tu web para que Google entienda qué vendes y dónde.", en: "We prepare your site so Google understands what you sell and where." },
+      alcance: [
+        { es: "Títulos, descripciones, datos del negocio, mapa del sitio y alta en Search Console, hasta 5 páginas.", en: "Titles, descriptions, business data, sitemap and Search Console setup, for up to 5 pages." },
+        { es: "Es una preparación técnica inicial. Nadie puede garantizar un lugar en Google.", en: "It is an initial technical setup. Nobody can guarantee a position on Google." },
+        { es: "No incluye avisos pagados ni escribir artículos.", en: "Does not include paid ads or writing articles." }
+      ]
     },
     {
       id: "auditoria",
@@ -347,7 +441,11 @@ IMPULSE.precios = {
       precio: 15000,
       nombre: { es: "Auditoría web", en: "Website audit" },
       simple: { es: "Revisamos tu web actual y te decimos qué mejorar y por qué.", en: "We review your current site and tell you what to improve and why." },
-      detalle: { es: "Miramos cómo se ve en celular, cuánto demora, si se entiende qué vendes y cómo aparece en Google. Recibes una lista ordenada por importancia.", en: "We look at how it works on phones, how long it takes, whether it is clear what you sell, and how it appears on Google. You get a list sorted by importance." },
+      alcance: [
+        { es: "Miramos cómo se ve en celular, cuánto demora, si se entiende qué vendes y cómo aparece en Google.", en: "We look at how it works on phones, how long it takes, whether it is clear what you sell and how it appears on Google." },
+        { es: "Recibes una lista de mejoras ordenada por importancia, para un sitio de hasta 5 páginas.", en: "You get a list of improvements sorted by importance, for a site of up to 5 pages." },
+        { es: "No incluye hacer los arreglos.", en: "Does not include making the fixes." }
+      ],
       webActual: "solo"
     },
     {
@@ -357,7 +455,11 @@ IMPULSE.precios = {
       desde: true,
       nombre: { es: "Optimización de velocidad", en: "Speed optimisation" },
       simple: { es: "Para una web que ya tienes: la dejamos más rápida.", en: "For a site you already have: we make it faster." },
-      detalle: { es: "Aligeramos imágenes, código y carga inicial, y te mostramos la medición de antes y de después. No prometemos una nota exacta: depende de cómo está hecha.", en: "We lighten images, code and initial load, and show you the measurement before and after. We do not promise an exact score: it depends on how the site is built." },
+      alcance: [
+        { es: "Aligeramos imágenes, código y carga inicial, y te mostramos la medición de antes y de después.", en: "We lighten images, code and initial load, and show you the measurement before and after." },
+        { es: "No prometemos una nota exacta: depende de cómo está hecha tu web.", en: "We don't promise an exact score: it depends on how your site is built." },
+        { es: "Te damos el precio final por escrito antes de empezar.", en: "We give you the final price in writing before starting." }
+      ],
       webActual: "solo"
     },
     {
@@ -367,13 +469,17 @@ IMPULSE.precios = {
       desde: true,
       nombre: { es: "Migración de sitio web", en: "Website migration" },
       simple: { es: "Pasamos tu web actual a una nueva sin perder contenido.", en: "We move your current site to a new one without losing content." },
-      detalle: { es: "Pasamos textos, imágenes y páginas. Las tiendas, bases de datos, correos y plataformas externas se evalúan aparte, antes de empezar.", en: "We move texts, images and pages. Stores, databases, email and external platforms are assessed separately before we start." },
+      alcance: [
+        { es: "Pasamos textos, imágenes y páginas.", en: "We move texts, images and pages." },
+        { es: "Las tiendas, bases de datos, correos y otras plataformas se evalúan aparte.", en: "Stores, databases, email and other platforms are assessed separately." },
+        { es: "Necesitamos acceso a tu sitio actual y a tu dominio.", en: "We need access to your current site and domain." }
+      ],
       webActual: "tambien"
     }
   ],
   aCotizar: {
     nombre: { es: "Mejoras o funciones nuevas", en: "Improvements or new features" },
-    simple: { es: "Rediseño, reservas, Webpay u otra cosa. El precio depende de cómo está hecha tu web: te lo damos antes de empezar.", en: "Redesign, bookings, Webpay or something else. The price depends on how your site is built: we give it to you before starting." }
+    simple: { es: "Rediseño, reservas, Webpay u otra cosa. El precio depende de cómo está hecha tu web: te lo damos por escrito antes de empezar.", en: "Redesign, bookings, Webpay or something else. The price depends on how your site is built: we give it to you in writing before starting." }
   },
   objetivos: [],
   mantenciones: [
@@ -382,10 +488,10 @@ IMPULSE.precios = {
       nombre: { es: "Básica", en: "Basic" },
       precio: 15000,
       incluye: [
-        { es: "Monitoreo del sitio", en: "Site monitoring" },
-        { es: "Copias de seguridad", en: "Backups" },
-        { es: "Soporte técnico básico", en: "Basic technical support" },
-        { es: "Cambios menores acotados", en: "Limited minor changes" }
+        { es: "Revisión mensual de que tu sitio funcione", en: "Monthly check that your site works" },
+        { es: "Revisión de formularios y enlaces", en: "Check of forms and links" },
+        { es: "Copias de seguridad, cuando tu sitio las necesite", en: "Backups, when your site needs them" },
+        { es: "Hasta 30 minutos de cambios de contenido al mes", en: "Up to 30 minutes of content changes a month" }
       ]
     },
     {
@@ -394,9 +500,8 @@ IMPULSE.precios = {
       precio: 30000,
       incluye: [
         { es: "Todo lo de Básica", en: "Everything in Basic" },
-        { es: "Actualización de contenido", en: "Content updates" },
-        { es: "Carga limitada de productos", en: "Limited product uploads" },
-        { es: "Revisión de rendimiento", en: "Performance review" }
+        { es: "Revisión de velocidad y rendimiento", en: "Speed and performance check" },
+        { es: "Hasta 1 hora de cambios al mes", en: "Up to 1 hour of changes a month" }
       ]
     },
     {
@@ -405,30 +510,22 @@ IMPULSE.precios = {
       precio: 60000,
       incluye: [
         { es: "Todo lo de Media", en: "Everything in Standard" },
-        { es: "Soporte prioritario", en: "Priority support" },
-        { es: "Mantención de integraciones", en: "Integration maintenance" },
-        { es: "Revisión de la tienda online", en: "Online store check-ups" },
-        { es: "Seguimiento de errores técnicos", en: "Technical error tracking" }
+        { es: "Soporte prioritario: tu solicitud se atiende antes que las de los otros planes", en: "Priority support: your request is handled before those of the other plans" },
+        { es: "Hasta 2 horas de cambios al mes", en: "Up to 2 hours of changes a month" }
       ]
     }
   ],
+  /* Vale para las tres mantenciones */
+  mantencionNota: { es: "Las horas que no uses no se acumulan. Lo nuevo, o lo que pase de ese tiempo, se cotiza aparte. La terminas cuando quieras.", en: "Unused time does not roll over. Anything new, or beyond that time, is quoted separately. You can stop whenever you like." },
+  /* Resumen bajo la cotización. El texto completo está en config/condiciones.js (página /condiciones/) */
   condiciones: [
-    { es: "El plazo, la forma de pago y la garantía dependen de cada proyecto y quedan por escrito en tu cotización, antes de empezar.", en: "Timeline, payment method and warranty depend on each project and are written in your quote before we start." },
-    { es: "El dominio queda registrado a tu nombre.", en: "The domain is registered in your name.", soloPlan: true },
-    { es: "Precios totales en pesos chilenos, con impuestos incluidos.", en: "Total prices in Chilean pesos, taxes included." },
-    { es: "Planes y extras son pagos únicos. La mantención es mensual y opcional.", en: "Plans and add-ons are one-off payments. Maintenance is monthly and optional." },
-    { es: "El precio cubre lo que aparece en el plan. Si necesitas algo más, lo cotizamos antes de empezar.", en: "The price covers what is listed in the plan. Anything else is quoted before we start." },
-    { es: "El dominio y el hosting están incluidos el primer año; después se renuevan aparte.", en: "Domain and hosting are included for the first year and renewed separately afterwards.", soloPlan: true },
-    { es: "Las comisiones de Webpay y los servicios externos los cobra cada proveedor.", en: "Webpay fees and external services are charged by each provider." },
-    { es: "Lo que ya trae tu plan aparece como «Incluido» y no se cobra otra vez.", en: "Anything your plan already includes shows as \"Included\" and is never charged again." },
-    { es: "Cada mantención incluye una cantidad limitada de trabajo al mes, definida en la cotización.", en: "Each maintenance plan includes a limited amount of work per month, defined in the quote.", soloPlan: true }
+    { es: "Pagas 50% para comenzar y 50% cuando apruebas el resultado, antes de la entrega.", en: "You pay 50% to start and 50% when you approve the result, before delivery." },
+    { es: "El precio que ves es el total que pagas, en pesos chilenos.", en: "The price you see is the total you pay, in Chilean pesos." },
+    { es: "Planes y extras son pagos únicos. La mantención es mensual, opcional y sin permanencia.", en: "Plans and add-ons are one-off payments. Maintenance is monthly, optional and has no minimum term." },
+    { es: "El dominio queda a tu nombre. Dominio y hosting vienen por un año, y antes de contratar te decimos cuánto cuesta renovarlos.", en: "The domain is in your name. Domain and hosting come for one year, and we tell you the renewal cost before you sign up.", soloPlan: true },
+    { es: "Las comisiones de Webpay y otros servicios externos los cobra cada proveedor.", en: "Webpay fees and other external services are charged by each provider." },
+    { es: "Después de la entrega tienes 60 días de garantía técnica.", en: "After delivery you have a 60-day technical warranty." }
   ],
-  especial: {
-    enlace: "experiencia-360/",
-    nombre: { es: "Experiencia 360°", en: "360° Experience" },
-    precio: 499990,
-    texto: { es: "Tus clientes giran tu producto con el dedo, como el frasco de Selvática. Cada proyecto se cotiza.", en: "Your customers spin your product with a finger, like the Selvática bottle. Each project is quoted." }
-  },
   /* Pago de los planes con Webpay Plus.
      modo: 'apagado' | 'produccion'. En 'produccion' aparece el botón de pago (requiere las
      credenciales de Transbank cargadas en Supabase con WEBPAY_MODE=live).

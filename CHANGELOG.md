@@ -1,5 +1,19 @@
 # Registro de cambios
 
+## V7 · 2026-12-21 · Oferta definitiva, condiciones y fundadores
+
+- **Experiencia 360° retirada:** página, plan, demo y textos. Su dirección antigua lleva a los planes. Queda completa en la etiqueta `v6-respaldo`.
+- **Servicios:** cada uno dice qué incluye y hasta dónde llega. Mantenciones con 30 minutos, 1 hora y 2 horas de cambios al mes.
+- **Condiciones comerciales y privacidad:** dos páginas nuevas en español e inglés, enlazadas desde el pie, los planes y el formulario. Garantía técnica de 60 días.
+- **Fundadores:** sección con su foto, cargos y estudios. Datos de Impulse Studio SpA en el pie y en las páginas legales.
+- **Solucar Más:** el caso explica el desafío, la solución y las funciones. Las propuestas conceptuales van rotuladas.
+- **Cotizador:** separa lo fijo, lo estimado y lo que falta cotizar. El mismo total llega al formulario, a WhatsApp, al correo y al servidor.
+- **Formulario:** una acción principal y WhatsApp como alternativa. Confirma solo si el servidor confirma y no envía dos veces lo mismo.
+- **Servidor:** calcula el total por su cuenta, detecta montos cambiados y frena robots y repeticiones (falta desplegarlo).
+- **Velocidad:** la portada deja de cargar siete archivos y los estilos que ya no usa.
+
+Los cambios de la V5 y la V6 están en el historial de Git.
+
 ## V4.2 · 2026-12-20 · Nuevos planes y pago con Webpay en cuotas
 
 - **Planes:** Impulse Landing $99.990, Impulse Negocio $179.990 (recomendado) e Impulse Prime $299.990, con descripciones en palabras simples (ES/EN).

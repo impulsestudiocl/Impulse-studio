@@ -25,14 +25,14 @@
   /* ---------- idioma ---------- */
   function paintLang() {
     var en = I.lang === 'en';
-    document.querySelectorAll('#proyectos [data-es], #vitrina [data-es]').forEach(function (el) {
+    document.querySelectorAll('[data-es]').forEach(function (el) {
       var v = el.getAttribute(en ? 'data-en' : 'data-es'); if (el.textContent !== v) el.textContent = v;
     });
-    document.querySelectorAll('#proyectos [data-alt-es], #vitrina [data-alt-es]').forEach(function (el) {
+    document.querySelectorAll('[data-alt-es]').forEach(function (el) {
       el.setAttribute('alt', el.getAttribute(en ? 'data-alt-en' : 'data-alt-es'));
     });
     document.querySelectorAll('.vt-open-es, .vt-open-en').forEach(function (el) { el.hidden = el.classList.contains('vt-open-es') === en; });
-    document.querySelectorAll('#proyectos [data-aria-es]').forEach(function (el) {
+    document.querySelectorAll('[data-aria-es]').forEach(function (el) {
       el.setAttribute('aria-label', el.getAttribute(en ? 'data-aria-en' : 'data-aria-es'));
     });
   }

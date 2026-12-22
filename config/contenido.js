@@ -4,49 +4,60 @@
 window.IMPULSE = window.IMPULSE || {};
 
 /* ---------- Preguntas frecuentes ----------
-   Las respuestas evitan comprometer plazos, garantías o políticas no
-   confirmadas. REVÍSALAS. activo: false → oculta hasta confirmarla. */
+   Resumen de las condiciones completas (config/legales.js → /condiciones/). Si cambias pago,
+   garantía, rondas o cancelación aquí, cámbialo también allá. activo: false → la oculta. */
 IMPULSE.faq = [
   { activo: true,
     pregunta: { es: "¿El precio publicado es el total?", en: "Is the published price the total?" },
-    respuesta: { es: "Sí. Incluye impuestos y todo lo que aparece en el plan. Si necesitas algo más, te lo cotizamos antes de empezar.",
-                 en: "Yes. It includes taxes and everything listed in the plan. Anything else is quoted before we start." } },
+    respuesta: { es: "Sí. El precio que ves es lo que pagas por todo lo que aparece en el plan. Los valores que dicen «desde» son estimados: te damos el precio final por escrito antes de empezar.",
+                 en: "Yes. The price you see is what you pay for everything listed in the plan. Prices that say «from» are estimates: we give you the final price in writing before starting." } },
   { activo: true,
-    pregunta: { es: "¿Qué pasa con el dominio y el hosting?", en: "What about the domain and hosting?" },
-    respuesta: { es: "El dominio es tu dirección, como tunegocio.cl, y el hosting es el lugar donde vive tu web. Los dos están incluidos el primer año. Después se renuevan aparte. El dominio queda registrado a tu nombre.",
-                 en: "The domain is your address, like yourbusiness.cl, and hosting is where your site lives. Both are included for the first year and renewed separately afterwards. The domain is registered in your name." } },
+    pregunta: { es: "¿Cómo se paga?", en: "How do I pay?" },
+    respuesta: { es: "Pagas 50% para comenzar y 50% cuando apruebas el resultado, antes de la entrega. No hay cobros sorpresa: cualquier cosa que no esté en tu cotización se conversa y se cotiza primero.",
+                 en: "You pay 50% to start and 50% when you approve the result, before delivery. There are no surprise charges: anything outside your quote is discussed and quoted first." } },
+  { activo: true,
+    pregunta: { es: "¿Qué garantía tengo?", en: "What warranty do I get?" },
+    respuesta: { es: "Durante 60 días desde la entrega corregimos gratis los errores de nuestro desarrollo, como un botón o un formulario que falla o una parte que no se ve bien. Las funciones nuevas y los cambios de diseño se cotizan aparte.",
+                 en: "For 60 days after delivery we fix, at no cost, any error caused by our development, such as a button or form that fails or a part that doesn't display properly. New features and design changes are quoted separately." } },
   { activo: true,
     pregunta: { es: "¿Cuánto demora mi página?", en: "How long will my website take?" },
-    respuesta: { es: "Depende del plan y de cuándo tengamos tus textos y fotos. Acordamos la fecha de entrega en la cotización, antes de empezar.",
-                 en: "It depends on the plan and on when we receive your texts and photos. We agree on the delivery date in the quote, before starting." } },
+    respuesta: { es: "Depende del plan y de cuándo tengamos tus textos y fotos. La fecha de entrega queda por escrito en tu cotización, antes de empezar.",
+                 en: "It depends on the plan and on when we receive your texts and photos. The delivery date is written in your quote, before we start." } },
   { activo: true,
     pregunta: { es: "¿Qué necesitan de mí?", en: "What do you need from me?" },
     respuesta: { es: "Tu logo, fotos, textos y los datos de tu negocio. Si todavía no tienes logo, puedes sumarlo como extra.",
                  en: "Your logo, photos, texts and business details. If you do not have a logo yet, you can add one as an extra." } },
   { activo: true,
     pregunta: { es: "¿Puedo pedir cambios?", en: "Can I ask for changes?" },
-    respuesta: { es: "Sí. Cada plan trae rondas de modificaciones: 2 en Impulse Landing, 3 en Impulse Negocio y 4 en Impulse Prime.",
-                 en: "Yes. Each plan includes revision rounds: 2 in Impulse Landing, 3 in Impulse Business and 4 in Impulse Prime." } },
+    respuesta: { es: "Sí. Cada plan trae rondas de modificaciones: 2 en Impulse Landing, 3 en Impulse Negocio y 4 en Impulse Prime. En cada ronda nos mandas todos tus ajustes juntos.",
+                 en: "Yes. Each plan includes revision rounds: 2 in Impulse Landing, 3 in Impulse Business and 4 in Impulse Prime. In each round you send us all your changes together." } },
+  { activo: true,
+    pregunta: { es: "¿Qué pasa con el dominio y el hosting?", en: "What about the domain and hosting?" },
+    respuesta: { es: "El dominio es tu dirección, como tunegocio.cl, y el hosting es el lugar donde vive tu web. Los dos vienen incluidos el primer año y el dominio queda a tu nombre. Antes de contratar te decimos cuánto cuesta renovarlos.",
+                 en: "The domain is your address, like yourbusiness.cl, and hosting is where your site lives. Both are included for the first year and the domain is in your name. Before you sign up, we tell you how much it costs to renew them." } },
+  { activo: true,
+    pregunta: { es: "¿La página queda siendo mía?", en: "Is the website mine?" },
+    respuesta: { es: "Sí. Cuando completas el pago te entregamos el sitio hecho para ti y todos los accesos.",
+                 en: "Yes. Once you complete the payment, we hand over the site made for you and all the access details." } },
   { activo: true,
     pregunta: { es: "¿La mantención es obligatoria?", en: "Is maintenance mandatory?" },
-    respuesta: { es: "No. El plan es un pago único y la mantención es opcional. Puedes sumarla cuando quieras.",
-                 en: "No. The plan is a one-off payment and maintenance is optional. You can add it whenever you like." } },
+    respuesta: { es: "No. Es mensual, opcional y sin permanencia: la sumas cuando quieras y la terminas cuando quieras.",
+                 en: "No. It is monthly, optional and has no minimum term: add it whenever you like and stop whenever you like." } },
   { activo: true,
-    pregunta: { es: "¿Cómo se paga y qué garantía tengo?", en: "How do I pay and what warranty do I get?" },
-    respuesta: { es: "Depende de tu proyecto. La forma de pago, el plazo y la garantía quedan por escrito en tu cotización, antes de empezar.",
-                 en: "It depends on your project. Payment method, timeline and warranty are written in your quote before we start." } },
+    pregunta: { es: "¿Y si decido cancelar?", en: "What if I decide to cancel?" },
+    respuesta: { es: "Pagas solo el trabajo hecho hasta ese momento y los gastos que hayas autorizado, como el dominio. Si pagaste más que eso, te devolvemos la diferencia.",
+                 en: "You pay only for the work done up to that point and any costs you authorised, such as the domain. If you paid more than that, we refund the difference." } },
   { activo: true,
     pregunta: { es: "Ya tengo una web. ¿Me pueden ayudar?", en: "I already have a website. Can you help?" },
     respuesta: { es: "Sí. En Planes elige «Ya tengo una web» y pide una revisión, más velocidad o funciones nuevas, sin contratar un plan.",
-                 en: "Yes. In Plans choose \"I already have one\" and ask for a review, more speed or new features, without buying a plan." } }
+                 en: "Yes. In Plans choose «I already have one» and ask for a review, more speed or new features, without buying a plan." } }
 ];
 
 /* ---------- El estudio y el equipo ----------
    Misión, visión y filosofía provienen del sitio original.
-   «historia» y «equipo» quedan vacíos: complétalos con información real.
-   La sección de fundadores se muestra sola cuando hay foto de los dos juntos
-   (fotoGrupal, horizontal, 1600 px o más) o cuando cada persona de «equipo» tiene
-   su retrato (vertical, 800 px o más). Solo fotos reales. Vista previa: ?equipo=ver */
+   «historia» queda vacía: complétala con información real.
+   La sección «Dos fundadores. Una visión.» la arma herramientas/generar.js con «equipo»
+   (el primero va a la izquierda, igual que en la foto) y «fotoGrupal». Solo fotos reales. */
 IMPULSE.estudio = {
   historia: '', /* COMPLETAR: { es: '…', en: '…' } */
   mision: {
@@ -61,17 +72,13 @@ IMPULSE.estudio = {
     es: 'Un enfoque flexible y cercano, pensado para negocios que quieren crecer sin perder su esencia.',
     en: 'A flexible, hands-on approach for businesses that want to grow without losing their essence.'
   },
-  fotoGrupal: '', /* ej.: 'assets/img/equipo/fundadores.webp' */
+  /* Foto real de los dos (3:2): fundadores-800.webp y fundadores-1536.webp, sin retocar.
+     Se escribe sin tamaño ni extensión. Vacío = la sección se ve sin foto. */
+  fotoGrupal: 'assets/img/equipo/fundadores',
+  fotoAlt: { es: 'Cristóbal Acharán, a la izquierda, y Alonso Romero, a la derecha, con poleras negras de Impulse Studio', en: 'Cristóbal Acharán, on the left, and Alonso Romero, on the right, wearing black Impulse Studio T-shirts' },
   equipo: [
-    { nombre: 'Alonso Romero', rol: { es: 'Cofundador · Dirección comercial y estrategia', en: 'Co-founder · Sales and strategy' }, foto: '' },
-    { nombre: 'Cristóbal', rol: { es: 'Cofundador · Dirección creativa y tecnológica', en: 'Co-founder · Creative and technology direction' }, foto: '' }
-    /* Formato completo (SOLO con datos reales):
-    { nombre: 'Nombre Apellido',
-      rol: { es: 'Dirección creativa', en: 'Creative direction' },
-      especialidades: [{ es: 'Edición', en: 'Editing' }],
-      foto: 'assets/img/equipo/nombre.webp',
-      enlaces: [{ red: 'Instagram', url: 'https://instagram.com/...' }] },
-    */
+    { nombre: 'Cristóbal Acharán', cargo: { es: 'Cofundador', en: 'Co-founder' }, area: { es: 'Diseño y desarrollo tecnológico', en: 'Design and technology' }, estudios: { es: 'Estudiante de Ingeniería Civil en Informática', en: 'Computer engineering student' } },
+    { nombre: 'Alonso Romero', cargo: { es: 'Cofundador', en: 'Co-founder' }, area: { es: 'Estrategia y desarrollo comercial', en: 'Strategy and business development' }, estudios: { es: 'Estudiante de Derecho', en: 'Law student' } }
   ]
 };
 

@@ -93,13 +93,6 @@
   .px-all{margin-top:.5rem}
   .px-all summary{min-height:44px;font-size:.85rem}
   .px-all-list{margin-top:0;font-size:.85rem}
-  .px-special{grid-template-columns:minmax(0,1fr) auto;gap:.6rem 1rem;margin-top:.5rem;padding:.9rem 1rem;border-radius:12px}
-  .px-special>div{display:contents}
-  .px-special h4{font-size:1.4rem}
-  .px-special h4+p{grid-row:2;grid-column:1/-1;margin:0;font-size:.82rem;line-height:1.45}
-  .px-special .px-plan-price{grid-row:1;grid-column:2}
-  .px-special .px-plan-price small{display:inline}
-  .px-special .btn{grid-column:1/-1;padding:.7rem 1rem;font-size:.88rem}
 
   .px-config{gap:1rem;margin-top:1.25rem}
   .px-fold+.px-fold{margin-top:0}
@@ -153,10 +146,9 @@
   #cotizar .mode-card{padding:.7rem .8rem}
   #cotizar .mode-card::after{display:none}
   .mode-card b{font-size:1.05rem}
-  #panelRapida .qf-grid{grid-template-columns:repeat(2,minmax(0,1fr));align-items:end;gap:.75rem}
-  #footerContact a{gap:.35rem}
-  #panelRapida .qf-grid .field:first-child,#panelRapida .qf-grid .full{grid-column:1/-1}
-  #panelRapida .field label{font-size:.75rem;letter-spacing:.03em;text-transform:none}
+  #panelRapida .qf-grid{gap:.85rem}
+  #footerContact a{flex-wrap:wrap;gap:0 .35rem}
+  #panelRapida .field label{font-size:.88rem}
   #panelRapida .field :is(input,select,textarea){padding:.7rem .8rem;font-size:1rem}
   #panelRapida .send-row .btn{padding:.8rem 1rem}
   #panelRapida #qfCopy{display:none}
@@ -165,15 +157,16 @@
   .ft-title{font-size:clamp(1.9rem,8.6vw,2.4rem)}
   .ft-logo{margin:1.75rem auto 1.5rem}
   .ft-explore{display:none}
-  .ft-grid{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:1.25rem 1rem;padding-top:1.25rem;padding-bottom:1.25rem}
+  .ft-grid{grid-template-columns:minmax(0,1fr) 12rem;gap:1.25rem 1rem;padding-top:1.25rem;padding-bottom:1.25rem}
   .ft-about{display:none}
   .ft-tag{font-size:.95rem}
-  #footerContact li:last-child{display:none}
   .site-footer ul{gap:0}
-  .ft-plans{gap:0!important}
+  .ft-plans{gap:0!important;font-size:.92rem}
   .ft-plans a{align-content:center}
   #footerContact{font-size:.88rem}
 }
+/* Celulares muy angostos: una sola columna, sin partir palabras ni precios */
+@media (max-width:359px){.ft-grid{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:600px){
   .px-fold>summary h3,.px-fold>summary .px-opt{white-space:nowrap}
   .toast{width:max-content;border-radius:14px}

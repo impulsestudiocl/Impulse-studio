@@ -31,6 +31,14 @@ module.exports = function (lista, leer) {
 
   const comparador = leer('herramientas/comparador.html').replace(/^<!--[^\n]*\n/, '').replace(/^/gm, '              ').trimEnd();
 
+  /* El caso, en tres columnas: el desafío, la solución y las funcionalidades */
+  const caso = (c) => !c ? '' :
+    '\n            <div class="gl-case">' +
+    '\n              <div><h4' + duo({ es: 'El desafío', en: 'The challenge' }) + '</h4><p' + duo(c.desafio) + '</p></div>' +
+    '\n              <div><h4' + duo({ es: 'La solución', en: 'The solution' }) + '</h4><p' + duo(c.solucion) + '</p></div>' +
+    '\n              <div><h4' + duo({ es: 'Las funcionalidades', en: 'What it does' }) + '</h4><ul>' + c.funciones.map((f) => '<li' + duo(f) + '</li>').join('') + '</ul></div>' +
+    '\n            </div>';
+
   const item = (p, i) =>
     '\n          <div class="gl-item' + (i ? '' : ' is-on') + '" role="tabpanel" id="gl-' + p.id + '" aria-labelledby="glTab-' + p.id + '"' + (i ? ' inert' : '') + '>' +
     '\n            <div class="gl-media"' + (p.clip ? ' data-clip="' + p.clip + '"' : '') + (p.clipMovil ? ' data-clip-movil="' + p.clipMovil + '"' : '') + '>' +
@@ -45,7 +53,7 @@ module.exports = function (lista, leer) {
     '\n              <div class="gl-links">' + (p.enlaces || []).map((l) => enlace(l, p.id)).join('') +
     (p.vista ? '<button type="button" class="gl-ver" aria-pressed="false" aria-controls="gl-' + p.id + '"><span class="gl-ver-a"' + duo(p.vista.ver) + '</span><span class="gl-ver-b" hidden' + duo(volver) + '</span></button>' : '') +
     '</div>' +
-    '\n            </div>' +
+    '\n            </div>' + caso(p.caso) +
     '\n          </div>';
 
   const galeria = '\n      <div class="gl' + (activos.length < 2 ? ' gl-solo' : '') + '" id="galeria" tabindex="-1">' +

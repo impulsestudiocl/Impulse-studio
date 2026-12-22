@@ -59,36 +59,52 @@
   function directBlock() {
     if (!E.activo || !form) return;
     var prev = $('#qf-email'), mail = prev ? prev.value : '', ok = $('#qf-ok') ? $('#qf-ok').checked : false;
-    var old = form.querySelector('[data-direct-box]'); if (old) old.remove();
+    $$('[data-direct-box],[data-direct-mail]', form).forEach(function (e) { e.remove(); });
     form.querySelector('.send-row').insertAdjacentHTML('beforebegin', E.bloqueHTML('qf', mail));
+    /* El correo va junto al nombre; la autorización queda justo antes del botón */
+    var mailField = $('#qf-email').closest('.field');
+    mailField.setAttribute('data-direct-mail', '');
+    $('#name').closest('.field').insertAdjacentElement('afterend', mailField);
     if (ok) $('#qf-ok').checked = true;
     var row = form.querySelector('.send-row'), direct = row.querySelector('[data-send="direct"]');
     if (!direct) {
       row.insertAdjacentHTML('afterbegin', '<button class="btn" type="submit" data-send="direct"><span>' + esc(t('dSend')) + '</span> <span class="arrow" aria-hidden="true">→</span></button>');
       var wa = row.querySelector('[data-send="whatsapp"]'), em = row.querySelector('[data-send="email"]');
-      /* Una sola acción principal; WhatsApp, correo y copiar quedan como alternativas */
+      /* Una acción principal y WhatsApp como alternativa. Correo y copiar aparecen solo si el envío falla. */
       if (wa) { wa.className = 'btn-line'; wa.insertAdjacentHTML('beforebegin', '<span class="send-alt"></span>'); }
       if (em) em.className = 'btn-line';
+      rescue(false);
     } else direct.firstElementChild.textContent = t('dSend');
     var alt = row.querySelector('.send-alt'); if (alt) alt.textContent = t('sendAlt');
     $('#formNote').textContent = t('dNoteQuick');
     $('#formNote').classList.remove('is-ok', 'is-error');
     lastSend = 'direct';
   }
-  function sendDirect(v, btn) {
-    var d = E.leer('qf'); if (!d) return;
-    var sName = topicName();
-    E.ocupado(btn, true);
-    $('#formNote').textContent = t('dSending');
-    E.enviar({
+  /* Correo y copiar: el plan de respaldo cuando el envío no se pudo confirmar */
+  function rescue(on) {
+    var em = form.querySelector('[data-send="email"]');
+    if (em) em.hidden = !on || !I.correo;
+    $('#qfCopy').hidden = !on;
+  }
+  function note(text, ok) {
+    $('#formNote').textContent = text;
+    $('#formNote').classList.toggle('is-ok', ok === true);
+    $('#formNote').classList.toggle('is-error', ok === false);
+  }
+  function sendDirect(v, d, btn) {
+    var sName = topicName(), q = quote();
+    var datos = {
       tipo: 'rapida', nombre: v.name, correo: d.correo, sitio_web: d.sitio_web,
-      servicio: sName, presupuesto: budget(),
+      servicio: sName, presupuesto: budget(), seleccion: q ? q.datos() : undefined,
       resumen: I.plain(quickText(v.name, v.message))
-    }).then(function (res) {
+    };
+    if (E.repetida(datos)) { note(t('dDup'), true); return; }
+    E.ocupado(btn, true);
+    note(t('dSending'));
+    E.enviar(datos).then(function (res) {
       E.ocupado(btn, false);
-      $('#formNote').textContent = E.mensaje(res, d.correo);
-      $('#formNote').classList.toggle('is-ok', res.ok);
-      $('#formNote').classList.toggle('is-error', !res.ok);
+      note(E.mensaje(res, d.correo), res.ok);
+      rescue(!res.ok);
       I.track('cotizacion_solicitada', { tipo: 'rapida', canal: 'envio_directo', servicio: sName, verificada: res.ok });
       if (res.ok) { $('#message').value = ''; try { sessionStorage.removeItem('impulse-mensaje'); } catch (e) {} $('#qf-ok').checked = false; if (quote()) I.cotizacion.enviada(); }
     });
@@ -103,8 +119,10 @@
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var send = (e.submitter && e.submitter.getAttribute('data-send')) || lastSend;
-      var v = validQuick(); if (!v) return;
-      if (send === 'direct') { sendDirect(v, e.submitter || form.querySelector('[data-send="direct"]')); return; }
+      /* Envío directo: todos los avisos a la vez y el foco en el primero */
+      var d = send === 'direct' ? E.leer('qf') : true, v = validQuick();
+      if (!v || !d) { form.querySelector('[aria-invalid="true"]').focus(); return; }
+      if (send === 'direct') { sendDirect(v, d, e.submitter || form.querySelector('[data-send="direct"]')); return; }
       var text = quickText(v.name, v.message);
       if (send === 'email' && I.correo) {
         location.href = I.mailUrl(t('mailSubjectQuick', { name: v.name }), text);
@@ -151,8 +169,7 @@
   };
   var from = /[?&]servicios=/.test(location.search) && /[?&]proyecto=([a-z0-9-]+)/.exec(location.search);
   if (form && /[?&]servicios=/.test(location.search)) {
-    var pr = from && I.proyecto && I.proyecto(from[1]);
-    if (pr) addNote(t('similarTo', { p: pr.titulo }));
+    if (from) addNote(t('similarTo', { p: (I.proyecto(from[1]) || {}).titulo || from[1].replace(/-/g, ' ') }));
     if (history.replaceState) history.replaceState(null, '', location.pathname + '#cotizar');
   }
 

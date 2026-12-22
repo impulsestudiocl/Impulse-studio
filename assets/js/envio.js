@@ -42,12 +42,25 @@
     ok.setAttribute('aria-invalid', String(!vOk)); document.getElementById(p + '-ok-err').hidden = vOk;
     if (!vMail) { mail.focus(); return null; }
     if (!vOk) { ok.focus(); return null; }
-    return { correo: mail.value.trim(), sitio_web: web ? web.value : '' };
+    var trampa = web ? web.value : '';
+    if (web) web.value = ''; /* si la llenó el navegador y no un robot, el segundo intento pasa */
+    return { correo: mail.value.trim(), sitio_web: trampa };
   };
 
-  /* Envía. Resuelve con { ok, confirmacion, error } — nunca rechaza. */
+  /* Huella de la última solicitud confirmada, para no mandar dos veces lo mismo.
+     Es un número: no contiene el nombre, el correo ni el mensaje. */
+  var HUELLA = 'impulse-enviada';
+  function huella(d) {
+    var s = [d.correo, d.servicio, d.presupuesto, d.resumen].join('|').toLowerCase(), h = 5381;
+    for (var i = 0; i < s.length; i++) h = ((h * 33) ^ s.charCodeAt(i)) >>> 0;
+    return h.toString(36);
+  }
+  I.envio.repetida = function (datos) { try { return sessionStorage.getItem(HUELLA) === huella(datos); } catch (e) { return false; } };
+
+  /* Envía. Resuelve con { ok, confirmacion, repetida, error } — nunca rechaza.
+     Solo hay éxito si el servidor lo confirma: una respuesta sin el dato «confirmacion» no cuenta. */
   I.envio.enviar = function (datos) {
-    var body = Object.assign({ idioma: I.lang, pagina: location.pathname, consentimiento: true }, datos);
+    var body = Object.assign({ idioma: I.lang, pagina: location.pathname, consentimiento: true, tiempo: Math.round(performance.now()) }, datos);
     var ctrl = typeof AbortController === 'function' ? new AbortController() : null;
     var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 25000) : null;
     return fetch(cfg.url, {
@@ -57,7 +70,9 @@
       signal: ctrl ? ctrl.signal : undefined
     }).then(function (r) {
       return r.json().catch(function () { return {}; }).then(function (j) {
-        return { ok: r.ok && j.ok === true, confirmacion: !!j.confirmacion, error: j.error || (r.ok ? '' : 'http_' + r.status) };
+        var ok = r.ok && j.ok === true && typeof j.confirmacion === 'boolean';
+        if (ok) try { sessionStorage.setItem(HUELLA, huella(datos)); } catch (e) {}
+        return { ok: ok, confirmacion: j.confirmacion === true, repetida: j.repetida === true, error: j.error || (ok ? '' : 'http_' + r.status) };
       });
     }).catch(function () { return { ok: false, error: 'red' }; })
       .then(function (res) { if (timer) clearTimeout(timer); return res; });
@@ -65,6 +80,7 @@
 
   /* Texto para la persona según el resultado */
   I.envio.mensaje = function (res, correo) {
+    if (res.repetida) return t('dDup');
     if (res.ok) return res.confirmacion ? t('dOk', { mail: correo }) : t('dOkNoCopy');
     if (res.error === 'limite') return t('dErrLimit');
     if (res.error === 'validacion') return t('dErrData');
@@ -78,10 +94,4 @@
     else { btn.innerHTML = btn.getAttribute('data-label') || btn.innerHTML; btn.disabled = false; btn.removeAttribute('aria-busy'); }
   };
 
-  /* Privacidad: muestra el párrafo del envío directo y abre el diálogo desde el bloque */
-  var pd = document.getElementById('privacyDirect');
-  if (pd) pd.hidden = false;
-  document.addEventListener('click', function (e) {
-    if (e.target.closest('[data-open-privacy]')) { var b = document.getElementById('openPrivacy'); if (b) b.click(); }
-  });
 })();

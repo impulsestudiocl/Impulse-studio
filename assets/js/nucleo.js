@@ -69,6 +69,8 @@
       var d = $('meta[name="description"]'); if (d && meta.description) d.setAttribute('content', meta.description);
     }
   }
+  /* Deja que el botón responda en pantalla y recién después hace el trabajo pesado (celulares lentos) */
+  I.despues = function (fn) { requestAnimationFrame(function () { setTimeout(fn, 0); }); };
   I.onLang = function (fn) { listeners.push(fn); };
   I.setLang = function (l) {
     if (LANGS.indexOf(l) < 0 || l === I.lang) return;
@@ -83,7 +85,7 @@
   };
   document.addEventListener('click', function (e) {
     var b = e.target.closest('[data-lang-toggle]');
-    if (b) I.setLang(I.lang === 'en' ? 'es' : 'en');
+    if (b) I.despues(function () { I.setLang(I.lang === 'en' ? 'es' : 'en'); });
   });
 
   /* ---------- contacto ---------- */

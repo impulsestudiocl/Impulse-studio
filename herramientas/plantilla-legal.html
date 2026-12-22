@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es-CL" data-theme="light">
+<head>
+<!-- Generado por herramientas/generar.js · textos en config/legales.js, precios y alcances en config/precios.js -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{TITULO}}</title>
+<meta name="description" content="{{DESC}}">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0d0a" media="(prefers-color-scheme: dark)">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="{{URL}}">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_CL">
+<meta property="og:site_name" content="Impulse Studio">
+<meta property="og:title" content="{{TITULO}}">
+<meta property="og:description" content="{{DESC}}">
+<meta property="og:url" content="{{URL}}">
+<meta property="og:image" content="{{OG}}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Logotipo de Impulse Studio junto a la página de una perfumería en computador y celular">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg?v=20261221" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png?v=20261221" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png?v=20261221">
+<link rel="preload" href="../assets/fonts/anton-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+/* Tema e idioma: se resuelven antes de pintar, igual que en la portada. */
+(function(r){var t,l,m=/[?&]lang=(es|en)\b/.exec(location.search);try{t=localStorage.getItem('impulse-theme');l=localStorage.getItem('impulse-lang')}catch(e){}
+if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+r.dataset.theme=t;if((m?m[1]:l)==='en')r.lang='en'})(document.documentElement);
+</script>
+<link rel="stylesheet" href="../assets/css/legales.css">
+<script type="application/ld+json">{{LD}}</script>
+</head>
+<body>
+<a class="lg-salta" href="#contenido"><span data-l="es">Saltar al contenido</span><span data-l="en" lang="en">Skip to content</span></a>
+<header class="lg-top">
+  <div class="lg-wrap">
+    <a class="lg-logo" href="../"><img class="lg-claro" src="../assets/img/marca/logo-claro.webp" alt="Impulse Studio" width="480" height="86"><img class="lg-oscuro" src="../assets/img/marca/logo-oscuro.webp" alt="Impulse Studio" width="480" height="86"></a>
+    <a class="lg-volver" href="../"><span data-l="es">Volver al inicio</span><span data-l="en" lang="en">Back to home</span></a>
+    <button class="lg-btn" type="button" id="lgIdioma"><span data-l="es" lang="en" aria-label="English">EN</span><span data-l="en" lang="es" aria-label="Español">ES</span></button>
+    <button class="lg-btn" type="button" id="lgTema"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="lg-claro" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/><path class="lg-oscuro" d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span class="lg-sr"><span data-l="es">Cambiar entre modo claro y oscuro</span><span data-l="en" lang="en">Switch between light and dark mode</span></span></button>
+  </div>
+</header>
+
+<main class="lg-wrap" id="contenido">
+  <div class="lg-inicio">
+    <h1>{{H1}}</h1>
+    <p class="lg-intro">{{INTRO}}</p>
+    <p class="lg-datos">{{EMPRESA}}. {{FECHA}}.</p>
+  </div>
+  <div class="lg-cuerpo">
+    <details class="lg-indice" id="lgIndice">
+      <summary><span data-l="es">En esta página</span><span data-l="en" lang="en">On this page</span></summary>
+      <ol>{{INDICE}}</ol>
+    </details>
+    <div class="lg-texto">{{CUERPO}}
+      <section id="contacto"><h2><span data-l="es">¿Tienes una duda?</span><span data-l="en" lang="en">Any questions?</span></h2>
+        <p><span data-l="es">Escríbenos a <a href="mailto:{{CORREO}}">{{CORREO}}</a> o por <a href="{{WA}}" target="_blank" rel="noopener">WhatsApp al {{WAVER}}</a>.</span><span data-l="en" lang="en">Write to <a href="mailto:{{CORREO}}">{{CORREO}}</a> or on <a href="{{WA}}" target="_blank" rel="noopener">WhatsApp at {{WAVER}}</a>.</span></p>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer class="lg-pie">
+  <div class="lg-wrap">
+    <p>© {{ANIO}} {{EMPRESA}}</p>
+    <a href="../"><span data-l="es">Inicio</span><span data-l="en" lang="en">Home</span></a>
+    <a href="{{OTRA}}">{{OTRA_T}}</a>
+  </div>
+</footer>
+<script>
+(function(d){var r=d.documentElement,T={es:'{{TITULO}}',en:'{{TITULO_EN}}'},ix=d.getElementById('lgIndice');
+function guarda(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function titulo(){d.title=r.lang==='en'?T.en:T.es}
+titulo();ix.open=matchMedia('(min-width:900px)').matches;
+ix.addEventListener('click',function(e){if(e.target.closest('a')&&!matchMedia('(min-width:900px)').matches)ix.open=false});
+d.getElementById('lgIdioma').onclick=function(){var en=r.lang!=='en';r.lang=en?'en':'es-CL';guarda('impulse-lang',en?'en':'es');titulo();
+if(/[?&]lang=/.test(location.search))history.replaceState(null,'',location.pathname+location.hash)};
+d.getElementById('lgTema').onclick=function(){var t=r.dataset.theme==='dark'?'light':'dark';r.dataset.theme=t;guarda('impulse-theme',t)}})(document);
+</script>
+</body>
+</html>

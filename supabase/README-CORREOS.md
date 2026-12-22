@@ -1,14 +1,16 @@
 # Correos automáticos con Supabase
 
-Cuando alguien usa **«Enviar solicitud»** (cotización rápida o detallada), el sitio llama a la Edge Function `enviar-solicitud`. La función:
+Cuando alguien usa **«Enviar solicitud»**, el sitio llama a la Edge Function `enviar-solicitud`. La función:
 
 1. Revisa que la llamada venga del sitio (origen permitido), que los datos sean válidos y que la persona haya marcado la autorización.
-2. Aplica límites anti-abuso: 5 solicitudes por hora por conexión, 3 por hora por correo y 150 por día en total. Un campo oculto detiene a los robots simples.
-3. Guarda la solicitud en la tabla `public.impulse_solicitudes` (protegida: nadie puede leerla desde el navegador).
-4. Envía **dos correos reales**: un aviso al equipo (al responderlo, le escribes directo al cliente) y una confirmación al cliente con copia de lo que envió (al responderla, te escribe a ti).
-5. Anota en la tabla si cada correo salió (`enviado` / `error`).
+2. Aplica límites anti-abuso: 5 solicitudes por hora por conexión, 3 por hora por correo y 150 por día en total. Rechaza a los robots que llenan un campo oculto o envían en menos de 3 segundos.
+3. Calcula la cotización con su propia lista de precios. Si el total no coincide con el que mostraba la página, lo avisa en el correo del equipo.
+4. Si llega la misma solicitud del mismo correo en 10 minutos, responde que ya la recibió y no envía correos otra vez.
+5. Guarda la solicitud en la tabla `public.impulse_solicitudes` (protegida: nadie puede leerla desde el navegador).
+6. Envía **dos correos**: un aviso al equipo con la solicitud completa (al responderlo, le escribes directo al cliente) y una confirmación al cliente con su cotización y el enlace a las condiciones (al responderla, te escribe a ti). La confirmación no copia el mensaje libre: así nadie puede usar el formulario para enviar textos a terceros.
+7. Anota en la tabla si cada correo salió (`enviado` / `error`).
 
-Si el aviso al equipo falla, el sitio muestra un error y ofrece WhatsApp o correo. Nunca muestra «enviado» si no salió.
+Si el aviso al equipo falla, el sitio muestra un error y ofrece WhatsApp o correo. Solo muestra «Listo» cuando el servidor lo confirma.
 
 ## Proyecto Supabase
 
@@ -18,6 +20,19 @@ Si el aviso al equipo falla, el sitio muestra un error y ofrece WhatsApp o corre
 - Ninguna clave está en el repositorio. Las claves se guardan como **secrets** de la función.
 
 > El plan gratuito de Supabase pausa el proyecto tras 1 semana sin actividad. Si se pausa, el sitio muestra el error y ofrece WhatsApp; se reactiva desde el panel.
+
+## Actualizar la función
+
+Hay que volver a desplegarla cuando cambian los precios o su código. La versión del 21-12-2026 todavía no está desplegada.
+
+1. Desde la carpeta del sitio: `node herramientas/catalogo-webpay.cjs`. Copia los precios de `config/precios.js` a `enviar-solicitud` y a `webpay`.
+2. Despliega de una de estas dos formas:
+   - **Desde el panel:** Supabase → *Edge Functions* → `enviar-solicitud` → *Code*. Reemplaza todo por el contenido de `supabase/functions/enviar-solicitud/index.ts` y presiona *Deploy*.
+   - **Desde la terminal,** con la CLI de Supabase: `supabase functions deploy enviar-solicitud --project-ref dgugjibnqyubtoczsgqb --no-verify-jwt`
+3. Repite con `webpay`.
+4. Envía una solicitud de prueba desde el sitio y comprueba que lleguen los dos correos.
+
+Los *secrets* no se tocan: siguen guardados en Supabase.
 
 ## Configurar el correo (una vez)
 
@@ -43,7 +58,7 @@ Límite: Gmail personal permite alrededor de 500 destinatarios al día; la funci
 
 - `CORREO_EQUIPO`: a quién llega el aviso (por defecto `contacto@impulsestudio.cl`). La cuenta que envía sigue siendo `impulse.studio.cl@gmail.com`.
 - `GMAIL_USUARIO`: cuenta que envía (por defecto la misma).
-- `ORIGENES_PERMITIDOS`: dominios que pueden usar la función, separados por coma. Por defecto `https://impulsestudiocl.github.io,http://localhost:8080,http://127.0.0.1:8080`. **Si contratan un dominio propio, agréguenlo aquí** o el formulario dará error.
+- `ORIGENES_PERMITIDOS`: direcciones que pueden usar la función, separadas por coma. Debe incluir `https://impulsestudio.cl`. Desde cualquier otra dirección el formulario da error.
 
 ## Desactivar
 

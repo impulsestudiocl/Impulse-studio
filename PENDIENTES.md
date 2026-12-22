@@ -1,28 +1,44 @@
-# Información pendiente (V2.1)
+# Pendientes
 
-El sitio funciona sin estos datos, porque lo que falta queda oculto. Completarlos con **información real** lo hará más convincente.
+Actualizado el 21-12-2026 (V7). El sitio funciona mientras tanto: esto depende de los fundadores.
 
-## Para decidir
-- [ ] **Nombre de la marca:** el logo dice «IMPULSE STUDIO» y en algunos mensajes aparece «Impulsa». El sitio usa **Impulse Studio**. Confirmar.
-- [ ] **Forma de publicar** la corrección y esta versión (rama + pull request, directo a `main` o subida manual del ZIP).
+## Confirmar
 
-## Datos de contacto y presencia (`config/sitio.js`)
-- [ ] Enlaces reales de redes (Instagram, TikTok, YouTube, LinkedIn). Vacíos = ocultos.
-- [ ] Enlace de agenda (Calendly, Cal.com o página de citas de Google). Sin él, las reuniones se coordinan por WhatsApp o correo.
-- [ ] Dominio propio, si se contrata (después, ejecutar `node herramientas/generar.js`).
-- [ ] ID de Google Analytics 4, si se quiere medir. Considerar también una política de privacidad revisada.
+- [ ] **Condiciones y privacidad** (`/condiciones/` y `/privacidad/`): leerlas y aprobarlas.
+- [ ] **Límites de cada servicio** (`config/precios.js` → `alcance`). Son una propuesta:
+  - Página: hasta 4 secciones. Banner: versión computador y celular, 1 ronda.
+  - Logotipo: 1 propuesta y 1 ronda, en SVG y PNG. Animaciones: hasta 3.
+  - Catálogo: 20 productos. Inventario: sin conexión con la caja del local. Pedidos: sin boletas.
+  - Despacho: 1 empresa. Reservas: 1 calendario y 5 servicios. Chatbot: 15 preguntas. Correos: 3 tipos.
+  - Multidioma: 1 idioma y 1 página de 5 secciones. Inicio de sesión: sin Google. Cotizador: 20 opciones.
+  - SEO y auditoría: hasta 5 páginas.
+- [ ] **Solucar Más:** el texto del caso y las funciones que se muestran.
+- [ ] **Orión:** permiso para mostrar las fotografías de la joyería en la propuesta conceptual.
 
-## Contenido real
-- [ ] **Páginas que hemos impulsado**: por cada una, nombre, rubro, enlace, una captura (perfil vertical o portada del sitio), servicios realizados, período, una frase de qué se hizo y la confirmación de que el cliente autoriza mostrarla. Se cargan en `config/impulsadas.js`.
-- [ ] **Proyectos reales** con autorización del cliente. Los tres actuales están marcados como conceptuales.
-- [ ] Resultados medidos de esos proyectos (solo cifras verificables).
-- [ ] **Equipo:** nombres, roles, fotos y enlaces (la sección está oculta hasta completarla).
-- [ ] **Testimonios** reales con autorización (sección oculta mientras esté vacía).
-- [ ] Más material audiovisual propio. Hoy todo sale de un único video de 810×1080; con grabaciones verticales nativas (1080×1920) la portada y los reels ganarían nitidez.
-- [ ] Precios o rangos definitivos, si se quiere mostrarlos (hoy son orientativos).
-- [ ] Revisión del inglés por una persona nativa o fluida.
+## Servidor (Supabase)
 
-## Técnico
-- [ ] Generar las imágenes OG de nuevos proyectos (`herramientas/og.js`) o subir imágenes propias.
-- [ ] Ejecutar Lighthouse y las pruebas de lector de pantalla sobre el sitio **publicado** (ver `INFORME-PRUEBAS.md`).
-- [ ] **Correos automáticos (V2.4):** la función de Supabase ya está publicada, pero falta configurar el proveedor de correo (contraseña de aplicación de Gmail) antes de publicar el sitio. Ver `supabase/README-CORREOS.md`.
+- [ ] Volver a desplegar `enviar-solicitud`: calcula el total en el servidor, evita correos repetidos y le envía al cliente su cotización. El formulario ya funciona con la versión publicada.
+- [ ] Volver a desplegar `webpay`: su lista de precios es antigua. Obligatorio antes de encender los pagos.
+- [ ] El plan gratuito pausa el proyecto tras una semana sin uso. Entrar de vez en cuando o contratar un plan.
+
+## Pagos
+
+- [ ] Certificación de Transbank.
+- [ ] Decidir cuánto cobra el botón. Hoy pide el 100% y las condiciones dicen 50% al comenzar y 50% al aprobar.
+
+## Revisar con un profesional
+
+- [ ] **Contador:** documento que se emite por cada venta y tratamiento del IVA. El precio publicado debe ser el total que paga el cliente.
+- [ ] **Abogado:**
+  - Derecho a retracto de 10 días en ventas a distancia (Ley 19.496, art. 3 bis b, y su reglamento de 2024). Se decidió no excluirlo.
+  - Normas de consumo cuando el cliente es una micro o pequeña empresa (Ley 20.416).
+  - Tiempo que se guardan las solicitudes y uso de proveedores fuera de Chile.
+  - Ley 21.719 de datos personales, que entra en vigencia el 15-10-2027.
+
+## Contenido
+
+- [ ] Redes sociales (`config/sitio.js` → `redes`). Vacías se ocultan.
+- [ ] Más proyectos de clientes, con su autorización.
+- [ ] Testimonios reales, con autorización.
+- [ ] Google Search Console: verificar el dominio y enviar `https://impulsestudio.cl/sitemap.xml`.
+- [ ] `experimental/` es una prueba antigua con precios que ya no rigen. Está fuera de Google, pero se puede abrir con la dirección exacta. Se recomienda borrarla.
