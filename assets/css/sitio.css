@@ -1164,8 +1164,6 @@ html:is([data-holiday="active"],[data-holiday="preview"]) [data-navidad]{display
 .logo{position:relative}
 .logo-hat{position:absolute;right:-5%;top:-52%;width:13.5%;aspect-ratio:120/83;background:url(../img/marca/gorro-mini.webp?v=14df0ac8) center/contain no-repeat;transform-origin:18% 92%;transition:transform .45s cubic-bezier(.3,1.6,.5,1);pointer-events:none}
 @media (hover:hover){.logo:hover .logo-hat{transform:rotate(-9deg)}}
-.nv-dot{position:relative}
-.nv-star{position:absolute;left:50%;bottom:.74em;width:clamp(10px,.19em,20px);aspect-ratio:1;translate:-42% 0;background:linear-gradient(160deg,#f0dcae,#c2974a);-webkit-mask:var(--nv) center/contain no-repeat;mask:var(--nv) center/contain no-repeat;--nv:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 0c1 8 4 11 12 12-8 1-11 4-12 12-1-8-4-11-12-12 8-1 11-4 12-12z'/%3E%3C/svg%3E")}
 .ft-hat{position:absolute;left:85.9%;top:-37.06%;width:10.35%;height:auto;z-index:2;pointer-events:none;translate:calc(var(--slice,0)*-26px) 0;transform-origin:20% 90%;opacity:0;transform:translateY(-120%) rotate(-25deg)}
 .ft-logo.is-in .ft-hat{animation:hatDrop 1s cubic-bezier(.3,1.5,.5,1) 1.4s forwards}
 @keyframes hatDrop{to{opacity:1;transform:none}}

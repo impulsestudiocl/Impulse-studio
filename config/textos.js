@@ -321,7 +321,7 @@ Object.assign(IMPULSE.textos.en, { "reelPlain": "Watch the showreel with sound (
    ===================================================================== */
 Object.assign(IMPULSE.textos.en, {
   navPricing: 'Plans', navCompare: 'Before & after', navProcess: 'How we work', navContact: 'Contact', footQuote: 'Online quote',
-  heroTitle: 'Ideas that get<br>noticed<span class="nv-dot">.<i class="nv-star" data-navidad aria-hidden="true"></i></span>',
+  heroTitle: 'Ideas that get<br>noticed.',
   vtLabel: 'Websites designed by Impulse Studio', vtPick: 'Choose a website', vtPause: 'Pause the showcase',
   vtPerfume: 'Perfumery', vtJewel: 'Jewellery', vtCoffee: 'Coffee shop', vtBakery: 'Bakery',
   pxTitle: 'Give your brand a fresh start.',

@@ -2,6 +2,7 @@
 
 ## V7 · 2026-12-21 · Oferta definitiva, condiciones y fundadores
 
+- El gorro del logotipo ahora es verde y el titular de la portada queda sin estrella.
 - **Experiencia 360° retirada:** página, plan, demo y textos. Su dirección antigua lleva a los planes. Queda completa en la etiqueta `v6-respaldo`.
 - **Servicios:** cada uno dice qué incluye y hasta dónde llega. Mantenciones con 30 minutos, 1 hora y 2 horas de cambios al mes.
 - **Condiciones comerciales y privacidad:** dos páginas nuevas en español e inglés, enlazadas desde el pie, los planes y el formulario. Garantía técnica de 60 días.
