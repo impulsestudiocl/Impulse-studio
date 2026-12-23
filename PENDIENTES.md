@@ -18,13 +18,13 @@ Actualizado el 21-12-2026 (V7). El sitio funciona mientras tanto: esto depende d
 ## Servidor (Supabase)
 
 - [ ] Volver a desplegar `enviar-solicitud`: calcula el total en el servidor, evita correos repetidos y le envía al cliente su cotización. El formulario ya funciona con la versión publicada.
-- [ ] Volver a desplegar `webpay`: su lista de precios es antigua. Obligatorio antes de encender los pagos.
+- [x] Actualizar los precios de `webpay` y desplegar el anticipo.
 - [ ] El plan gratuito pausa el proyecto tras una semana sin uso. Entrar de vez en cuando o contratar un plan.
 
 ## Pagos
 
 - [ ] Certificación de Transbank.
-- [ ] Decidir cuánto cobra el botón. Hoy pide el 100% y las condiciones dicen 50% al comenzar y 50% al aprobar.
+- [x] Webpay cobra el 50% del plan y extras al comenzar. El saldo se coordina al aprobar el proyecto. La mantención queda fuera de este pago.
 
 ## Revisar con un profesional
 
