@@ -17,7 +17,11 @@ const escribir = (funcion, patron, bloque) => {
 
 const rows = [
   ...planes.map(p => ({ id: p.id, name: p.nombre.es, price: p.precio, max: 1, included: p.incluyeExtras || [] })),
-  ...extras.map(x => ({ id: x.id, name: x.nombre.es, price: x.precio, max: x.porUnidad ? 20 : 1, upgrade: x.mejora }))
+  // Los servicios con precio por confirmar y los exclusivos de webs existentes no admiten anticipo automático.
+  ...extras.filter(x => !x.desde && x.webActual !== 'solo').map(x => ({
+    id: x.id, name: x.nombre.es, price: x.precio, max: x.porUnidad ? 20 : 1,
+    upgrade: x.mejora, requires: x.requiere
+  }))
 ];
 escribir('webpay', /^[\s\S]*?\n\];\n/, '// Generado con node herramientas/catalogo-webpay.cjs\nconst catalog = ' + JSON.stringify(rows, null, 2) + ';\n');
 
