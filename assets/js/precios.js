@@ -842,9 +842,38 @@
           field.name = 'token_ws';
           field.value = token;
           form.append(field);
-          document.body.append(form);
-          form.submit();
-          setTimeout(() => form.remove(), 1000);
+          const redirect = () => {
+            if (!active()) return;
+            wpShow(wpText('Abriendo Webpay…','Opening Webpay…'));
+            document.body.append(form);
+            form.submit();
+            setTimeout(() => form.remove(), 1000);
+          };
+          // Solo para certificación. El token de integración se muestra en esta pestaña, sin persistirlo.
+          if (wpTest && live === false && new URLSearchParams(location.search).get('certificar') === '1') {
+            const label = wpText('Token de prueba','Test token');
+            const box = document.createElement('textarea');
+            box.readOnly = true;
+            box.spellcheck = false;
+            box.rows = 3;
+            box.setAttribute('aria-label',label);
+            box.style.cssText = 'display:block;width:100%;box-sizing:border-box;margin:0 0 1em;resize:none;font:14px/1.4 monospace;overflow-wrap:anywhere';
+            box.value = token;
+            box.onclick = () => box.select();
+            const clear = () => {
+              box.value = '';
+              box.remove();
+              wpGo.onclick = null;
+              wpBox.removeEventListener('close',clear);
+            };
+            wpBox.addEventListener('close',clear);
+            wpShow(wpMode(false)+wpText('Orden ','Order ')+created.buy_order+'\n'+
+              wpText('Copia el token para la validación de Transbank y continúa al simulador.',
+                     'Copy the token for Transbank validation and continue to the simulator.'),
+              () => { clear(); redirect(); });
+            wpGo.before(box);
+            box.select();
+          } else redirect();
         } catch { fail(); }
       },wpText('Pagar anticipo de ','Pay deposit of ')+money(amount));
     } catch { fail(); }
