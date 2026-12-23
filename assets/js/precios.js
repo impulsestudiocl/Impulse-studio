@@ -17,7 +17,7 @@
 
   var T = {
     es: {
-      choose: 'Elige tu plan', oneOff: 'Pago único', cuotas: 'o hasta {n} cuotas{si} de {x} con Webpay', cuotasSi: ' sin interés', cuotasSum: 'Con tarjeta de crédito puedes pagarlo en hasta {n} cuotas{si} de {x}. Las eliges dentro de Webpay.', payWp: 'Pagar con Webpay', payWpSub: 'Débito o crédito', from: 'Total', recommended: 'Recomendado',
+      choose: 'Elige tu plan', oneOff: 'Pago único', cuotas: 'o hasta {n} cuotas{si} de {x} con Webpay', cuotasSi: ' sin interés', cuotasSum: 'Con tarjeta de crédito puedes pagarlo en hasta {n} cuotas{si} de {x}. Las eliges dentro de Webpay.', payWp: 'Pagar 50% con Webpay', payWpSub: 'Débito o crédito', from: 'Total', recommended: 'Recomendado',
       pick: 'Elegir', picked: 'Elegido', pickSr: 'Elegir {plan}, {price}',
       allIn: 'Todo lo que incluye {plan}',
       extras: 'Suma extras', optional: 'Opcional', each: 'c/u', included: 'Incluido en tu plan',
@@ -46,7 +46,7 @@
       q_actual: 'Mejoremos tu web', q_landing: 'Cotiza tu Landing', q_negocio: 'Cotiza tu web de negocio', q_tienda: 'Cotiza tu tienda online'
     },
     en: {
-      choose: 'Choose your plan', oneOff: 'One-off payment', cuotas: 'or up to {n}{si} instalments of {x} with Webpay', cuotasSi: ' interest-free', cuotasSum: 'With a credit card you can pay in up to {n}{si} instalments of {x}. You choose them inside Webpay.', payWp: 'Pay with Webpay', payWpSub: 'Debit or credit', from: 'Total', recommended: 'Recommended',
+      choose: 'Choose your plan', oneOff: 'One-off payment', cuotas: 'or up to {n}{si} instalments of {x} with Webpay', cuotasSi: ' interest-free', cuotasSum: 'With a credit card you can pay in up to {n}{si} instalments of {x}. You choose them inside Webpay.', payWp: 'Pay 50% with Webpay', payWpSub: 'Debit or credit', from: 'Total', recommended: 'Recommended',
       pick: 'Choose', picked: 'Selected', pickSr: 'Choose {plan}, {price}',
       allIn: 'Everything in {plan}',
       extras: 'Add extras', optional: 'Optional', each: 'each', included: 'Included in your plan',
@@ -84,10 +84,10 @@
   /* Webpay Plus: modo y cuotas desde config/precios.js → pago.webpay */
   var WP = (P.pago && P.pago.webpay) || {};
   var wpTest = new URLSearchParams(location.search).get('webpay') === 'test';
-  var wpLive = WP.modo === 'produccion';
+  var wpLive = WP.modo === 'produccion' && !wpTest;
   /* Las cuotas se muestran solo si están habilitadas y se puede pagar con Webpay */
   function cuotasN() { var c = WP.cuotas || {}; var n = Math.floor(Number(c.maximo)); return c.activo && (wpLive || wpTest) && n > 1 ? Math.min(n, 48) : 0; }
-  function cuotasTxt(k, total) { var n = cuotasN(); return n ? t(k, { n: n, si: WP.cuotas.sinInteres ? t('cuotasSi') : '', x: money(Math.ceil(total / n)) }) : ''; }
+  function cuotasTxt(k, total) { var n = cuotasN(); return n ? t(k, { n: n, si: WP.cuotas.sinInteres ? t('cuotasSi') : '', x: money(Math.ceil(Math.floor(total / 2) / n)) }) : ''; }
 
   /* ---------- estado ---------- */
   var plans = P.planes || [], extras = P.extras || [], cats = P.categorias || [], cares = P.mantenciones || [];
@@ -819,15 +819,20 @@
     const fail = () => { if(active()) wpShow(wpText('Webpay no está disponible. Puedes solicitar una cotización.','Webpay is unavailable. You can request a quote.')); };
     wpShow(wpText('Validando total…','Checking total…'));
     try {
-      const {live,amount} = await wpCall({...cart,action:'quote'});
+      const {live,amount,total,balance} = await wpCall({...cart,action:'quote'});
       if (!active()) return;
-      if (live !== wpLive || amount !== cart.clp) return fail();
-      wpShow(wpMode(live)+name+'\n'+amount.toLocaleString('es-CL')+' CLP\n\n'+
-        wpText('Pago único del plan y extras, sin mantención mensual. Continúa solo si acordaste el total con el equipo.',
-               'One-time payment for your plan and extras, excluding maintenance. Continue only if you agreed on this total with our team.'),async () => {
+      if (live !== wpLive || total !== cart.clp || amount !== Math.floor(total/2) || balance !== total-amount) return fail();
+      wpShow(wpMode(live)+name+'\n'+
+        wpText('Total del proyecto · ','Project total · ')+money(total)+'\n'+
+        wpText('Anticipo hoy (50%) · ','Deposit today (50%) · ')+money(amount)+'\n'+
+        wpText('Saldo al aprobar · ','Due on approval · ')+money(balance)+'\n\n'+
+        wpText('Incluye el plan y los extras. La mantención mensual se paga aparte. Continúa solo si acordaste el total con el equipo.',
+               'Includes your plan and extras. Monthly maintenance is separate. Continue only if you agreed on the total with our team.'),async () => {
         wpShow(wpText('Abriendo Webpay…','Opening Webpay…'));
         try {
-          const {url,token} = await wpCall({...cart,live,action:'create'});
+          const created = await wpCall({...cart,live,deposit:amount,action:'create'});
+          if (created.live !== live || created.amount !== amount) return fail();
+          const {url,token} = created;
           if (!active()) return;
           if (!token || new URL(url).origin !== (live?'https://webpay3g.transbank.cl':'https://webpay3gint.transbank.cl')) return fail();
           const form = document.createElement('form'), field = document.createElement('input');
@@ -839,8 +844,9 @@
           form.append(field);
           document.body.append(form);
           form.submit();
+          setTimeout(() => form.remove(), 1000);
         } catch { fail(); }
-      });
+      },wpText('Pagar anticipo de ','Pay deposit of ')+money(amount));
     } catch { fail(); }
   }
   const wpReturn = location.hash.match(/^#webpay=([a-f0-9-]{36}|unknown)$/);
@@ -851,10 +857,11 @@
     try {
       const row = await wpCall({action:'status',id:wpReturn[1]});
       const ref = '\n'+wpText('Orden ','Order ')+row.buy_order;
-      const status = {paid:wpText('Pago confirmado','Payment confirmed'),cancelled:wpText('Pago cancelado','Payment cancelled'),failed:wpText('Pago rechazado','Payment declined')}[row.state];
+      const status = {paid:row.balance != null ? wpText('Anticipo confirmado','Deposit confirmed') : wpText('Pago confirmado','Payment confirmed'),cancelled:wpText('Pago cancelado','Payment cancelled'),failed:wpText('Pago rechazado','Payment declined')}[row.state];
       if (!status) throw Error();
       history.replaceState(null,'',location.pathname+(row.live?'':'?webpay=test')+'#precios');
       wpShow(wpMode(row.live)+status+ref+'\n'+row.amount.toLocaleString('es-CL')+' CLP'+
+        (row.state==='paid' && row.balance != null?'\n'+wpText('Saldo al aprobar · ','Due on approval · ')+money(row.balance):'')+
         (row.state==='paid'?'\n'+wpText('Autorización ','Authorization ')+row.authorization+
         (row.installments>1?'\n'+wpText(row.installments+' cuotas',row.installments+' instalments'):'')+
         '\n'+new Date(row.paid_at).toLocaleString(en()?'en-US':'es-CL'):''));
