@@ -77,38 +77,38 @@ const catalog = [
     "id": "carrito",
     "name": "Carrito de compras",
     "price": 50000,
-    "max": 1
+    "max": 1,
+    "requires": [
+      "catalogo",
+      "webpay"
+    ]
   },
   {
     "id": "productos10",
     "name": "Carga de 10 productos adicionales",
     "price": 10000,
-    "max": 20
+    "max": 20,
+    "requires": [
+      "catalogo"
+    ]
   },
   {
     "id": "inventario",
     "name": "Gestión de inventario",
     "price": 50000,
-    "max": 1
+    "max": 1,
+    "requires": [
+      "catalogo"
+    ]
   },
   {
     "id": "pedidos",
     "name": "Gestión de pedidos",
     "price": 80000,
-    "max": 1
-  },
-  {
-    "id": "despacho",
-    "name": "Integración con empresa de despacho",
-    "price": 80000,
-    "max": 1
-  },
-  {
-    "id": "webpayMedida",
-    "name": "Integración Webpay a medida",
-    "price": 100000,
     "max": 1,
-    "upgrade": "webpay"
+    "requires": [
+      "carrito"
+    ]
   },
   {
     "id": "reservas",
@@ -147,40 +147,9 @@ const catalog = [
     "max": 1
   },
   {
-    "id": "panel",
-    "name": "Panel administrativo personalizado",
-    "price": 80000,
-    "max": 1
-  },
-  {
-    "id": "chatbotIA",
-    "name": "Chatbot con inteligencia artificial",
-    "price": 100000,
-    "max": 1,
-    "upgrade": "chatbot"
-  },
-  {
     "id": "seo",
     "name": "SEO avanzado inicial",
     "price": 40000,
-    "max": 1
-  },
-  {
-    "id": "auditoria",
-    "name": "Auditoría web",
-    "price": 15000,
-    "max": 1
-  },
-  {
-    "id": "velocidad",
-    "name": "Optimización de velocidad",
-    "price": 30000,
-    "max": 1
-  },
-  {
-    "id": "migracion",
-    "name": "Migración de sitio web",
-    "price": 30000,
     "max": 1
   }
 ];
@@ -193,12 +162,16 @@ function quote({plan, extras, clp}) {
   for (const [id,n] of Object.entries(extras)) {
     const x = catalog.find(x=>!x.included && x.id===id);
     if (!x || base.included.includes(id) || !Number.isInteger(n) || n<1 || n>x.max) return;
+    if (x.requires?.some(r=>!base.included.includes(r) && !Object.hasOwn(extras,r))) return;
     // Una mejora reemplaza a su versión básica: no se aceptan las dos y, si el plan trae la básica, se descuenta.
     if (x.upgrade && extras[x.upgrade]) return;
     const basic = x.upgrade && base.included.includes(x.upgrade) ? catalog.find(y=>y.id===x.upgrade).price : 0;
     lines.push({name:x.name+' × '+n,price:(x.price-basic)*n});
   }
-  if (lines.reduce((s,x)=>s+x.price,0)===clp) return lines;
+  const total = lines.reduce((s,x)=>s+x.price,0);
+  if (total!==clp || !Number.isSafeInteger(total) || total<=0) return;
+  const amount = Math.floor(total/2);
+  return {total,amount,balance:total-amount};
 }
 
 
@@ -273,17 +246,20 @@ async function handler(req){
       const row=await db('session_id=eq.'+input.id);
       if(!row) return send({},404);
       const {state,amount,buy_order,authorization,paid_at,live,installments}=row;
-      return send({state,amount,buy_order,authorization,paid_at,live,installments});
+      const balance=row.cart?.kind==='deposit' ? row.cart.balance : null;
+      return send({state,amount,buy_order,authorization,paid_at,live,installments,balance});
     }
-    if(!input || !quote(input)) return send({},400);
-    const {plan,extras,clp:amount}=input;
-    if(input.action==='quote') return send({amount,live});
-    if(input.action!=='create'||input.live!==live) return send({},400);
+    const pricing=input && quote(input);
+    if(!pricing) return send({},400);
+    const {plan,extras}=input, {amount,total,balance}=pricing;
+    if(input.action==='quote') return send({...pricing,live});
+    if(input.action!=='create'||input.live!==live||input.deposit!==amount) return send({},400);
     const session_id=crypto.randomUUID(), buy_order='IS'+crypto.randomUUID().replaceAll('-','').slice(0,22);
     const {token,url}=await tbk('POST','',{buy_order,session_id,amount,return_url:base+'/functions/v1/webpay/return'});
     if(!valid(token)||new URL(url).origin!==host) return send({},502);
-    if(!await db('','POST',{buy_order,session_id,amount,cart:{plan,extras},token_hash:await digest(token),live})) throw Error();
-    return send({url,token,buy_order});
+    const cart={plan,extras,kind:'deposit',total,balance};
+    if(!await db('','POST',{buy_order,session_id,amount,cart,token_hash:await digest(token),live})) throw Error();
+    return send({url,token,buy_order,amount,live});
   }catch{return callback?back(order?.session_id):send({},502);}
 }
 
