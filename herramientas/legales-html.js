@@ -7,8 +7,8 @@
    ===================================================================== */
 'use strict';
 
-module.exports = function (I, { esc, peso, DOM, plantilla }) {
-  const P = I.precios, S = I.sitio, E = S.empresa;
+module.exports = function (I, { esc, DOM, OG, plantilla }) {
+  const P = I.precios, S = I.sitio, E = S.empresa, peso = (n) => I.dinero(n);
   const duo = (es, en) => '<span data-l="es">' + es + '</span><span data-l="en" lang="en">' + en + '</span>';
   const correo = (t) => t.split(S.correo).join('<a href="mailto:' + S.correo + '">' + S.correo + '</a>');
   const texto = (v) => duo(correo(esc(v.es)), correo(esc(v.en)));
@@ -37,7 +37,7 @@ module.exports = function (I, { esc, peso, DOM, plantilla }) {
         { '@type': 'ListItem', position: 1, name: S.nombre, item: DOM },
         { '@type': 'ListItem', position: 2, name: g.titulo.es, item: url }] } };
     const datos = {
-      TITULO: esc(g.titulo.es + ' · ' + S.nombre), TITULO_EN: esc(g.titulo.en + ' · ' + S.nombre), DESC: esc(g.descripcion.es), URL: url, OG: DOM + 'assets/img/og-impulse-studio-2.jpg',
+      TITULO: esc(g.titulo.es + ' · ' + S.nombre), TITULO_EN: esc(g.titulo.en + ' · ' + S.nombre), DESC: esc(g.descripcion.es), URL: url, OG: DOM + OG,
       LD: JSON.stringify(ld).replace(/</g, '\\u003c'),
       H1: texto(g.titulo), INTRO: texto(g.intro),
       FECHA: duo('Actualizado el ' + fecha(g.fecha, 'es-CL'), 'Updated on ' + fecha(g.fecha, 'en-US')),

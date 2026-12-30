@@ -1,11 +1,15 @@
 // =====================================================================
 // IMPULSE STUDIO · Edge Function «enviar-solicitud»
-// Recibe una solicitud del sitio (cotización rápida o detallada),
-// la guarda en public.impulse_solicitudes y envía dos correos reales:
-//   1) aviso al equipo (responder = correo del cliente)
-//   2) confirmación al cliente (responder = correo del equipo)
-// Si viene una cotización armada en el sitio, vuelve a calcular el total con su
-// propia lista de precios y lo escribe en los dos correos.
+// Recibe el formulario del sitio, lo guarda en public.impulse_solicitudes
+// y envía dos correos: el aviso al equipo y la copia a la persona.
+//
+// Si viene una cotización armada en el sitio, la vuelve a calcular con su
+// propia lista de precios. Cuando coincide, le da un número (IS-XXXXX) y la
+// guarda: de ahí lee la función «webpay» el monto que se paga. Una cotización
+// guardada mantiene su precio aunque después cambie la lista.
+//
+// También la llama «webpay», con { pago: orden }, para enviar el comprobante
+// cuando Transbank confirma un pago.
 //
 // Ninguna clave vive en el repositorio. Se configuran como «secrets»
 // de la función en Supabase (ver supabase/README-CORREOS.md):
@@ -23,6 +27,7 @@ import nodemailer from "npm:nodemailer@6.9.16";
 
 const env = (k: string, d = "") => (Deno.env.get(k) ?? d).trim();
 
+const SITIO = "https://impulsestudio.cl";
 const CORREO_OFICIAL = "contacto@impulsestudio.cl"; // el que ven los clientes y recibe los avisos
 const CUENTA_GMAIL = "impulse.studio.cl@gmail.com"; // cuenta que envía por Gmail (no cambiar sin cambiar la contraseña de aplicación)
 const WHATSAPP_VISIBLE = "+56 9 9943 8916";
@@ -31,7 +36,7 @@ const PROVEEDOR = env("CORREO_PROVEEDOR").toLowerCase();
 const EQUIPO = env("CORREO_EQUIPO", CORREO_OFICIAL);
 const ORIGENES = env(
   "ORIGENES_PERMITIDOS",
-  "https://impulsestudio.cl",
+  SITIO,
 ).split(",").map((s) => s.trim().replace(/\/$/, "")).filter(Boolean);
 
 // Límites anti-abuso (por hora / por día)
@@ -41,7 +46,8 @@ const MAX_GLOBAL_DIA = 150; // muy por debajo del límite diario de Gmail
 const MIN_TIEMPO_MS = 3000; // nadie lee, escribe y envía en menos que esto: es un robot
 const MIN_REPETIDA = 10; // la misma solicitud dentro de estos minutos no se vuelve a enviar
 
-const db = createClient(env("SUPABASE_URL"), env("SUPABASE_SERVICE_ROLE_KEY"), {
+const CLAVE = env("SUPABASE_SERVICE_ROLE_KEY");
+const db = createClient(env("SUPABASE_URL"), CLAVE, {
   auth: { persistSession: false },
 });
 
@@ -128,99 +134,119 @@ const CATALOGO: Catalogo = {
     {"id":"tienda","es":"Impulse Prime","en":"Impulse Prime","precio":299990,"incluye":["catalogo","webpay","carrito","pedidos","correos","panel"]},
   ],
   extras: [
-    {"id":"seccion","es":"Sección adicional","en":"Extra section","precio":10000,"max":20,"desde":false,"mejora":"","web":""},
-    {"id":"pagina","es":"Página adicional","en":"Extra page","precio":15000,"max":20,"desde":false,"mejora":"","web":""},
-    {"id":"logo","es":"Diseño de logotipo básico","en":"Basic logo design","precio":10000,"max":1,"desde":false,"mejora":"","web":""},
-    {"id":"animaciones","es":"Animaciones avanzadas","en":"Advanced animations","precio":20000,"max":1,"desde":false,"mejora":"","web":""},
-    {"id":"banner","es":"Banner personalizado","en":"Custom banner","precio":10000,"max":20,"desde":false,"mejora":"","web":""},
-    {"id":"catalogo","es":"Catálogo digital básico","en":"Basic digital catalogue","precio":30000,"max":1,"desde":false,"mejora":"","web":""},
-    {"id":"webpay","es":"Integración Webpay estándar","en":"Standard Webpay integration","precio":50000,"max":1,"desde":false,"mejora":"","web":""},
-    {"id":"carrito","es":"Carrito de compras","en":"Shopping cart","precio":50000,"max":1,"desde":false,"mejora":"","web":""},
-    {"id":"productos10","es":"Carga de 10 productos adicionales","en":"Upload of 10 extra products","precio":10000,"max":20,"desde":false,"mejora":"","web":""},
-    {"id":"inventario","es":"Gestión de inventario","en":"Inventory management","precio":50000,"max":1,"desde":false,"mejora":"","web":""},
-    {"id":"pedidos","es":"Gestión de pedidos","en":"Order management","precio":80000,"max":1,"desde":false,"mejora":"","web":""},
-    {"id":"despacho","es":"Integración con empresa de despacho","en":"Shipping company integration","precio":80000,"max":1,"desde":true,"mejora":"","web":""},
-    {"id":"webpayMedida","es":"Integración Webpay a medida","en":"Custom Webpay integration","precio":100000,"max":1,"desde":true,"mejora":"webpay","web":""},
-    {"id":"reservas","es":"Sistema de reservas","en":"Booking system","precio":40000,"max":1,"desde":false,"mejora":"","web":""},
-    {"id":"chatbot","es":"Chatbot básico","en":"Basic chatbot","precio":20000,"max":1,"desde":false,"mejora":"","web":""},
-    {"id":"correos","es":"Correos automatizados","en":"Automated emails","precio":20000,"max":1,"desde":false,"mejora":"","web":""},
-    {"id":"multidioma","es":"Sitio multidioma","en":"Multilingual site","precio":15000,"max":1,"desde":false,"mejora":"","web":""},
-    {"id":"login","es":"Registro e inicio de sesión","en":"Sign-up and log-in","precio":40000,"max":1,"desde":false,"mejora":"","web":""},
-    {"id":"cotizador","es":"Cotizador automático","en":"Automatic quote builder","precio":50000,"max":1,"desde":false,"mejora":"","web":""},
-    {"id":"panel","es":"Panel administrativo personalizado","en":"Custom admin panel","precio":80000,"max":1,"desde":true,"mejora":"","web":""},
-    {"id":"chatbotIA","es":"Chatbot con inteligencia artificial","en":"AI chatbot","precio":100000,"max":1,"desde":true,"mejora":"chatbot","web":""},
-    {"id":"seo","es":"SEO avanzado inicial","en":"Advanced initial SEO","precio":40000,"max":1,"desde":false,"mejora":"","web":"tambien"},
-    {"id":"auditoria","es":"Auditoría web","en":"Website audit","precio":15000,"max":1,"desde":false,"mejora":"","web":"solo"},
-    {"id":"velocidad","es":"Optimización de velocidad","en":"Speed optimisation","precio":30000,"max":1,"desde":true,"mejora":"","web":"solo"},
-    {"id":"migracion","es":"Migración de sitio web","en":"Website migration","precio":30000,"max":1,"desde":true,"mejora":"","web":"tambien"},
+    {"id":"seccion","es":"Sección adicional","en":"Extra section","precio":10000,"max":20,"desde":false,"requiere":[],"mejora":"","web":""},
+    {"id":"pagina","es":"Página adicional","en":"Extra page","precio":15000,"max":20,"desde":false,"requiere":[],"mejora":"","web":""},
+    {"id":"logo","es":"Diseño de logotipo básico","en":"Basic logo design","precio":10000,"max":1,"desde":false,"requiere":[],"mejora":"","web":""},
+    {"id":"animaciones","es":"Animaciones avanzadas","en":"Advanced animations","precio":20000,"max":1,"desde":false,"requiere":[],"mejora":"","web":""},
+    {"id":"banner","es":"Banner personalizado","en":"Custom banner","precio":10000,"max":20,"desde":false,"requiere":[],"mejora":"","web":""},
+    {"id":"catalogo","es":"Catálogo digital básico","en":"Basic digital catalogue","precio":30000,"max":1,"desde":false,"requiere":[],"mejora":"","web":""},
+    {"id":"webpay","es":"Integración Webpay estándar","en":"Standard Webpay integration","precio":50000,"max":1,"desde":false,"requiere":[],"mejora":"","web":""},
+    {"id":"carrito","es":"Carrito de compras","en":"Shopping cart","precio":50000,"max":1,"desde":false,"requiere":["catalogo","webpay"],"mejora":"","web":""},
+    {"id":"productos10","es":"Carga de 10 productos adicionales","en":"Upload of 10 extra products","precio":10000,"max":20,"desde":false,"requiere":["catalogo"],"mejora":"","web":""},
+    {"id":"inventario","es":"Gestión de inventario","en":"Inventory management","precio":50000,"max":1,"desde":false,"requiere":["catalogo"],"mejora":"","web":""},
+    {"id":"pedidos","es":"Gestión de pedidos","en":"Order management","precio":80000,"max":1,"desde":false,"requiere":["carrito"],"mejora":"","web":""},
+    {"id":"despacho","es":"Integración con empresa de despacho","en":"Shipping company integration","precio":80000,"max":1,"desde":true,"requiere":["carrito"],"mejora":"","web":""},
+    {"id":"webpayMedida","es":"Integración Webpay a medida","en":"Custom Webpay integration","precio":100000,"max":1,"desde":true,"requiere":[],"mejora":"webpay","web":""},
+    {"id":"reservas","es":"Sistema de reservas","en":"Booking system","precio":40000,"max":1,"desde":false,"requiere":[],"mejora":"","web":""},
+    {"id":"chatbot","es":"Chatbot básico","en":"Basic chatbot","precio":20000,"max":1,"desde":false,"requiere":[],"mejora":"","web":""},
+    {"id":"correos","es":"Correos automatizados","en":"Automated emails","precio":20000,"max":1,"desde":false,"requiere":[],"mejora":"","web":""},
+    {"id":"multidioma","es":"Sitio multidioma","en":"Multilingual site","precio":15000,"max":1,"desde":false,"requiere":[],"mejora":"","web":""},
+    {"id":"login","es":"Registro e inicio de sesión","en":"Sign-up and log-in","precio":40000,"max":1,"desde":false,"requiere":[],"mejora":"","web":""},
+    {"id":"cotizador","es":"Cotizador automático","en":"Automatic quote builder","precio":50000,"max":1,"desde":false,"requiere":[],"mejora":"","web":""},
+    {"id":"panel","es":"Panel administrativo personalizado","en":"Custom admin panel","precio":80000,"max":1,"desde":true,"requiere":[],"mejora":"","web":""},
+    {"id":"chatbotIA","es":"Chatbot con inteligencia artificial","en":"AI chatbot","precio":100000,"max":1,"desde":true,"requiere":[],"mejora":"chatbot","web":""},
+    {"id":"seo","es":"SEO avanzado inicial","en":"Advanced initial SEO","precio":40000,"max":1,"desde":false,"requiere":[],"mejora":"","web":"tambien"},
+    {"id":"auditoria","es":"Auditoría web","en":"Website audit","precio":15000,"max":1,"desde":false,"requiere":[],"mejora":"","web":"solo"},
+    {"id":"velocidad","es":"Optimización de velocidad","en":"Speed optimisation","precio":30000,"max":1,"desde":true,"requiere":[],"mejora":"","web":"solo"},
+    {"id":"migracion","es":"Migración de sitio web","en":"Website migration","precio":30000,"max":1,"desde":true,"requiere":[],"mejora":"","web":"tambien"},
   ],
   mantenciones: [
     {"id":"basica","es":"Básica","en":"Basic","precio":15000},
     {"id":"media","es":"Media","en":"Standard","precio":30000},
     {"id":"completa","es":"Completa","en":"Full","precio":60000},
   ],
+  aCotizar: {"es":"Mejoras o funciones nuevas","en":"Improvements or new features"},
 };
 // CATALOGO:fin
-type Item = { id: string; es: string; en: string; precio: number };
+type Nombre = { es: string; en: string };
+type Item = Nombre & { id: string; precio: number };
 type Catalogo = {
   planes: (Item & { incluye: string[] })[];
-  extras: (Item & { max: number; desde: boolean; mejora: string; web: string })[];
+  extras: (Item & { max: number; desde: boolean; requiere: string[]; mejora: string; web: string })[];
   mantenciones: Item[];
+  aCotizar: Nombre;
 };
-type Linea = { es: string; en: string; monto: number; desde: boolean };
-type Cotizacion = { lineas: Linea[]; total: number; desde: boolean; pendiente: boolean; mensual: Item | null; coincide: boolean };
+type Linea = Nombre & { id: string; monto: number | null; desde: boolean }; // monto null = por cotizar
+type Cotizacion = {
+  lineas: Linea[]; total: number;
+  anticipo: number | null; saldo: number | null; // solo si todo tiene precio fijo
+  desde: boolean; pendiente: boolean; mensual: Item | null;
+  pagable: boolean; // se puede pagar en línea: un plan nuevo con precio fijo
+};
 
-/* Devuelve null si algo no calza con la lista de precios. La solicitud se recibe igual y el equipo lo ve en su correo. */
-function cotizar(v: unknown): Cotizacion | null {
+/* Devuelve null si algo no calza con la lista de precios. La solicitud se recibe igual y el equipo lo ve en su correo.
+   coincide: la página mostró el mismo total que se calculó aquí. */
+function cotizar(v: unknown): { cot: Cotizacion; coincide: boolean } | null {
   if (!v || typeof v !== "object") return null;
   const o = v as Record<string, unknown>;
   const actual = o.modo === "actual";
   const plan = actual ? undefined : CATALOGO.planes.find((p) => p.id === o.plan);
   if (!actual && !plan) return null;
   const extras = (o.extras && typeof o.extras === "object" && !Array.isArray(o.extras) ? o.extras : {}) as Record<string, unknown>;
+  const elegido = (id: string) => Object.hasOwn(extras, id);
+  const incluido = (id: string) => !!plan?.incluye.includes(id);
+  // Un requisito se cumple con el plan, con el extra básico o con su versión mejorada
+  const cumple = (id: string) => incluido(id) || elegido(id) || CATALOGO.extras.some((x) => x.mejora === id && elegido(x.id));
   if (Object.keys(extras).some((id) => !CATALOGO.extras.some((x) => x.id === id))) return null;
-  const lineas: Linea[] = plan ? [{ es: plan.es, en: plan.en, monto: plan.precio, desde: false }] : [];
+  const lineas: Linea[] = plan ? [{ id: plan.id, es: plan.es, en: plan.en, monto: plan.precio, desde: false }] : [];
   for (const x of CATALOGO.extras) {
+    if (!elegido(x.id)) continue;
     const n = extras[x.id];
-    if (n === undefined) continue;
     if (typeof n !== "number" || !Number.isInteger(n) || n < 1 || n > x.max) return null;
     if (actual ? !x.web : x.web === "solo") return null;
-    if (plan?.incluye.includes(x.id) || (x.mejora && extras[x.mejora] !== undefined)) return null;
+    if (incluido(x.id) || (x.mejora && elegido(x.mejora)) || !x.requiere.every(cumple)) return null;
     // Una mejora sobre algo que el plan ya trae cuesta solo la diferencia
-    const basico = x.mejora && plan?.incluye.includes(x.mejora) ? CATALOGO.extras.find((y) => y.id === x.mejora)!.precio : 0;
+    const basico = x.mejora && incluido(x.mejora) ? CATALOGO.extras.find((y) => y.id === x.mejora)!.precio : 0;
     const veces = n > 1 ? ` × ${n}` : "";
-    lineas.push({ es: x.es + veces, en: x.en + veces, monto: (x.precio - basico) * n, desde: x.desde });
+    lineas.push({ id: x.id, es: x.es + veces, en: x.en + veces, monto: (x.precio - basico) * n, desde: x.desde });
   }
   const pendiente = actual && o.porCotizar === true;
-  if (!lineas.length && !pendiente) return null;
+  if (pendiente) lineas.push({ id: "pedir", ...CATALOGO.aCotizar, monto: null, desde: false });
+  if (!lineas.length) return null;
   const mensual = (!actual && CATALOGO.mantenciones.find((c) => c.id === o.mantencion)) || null;
   if (o.mantencion && !mensual) return null;
-  const total = lineas.reduce((s, l) => s + l.monto, 0);
+  const total = lineas.reduce((s, l) => s + (l.monto ?? 0), 0), desde = lineas.some((l) => l.desde);
+  const fijo = total > 0 && !desde && !pendiente;
+  const anticipo = fijo ? Math.floor(total / 2) : null; // la misma cuenta que assets/js/plan.js
   return {
-    lineas, total, pendiente, mensual, desde: lineas.some((l) => l.desde),
+    cot: { lineas, total, anticipo, saldo: anticipo === null ? null : total - anticipo, desde, pendiente, mensual, pagable: fijo && !actual },
     coincide: o.total === total && (o.mensual ?? 0) === (mensual?.precio ?? 0),
   };
 }
+
+/* Número de la cotización. Sin letras ni cifras que se confundan al dictarlas (0, O, 1, I). */
+const LETRAS = "23456789ABCDEFGHJKLMNPQRSTUVWXYZ";
+const nuevoFolio = () => "IS-" + Array.from(crypto.getRandomValues(new Uint8Array(5)), (n) => LETRAS[n % 32]).join("");
+/* La dirección de la cotización lleva su identificador después de #: no llega a los registros del servidor */
+const enlace = (id: string, en: boolean, prueba = false) =>
+  `${SITIO}/cotizacion/${en || prueba ? "?" + [en ? "lang=en" : "", prueba ? "webpay=test" : ""].filter(Boolean).join("&") : ""}#${id}`;
+
 const peso = (n: number, en: boolean) => en ? "CLP " + n.toLocaleString("en-US") : "$" + n.toLocaleString("es-CL");
+type Filas = [string, string][];
 /* Mismas filas y mismos nombres que el resumen del sitio (assets/js/precios.js) */
-function filasCotizacion(c: Cotizacion, en: boolean): [string, string][] {
-  const desde = en ? "from " : "desde ";
-  const filas: [string, string][] = c.lineas.map((l) => [en ? l.en : l.es, (l.desde ? desde : "") + peso(l.monto, en)]);
-  const pend = en ? "To be quoted" : "Por cotizar";
-  if (c.pendiente) filas.push([en ? "Improvements or new features" : "Mejoras o funciones nuevas", pend]);
-  if (!c.total) filas.push(["Total", pend]);
-  else {
-    filas.push([
-      c.desde ? (en ? "Estimated total" : "Total estimado") : c.pendiente ? (en ? "Confirmed subtotal" : "Subtotal confirmado") : (en ? "One-off total" : "Pago único total"),
-      (c.desde ? desde : "") + peso(c.total, en) + (c.pendiente ? (en ? " + services still to be quoted" : " + servicios pendientes de cotizar") : ""),
-    ]);
+function filasCotizacion(c: Cotizacion, en: boolean): Filas {
+  const valor = (n: number | null, desde: boolean) => n === null ? (en ? "to be quoted" : "por cotizar") : (desde ? (en ? "from " : "desde ") : "") + peso(n, en);
+  const filas: Filas = c.lineas.map((l) => [en ? l.en : l.es, valor(l.monto, l.desde)]);
+  filas.push([
+    c.desde ? (en ? "Estimated total" : "Total estimado") : c.total && c.pendiente ? "Subtotal" : "Total",
+    valor(c.total || null, c.desde),
+  ]);
+  if (c.anticipo !== null && c.saldo !== null) {
+    filas.push([en ? "To start" : "Para comenzar", peso(c.anticipo, en)], [en ? "When you approve the result" : "Al aprobar el resultado", peso(c.saldo, en)]);
   }
-  if (c.mensual) filas.push([(en ? "Maintenance " : "Mantención ") + (en ? c.mensual.en : c.mensual.es), peso(c.mensual.precio, en) + (en ? "/mo" : "/mes")]);
+  if (c.mensual) filas.push([en ? `${c.mensual.en} maintenance, separate from the total` : `Mantención ${c.mensual.es}, aparte del total`, peso(c.mensual.precio, en) + (en ? " a month" : " al mes")]);
   return filas;
 }
-const tabla = (filas: [string, string][]) =>
-  `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="font-size:14px;margin:0 0 14px;border-collapse:collapse">${filas.map(([k, v]) =>
-    `<tr><td style="padding:7px 12px 7px 0;border-bottom:1px solid #dedbd0;vertical-align:top">${esc(k)}</td><td style="padding:7px 0;border-bottom:1px solid #dedbd0;text-align:right;font-weight:600;vertical-align:top">${esc(v)}</td></tr>`).join("")}</table>`;
 
 // ---------- plantillas ----------
 function marco(titulo: string, cuerpo: string) {
@@ -235,76 +261,137 @@ ${cuerpo}
 <tr><td style="padding:14px 24px;border-top:1px solid #cfccbf;color:#575b51;font-size:12px">Impulse Studio SpA · Chile · <a href="mailto:${CORREO_OFICIAL}" style="color:#0d6614">${CORREO_OFICIAL}</a> · <a href="${WHATSAPP_URL}" style="color:#0d6614">WhatsApp ${WHATSAPP_VISIBLE}</a></td></tr>
 </table></td></tr></table></body></html>`;
 }
+const enTexto = (filas: Filas) => filas.map(([k, v]) => `${k}: ${v}`).join("\n");
+const tabla = (filas: Filas) =>
+  `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="font-size:14px;margin:0 0 16px;border-collapse:collapse">${filas.map(([k, v]) =>
+    `<tr><td style="padding:7px 12px 7px 0;border-bottom:1px solid #dedbd0;vertical-align:top">${esc(k)}</td><td style="padding:7px 0;border-bottom:1px solid #dedbd0;text-align:right;font-weight:600;vertical-align:top">${esc(v)}</td></tr>`).join("")}</table>`;
+const parrafo = (t: string) => `<p style="font-size:15px;line-height:1.6;margin:0 0 16px">${esc(t)}</p>`;
+const chico = (t: string) => `<p style="font-size:12px;line-height:1.5;color:#575b51;margin:0">${esc(t)}</p>`;
+const boton = (url: string, t: string) =>
+  `<p style="margin:0 0 18px"><a href="${esc(url)}" style="display:inline-block;padding:12px 24px;border-radius:999px;background:#12801a;color:#ffffff;font-size:15px;font-weight:600;text-decoration:none">${esc(t)}</a></p>`;
 const bloque = (t: string) =>
-  `<pre style="white-space:pre-wrap;word-break:break-word;font-family:inherit;font-size:14px;line-height:1.55;background:#f3f1ea;border-radius:6px;padding:14px;margin:0">${esc(t)}</pre>`;
+  `<pre style="white-space:pre-wrap;word-break:break-word;font-family:inherit;font-size:14px;line-height:1.55;background:#f3f1ea;border-radius:6px;padding:14px;margin:0 0 14px">${esc(t)}</pre>`;
+/* Un correo por partes: cada una en texto y en HTML */
+type Parte = [texto: string, html: string];
+const correo = (c: { para: string; asunto: string; titulo: string; responderA: string }, partes: (Parte | false)[]): Correo => {
+  const p = partes.filter((x): x is Parte => !!x);
+  return { para: c.para, responderA: c.responderA, asunto: c.asunto.slice(0, 180), texto: [c.titulo, ...p.map((x) => x[0])].join("\n\n"), html: marco(esc(c.titulo), p.map((x) => x[1]).join("\n")) };
+};
+const frase = (t: string): Parte => [t, parrafo(t)];
+const conCondiciones = (t: string, en: boolean, ancla = ""): Parte => {
+  const url = `${SITIO}/condiciones/${en ? "?lang=en" : ""}${ancla}`;
+  return [`${t} ${url}`, `<p style="font-size:14px;line-height:1.6;margin:0 0 16px">${esc(t)} <a href="${url}" style="color:#0d6614">impulsestudio.cl/condiciones</a></p>`];
+};
 
-function correoEquipo(s: Registro, id: string, c: Cotizacion | null, armada: boolean): Correo {
-  const filas = [
-    ["Tipo", s.tipo === "rapida" ? "Cotización rápida" : "Cotización detallada"],
-    ["Nombre", s.nombre],
-    ["Correo", s.correo],
-    ["Teléfono", s.telefono ?? ""],
-    ["Marca", s.marca ?? ""],
-    ["Servicio", s.servicio ?? ""],
-    ["Presupuesto", s.presupuesto ?? ""],
-    ["Idioma", s.idioma],
-  ].filter(([, v]) => v);
-  // Lo que calculó el servidor. Si la página mostró otro total, se avisa antes de responder.
-  const cot = c ? filasCotizacion(c, false) : [];
-  const aviso = !armada ? "" : !c
-    ? "Ojo: esta cotización no calza con la lista de precios del servidor. Revísala antes de responder."
-    : !c.coincide ? "Ojo: la página mostró un total distinto al calculado aquí. Revisa la cotización antes de responder." : "";
-  const texto = filas.map(([k, v]) => `${k}: ${v}`).join("\n") +
-    (aviso ? `\n\n${aviso}` : "") +
-    (cot.length ? `\n\nTotal calculado por el servidor\n${cot.map(([k, v]) => `${k}: ${v}`).join("\n")}` : "") +
-    `\n\n${s.resumen}\n\nID: ${id}`;
-  const html = marco(
-    `Nueva solicitud de ${esc(s.nombre)}`,
-    `<table role="presentation" style="font-size:14px;margin:0 0 14px">${filas.map(([k, v]) =>
-      `<tr><td style="color:#575b51;padding:2px 14px 2px 0;vertical-align:top">${k}</td><td>${esc(v)}</td></tr>`).join("")}</table>
-${aviso ? `<p style="font-size:14px;margin:0 0 14px;color:#a02c17;font-weight:600">${aviso}</p>\n` : ""}${cot.length ? `<p style="font-size:13px;color:#575b51;margin:0 0 4px">Total calculado por el servidor</p>\n${tabla(cot)}\n` : ""}${bloque(s.resumen)}
-<p style="font-size:13px;color:#575b51;margin:14px 0 0">Responde este correo para escribirle directamente a ${esc(s.nombre)}. ID: ${id}</p>`,
-  );
-  return { para: EQUIPO, asunto: `Nueva solicitud · ${s.nombre}${s.servicio ? " · " + s.servicio : ""}`.slice(0, 180), texto, html, responderA: s.correo };
+type Guardada = { id: string; folio: string | null; cotizacion: Cotizacion | null };
+
+function correoEquipo(s: Registro, g: Guardada, armada: boolean, coincide: boolean): Correo {
+  const datos = ([
+    ["Cotización", g.folio ?? ""], ["Nombre", s.nombre], ["Correo", s.correo], ["Teléfono", s.telefono ?? ""],
+    ["Pide", s.servicio ?? ""], ["Idioma", s.idioma === "en" ? "Inglés" : ""],
+  ] as Filas).filter(([, v]) => v);
+  // Sin número: la página mostró algo que no calza con nuestra lista. Se avisa antes de responder.
+  const aviso = !armada || coincide ? "" : "Ojo: la cotización que vio esta persona no coincide con la lista de precios del servidor, así que no se le dio número. Revísala antes de responder.";
+  const cot = g.cotizacion ? filasCotizacion(g.cotizacion, false) : [];
+  return correo({ para: EQUIPO, responderA: s.correo, titulo: `Nueva solicitud de ${s.nombre}`, asunto: ["Nueva solicitud", g.folio, s.nombre, s.servicio].filter(Boolean).join(" · ") }, [
+    [enTexto(datos), tabla(datos)],
+    !!aviso && [aviso, `<p style="font-size:14px;margin:0 0 16px;color:#a02c17;font-weight:600">${aviso}</p>`],
+    cot.length > 0 && [enTexto(cot), tabla(cot)],
+    !!g.folio && [enlace(g.id, false), boton(enlace(g.id, false), "Ver la cotización")],
+    [s.resumen, bloque(s.resumen)],
+    ["Responde este correo para escribirle directamente. ID: " + g.id, chico("Responde este correo para escribirle directamente. ID: " + g.id)],
+  ]);
 }
 
-function correoCliente(s: Registro, c: Cotizacion | null): Correo {
-  const en = s.idioma === "en";
-  const asunto = en ? "We received your request · Impulse Studio" : "Recibimos tu solicitud · Impulse Studio";
-  // Mensaje fijo: no repite nombre ni texto escrito en el formulario. Así nadie puede
-  // usar este correo para enviar contenido propio a la dirección de otra persona.
-  // La cotización sí va, porque sus nombres y precios salen de nuestra lista y no del formulario.
-  const hola = en ? "Hi," : "Hola:";
-  const p1 = en
-    ? "Thanks for writing to Impulse Studio. We received your request and will reply personally by email or WhatsApp."
-    : "Gracias por escribir a Impulse Studio. Recibimos tu solicitud y te responderemos personalmente por correo o WhatsApp.";
-  const p3 = en
-    ? `If you need to add something, just reply to this email or write to us on WhatsApp (${WHATSAPP_VISIBLE}).`
-    : `Si quieres agregar algo, responde este correo o escríbenos por WhatsApp (${WHATSAPP_VISIBLE}).`;
-  const p4 = en
-    ? "You received this message because you used the form on our website. If it wasn't you, you can ignore it."
-    : "Recibes este mensaje porque usaste el formulario de nuestro sitio. Si no fuiste tú, puedes ignorarlo.";
-  const cot = c?.coincide ? filasCotizacion(c, en) : [];
-  const t2 = en ? "This is what you asked us to quote:" : "Esto es lo que nos pediste cotizar:";
-  const p2 = en
-    ? "We confirm the scope, the final price and the delivery date in writing before starting. Our terms:"
-    : "Antes de empezar te confirmamos por escrito qué incluye, el precio final y la fecha de entrega. Nuestras condiciones:";
-  const url = "https://impulsestudio.cl/condiciones/" + (en ? "?lang=en" : "");
-  const texto = [hola, p1, ...(cot.length ? [`${t2}\n${cot.map(([k, v]) => `${k}: ${v}`).join("\n")}`, `${p2} ${url}`] : []), p3, p4, "Impulse Studio"].join("\n\n");
-  const html = marco(
-    esc(en ? "We received your request" : "Recibimos tu solicitud"),
-    `<p style="font-size:15px;line-height:1.6;margin:0 0 12px">${esc(hola)}</p>
-<p style="font-size:15px;line-height:1.6;margin:0 0 16px">${esc(p1)}</p>
-${cot.length ? `<p style="font-size:15px;line-height:1.6;margin:0 0 6px">${esc(t2)}</p>\n${tabla(cot)}\n<p style="font-size:14px;line-height:1.6;margin:0 0 16px">${esc(p2)} <a href="${url}" style="color:#0d6614">impulsestudio.cl/condiciones</a></p>\n` : ""}<p style="font-size:15px;line-height:1.6;margin:16px 0 0">${esc(p3)}</p>
-<p style="font-size:12px;color:#575b51;margin:16px 0 0">${esc(p4)}</p>`,
-  );
-  return { para: s.correo, asunto, texto, html, responderA: EQUIPO };
+/* Mensaje fijo: no repite nombre ni texto escrito en el formulario. Así nadie puede usar este correo
+   para enviar contenido propio a la dirección de otra persona. La cotización sí va, porque sus nombres
+   y precios salen de nuestra lista. */
+function correoCliente(s: Registro, g: Guardada): Correo {
+  const en = s.idioma === "en", c = g.folio ? g.cotizacion : null, url = enlace(g.id, en);
+  const titulo = c ? (en ? `Your quote ${g.folio}` : `Tu cotización ${g.folio}`) : en ? "We received your request" : "Recibimos tu solicitud";
+  const pagar = !!c?.pagable && env("WEBPAY_MODE") === "live";
+  const filas = c ? filasCotizacion(c, en) : [];
+  return correo({ para: s.correo, responderA: EQUIPO, titulo, asunto: `${titulo} · Impulse Studio` }, [
+    frase(en ? "Hi," : "Hola:"),
+    frase(en
+      ? "Thanks for writing to Impulse Studio. We received your request and will reply personally by email or WhatsApp."
+      : "Gracias por escribir a Impulse Studio. Recibimos tu solicitud y te responderemos personalmente por correo o WhatsApp."),
+    !!c && [enTexto(filas), tabla(filas)],
+    !!c && [(en ? "See your quote: " : "Ver tu cotización: ") + url, boton(url, en ? "See my quote" : "Ver mi cotización")],
+    pagar && frase(en ? "If you like, you can also pay the first half there with Webpay." : "Si quieres, ahí también puedes pagar la primera mitad con Webpay."),
+    !!c && conCondiciones(en
+      ? "We confirm the scope, the final price and the delivery date in writing before starting. Our terms:"
+      : "Antes de empezar te confirmamos por escrito qué incluye, el precio final y la fecha de entrega. Nuestras condiciones:", en),
+    frase(en
+      ? `If you need to add something, just reply to this email or write to us on WhatsApp (${WHATSAPP_VISIBLE}).`
+      : `Si quieres agregar algo, responde este correo o escríbenos por WhatsApp (${WHATSAPP_VISIBLE}).`),
+    [
+      en ? "You received this message because you used the form on our website. If it wasn't you, you can ignore it." : "Recibes este mensaje porque usaste el formulario de nuestro sitio. Si no fuiste tú, puedes ignorarlo.",
+      chico(en ? "You received this message because you used the form on our website. If it wasn't you, you can ignore it." : "Recibes este mensaje porque usaste el formulario de nuestro sitio. Si no fuiste tú, puedes ignorarlo."),
+    ],
+  ]);
+}
+
+// ---------- comprobante de un pago con Webpay ----------
+type Pago = {
+  buy_order: string; amount: number; live: boolean; solicitud_id: string | null; cart: { balance?: number };
+  authorization: string | null; paid_at: string | null; installments: number; payment_type: string | null; card_last4: string | null;
+};
+const SIN_INTERES = { es: "Crédito, cuotas sin interés", en: "Credit, interest-free instalments" };
+const TIPOS_PAGO: Record<string, Nombre> = {
+  VD: { es: "Débito", en: "Debit" }, VP: { es: "Prepago", en: "Prepaid" }, VN: { es: "Crédito, sin cuotas", en: "Credit, no instalments" }, VC: { es: "Crédito, en cuotas", en: "Credit, in instalments" },
+  SI: SIN_INTERES, S2: SIN_INTERES, NC: SIN_INTERES,
+};
+/* Mismas filas y nombres que el comprobante de la página (assets/js/cotizacion.js) */
+function filasPago(p: Pago, folio: string, en: boolean): Filas {
+  const tipo = TIPOS_PAGO[p.payment_type ?? ""];
+  return ([
+    [en ? "Merchant" : "Comercio", "Impulse Studio SpA"],
+    [en ? "Quote" : "Cotización", folio],
+    [en ? "Amount paid" : "Monto pagado", peso(p.amount, en)],
+    [en ? "Due when you approve the result" : "Queda por pagar al aprobar", p.cart.balance === undefined ? "" : peso(p.cart.balance, en)],
+    [en ? "Payment type" : "Tipo de pago", tipo ? (en ? tipo.en : tipo.es) : ""],
+    [en ? "Instalments" : "Cuotas", p.installments > 1 ? String(p.installments) : ""],
+    [en ? "Card" : "Tarjeta", p.card_last4 ? (en ? "ending in " : "terminada en ") + p.card_last4 : ""],
+    [en ? "Date" : "Fecha", p.paid_at ? new Date(p.paid_at).toLocaleString(en ? "en-US" : "es-CL", { dateStyle: "long", timeStyle: "short", timeZone: "America/Santiago" }) : ""],
+    [en ? "Authorization code" : "Código de autorización", p.authorization ?? ""],
+    [en ? "Order number" : "Orden de compra", p.buy_order],
+  ] as Filas).filter(([, v]) => v);
+}
+async function avisarPago(orden: string): Promise<boolean> {
+  const { data: p } = await db.from("impulse_webpay").select("*").eq("buy_order", orden).eq("state", "paid").maybeSingle();
+  if (!p?.solicitud_id) return false;
+  const { data: s } = await db.from("impulse_solicitudes").select("*").eq("id", p.solicitud_id).maybeSingle();
+  if (!s) return false;
+  const en = s.idioma === "en", prueba = p.live ? "" : "[Prueba] ", url = enlace(s.id, en, !p.live);
+  const sinCobro = (ingles: boolean): Parte | false => !p.live && frase(ingles ? "This is a test: no charge was made." : "Es una prueba: no se hizo ningún cobro.");
+  const quien = ([["Nombre", s.nombre], ["Correo", s.correo], ["Teléfono", s.telefono ?? ""], ["Pide", s.servicio ?? ""]] as Filas).filter(([, v]) => v);
+  const envios = await Promise.allSettled([
+    enviar(correo({ para: EQUIPO, responderA: s.correo, titulo: `${s.nombre} pagó la primera mitad`, asunto: `${prueba}Pago recibido · ${s.folio} · ${peso(p.amount, false)} · ${s.nombre}` }, [
+      sinCobro(false),
+      [enTexto(quien), tabla(quien)],
+      [enTexto(filasPago(p, s.folio, false)), tabla(filasPago(p, s.folio, false))],
+      [enlace(s.id, false, !p.live), boton(enlace(s.id, false, !p.live), "Ver la cotización")],
+    ])),
+    enviar(correo({ para: s.correo, responderA: EQUIPO, titulo: en ? "We received your payment" : "Recibimos tu pago", asunto: `${prueba}${en ? "We received your payment" : "Recibimos tu pago"} · ${s.folio} · Impulse Studio` }, [
+      sinCobro(en),
+      frase(en ? "Hi," : "Hola:"),
+      frase(en
+        ? "We received the first half of your project. We will write to you to agree on the delivery date in writing and ask for your texts, photos and access details."
+        : "Recibimos la primera mitad de tu proyecto. Te escribiremos para dejar por escrito la fecha de entrega y pedirte tus textos, fotos y accesos."),
+      [enTexto(filasPago(p, s.folio, en)), tabla(filasPago(p, s.folio, en))],
+      [(en ? "See your quote and receipt: " : "Ver tu cotización y comprobante: ") + url, boton(url, en ? "See my quote" : "Ver mi cotización")],
+      conCondiciones(en ? "If you change your mind, this is your right of withdrawal:" : "Si te arrepientes, este es tu derecho a retracto:", en, "#retracto"),
+      frase(en ? `Any questions? Reply to this email or write to us on WhatsApp (${WHATSAPP_VISIBLE}).` : `¿Tienes dudas? Responde este correo o escríbenos por WhatsApp (${WHATSAPP_VISIBLE}).`),
+    ])),
+  ]);
+  envios.forEach((e, i) => { if (e.status === "rejected") console.error("comprobante", orden, i ? "cliente" : "equipo", String(e.reason).slice(0, 300)); });
+  return envios.every((e) => e.status === "fulfilled");
 }
 
 type Registro = {
-  tipo: "rapida" | "detallada";
-  nombre: string; correo: string; telefono: string | null; marca: string | null;
-  servicio: string | null; presupuesto: string | null; resumen: string;
+  tipo: "rapida"; // la tabla lo pide; antes había también un formulario detallado
+  nombre: string; correo: string; telefono: string | null; servicio: string | null; resumen: string;
   idioma: "es" | "en"; pagina: string | null; ip_hash: string;
 };
 
@@ -312,12 +399,15 @@ Deno.serve(async (req) => {
   const origin = req.headers.get("origin");
   if (req.method === "OPTIONS") return new Response("ok", { headers: cors(origin) });
   if (req.method !== "POST") return json({ ok: false, error: "metodo" }, 405, origin);
-  if (!origin || !ORIGENES.includes(origin.replace(/\/$/, ""))) return json({ ok: false, error: "origen" }, 403, origin);
+  // «webpay» llama sin origen y con la clave de servicio, que solo existe en Supabase
+  const interno = !origin && !!CLAVE && await sha256(req.headers.get("authorization") ?? "") === await sha256("Bearer " + CLAVE);
+  if (!interno && !ORIGENES.includes((origin ?? "").replace(/\/$/, ""))) return json({ ok: false, error: "origen" }, 403, origin);
 
   const crudo = await req.text();
   if (crudo.length > 20000) return json({ ok: false, error: "tamano" }, 413, origin);
   let b: Record<string, unknown>;
   try { b = JSON.parse(crudo); } catch { return json({ ok: false, error: "formato" }, 400, origin); }
+  if (interno) { const ok = await avisarPago(unaLinea(b.pago, 40)); return json({ ok }, ok ? 200 : 502, origin); }
 
   // Trampas para robots: un campo oculto que una persona nunca completa y un envío imposible de rápido.
   // Se responde error, no éxito: si le pasara a una persona, el sitio le ofrece reintentar o WhatsApp.
@@ -325,13 +415,11 @@ Deno.serve(async (req) => {
   if (typeof b.tiempo === "number" && b.tiempo < MIN_TIEMPO_MS) return json({ ok: false, error: "robot" }, 400, origin);
 
   const s: Registro = {
-    tipo: b.tipo === "detallada" ? "detallada" : "rapida",
+    tipo: "rapida",
     nombre: unaLinea(b.nombre, 120),
     correo: unaLinea(b.correo, 254).toLowerCase(),
     telefono: unaLinea(b.telefono, 40) || null,
-    marca: unaLinea(b.marca, 120) || null,
     servicio: unaLinea(b.servicio, 300) || null,
-    presupuesto: unaLinea(b.presupuesto, 120) || null,
     resumen: limpio(b.resumen, 6000),
     idioma: b.idioma === "en" ? "en" : "es",
     pagina: unaLinea(b.pagina, 300) || null,
@@ -366,34 +454,45 @@ Deno.serve(async (req) => {
       return json({ ok: false, error: "limite" }, 429, origin);
     }
     // La misma solicitud otra vez (doble clic, página recargada): ya llegó, no se envía de nuevo.
-    const { data: previas, error: errPrev } = await db.from("impulse_solicitudes").select("resumen,correo_cliente")
+    const { data: previas, error: errPrev } = await db.from("impulse_solicitudes").select("id,folio,cotizacion,resumen,correo_cliente")
       .eq("correo", s.correo).eq("correo_equipo", "enviado").gte("creado_en", new Date(Date.now() - MIN_REPETIDA * 60_000).toISOString());
     if (errPrev) throw errPrev;
-    const igual = (previas ?? []).find((p) => p.resumen === s.resumen);
-    if (igual) return json({ ok: true, repetida: true, confirmacion: igual.correo_cliente === "enviado" }, 200, origin);
+    const igual = (previas ?? []).find((p: { resumen: string }) => p.resumen === s.resumen);
+    if (igual) return json({ ok: true, repetida: true, confirmacion: igual.correo_cliente === "enviado", cotizacion: publica(igual) }, 200, origin);
   } catch (e) {
     console.error("conteo", e);
     return json({ ok: false, error: "servidor" }, 500, origin);
   }
 
-  const { data: fila, error: errIns } = await db.from("impulse_solicitudes").insert(s).select("id").single();
-  if (errIns || !fila) { console.error("insertar", errIns); return json({ ok: false, error: "servidor" }, 500, origin); }
+  const armada = !!b.seleccion, calculo = cotizar(b.seleccion), coincide = !!calculo?.coincide;
+  let g: Guardada | null = null;
+  for (let intento = 0; intento < 5 && !g; intento++) {
+    const { data, error } = await db.from("impulse_solicitudes")
+      .insert({ ...s, folio: coincide ? nuevoFolio() : null, cotizacion: coincide ? calculo!.cot : null }).select("id,folio,cotizacion").single();
+    if (data) g = data;
+    else if (error?.code !== "23505") { console.error("insertar", error); break; } // 23505: ese número ya existe, se prueba con otro
+  }
+  if (!g) return json({ ok: false, error: "servidor" }, 500, origin);
 
   let equipo = false, cliente = false;
   const fallas: string[] = [];
-  const armada = !!b.seleccion, cot = cotizar(b.seleccion);
-  try { await enviar(correoEquipo(s, fila.id, cot, armada)); equipo = true; } catch (e) { fallas.push("equipo: " + String(e).slice(0, 300)); }
-  try { await enviar(correoCliente(s, cot)); cliente = true; } catch (e) { fallas.push("cliente: " + String(e).slice(0, 300)); }
+  try { await enviar(correoEquipo(s, g, armada, coincide)); equipo = true; } catch (e) { fallas.push("equipo: " + String(e).slice(0, 300)); }
+  try { await enviar(correoCliente(s, g)); cliente = true; } catch (e) { fallas.push("cliente: " + String(e).slice(0, 300)); }
   if (fallas.length) console.error("envio", fallas);
 
   await db.from("impulse_solicitudes").update({
     correo_equipo: equipo ? "enviado" : "error",
     correo_cliente: cliente ? "enviado" : "error",
     error_detalle: fallas.join("\n") || null,
-  }).eq("id", fila.id);
+  }).eq("id", g.id);
 
   // Si el aviso al equipo falló, la solicitud no llegó a nadie: se informa como error
   // para que el sitio ofrezca WhatsApp o correo. (Queda guardada en la tabla igual.)
   if (!equipo) return json({ ok: false, error: "envio", guardada: true }, 502, origin);
-  return json({ ok: true, confirmacion: cliente }, 200, origin);
+  return json({ ok: true, confirmacion: cliente, cotizacion: publica(g) }, 200, origin);
 });
+
+/* Lo que el sitio necesita para mostrar el número y enlazar la cotización */
+function publica(g: Guardada) {
+  return g.folio ? { id: g.id, folio: g.folio, pagable: !!g.cotizacion?.pagable } : null;
+}

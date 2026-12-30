@@ -17,7 +17,7 @@ window.IMPULSE = window.IMPULSE || {};
 IMPULSE.legales = {
   condiciones: {
     ruta: 'condiciones',
-    fecha: '2026-12-21',
+    fecha: '2026-12-30',
     titulo: { es: 'Condiciones comerciales', en: 'Terms of service' },
     descripcion: {
       es: 'Cómo trabajamos en Impulse Studio: pago 50/50, plazos por escrito, rondas de cambios, garantía técnica de 60 días y qué incluye cada servicio.',
@@ -29,14 +29,16 @@ IMPULSE.legales = {
     },
     secciones: [
       { id: 'cotizacion', titulo: { es: 'Tu cotización', en: 'Your quote' }, texto: [
-        { es: 'Todo trabajo parte con una cotización por escrito. Ahí queda qué incluye, el precio final, la fecha de entrega y cuántas rondas de cambios tienes. Empezamos cuando la apruebas.', en: 'Every job starts with a written quote. It states what is included, the final price, the delivery date and how many revision rounds you have. We start once you approve it.' }
+        { es: 'Todo trabajo parte con una cotización por escrito. Ahí queda qué incluye, el precio final, la fecha de entrega y cuántas rondas de cambios tienes. Empezamos cuando la apruebas.', en: 'Every job starts with a written quote. It states what is included, the final price, the delivery date and how many revision rounds you have. We start once you approve it.' },
+        { es: 'La que armas en el sitio recibe un número y te llega por correo con un enlace para volver a verla. Antes de empezar la completamos contigo, con el alcance y la fecha.', en: 'The one you build on the site gets a number and reaches you by email with a link to see it again. Before starting we complete it with you, with the scope and the date.' }
       ] },
       { id: 'pago', titulo: { es: 'Precio y forma de pago', en: 'Price and payment' }, texto: [
         { es: 'El precio publicado es el total que pagas, en pesos chilenos. Los valores que dicen «desde» son estimados: te damos el precio final por escrito antes de empezar.', en: 'The published price is the total you pay, in Chilean pesos. Prices that say «from» are estimates: we give you the final price in writing before starting.' },
         { lista: [
           { es: '50% para comenzar.', en: '50% to start.' },
           { es: '50% cuando apruebas el resultado, antes de la entrega definitiva.', en: '50% when you approve the result, before final delivery.' }
-        ] }
+        ] },
+        { es: 'Cuando el pago en línea está disponible, puedes pagar la primera mitad con Webpay desde la página de tu cotización. El cobro lo hace Transbank en su propio sitio y ahí mismo ves el comprobante.', en: 'When online payment is available, you can pay the first half with Webpay from your quote page. Transbank takes the payment on its own site and you see the receipt right after.' }
       ] },
       { id: 'plazos', titulo: { es: 'Plazos', en: 'Deadlines' }, texto: [
         { es: 'La fecha de entrega queda por escrito en tu cotización. Para cumplirla necesitamos recibir a tiempo tus textos, fotos, logo y accesos. Debes tener permiso para usar ese material.', en: 'The delivery date is written in your quote. To meet it, we need to receive your texts, photos, logo and access details on time. You must have permission to use that material.' }
@@ -95,7 +97,7 @@ IMPULSE.legales = {
 
   privacidad: {
     ruta: 'privacidad',
-    fecha: '2026-12-21',
+    fecha: '2026-12-30',
     titulo: { es: 'Política de privacidad', en: 'Privacy policy' },
     descripcion: {
       es: 'Qué datos guarda Impulse Studio cuando nos escribes, para qué los usamos, qué empresas nos ayudan a procesarlos y cómo pedir que los borremos.',
@@ -109,14 +111,17 @@ IMPULSE.legales = {
       { id: 'que-guardamos', titulo: { es: 'Qué datos recibimos', en: 'What data we receive' }, texto: [
         { es: 'Al navegar por el sitio no te pedimos datos, no usamos cookies publicitarias y no medimos tu visita. Solo recibimos lo que tú nos mandas:', en: 'When you browse the site we do not ask for data, we do not use advertising cookies and we do not measure your visit. We only receive what you send us:' },
         { lista: [
-          { es: 'Si presionas «Enviar solicitud»: tu nombre, tu correo, lo que nos cuentas, el presupuesto si lo indicas, la cotización que armaste, el idioma y la página desde donde escribes.', en: 'If you press «Send request»: your name, your email, what you tell us, your budget if you give one, the quote you built, the language and the page you write from.' },
+          { es: 'Si presionas «Enviar solicitud»: tu nombre, tu correo, tu WhatsApp si lo indicas, lo que nos cuentas, la cotización que armaste, el idioma y la página desde donde escribes.', en: 'If you press «Send request»: your name, your email, your WhatsApp if you give it, what you tell us, the quote you built, the language and the page you write from.' },
           { es: 'Un código creado a partir de tu dirección IP. No permite saber quién eres y sirve para frenar envíos masivos. No guardamos la dirección misma.', en: 'A code created from your IP address. It does not tell us who you are and is used to stop mass submissions. We do not store the address itself.' },
+          { es: 'Si pagas con Webpay: el monto, la fecha, el tipo de pago, las cuotas, el código de autorización y los últimos 4 dígitos de tu tarjeta. El número completo lo escribes en el sitio de Transbank y no llega a nosotros.', en: 'If you pay with Webpay: the amount, the date, the payment type, the instalments, the authorization code and the last 4 digits of your card. You enter the full number on Transbank\'s site and it does not reach us.' },
           { es: 'Si nos escribes por WhatsApp o correo: tu número o dirección y lo que nos escribas.', en: 'If you write to us on WhatsApp or by email: your number or address and whatever you write.' }
-        ] }
+        ] },
+        { es: 'Tu cotización se abre con un enlace que solo te enviamos a ti. Quien lo tenga puede ver el detalle y el estado del pago, pero no tu nombre ni tus datos de contacto.', en: 'Your quote opens with a link we send only to you. Anyone who has it can see the details and the payment status, but not your name or contact details.' }
       ] },
       { id: 'para-que', titulo: { es: 'Para qué los usamos', en: 'What we use it for' }, texto: [
         { lista: [
           { es: 'Responderte, preparar tu cotización y enviarte la confirmación de que recibimos tu solicitud. Lo hacemos porque nos lo pides y aceptas al marcar la casilla del formulario.', en: 'To reply to you, prepare your quote and send you confirmation that we received your request. We do this because you ask us to and agree by ticking the box on the form.' },
+          { es: 'Registrar tu pago y enviarte el comprobante.', en: 'To record your payment and send you the receipt.' },
           { es: 'Hacer el trabajo, si nos contratas, y cumplir las obligaciones que nos pone la ley.', en: 'To do the work, if you hire us, and meet our legal obligations.' },
           { es: 'Proteger el formulario de abusos.', en: 'To protect the form from abuse.' }
         ] },
@@ -125,11 +130,13 @@ IMPULSE.legales = {
       { id: 'quien', titulo: { es: 'Quién nos ayuda a procesarlos', en: 'Who helps us process it' }, texto: [
         { es: 'Para funcionar usamos servicios de estas empresas. Pueden guardar los datos fuera de Chile, principalmente en Estados Unidos.', en: 'To operate, we use services from these companies. They may store the data outside Chile, mainly in the United States.' },
         { lista: [
-          { es: 'Supabase: guarda las solicitudes del formulario.', en: 'Supabase: stores the form requests.' },
+          { es: 'Supabase: guarda las solicitudes, las cotizaciones y el registro de los pagos.', en: 'Supabase: stores the requests, the quotes and the payment records.' },
+          { es: 'Transbank (Webpay): procesa los pagos con tarjeta en su propio sitio.', en: 'Transbank (Webpay): processes card payments on its own site.' },
           { es: 'Google (Gmail): envía y recibe nuestros correos.', en: 'Google (Gmail): sends and receives our emails.' },
           { es: 'Cloudflare: reenvía los correos que escribes a contacto@impulsestudio.cl.', en: 'Cloudflare: forwards the emails you send to contacto@impulsestudio.cl.' },
           { es: 'GitHub: aloja este sitio y registra las direcciones IP de las visitas por seguridad.', en: 'GitHub: hosts this site and logs visitors\' IP addresses for security.' },
-          { es: 'WhatsApp (Meta): solo si eliges escribirnos por ahí.', en: 'WhatsApp (Meta): only if you choose to write to us there.' }
+          { es: 'WhatsApp (Meta): solo si eliges escribirnos por ahí.', en: 'WhatsApp (Meta): only if you choose to write to us there.' },
+          { es: 'TikTok: solo si abres uno de nuestros videos. El reproductor es de ellos y se carga en ese momento.', en: 'TikTok: only if you open one of our videos. The player is theirs and loads at that moment.' }
         ] },
         { es: 'Las páginas de ejemplo que puedes abrir desde nuestro sitio, como Selvática o Solucar Más, son sitios aparte. Solo se cargan cuando las abres y cada una tiene sus propias reglas.', en: 'The sample websites you can open from our site, such as Selvática or Solucar Más, are separate sites. They only load when you open them and each has its own rules.' }
       ] },
@@ -137,7 +144,7 @@ IMPULSE.legales = {
         { es: 'Mientras los necesitemos para responderte y hacer seguimiento a tu solicitud, o por el tiempo que exija la ley si nos contratas. Puedes pedirnos que los borremos antes.', en: 'For as long as we need it to reply and follow up on your request, or for the time the law requires if you hire us. You can ask us to delete it earlier.' }
       ] },
       { id: 'navegador', titulo: { es: 'Qué queda en tu navegador', en: 'What stays in your browser' }, texto: [
-        { es: 'Tu cotización y el mensaje que escribes se guardan solo en la pestaña abierta y se borran al cerrarla. A nosotros nos llegan solo si envías la solicitud. Ahí también queda una marca, sin tus datos, para no enviar dos veces lo mismo. Y recordamos si prefieres el modo claro u oscuro y el idioma.', en: 'Your quote and the message you write are kept only in the open tab and are deleted when you close it. They only reach us if you send the request. The tab also keeps a mark, without your data, so the same request is not sent twice. And we remember your light or dark mode and your language.' }
+        { es: 'Tu cotización y el mensaje que escribes se guardan solo en la pestaña abierta y se borran al cerrarla. A nosotros nos llegan solo si envías la solicitud. Y recordamos si prefieres el modo claro u oscuro y el idioma.', en: 'Your quote and the message you write are kept only in the open tab and are deleted when you close it. They only reach us if you send the request. And we remember your light or dark mode and your language.' }
       ] },
       { id: 'derechos', titulo: { es: 'Tus derechos', en: 'Your rights' }, texto: [
         { es: 'Puedes pedirnos, gratis y en cualquier momento:', en: 'You can ask us, free of charge and at any time, to:' },

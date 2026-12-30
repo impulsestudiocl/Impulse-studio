@@ -1,7 +1,7 @@
 /* =====================================================================
    PÁGINAS LEGALES · /condiciones/ y /privacidad/
    Hoja propia y liviana: usa los mismos colores y letras que la portada
-   (styles.css y rework.css). Si cambian allá, cambiarlos aquí.
+   (base.css). Si cambian allá, cambiarlos aquí.
    ===================================================================== */
 @font-face{font-family:'Anton';src:url('../fonts/anton-latin.woff2') format('woff2');font-display:swap}
 @font-face{font-family:'Inter';src:url('../fonts/inter-latin-var.woff2') format('woff2');font-weight:400 700;font-display:swap}

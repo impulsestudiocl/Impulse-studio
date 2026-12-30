@@ -4,50 +4,56 @@ Sitio estático en español e inglés (HTML, CSS y JavaScript, sin dependencias)
 
 - `CHANGELOG.md`: qué cambió en cada versión.
 - `PENDIENTES.md`: lo que falta decidir o confirmar.
+- `WEBPAY.md`: cómo se activa y se opera el pago en línea.
 - `supabase/README-CORREOS.md`: cómo funciona el formulario y cómo se actualiza su servidor.
 
 ## Cómo editar lo más común
 
 | Quiero cambiar… | Archivo |
 |---|---|
-| Precios, planes, servicios, qué incluye cada uno y mantenciones | `config/precios.js` |
+| Precios, planes, extras, qué incluye cada uno y mantenciones | `config/precios.js` |
 | Preguntas frecuentes y fundadores | `config/contenido.js` |
+| Proyectos de la portada y el caso de Solucar Más | `config/proyectos.js` |
+| Reels de «Ideas en movimiento» | `config/reels.js` |
 | Condiciones comerciales y privacidad | `config/legales.js` |
-| Proyectos que se muestran | `config/galeria.js` |
-| Correo, WhatsApp, datos de la empresa, dominio, redes, agenda | `config/sitio.js` |
+| Correo, WhatsApp, datos de la empresa, redes, agenda y fechas de Navidad | `config/sitio.js` |
 | Título para Google, textos en inglés y mensajes de la interfaz | `config/textos.js` |
-| Rangos de presupuesto del formulario | `config/cotizador.js` → `presupuestos` |
-| Fechas de Navidad | `config/navidad.js` |
-| Colores, letras y espacios | `assets/css/` (menos `sitio.css`, que se genera) |
+| Títulos y párrafos en español de la portada | `index.html`, fuera de las marcas «:inicio» y «:fin» |
+| Colores, letras y espacios | `assets/css/base.css`, `inicio.css` y `paginas.css` |
 
-Todo texto visible se escribe como `{ es: '…', en: '…' }`. Un campo vacío se oculta.
+Todo texto visible se escribe como `{ es: '…', en: '…' }`.
 
 Después de editar, desde la carpeta del sitio:
 
 ```bash
 node herramientas/generar.js            # siempre
-node herramientas/catalogo-webpay.cjs   # solo si cambiaron precios o servicios
+node herramientas/catalogo-webpay.cjs   # solo si cambiaron precios o extras
 ```
 
-El primero actualiza la portada, las condiciones, la privacidad, el mapa del sitio y los estilos. El segundo copia los precios a las funciones de Supabase, que hay que volver a desplegar (ver `supabase/README-CORREOS.md`).
+El primero actualiza la portada, las demás páginas, los estilos y el mapa del sitio. El segundo copia los precios a la función `enviar-solicitud` de Supabase, que hay que volver a desplegar (ver `supabase/README-CORREOS.md`).
 
 ## Los precios viven en un solo lugar
 
-`config/precios.js` alimenta los planes, el cotizador, el formulario, WhatsApp, los correos, las condiciones y los datos para Google. No escribas un precio en otro archivo. Las preguntas frecuentes son la excepción: si una menciona un monto, revísala.
+`config/precios.js` alimenta los planes, el cotizador, el formulario, WhatsApp, los correos, el monto que cobra Webpay y los datos para Google. No escribas un precio en otro archivo. Las preguntas frecuentes son la excepción: si una menciona un monto, revísala.
+
+Una cotización ya enviada conserva su precio aunque después cambie la lista.
 
 ## Estructura
 
 ```
-index.html            Portada (los bloques entre marcas «:inicio» y «:fin» se generan)
-condiciones/          Condiciones comerciales (generada)
-privacidad/           Política de privacidad (generada)
-experiencia-360/      Solo redirige a los planes
-proyectos/            Tres páginas conceptuales antiguas, fuera de Google
-config/               Contenido editable
-assets/css, js, img   Estilos, lógica e imágenes
-herramientas/         Generadores; el navegador no los usa
-supabase/             Servidor del formulario y de los pagos
+index.html              Portada (los bloques entre marcas «:inicio» y «:fin» se generan)
+proyectos/solucar-mas/  Caso de Solucar Más (generada)
+cotizacion/             Donde el cliente ve su cotización y la paga (generada, fuera de Google)
+condiciones/            Condiciones comerciales (generada)
+privacidad/             Política de privacidad (generada)
+experiencia-360/        Solo redirige a los planes
+config/                 Contenido editable
+assets/                 Estilos, lógica, imágenes y videos
+herramientas/           Generadores y pruebas; el navegador no los usa
+supabase/               Servidor del formulario, las cotizaciones y los pagos
 ```
+
+`assets/css/sitio.css` e `interior.css` se generan: los cambios van en los otros archivos de esa carpeta.
 
 ## Publicar
 
@@ -56,15 +62,15 @@ supabase/             Servidor del formulario y de los pagos
 3. En uno o dos minutos los cambios están en <https://impulsestudio.cl>.
 4. Comprueba la portada, un cambio de idioma y una solicitud de prueba.
 
+Si subes archivos desde la web de GitHub, entra primero a su carpeta: todo lo que se arrastra a la portada del repositorio queda suelto en la raíz y el sitio no lo usa.
+
 No borres `CNAME` (conecta el dominio) ni `.nojekyll`.
 
-## Volver a una versión anterior
+## Pruebas
 
-Antes de cada versión grande queda una etiqueta en Git: `v6-respaldo` guarda el sitio completo tal como estaba antes de la V7, incluida la antigua Experiencia 360°.
-
-## Pagos
-
-El botón de Webpay depende del servidor. Para aceptar anticipos, primero se valida una orden real de $50 y después se habilitan las ventas en Supabase. Consulta [WEBPAY.md](WEBPAY.md).
+```bash
+node --test herramientas/webpay.test.cjs   # cotización, pago y correos, sin red (Node 22.13 o superior)
+```
 
 ## Medición
 
