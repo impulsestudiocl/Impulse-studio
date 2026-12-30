@@ -41,7 +41,7 @@ var m=/[?&]lang=(es|en)\b/.exec(l.search);
 if((m?m[1]:i)==='en'){r.lang='en';r.classList.add('i18n-wait');setTimeout(function(){r.classList.remove('i18n-wait')},1500)}})(document,location);
 </script>
 <!-- Lo arma herramientas/generar.js con assets/css/base.css e inicio.css -->
-<link rel="stylesheet" href="assets/css/sitio.css?v=5fdaf7bf">
+<link rel="stylesheet" href="assets/css/sitio.css?v=021cecf3">
 </head>
 <body data-page="inicio" data-en-titulo="Web design and online stores in Chile · Impulse Studio" data-en-descripcion="We design custom websites and online stores for businesses in Chile. Plans from CLP 99,990, with domain and hosting for one year. You pay just once.">
 <a class="skip" href="#contenido" data-i18n="skip">Saltar al contenido</a>
@@ -188,13 +188,13 @@ if((m?m[1]:i)==='en'){r.lang='en';r.classList.add('i18n-wait');setTimeout(functi
     <div class="wrap">
       <div class="cabeza">
         <h2 class="display h2" id="pricingTitle" data-i18n="pxTitle">Planes con el precio a la vista<span class="punto">.</span></h2>
-        <p class="lead" data-i18n="pxIntro">El precio que ves es el total. Lo pagas una sola vez, antes de comenzar.</p>
+        <p class="lead"><span data-i18n="pxIntro">El precio que ves es el total. Lo pagas una sola vez, antes de comenzar.</span> <span id="pxWebpay" data-i18n="pxWebpay" hidden>Puedes hacerlo aquí mismo con Webpay, con débito, crédito o prepago.</span></p>
       </div>
       <div class="pl-planes" id="plPlanes">
         <!-- PLANES:inicio -->
-        <article class="pl-card tono-claro" data-plan="landing"><span class="pl-rec" hidden>Recomendado</span><h3 class="pl-nombre display">Impulse Landing</h3><p class="pl-para">Tu negocio en una sola página, clara y bonita, para que te encuentren y te escriban.</p><p class="pl-precio"><strong>$99.990</strong> <span>pago único</span></p><ul class="pl-lista guiones"><li>Una página con hasta 5 secciones</li><li>Dominio y hosting por un año</li><li>WhatsApp, formulario y Google Maps</li><li>2 rondas de modificaciones</li></ul><details class="pl-todo"><summary>Ver todo lo que incluye<span class="sr-only">: Impulse Landing</span></summary><ul class="guiones"><li>Una página con hasta 5 secciones, por ejemplo: inicio, servicios, nosotros, opiniones y contacto</li><li>Diseño hecho para tu marca, no una plantilla genérica</li><li>Se ve bien en celular, tablet y computador</li><li>Dominio (tu dirección web) y hosting (donde vive tu web) por un año</li><li>Botón de WhatsApp y formulario de contacto para recibir consultas</li><li>Mapa de Google para que lleguen a tu local y enlaces a tus redes sociales</li><li>Candado de seguridad (HTTPS) y SEO básico para que Google entienda tu web</li><li>2 rondas de modificaciones para dejarla a tu gusto</li></ul></details><button class="btn pl-elegir" type="button" data-elegir="landing">Elegir Landing</button></article>
-        <article class="pl-card tono-medio recomendado" data-plan="negocio"><span class="pl-rec">Recomendado</span><h3 class="pl-nombre display">Impulse Negocio</h3><p class="pl-para">Un sitio completo para mostrar tus productos y cobrar con tarjeta, sin complicarte.</p><p class="pl-precio"><strong>$179.990</strong> <span>pago único</span></p><ul class="pl-lista guiones"><li>Todo lo de Landing</li><li>Hasta 5 páginas y catálogo de 20 productos</li><li>Cobro con tarjeta por Webpay</li><li>3 rondas de modificaciones</li></ul><details class="pl-todo"><summary>Ver todo lo que incluye<span class="sr-only">: Impulse Negocio</span></summary><ul class="guiones"><li>Todo lo que trae Impulse Landing</li><li>Hasta 5 páginas independientes, cada una con su propio enlace</li><li>Catálogo con hasta 20 productos, con foto, descripción y precio</li><li>Webpay: tus clientes pagan cada producto o servicio con débito o crédito</li><li>Google Analytics para saber cuántas personas te visitan y desde dónde</li><li>Animaciones y transiciones suaves que hacen tu web más agradable</li><li>3 rondas de modificaciones</li></ul></details><button class="btn pl-elegir" type="button" data-elegir="negocio">Elegir Negocio</button></article>
-        <article class="pl-card tono-oscuro" data-plan="tienda"><span class="pl-rec" hidden>Recomendado</span><h3 class="pl-nombre display">Impulse Prime</h3><p class="pl-para">Una tienda online completa: carrito, pagos, pedidos y correos de compra.</p><p class="pl-precio"><strong>$299.990</strong> <span>pago único</span></p><ul class="pl-lista guiones"><li>Todo lo de Negocio</li><li>Carrito con Webpay y 30 productos</li><li>Panel para tus productos y pedidos</li><li>Capacitación y 4 rondas de modificaciones</li></ul><details class="pl-todo"><summary>Ver todo lo que incluye<span class="sr-only">: Impulse Prime</span></summary><ul class="guiones"><li>Todo lo que trae Impulse Negocio</li><li>Catálogo con hasta 30 productos</li><li>Carrito de compras: tus clientes juntan varios productos y pagan todo de una vez</li><li>Webpay conectado al carrito, para pagar con débito o crédito</li><li>Panel administrativo con base de datos: agregas, editas y ordenas tus productos tú mismo</li><li>Gestión de pedidos: ves cada compra, su estado y los datos del cliente</li><li>Correos automáticos de compra para ti y para tu cliente</li><li>Buscador y filtros para que encuentren rápido lo que buscan</li><li>Configuración básica de entregas: retiro, zonas y costos de envío</li><li>Capacitación para que manejes tu tienda sin depender de nadie</li><li>4 rondas de modificaciones</li></ul></details><button class="btn pl-elegir" type="button" data-elegir="tienda">Elegir Prime</button></article>
+        <article class="pl-card tono-claro" data-plan="landing"><span class="pl-rec" hidden>Recomendado</span><h3 class="pl-nombre display">Impulse Landing</h3><p class="pl-para">Tu negocio en una sola página, clara y bonita, para que te encuentren y te escriban.</p><p class="pl-precio"><strong>$99.990</strong> <span>pago único</span></p><ul class="pl-lista guiones"><li>Una página con hasta 5 secciones</li><li>Dominio y hosting por un año</li><li>WhatsApp, formulario y Google Maps</li><li>2 rondas de modificaciones</li></ul><details class="pl-todo"><summary>Ver todo lo que incluye<span class="sr-only">: Impulse Landing</span></summary><ul class="guiones"><li>Una página con hasta 5 secciones, por ejemplo: inicio, servicios, nosotros, opiniones y contacto</li><li>Diseño hecho para tu marca, no una plantilla genérica</li><li>Se ve bien en celular, tablet y computador</li><li>Dominio (tu dirección web) y hosting (donde vive tu web) por un año</li><li>Botón de WhatsApp y formulario de contacto para recibir consultas</li><li>Mapa de Google para que lleguen a tu local y enlaces a tus redes sociales</li><li>Candado de seguridad (HTTPS) y SEO básico para que Google entienda tu web</li><li>2 rondas de modificaciones para dejarla a tu gusto</li></ul></details><button class="btn pl-elegir" type="button" data-elegir="landing">Elegir Landing</button><button class="btn-texto pl-pagar" type="button" data-pagar-plan="landing" hidden>Pagar con Webpay<span class="sr-only">: Impulse Landing</span></button></article>
+        <article class="pl-card tono-medio recomendado" data-plan="negocio"><span class="pl-rec">Recomendado</span><h3 class="pl-nombre display">Impulse Negocio</h3><p class="pl-para">Un sitio completo para mostrar tus productos y cobrar con tarjeta, sin complicarte.</p><p class="pl-precio"><strong>$179.990</strong> <span>pago único</span></p><ul class="pl-lista guiones"><li>Todo lo de Landing</li><li>Hasta 5 páginas y catálogo de 20 productos</li><li>Cobro con tarjeta por Webpay</li><li>3 rondas de modificaciones</li></ul><details class="pl-todo"><summary>Ver todo lo que incluye<span class="sr-only">: Impulse Negocio</span></summary><ul class="guiones"><li>Todo lo que trae Impulse Landing</li><li>Hasta 5 páginas independientes, cada una con su propio enlace</li><li>Catálogo con hasta 20 productos, con foto, descripción y precio</li><li>Webpay: tus clientes pagan cada producto o servicio con débito o crédito</li><li>Google Analytics para saber cuántas personas te visitan y desde dónde</li><li>Animaciones y transiciones suaves que hacen tu web más agradable</li><li>3 rondas de modificaciones</li></ul></details><button class="btn pl-elegir" type="button" data-elegir="negocio">Elegir Negocio</button><button class="btn-texto pl-pagar" type="button" data-pagar-plan="negocio" hidden>Pagar con Webpay<span class="sr-only">: Impulse Negocio</span></button></article>
+        <article class="pl-card tono-oscuro" data-plan="tienda"><span class="pl-rec" hidden>Recomendado</span><h3 class="pl-nombre display">Impulse Prime</h3><p class="pl-para">Una tienda online completa: carrito, pagos, pedidos y correos de compra.</p><p class="pl-precio"><strong>$299.990</strong> <span>pago único</span></p><ul class="pl-lista guiones"><li>Todo lo de Negocio</li><li>Carrito con Webpay y 30 productos</li><li>Panel para tus productos y pedidos</li><li>Capacitación y 4 rondas de modificaciones</li></ul><details class="pl-todo"><summary>Ver todo lo que incluye<span class="sr-only">: Impulse Prime</span></summary><ul class="guiones"><li>Todo lo que trae Impulse Negocio</li><li>Catálogo con hasta 30 productos</li><li>Carrito de compras: tus clientes juntan varios productos y pagan todo de una vez</li><li>Webpay conectado al carrito, para pagar con débito o crédito</li><li>Panel administrativo con base de datos: agregas, editas y ordenas tus productos tú mismo</li><li>Gestión de pedidos: ves cada compra, su estado y los datos del cliente</li><li>Correos automáticos de compra para ti y para tu cliente</li><li>Buscador y filtros para que encuentren rápido lo que buscan</li><li>Configuración básica de entregas: retiro, zonas y costos de envío</li><li>Capacitación para que manejes tu tienda sin depender de nadie</li><li>4 rondas de modificaciones</li></ul></details><button class="btn pl-elegir" type="button" data-elegir="tienda">Elegir Prime</button><button class="btn-texto pl-pagar" type="button" data-pagar-plan="tienda" hidden>Pagar con Webpay<span class="sr-only">: Impulse Prime</span></button></article>
         <!-- PLANES:fin -->
       </div>
       <p class="pl-bajo">
@@ -338,11 +338,13 @@ if((m?m[1]:i)==='en'){r.lang='en';r.classList.add('i18n-wait');setTimeout(functi
           </div>
           <div class="trampa" aria-hidden="true"><label for="website">Web</label><input id="website" name="sitio_web" tabindex="-1" autocomplete="off"></div>
           <div class="envio">
+            <button class="btn" type="submit" data-send="pagar" hidden></button>
             <button class="btn" type="submit" data-send="direct" data-i18n="sendDirect">Enviar solicitud</button>
             <button class="btn-texto" type="submit" data-send="whatsapp" data-i18n="sendWa">Enviar por WhatsApp</button>
             <button class="btn-texto" type="submit" data-send="email" data-i18n="sendMail" hidden>Preparar un correo</button>
             <button class="btn-texto" type="button" id="qfCopy" data-i18n="copyRequest" hidden>Copiar la solicitud</button>
           </div>
+          <p class="cot-nota co-pago" id="qfPago" hidden></p>
           <p class="estado" id="formNote" role="status"></p>
         </form>
         <div class="co-listo" id="qfListo" tabindex="-1" hidden></div>
@@ -434,17 +436,17 @@ if((m?m[1]:i)==='en'){r.lang='en';r.classList.add('i18n-wait');setTimeout(functi
 
 <!-- Configuración editable -->
 <script src="config/sitio.js?v=2dde5fed" defer></script>
-<script src="config/textos.js?v=b680289d" defer></script>
+<script src="config/textos.js?v=34940562" defer></script>
 <script src="config/precios.js?v=2e8d46ca" defer></script>
 <!-- Lógica -->
-<script src="assets/js/plan.js?v=b9703538" defer></script>
+<script src="assets/js/plan.js?v=f4f8d381" defer></script>
 <script src="assets/js/nucleo.js?v=d93ac4db" defer></script>
 <script src="assets/js/main.js?v=6044ef82" defer></script>
 <script src="assets/js/vitrina.js?v=8f41bc38" defer></script>
 <script src="assets/js/vivo.js?v=783032b2" defer></script>
 <script src="assets/js/webpay.js?v=0a5071aa" defer></script>
-<script src="assets/js/precios.js?v=ea66db98" defer></script>
-<script src="assets/js/contacto.js?v=5f408efc" defer></script>
+<script src="assets/js/precios.js?v=b8814785" defer></script>
+<script src="assets/js/contacto.js?v=5bb45339" defer></script>
 <script src="assets/js/ventanas.js?v=0f48bfb7" defer></script>
 </body>
 </html>

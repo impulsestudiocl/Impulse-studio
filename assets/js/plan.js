@@ -6,8 +6,8 @@
 (function (I) {
   'use strict';
   var T = {
-    es: { total: 'pago único', recomendado: 'Recomendado', elegido: 'Elegido', todo: 'Ver todo lo que incluye', elegir: 'Elegir {plan}', ver: 'Ver mi cotización' },
-    en: { total: 'one-time payment', recomendado: 'Recommended', elegido: 'Selected', todo: 'See everything included', elegir: 'Choose {plan}', ver: 'See my quote' }
+    es: { total: 'pago único', recomendado: 'Recomendado', elegido: 'Elegido', todo: 'Ver todo lo que incluye', elegir: 'Elegir {plan}', ver: 'Ver mi cotización', pagar: 'Pagar con Webpay' },
+    en: { total: 'one-time payment', recomendado: 'Recommended', elegido: 'Selected', todo: 'See everything included', elegir: 'Choose {plan}', ver: 'See my quote', pagar: 'Pay with Webpay' }
   };
   function t(k) { return T[I.lang === 'en' ? 'en' : 'es'][k]; }
   function esc(s) { return I.util.esc(s); }
@@ -26,6 +26,7 @@
       '<ul class="pl-lista guiones">' + lista(p.destacados) + '</ul>' +
       '<details class="pl-todo"><summary>' + esc(t('todo')) + '<span class="sr-only">: ' + esc(I.L(p.nombre)) + '</span></summary><ul class="guiones">' + lista(p.incluye) + '</ul></details>' +
       '<button class="btn pl-elegir" type="button" data-elegir="' + esc(p.id) + '">' + esc(I.planBoton(p, false)) + '</button>' +
+      '<button class="btn-texto pl-pagar" type="button" data-pagar-plan="' + esc(p.id) + '" hidden>' + esc(t('pagar')) + '<span class="sr-only">: ' + esc(I.L(p.nombre)) + '</span></button>' +
     '</article>';
   };
 })(window.IMPULSE = window.IMPULSE || {});

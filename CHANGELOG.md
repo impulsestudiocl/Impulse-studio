@@ -1,5 +1,10 @@
 # Registro de cambios
 
+## V8.2 · 2026-12-30 · Pagar con Webpay desde la portada
+
+- Cada plan, el resumen de la cotización y el formulario ofrecen pagar con Webpay. Al enviar los datos se abre Transbank de inmediato y la cotización guarda el comprobante.
+- Se puede seguir pidiendo la cotización sin pagar. El pago aparece solo si el servidor confirma que está abierto y el precio es fijo.
+
 ## V8.1 · 2026-12-30 · Pago único
 
 - El cliente paga el total de una sola vez, antes de comenzar. Se retiran los anticipos del 50% de los planes, el cotizador, la cotización, Webpay, los correos, las preguntas y las condiciones.
