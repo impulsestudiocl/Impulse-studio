@@ -34,11 +34,11 @@
   .nv-ver .nv-cinta{animation:nvPasa 2.4s cubic-bezier(.4,0,.2,1) .2s forwards}
   .nv-arbol .t-spiral{stroke-dasharray:1;stroke-dashoffset:1}
   .nv-ver .t-spiral{animation:nvDibuja 2.6s cubic-bezier(.4,0,.2,1) .5s forwards}
-  .nv-bola,.nv-arbol :is(.t-balls circle,.t-gift,.t-star){opacity:0;transform-box:fill-box;transform-origin:center}
-  .nv-ver :is(.nv-bola,.t-balls circle,.t-gift,.t-star){animation:nvSalta .6s cubic-bezier(.3,1.5,.5,1) 1.4s forwards}
+  .nv-bola,.nv-arbol :is(.t-balls circle,.t-piso,.t-gift,.t-star,.t-star-glow,.t-sparks){opacity:0;transform-box:fill-box;transform-origin:center}
+  .nv-ver :is(.nv-bola,.t-balls circle,.t-piso,.t-gift,.t-star,.t-star-glow,.t-sparks){animation:nvSalta .6s cubic-bezier(.3,1.5,.5,1) 1.4s forwards}
   .nv-ver .t-balls circle{animation-delay:2s}
-  .nv-ver .t-gift{animation-delay:2.6s}
-  .nv-ver .t-star{animation-delay:3s}
+  .nv-ver :is(.t-piso,.t-gift){animation-delay:2.6s}
+  .nv-ver :is(.t-star,.t-star-glow,.t-sparks){animation-delay:3s}
   .t-sparks path{animation:nvBrilla 4.5s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
 }
 @keyframes nvDibuja{to{stroke-dashoffset:0}}

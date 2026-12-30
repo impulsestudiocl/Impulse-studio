@@ -41,7 +41,7 @@ var m=/[?&]lang=(es|en)\b/.exec(l.search);
 if((m?m[1]:i)==='en'){r.lang='en';r.classList.add('i18n-wait');setTimeout(function(){r.classList.remove('i18n-wait')},1500)}})(document,location);
 </script>
 <!-- Lo arma herramientas/generar.js con assets/css/base.css e inicio.css -->
-<link rel="stylesheet" href="assets/css/sitio.css?v=cf75191a">
+<link rel="stylesheet" href="assets/css/sitio.css?v=ee1400e4">
 </head>
 <body data-page="inicio" data-en-titulo="Web design and online stores in Chile · Impulse Studio" data-en-descripcion="We design custom websites and online stores for businesses in Chile. Plans from CLP 99,990, with domain and hosting for one year. You pay half to start.">
 <a class="skip" href="#contenido" data-i18n="skip">Saltar al contenido</a>
@@ -161,24 +161,24 @@ if((m?m[1]:i)==='en'){r.lang='en';r.classList.add('i18n-wait');setTimeout(functi
   </section>
 
   <!-- ============ ANTES Y DESPUÉS · proyecto conceptual Selvática ============ -->
-  <section class="sec ad" id="antes-despues" aria-labelledby="cmpTitle">
-    <div class="wrap ad-grid">
+  <section class="sec duo" id="antes-despues" aria-labelledby="cmpTitle">
+    <div class="wrap duo-grid">
       <div>
         <h2 class="display h2" id="cmpTitle" data-i18n="cmpTitle">Antes y después<span class="punto">.</span></h2>
         <p class="lead" data-i18n="cmpIntro">Selvática es un proyecto conceptual nuestro. Es la misma perfumería con una plantilla común y con un diseño a medida. Arrastra la línea para comparar.</p>
       </div>
-      <div class="ad-caja" id="compareBox" style="--pos:50%">
+      <div class="duo-caja" id="compareBox" style="--pos:50%">
         <img src="assets/img/antes-despues/selvatica-antes.webp" srcset="assets/img/antes-despues/selvatica-antes-780.webp 780w, assets/img/antes-despues/selvatica-antes.webp 1440w" sizes="(max-width:1000px) 92vw, 60vw" alt="Antes: página genérica de la perfumería, con una franja dorada de envío gratis, una foto con texto encima y tarjetas con emojis" data-i18n-attr="alt:cmpAltBefore" width="1440" height="900" loading="lazy" decoding="async">
-        <div class="ad-despues">
+        <div class="duo-despues">
           <img src="assets/img/vitrina/selvatica.webp" srcset="assets/img/vitrina/selvatica-780.webp 780w, assets/img/vitrina/selvatica.webp 1440w" sizes="(max-width:1000px) 92vw, 60vw" alt="Después: página de Selvática, con fondo negro, el nombre en letras finas y el frasco verde en 3D al centro" data-i18n-attr="alt:cmpAltAfter" width="1440" height="900" loading="lazy" decoding="async">
           <!-- Grabación de la página real, encima de la captura (assets/js/vivo.js) -->
           <div data-vivo-src="assets/video/vitrina/selvatica-portada.mp4" aria-hidden="true"></div>
         </div>
-        <span class="ad-tag ad-tag-a" aria-hidden="true" data-i18n="before">Antes</span>
-        <span class="ad-tag ad-tag-b" aria-hidden="true" data-i18n="after">Después</span>
-        <div class="ad-linea" aria-hidden="true"><span><svg viewBox="0 0 24 24"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/></svg></span></div>
+        <span class="duo-rotulo duo-rotulo-a" aria-hidden="true" data-i18n="before">Antes</span>
+        <span class="duo-rotulo duo-rotulo-b" aria-hidden="true" data-i18n="after">Después</span>
+        <div class="duo-linea" aria-hidden="true"><span><svg viewBox="0 0 24 24"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/></svg></span></div>
         <label class="sr-only" for="compareRange" data-i18n="cmpRange">Posición del comparador entre antes y después</label>
-        <input class="ad-rango" id="compareRange" type="range" min="0" max="100" value="50" step="1">
+        <input class="duo-rango" id="compareRange" type="range" min="0" max="100" value="50" step="1">
       </div>
     </div>
   </section>
