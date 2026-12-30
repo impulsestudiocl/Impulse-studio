@@ -179,7 +179,6 @@ type Catalogo = {
 type Linea = Nombre & { id: string; monto: number | null; desde: boolean }; // monto null = por cotizar
 type Cotizacion = {
   lineas: Linea[]; total: number;
-  anticipo: number | null; saldo: number | null; // solo si todo tiene precio fijo
   desde: boolean; pendiente: boolean; mensual: Item | null;
   pagable: boolean; // se puede pagar en línea: un plan nuevo con precio fijo
 };
@@ -217,9 +216,8 @@ function cotizar(v: unknown): { cot: Cotizacion; coincide: boolean } | null {
   if (o.mantencion && !mensual) return null;
   const total = lineas.reduce((s, l) => s + (l.monto ?? 0), 0), desde = lineas.some((l) => l.desde);
   const fijo = total > 0 && !desde && !pendiente;
-  const anticipo = fijo ? Math.floor(total / 2) : null; // la misma cuenta que assets/js/plan.js
   return {
-    cot: { lineas, total, anticipo, saldo: anticipo === null ? null : total - anticipo, desde, pendiente, mensual, pagable: fijo && !actual },
+    cot: { lineas, total, desde, pendiente, mensual, pagable: fijo && !actual },
     coincide: o.total === total && (o.mensual ?? 0) === (mensual?.precio ?? 0),
   };
 }
@@ -241,9 +239,6 @@ function filasCotizacion(c: Cotizacion, en: boolean): Filas {
     c.desde ? (en ? "Estimated total" : "Total estimado") : c.total && c.pendiente ? "Subtotal" : "Total",
     valor(c.total || null, c.desde),
   ]);
-  if (c.anticipo !== null && c.saldo !== null) {
-    filas.push([en ? "To start" : "Para comenzar", peso(c.anticipo, en)], [en ? "When you approve the result" : "Al aprobar el resultado", peso(c.saldo, en)]);
-  }
   if (c.mensual) filas.push([en ? `${c.mensual.en} maintenance, separate from the total` : `Mantención ${c.mensual.es}, aparte del total`, peso(c.mensual.precio, en) + (en ? " a month" : " al mes")]);
   return filas;
 }
@@ -318,7 +313,7 @@ function correoCliente(s: Registro, g: Guardada): Correo {
       : "Gracias por escribir a Impulse Studio. Recibimos tu solicitud y te responderemos personalmente por correo o WhatsApp."),
     !!c && [enTexto(filas), tabla(filas)],
     !!c && [(en ? "See your quote: " : "Ver tu cotización: ") + url, boton(url, en ? "See my quote" : "Ver mi cotización")],
-    pagar && frase(en ? "If you like, you can also pay the first half there with Webpay." : "Si quieres, ahí también puedes pagar la primera mitad con Webpay."),
+    pagar && frase(en ? "If you like, you can also pay it there with Webpay." : "Si quieres, ahí también puedes pagarla con Webpay."),
     !!c && conCondiciones(en
       ? "We confirm the scope, the final price and the delivery date in writing before starting. Our terms:"
       : "Antes de empezar te confirmamos por escrito qué incluye, el precio final y la fecha de entrega. Nuestras condiciones:", en),
@@ -334,7 +329,7 @@ function correoCliente(s: Registro, g: Guardada): Correo {
 
 // ---------- comprobante de un pago con Webpay ----------
 type Pago = {
-  buy_order: string; amount: number; live: boolean; solicitud_id: string | null; cart: { balance?: number };
+  buy_order: string; amount: number; live: boolean; solicitud_id: string | null;
   authorization: string | null; paid_at: string | null; installments: number; payment_type: string | null; card_last4: string | null;
 };
 const SIN_INTERES = { es: "Crédito, cuotas sin interés", en: "Credit, interest-free instalments" };
@@ -349,7 +344,6 @@ function filasPago(p: Pago, folio: string, en: boolean): Filas {
     [en ? "Merchant" : "Comercio", "Impulse Studio SpA"],
     [en ? "Quote" : "Cotización", folio],
     [en ? "Amount paid" : "Monto pagado", peso(p.amount, en)],
-    [en ? "Due when you approve the result" : "Queda por pagar al aprobar", p.cart.balance === undefined ? "" : peso(p.cart.balance, en)],
     [en ? "Payment type" : "Tipo de pago", tipo ? (en ? tipo.en : tipo.es) : ""],
     [en ? "Instalments" : "Cuotas", p.installments > 1 ? String(p.installments) : ""],
     [en ? "Card" : "Tarjeta", p.card_last4 ? (en ? "ending in " : "terminada en ") + p.card_last4 : ""],
@@ -367,7 +361,7 @@ async function avisarPago(orden: string): Promise<boolean> {
   const sinCobro = (ingles: boolean): Parte | false => !p.live && frase(ingles ? "This is a test: no charge was made." : "Es una prueba: no se hizo ningún cobro.");
   const quien = ([["Nombre", s.nombre], ["Correo", s.correo], ["Teléfono", s.telefono ?? ""], ["Pide", s.servicio ?? ""]] as Filas).filter(([, v]) => v);
   const envios = await Promise.allSettled([
-    enviar(correo({ para: EQUIPO, responderA: s.correo, titulo: `${s.nombre} pagó la primera mitad`, asunto: `${prueba}Pago recibido · ${s.folio} · ${peso(p.amount, false)} · ${s.nombre}` }, [
+    enviar(correo({ para: EQUIPO, responderA: s.correo, titulo: `${s.nombre} pagó su cotización`, asunto: `${prueba}Pago recibido · ${s.folio} · ${peso(p.amount, false)} · ${s.nombre}` }, [
       sinCobro(false),
       [enTexto(quien), tabla(quien)],
       [enTexto(filasPago(p, s.folio, false)), tabla(filasPago(p, s.folio, false))],
@@ -377,8 +371,8 @@ async function avisarPago(orden: string): Promise<boolean> {
       sinCobro(en),
       frase(en ? "Hi," : "Hola:"),
       frase(en
-        ? "We received the first half of your project. We will write to you to agree on the delivery date in writing and ask for your texts, photos and access details."
-        : "Recibimos la primera mitad de tu proyecto. Te escribiremos para dejar por escrito la fecha de entrega y pedirte tus textos, fotos y accesos."),
+        ? "We received the payment for your project. We will write to you to agree on the delivery date in writing and ask for your texts, photos and access details."
+        : "Recibimos el pago de tu proyecto. Te escribiremos para dejar por escrito la fecha de entrega y pedirte tus textos, fotos y accesos."),
       [enTexto(filasPago(p, s.folio, en)), tabla(filasPago(p, s.folio, en))],
       [(en ? "See your quote and receipt: " : "Ver tu cotización y comprobante: ") + url, boton(url, en ? "See my quote" : "Ver mi cotización")],
       conCondiciones(en ? "If you change your mind, this is your right of withdrawal:" : "Si te arrepientes, este es tu derecho a retracto:", en, "#retracto"),

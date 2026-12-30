@@ -61,13 +61,13 @@
     if (!(parte in o)) { o[parte] = actual; originales.set(el, o); }
     return I.lang === 'en' && ingles != null ? ingles : o[parte];
   }
-  /* Montos: data-clp="99990", o data-monto="desde" y "mitad" para el plan más barato */
+  /* Montos: data-clp="99990", o data-monto="desde" para el plan más barato */
   function montos() {
     if (!I.dinero) return;
     $$('[data-clp]').forEach(function (el) { el.textContent = I.dinero(Number(el.getAttribute('data-clp'))); });
     if (!I.precios) return;
     var desde = Math.min.apply(null, I.precios.planes.map(function (p) { return p.precio; }));
-    $$('[data-monto]').forEach(function (el) { el.textContent = I.dinero(el.getAttribute('data-monto') === 'mitad' ? I.anticipo(desde) : desde); });
+    $$('[data-monto]').forEach(function (el) { el.textContent = I.dinero(desde); });
   }
   function traducir() {
     var en = TX.en || {};

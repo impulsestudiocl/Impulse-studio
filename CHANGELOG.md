@@ -1,5 +1,9 @@
 # Registro de cambios
 
+## V8.1 · 2026-12-30 · Pago único
+
+- El cliente paga el total de una sola vez, antes de comenzar. Se retiran los anticipos del 50% de los planes, el cotizador, la cotización, Webpay, los correos, las preguntas y las condiciones.
+
 ## V8 · 2026-12-30 · Más clara, más liviana y con pago por cotización
 
 - **Portada:** el titular ocupa el ancho, abajo dice qué hacemos, para quién, desde cuánto y con cuánto se comienza. Sin pantalla de carga, barra de avance, cursor propio ni títulos que aparecen al bajar.

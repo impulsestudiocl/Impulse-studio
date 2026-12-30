@@ -79,7 +79,7 @@
   }
 
   /* ---------- lo que se lee en el resumen, el formulario y WhatsApp ----------
-       solo precios fijos          Total               $X, con sus dos mitades
+       solo precios fijos          Total               $X, en un solo pago
        alguno «desde»              Total estimado      desde $X
        algo por cotizar            Subtotal            $X + lo que falta cotizar
        solo algo por cotizar       Total               por cotizar */
@@ -104,7 +104,6 @@
   function cuenta() {
     var s = suma(), c = cuidado();
     return lineas() + '<p class="total"><span>' + esc(s.rotulo) + '</span><strong>' + esc(s.valor) + '</strong></p>' +
-      (s.fijo ? I.mitades(s.n) : '') +
       (c ? '<p class="cot-nota">' + esc(t('cotMes', { x: nombre(c), precio: money(c.precio) })) + '</p>' : '') +
       (s.nota ? '<p class="cot-nota">' + esc(s.nota) + '</p>' : '');
   }
@@ -119,7 +118,7 @@
       p ? t('cotMsgPlan', { plan: nombre(p), precio: money(p.precio) }) : t('cotMsgPropia') + ' ' + items.join(', ') + '.',
       p && items.length ? t('cotMsgExtras') + ' ' + items.join(', ') + '.' : '',
       c ? t('cotMes', { x: nombre(c), precio: money(c.precio) }) : '',
-      s.rotulo + ': ' + s.valor + '.' + (s.fijo ? ' ' + t('cotMsgMitad', { x: money(I.anticipo(s.n)) }) : ''),
+      s.rotulo + ': ' + s.valor + '.',
       s.nota
     ].filter(Boolean).join('\n');
   }
@@ -253,8 +252,8 @@
     barraEl.classList.toggle('ver', ver); barraEl.inert = !ver;
     document.body.classList.toggle('con-barra', ver);
     if (!ver) return;
-    $('b', barraEl).textContent = s.fijo ? t('cotBarra', { x: money(I.anticipo(s.n)) }) : s.valor;
-    $('small', barraEl).textContent = s.fijo ? t('cotBarraTotal', { x: money(s.n) }) : s.rotulo;
+    $('b', barraEl).textContent = s.valor;
+    $('small', barraEl).textContent = s.rotulo;
     $('button', barraEl).textContent = t('cotBarraSeguir');
   }
   new IntersectionObserver(function (v) { enPlanes = v[0].isIntersecting; barra(); }, { rootMargin: '-35% 0px -35% 0px' }).observe($('#precios'));

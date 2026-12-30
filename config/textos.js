@@ -16,11 +16,11 @@ IMPULSE.textos = {
   meta: {
     es: {
       titulo: 'Diseño de páginas web y tiendas online en Chile · Impulse Studio',
-      descripcion: 'Diseñamos páginas web y tiendas online a medida para negocios de Chile. Planes desde {desde}, con dominio y hosting por un año. Pagas la mitad para comenzar.'
+      descripcion: 'Diseñamos páginas web y tiendas online a medida para negocios de Chile. Planes desde {desde}, con dominio y hosting por un año. Se paga una sola vez.'
     },
     en: {
       titulo: 'Web design and online stores in Chile · Impulse Studio',
-      descripcion: 'We design custom websites and online stores for businesses in Chile. Plans from {desde}, with domain and hosting for one year. You pay half to start.'
+      descripcion: 'We design custom websites and online stores for businesses in Chile. Plans from {desde}, with domain and hosting for one year. You pay just once.'
     }
   },
 
@@ -37,7 +37,7 @@ IMPULSE.textos = {
     heroLead: 'We take care of the design, the development, the domain and the first year of hosting. You get a website ready to serve customers.',
     heroPlans: 'See plans from <span data-monto="desde"></span>',
     heroWa: 'Message us on WhatsApp',
-    heroHalf: 'Start with <span data-monto="mitad"></span> and pay the rest when you approve the result.',
+    heroOnce: 'You pay for your website just once. Monthly maintenance is optional.',
     muLabel: 'Websites designed by Impulse Studio', muPick: 'Choose a website',
 
     csTitle: 'From licence plate to part<span class="punto">.</span>',
@@ -51,16 +51,16 @@ IMPULSE.textos = {
     cmpRange: 'Comparison position between before and after', before: 'Before', after: 'After',
 
     pxTitle: 'Plans with the price upfront<span class="punto">.</span>',
-    pxIntro: 'The price you see is the total. You pay half to start and the other half when you approve the result.',
+    pxIntro: 'The price you see is the total. You pay it just once, before we start.',
     pxCompare: 'Compare the three plans', pxOwn: 'Already have a website? See how we can improve it',
     pxTrust: '<li><b>60-day warranty</b> We fix errors in our development at no cost.</li><li><b>The domain is in your name</b> And once the payment is complete you get the site with all its access details.</li><li><b>Everything in writing</b> Price, scope and delivery date, before we start. <a class="enlace" href="condiciones/" data-legal>Read the terms</a></li>',
 
     procTitle: 'How we work<span class="punto">.</span>',
     procIntro: 'No jargon, no surprises: you know what happens at each stage, what we need from you and when you pay.',
     procSteps: '<li><div><h3 class="display">We talk</h3><p>You tell us what you sell, who you sell to and what your website needs to do. We recommend the plan that really fits and send you the quote in writing.</p></div><p>On WhatsApp or video call</p></li>' +
-      '<li><div><h3 class="display">We design</h3><p>Before writing any code we show you how your site will look, and we adjust it with you in the revision rounds of your plan.</p></div><p>You pay 50% and we start</p></li>' +
+      '<li><div><h3 class="display">We design</h3><p>Before writing any code we show you how your site will look, and we adjust it with you in the revision rounds of your plan.</p></div><p>You pay the full amount and we start</p></li>' +
       '<li><div><h3 class="display">We build</h3><p>We bring the design to life: fast, easy to use on a phone and ready to be found on Google.</p></div><p>You try it on your phone and on your computer</p></li>' +
-      '<li><div><h3 class="display">We launch</h3><p>When you approve the result, we put your website online and hand over the access details. If you like, we look after it every month with maintenance.</p></div><p>You pay the other 50% when you approve</p></li>',
+      '<li><div><h3 class="display">We launch</h3><p>When you approve the result, we put your website online and hand over the access details. If you like, we look after it every month with maintenance.</p></div><p>With a 60-day technical warranty</p></li>',
 
     tmTitle: 'Two founders. One vision<span class="punto">.</span>',
     tmText: 'We are Cristóbal and Alonso, the founders of Impulse Studio. We combine design, technology and strategy to help businesses grow online. You work directly with us, from the first conversation until your website is live.',
@@ -138,27 +138,24 @@ IMPULSE.textos = {
     cotSubtotal: { es: 'Subtotal', en: 'Subtotal' },
     cotDesde: { es: 'desde {x}', en: 'from {x}' },
     cotPorCotizar: { es: 'por cotizar', en: 'to be quoted' },
-    cotNotaDesde: { es: 'Los valores «desde» son estimados. Antes de empezar te damos el precio final por escrito, y pagas la mitad para comenzar.', en: '“From” prices are estimates. We give you the final price in writing before starting, and you pay half to start.' },
+    cotNotaDesde: { es: 'Los valores «desde» son estimados. Antes de empezar te damos el precio final por escrito.', en: '“From” prices are estimates. We give you the final price in writing before starting.' },
     cotNotaFalta: { es: 'Lo que está por cotizar no viene sumado: te damos su precio antes de empezar.', en: 'What is still to be quoted is not in this sum: we give you its price before starting.' },
     cotMes: { es: 'Mantención {x}: {precio} al mes, aparte del total.', en: '{x} maintenance: {precio} a month, separate from the total.' },
     cotSeguir: { es: 'Solicitar esta cotización', en: 'Request this quote' },
     cotWa: { es: 'Seguir por WhatsApp', en: 'Continue on WhatsApp' },
     cotReset: { es: 'Empezar de nuevo', en: 'Start over' },
     cotVacia: { es: 'Cotización reiniciada.', en: 'Quote cleared.' },
-    cotWebpay: { es: 'Al enviarla podrás pagar la primera mitad con Webpay, si quieres.', en: 'Once you send it, you can pay the first half with Webpay if you like.' },
+    cotWebpay: { es: 'Al enviarla podrás pagarla con Webpay, si quieres.', en: 'Once you send it, you can pay it with Webpay if you like.' },
     cotMejor: { es: 'Con estos extras te conviene {plan}, que ya incluye {lista}.', en: 'With these extras, {plan} is the better deal: it already includes {lista}.' },
     cotAhorro: { es: 'Ahorras {x}.', en: 'You save {x}.' },
     cotCambiar: { es: 'Cambiar a {plan}', en: 'Switch to {plan}' },
     cotCambiaste: { es: 'Ahora tu cotización es con {plan}.', en: 'Your quote is now with {plan}.' },
     cotReemplaza: { es: '{x} reemplaza a {y}: no se cobran los dos.', en: '{x} replaces {y}: you only pay for one.' },
     cotNecesita: { es: '{x} necesita también: {lista}. Ya lo sumamos.', en: '{x} also needs: {lista}. We added it.' },
-    cotBarra: { es: 'Comienzas con {x}', en: 'Start with {x}' },
-    cotBarraTotal: { es: 'Total {x}', en: 'Total {x}' },
     cotBarraSeguir: { es: 'Continuar', en: 'Continue' },
     cotMsgPlan: { es: 'Me interesa el plan {plan} ({precio}).', en: 'I am interested in the {plan} plan ({precio}).' },
     cotMsgExtras: { es: 'Extras:', en: 'Extras:' },
     cotMsgPropia: { es: 'Ya tengo una web y necesito:', en: 'I already have a website and I need:' },
-    cotMsgMitad: { es: 'Comienzo con {x} y pago el resto al aprobar.', en: 'I start with {x} and pay the rest on approval.' },
     cmpTitulo: { es: 'Comparar planes', en: 'Compare plans' },
     cmpQue: { es: 'Qué incluye', en: 'What it includes' },
     cmpSi: { es: 'Incluido', en: 'Included' },

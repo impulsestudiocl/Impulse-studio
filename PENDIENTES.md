@@ -17,7 +17,7 @@ Actualizado el 30-12-2026 (V8). El sitio funciona mientras tanto: esto depende d
 ## Servidor y pagos
 
 - [x] Publicar la versión 8: base de datos, funciones y sitio (30-12-2026).
-- [ ] Pasar Webpay a producción: credenciales vigentes, compra real de $50 y modo `live`. Ver `WEBPAY.md`.
+- [x] Webpay en producción: compra real de $50 aprobada y modo `live` desde el 30 de diciembre de 2026. Ver `WEBPAY.md`.
 - [ ] Preguntar a Transbank qué cuotas tiene el contrato, y anunciarlas solo entonces.
 - [ ] El plan gratuito de Supabase pausa el proyecto tras una semana sin uso. Entrar de vez en cuando o contratar un plan antes de abrir los pagos.
 

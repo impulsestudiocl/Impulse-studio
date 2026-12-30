@@ -62,8 +62,7 @@ poner('ENCABEZADO', partes.encabezado(''));
 ['VITRINA', 'CASO', 'PLANES', 'FUNDADORES', 'REDES', 'REELS', 'FAQ'].forEach((m) => poner(m, inicio[m]()));
 poner('PIE', partes.pie(''));
 index = index.replace(/<body[^>]*>/, () => '<body data-page="inicio" data-en-titulo="' + esc(en.titulo) + '" data-en-descripcion="' + esc(en.descripcion) + '">')
-  .replace(/(<span data-monto="desde">)[^<]*/g, (m, a) => a + I.dinero(minimo))
-  .replace(/(<span data-monto="mitad">)[^<]*/g, (m, a) => a + I.dinero(I.anticipo(minimo)));
+  .replace(/(<span data-monto="desde">)[^<]*/g, (m, a) => a + I.dinero(minimo));
 estilos('sitio.css', ['base', 'inicio'], [index], scriptsDe(index).concat('assets/js/navidad.js', 'assets/js/analitica.js'));
 write('index.html', versionar(index, ''));
 
