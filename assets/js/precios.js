@@ -123,6 +123,16 @@
     ].filter(Boolean).join('\n');
   }
 
+  /* ---------- pago en línea ----------
+     Se ofrece solo si el servidor confirma que está habilitado, y solo con un plan y precios fijos */
+  var cobra = false;
+  function pagable() { return cobra && !propia() && lista() && suma().fijo; }
+  var cerca = new IntersectionObserver(function (v) {
+    if (!v.some(function (x) { return x.isIntersecting; })) return;
+    cerca.disconnect();
+    I.webpay.disponible().then(function (si) { if (si) { cobra = true; pintar(); } });
+  }, { rootMargin: '900px 0px' });
+
   /* ---------- tarjetas ---------- */
   function pintarTarjetas(todo) {
     if (todo) caja.innerHTML = planes.map(I.planTarjeta).join('');
@@ -131,7 +141,9 @@
       c.classList.toggle('elegido', on);
       marca.hidden = !on && !p.recomendado; marca.textContent = I.planMarca(on);
       $('.pl-elegir', c).textContent = I.planBoton(p, on);
+      $('.pl-pagar', c).hidden = !cobra;
     });
+    $('#pxWebpay').hidden = !cobra;
   }
 
   /* ---------- opciones ---------- */
@@ -179,8 +191,7 @@
         '<h3 class="h3" id="plResumenTitulo">' + esc(t('cotTitulo')) + '</h3><div id="plCuenta"></div>' +
         '<div class="pl-mejor" hidden><p></p><button type="button"></button></div>' +
         '<button class="btn pl-seguir" type="button">' + esc(t('cotSeguir')) + '</button>' +
-        '<p class="cot-nota" id="plWebpay" hidden></p>' +
-        '<p class="pl-resumen-pie"><a class="btn-texto" id="plWa" target="_blank" rel="noopener noreferrer" data-track="whatsapp_click" data-label="cotizador">' + esc(t('cotWa')) + '</a><button class="btn-texto" type="button" id="plReset">' + esc(t('cotReset')) + '</button></p>' +
+        '<p class="pl-resumen-pie"><button class="btn-texto pl-sin-pagar" type="button" hidden>' + esc(t('cotSinPagar')) + '</button><a class="btn-texto" id="plWa" target="_blank" rel="noopener noreferrer" data-track="whatsapp_click" data-label="cotizador">' + esc(t('cotWa')) + '</a><button class="btn-texto" type="button" id="plReset">' + esc(t('cotReset')) + '</button></p>' +
       '</section>';
     armar.setAttribute('data-modo', sel.modo);
     if (vista) vista.observe($('#plResumen'));
@@ -216,8 +227,10 @@
       var ok = lista();
       $('#plCuenta').innerHTML = ok ? cuenta() : '<p class="cot-nota">' + esc(t('cotPropiaVacia')) + '</p>';
       $('.pl-seguir', armar).hidden = !ok;
+      $('.pl-seguir', armar).textContent = pagable() ? t('pagarWebpay', { x: money(total()) }) : t('cotSeguir');
+      $('.pl-sin-pagar', armar).hidden = !pagable();
       $('#plWa').href = I.waUrl([L(I.sitio.whatsapp.saludo), mensaje()].filter(Boolean).join('\n\n'));
-      sugerir(); avisarWebpay();
+      sugerir();
     }
     barra(); guardar();
     escuchas.forEach(function (fn) { fn(); });
@@ -233,12 +246,6 @@
     var ahorro = ahora - costoCambio(mejor.id);
     $('p', m).textContent = t('cotMejor', { plan: nombre(mejor), lista: new Intl.ListFormat(I.lang, { type: 'conjunction' }).format(trae) }) + (ahorro ? ' ' + t('cotAhorro', { x: money(ahorro) }) : '');
     var b = $('button', m); b.textContent = t('cotCambiar', { plan: nombre(mejor) }); b.setAttribute('data-mejor', mejor.id);
-  }
-  /* El pago en línea se anuncia solo si el servidor confirma que está habilitado */
-  function avisarWebpay() {
-    var nota = $('#plWebpay'), s = suma();
-    if (!s.fijo || propia()) { nota.hidden = true; return; }
-    I.webpay.disponible().then(function (si) { nota.hidden = !si; nota.textContent = si ? t('cotWebpay') : ''; });
   }
 
   /* ---------- barra de abajo en el celular ---------- */
@@ -272,8 +279,13 @@
   function vaciar() { sel = { modo: 'nueva', plan: '', qty: {}, cuidado: '', pedir: false }; resumenVisible = false; pintar(); }
 
   document.addEventListener('click', function (e) {
-    var b = e.target.closest('[data-elegir]'), a = e.target.closest('[data-elegir-enlace]');
+    var b = e.target.closest('[data-elegir]'), pagar = e.target.closest('[data-pagar-plan]'), a = e.target.closest('[data-elegir-enlace]');
     if (b) { var d = b.closest('dialog'); if (d) d.close(); elegir(b.getAttribute('data-elegir')); }
+    if (pagar) {
+      var id = pagar.getAttribute('data-pagar-plan');
+      if (propia() || sel.plan !== id) { ponerPlan(id); pintar(); }
+      seguir();
+    }
     if (a && !/\?/.test(a.getAttribute('href'))) { e.preventDefault(); elegir(a.getAttribute('data-elegir-enlace')); }
   });
   $('#plTengoWeb').addEventListener('click', function () {
@@ -306,7 +318,7 @@
       I.toast(t('cotCambiaste', { plan: nombre(plan()) }));
       $('.pl-seguir', armar).focus({ preventScroll: true });
     }
-    if (e.target.closest('.pl-seguir')) seguir();
+    if (e.target.closest('.pl-seguir, .pl-sin-pagar')) seguir();
     if (e.target.closest('#plReset')) { vaciar(); I.irA($('#precios'), $('.pl-elegir', caja)); I.toast(t('cotVacia')); }
   });
 
@@ -333,7 +345,7 @@
   I.cotizacion = {
     activa: lista, texto: mensaje, tipo: function () { return sel.modo; },
     nombre: function () { return propia() ? t('cotPropia') : nombre(plan()); },
-    html: cuenta, quitar: vaciar,
+    html: cuenta, quitar: vaciar, pagable: pagable, total: function () { return money(total()); },
     alCambiar: function (fn) { escuchas.push(fn); fn(); },
     datos: function () {
       var qty = {}, c = cuidado();
@@ -343,6 +355,7 @@
   };
 
   recuperar();
+  cerca.observe($('#precios')); cerca.observe($('#cotizar'));
   var pedido = /[?&]plan=([a-z]+)/.exec(location.search);
   var directo = pedido && planes.filter(function (p) { return p.nombre.es.replace('Impulse ', '').toLowerCase() === pedido[1]; })[0];
   if (directo) ponerPlan(directo.id);

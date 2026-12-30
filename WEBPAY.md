@@ -4,7 +4,7 @@
 
 1. La persona arma su cotización en la portada y la envía. El servidor la calcula con su propia lista de precios, le pone un número (`IS-XXXXX`) y se la manda por correo con un enlace.
 2. El enlace abre `https://impulsestudio.cl/cotizacion/#…`, con el detalle y el total. No muestra datos personales.
-3. Si los pagos están abiertos, ahí mismo está el botón para pagar el total en la página de Transbank.
+3. Si los pagos están abiertos, ahí mismo está el botón para pagar el total en la página de Transbank. También se puede pagar desde la portada: «Pagar con Webpay» envía la solicitud y abre Transbank de inmediato, con esa misma cotización.
 4. Al volver, la misma página muestra el comprobante. El equipo y el cliente lo reciben también por correo.
 
 Cada pago queda unido a su cotización y una cotización se paga una sola vez. No se pagan en línea las cotizaciones con precios «desde» ni los trabajos sobre una web que ya existe: esos montos se confirman antes. La mantención mensual va aparte.

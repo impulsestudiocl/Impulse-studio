@@ -49,6 +49,23 @@
       $('#messageOpt').hidden = !c;
       mensaje.placeholder = t(!c ? 'qfMsgPh' : c.tipo() === 'actual' ? 'qfPropiaPh' : 'qfMasPh');
       if (c) revisar(mensaje, true);
+      pintarPago();
+    };
+    /* Con un plan de precio fijo y el pago abierto, pagar es la acción principal y enviar queda como alternativa */
+    var paga = function () { var c = cot(); return !!c && directo && c.pagable(); };
+    var pintarPago = function () {
+      var si = paga(), b = boton('pagar');
+      b.hidden = $('#qfPago').hidden = !si;
+      if (!directo) return;
+      boton('direct').className = si ? 'btn-texto' : 'btn';
+      boton('direct').textContent = rotulo('direct');
+      if (!si) return;
+      b.textContent = rotulo('pagar');
+      $('#qfPago').innerHTML = esc(t('qfPago')).replace('{a}', '<a class="enlace" href="condiciones/" data-legal>' + esc(t('qfPagoA')) + '</a>').replace('{b}', '<a class="enlace" href="condiciones/#retracto" data-legal>' + esc(t('qfPagoB')) + '</a>');
+    };
+    var rotulo = function (canal) {
+      if (canal === 'pagar') return t('pagarWebpay', { x: cot().total() });
+      return paga() ? t('qfSinPagar') : I.lang === 'en' ? I.textos.en.sendDirect : 'Enviar solicitud';
     };
     var avisar = function (texto, estado) { nota.textContent = texto; nota.className = 'estado' + (estado ? ' ' + estado : ''); };
     var texto = function () {
@@ -66,29 +83,36 @@
       if (!ok) $('[aria-invalid="true"]', form).focus();
       return ok;
     };
-    var ocupado = function (si) {
-      var b = boton('direct');
-      b.disabled = si; b.setAttribute('aria-busy', String(si));
-      b.textContent = si ? t('enviando') : I.lang === 'en' ? I.textos.en.sendDirect : 'Enviar solicitud';
+    var ocupado = function (si, canal) {
+      boton('direct').disabled = boton('pagar').disabled = si;
+      boton(canal).setAttribute('aria-busy', String(si));
+      boton(canal).textContent = si ? t('enviando') : rotulo(canal);
     };
 
-    var mostrarListo = function (r) {
+    var mostrarListo = function (r, pagar) {
       var c = r.cotizacion;
       listo.innerHTML = '<h3 class="h3">' + esc(t('okTitulo')) + '</h3>' +
         (c ? '<p>' + esc(t('okFolio')) + '</p><p class="co-folio">' + esc(c.folio) + '</p>' : '') +
         '<p>' + esc(t(r.confirmacion ? 'okCorreo' : 'okSinCorreo', { mail: correo.value.trim() })) + '</p>' +
-        (c ? '<a class="btn" href="cotizacion/#' + esc(c.id) + '">' + esc(t('okVer')) + '</a>' : '') +
+        (c ? '<a class="btn" href="cotizacion/#' + esc(c.id) + '">' + esc(t(pagar ? 'okPagar' : 'okVer')) + '</a><p class="estado" id="qfAbriendo" role="status"></p>' : '') +
         '<button class="btn-texto" type="button" id="qfOtra">' + esc(t('okOtra')) + '</button>';
       form.hidden = true; listo.hidden = false;
       listo.focus({ preventScroll: true });
       $('#cotizar').scrollIntoView({ behavior: I.reduce ? 'auto' : 'smooth', block: 'start' });
+      if (pagar) {
+        var aviso = $('#qfAbriendo');
+        aviso.textContent = t('abriendoWebpay');
+        I.webpay.llamar({ action: 'pagar', id: c.id }).then(I.webpay.abrir).catch(function () { aviso.className = 'estado mal'; aviso.textContent = t('errWebpay'); });
+        I.track('pago_iniciado', { plan: cot() ? cot().nombre() : '' });
+        return;
+      }
       /* El pago se ofrece solo si el servidor confirma que está habilitado */
       if (c && c.pagable) I.webpay.disponible().then(function (si) { if (si) $('.btn', listo).textContent = t('okPagar'); });
     };
-    var enviar = function () {
+    var enviar = function (canal) {
       var c = cot(), trampa = web.value;
       web.value = ''; /* si la llenó el navegador y no un robot, el segundo intento pasa */
-      ocupado(true); avisar('');
+      ocupado(true, canal); avisar('');
       return fetch(envio.url, {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
         signal: AbortSignal.timeout ? AbortSignal.timeout(25000) : undefined,
@@ -100,8 +124,8 @@
       }).then(function (r) {
         return r.json().catch(function () { return {}; }).then(function (j) { return r.ok && j.ok === true && typeof j.confirmacion === 'boolean' ? j : { ok: false, error: j.error }; });
       }, function () { return { ok: false }; }).then(function (r) {
-        ocupado(false);
-        if (r.ok) { mostrarListo(r); guardado('impulse-mensaje', ''); mensaje.value = ''; acepto.checked = false; }
+        ocupado(false, canal);
+        if (r.ok) { mostrarListo(r, canal === 'pagar' && !!r.cotizacion && r.cotizacion.pagable); guardado('impulse-mensaje', ''); mensaje.value = ''; acepto.checked = false; }
         else {
           avisar(t({ limite: 'errLimite', validacion: 'errDatos' }[r.error] || 'errGeneral'), 'mal');
           boton('email').hidden = $('#qfCopy').hidden = false;
@@ -118,8 +142,9 @@
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var canal = (e.submitter && e.submitter.getAttribute('data-send')) || ultimo;
-      if (!valido(canal === 'direct')) return;
-      if (canal === 'direct') { enviar(); return; }
+      if (canal === 'pagar' && !paga()) canal = 'direct'; /* Enter usa el primer botón, aunque esté oculto */
+      if (!valido(canal === 'direct' || canal === 'pagar')) return;
+      if (canal === 'direct' || canal === 'pagar') { enviar(canal); return; }
       if (canal === 'email') { location.href = I.mailUrl(t('mailAsunto', { name: nombre.value.trim() }), texto()); avisar(t('mailAbierto', { mail: I.correo })); }
       else { window.open(I.waUrl(texto()), '_blank', 'noopener,noreferrer'); avisar(t('waAbierto')); }
       I.track('cotizacion_solicitada', { canal: canal, servicio: cot() ? cot().nombre() : t('consulta'), verificada: false });
@@ -129,6 +154,8 @@
       if (!e.target.closest('#qfOtra')) return;
       listo.hidden = true; form.hidden = false; avisar(''); mensaje.focus();
     });
+    /* Al volver atrás desde Webpay, el navegador puede mostrar la página tal como quedó */
+    addEventListener('pageshow', function (e) { if (e.persisted && $('#qfAbriendo')) $('#qfAbriendo').textContent = ''; });
     /* Un campo con error se vuelve a revisar mientras se corrige */
     form.addEventListener('input', function (e) {
       var el = e.target;
