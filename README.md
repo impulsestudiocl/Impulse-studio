@@ -64,7 +64,7 @@ Antes de cada versión grande queda una etiqueta en Git: `v6-respaldo` guarda el
 
 ## Pagos
 
-El botón de Webpay está apagado (`config/precios.js` → `pago.webpay.modo`). No se debe encender hasta tener la certificación de Transbank. Ver `PENDIENTES.md`.
+El botón de Webpay depende del servidor. Para aceptar anticipos, primero se valida una orden real de $50 y después se habilitan las ventas en Supabase. Consulta [WEBPAY.md](WEBPAY.md).
 
 ## Medición
 

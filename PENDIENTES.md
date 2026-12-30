@@ -23,7 +23,9 @@ Actualizado el 21-12-2026 (V7). El sitio funciona mientras tanto: esto depende d
 
 ## Pagos
 
-- [ ] Certificación de Transbank.
+- [x] Transbank comunicó la asignación de credenciales productivas.
+- [ ] Solicitar el reemplazo de la clave expuesta y confirmar su revocación.
+- [ ] Publicar la función y el sitio, validar $50 reales y comprobar la orden en ambos sistemas antes de habilitar ventas. Ver `WEBPAY.md`.
 - [x] Webpay cobra el 50% del plan y extras al comenzar. El saldo se coordina al aprobar el proyecto. La mantención queda fuera de este pago.
 
 ## Revisar con un profesional
