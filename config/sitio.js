@@ -1,8 +1,7 @@
 /* =====================================================================
-   IMPULSE STUDIO · CONFIGURACIÓN GENERAL
+   IMPULSE STUDIO · CONFIGURACIÓN GENERAL (V2.1)
    Edita este archivo para cambiar datos de contacto, dominio, redes,
-   calendario, Navidad y analítica. Después de editar:
-   node herramientas/generar.js
+   calendario, idiomas y analítica. Todo campo vacío ('') se oculta.
 
    Textos bilingües: { es: 'texto en español', en: 'English text' }.
    ===================================================================== */
@@ -28,24 +27,29 @@ IMPULSE.sitio = {
     saludo: { es: 'Hola, Impulse Studio.', en: 'Hi, Impulse Studio.' }
   },
 
-  /* Correo oficial: contacto, menú, pie, formularios y datos para Google. */
+  /* Correo oficial (aparece en contacto, menús, pie, cotizadores,
+     diagnóstico y datos estructurados). Vacío = se oculta en todo el sitio. */
   correo: 'contacto@impulsestudio.cl',
 
-  /* Envío directo de solicitudes. Usa la Edge Function «enviar-solicitud»
-     de Supabase: guarda la solicitud, avisa al equipo y envía una
-     confirmación a la persona (ver supabase/README-CORREOS.md).
-     - activo: false = el formulario queda solo con WhatsApp y correo.
-     - url: dirección pública de la función (no es una clave secreta). */
+  /* Envío directo de solicitudes (cotización rápida y detallada).
+     Usa la Edge Function «enviar-solicitud» de Supabase: guarda la
+     solicitud, avisa al equipo y envía una confirmación a la persona.
+     - activo: false = el sitio vuelve a funcionar solo con WhatsApp y correo.
+     - url: dirección pública de la función (no es una clave secreta).
+     Antes de publicar con activo: true, configura el proveedor de correo
+     en Supabase (ver supabase/README-CORREOS.md). */
   envioDirecto: {
     activo: true,
     url: 'https://dgugjibnqyubtoczsgqb.supabase.co/functions/v1/enviar-solicitud'
   },
 
-  /* Redes sociales oficiales. Aparecen en el pie, en «Ideas en movimiento»
-     y en los datos para Google. Solo perfiles confirmados. */
+  /* Redes sociales. Completa la URL para que aparezca el enlace.
+     No se muestran perfiles sin URL confirmada. */
   redes: [
-    { red: 'Instagram', url: 'https://www.instagram.com/impulsestudiocl/', usuario: '@impulsestudiocl' },
-    { red: 'TikTok', url: 'https://www.tiktok.com/@impulsestudiocl', usuario: '@impulsestudiocl' }
+    { red: 'Instagram', url: 'https://www.instagram.com/impulsestudiocl/' },
+    { red: 'TikTok',    url: 'https://www.tiktok.com/@impulsestudiocl' },
+    { red: 'YouTube',   url: '' },
+    { red: 'LinkedIn',  url: '' }
   ],
 
   /* Agenda de reuniones.
@@ -66,13 +70,16 @@ IMPULSE.sitio = {
     ]
   },
 
-  /* Cuántas preguntas frecuentes se ven antes de «Ver más». */
-  preguntasVisibles: 6,
+  /* Portada: secciones que se pueden ocultar sin borrarlas (true = visible). */
+  portada: {
+    antesDespues: true,   // antes y después de Selvática (herramientas/comparador.html)
+    faq: true,            // preguntas frecuentes
+    faqVisibles: 6        // cuántas se ven antes de «Ver más»
+  },
 
-  /* Gorro en el logo, guirnalda y árbol en los planes. Se encienden solos
-     todos los años entre estas fechas (mes-día). Fuera de fecha no se carga
-     nada. Para verlos antes: agrega ?navidad=1 a la dirección. */
-  navidad: { activa: true, desde: '12-01', hasta: '12-31' },
+  /* Idiomas. El primero es el principal. La preferencia se guarda en el
+     navegador y también se puede forzar con ?lang=en en la dirección. */
+  idiomas: ['es', 'en'],
 
   /* Analítica (Google Analytics 4). Vacío = no se carga ningún rastreador.
      Con un ID (G-XXXXXXXXXX) la página pide consentimiento antes de cargarlo. */

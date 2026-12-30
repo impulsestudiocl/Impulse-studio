@@ -108,7 +108,7 @@ IMPULSE.legales = {
       { id: 'que-guardamos', titulo: { es: 'Qué datos recibimos', en: 'What data we receive' }, texto: [
         { es: 'Al navegar por el sitio no te pedimos datos, no usamos cookies publicitarias y no medimos tu visita. Solo recibimos lo que tú nos mandas:', en: 'When you browse the site we do not ask for data, we do not use advertising cookies and we do not measure your visit. We only receive what you send us:' },
         { lista: [
-          { es: 'Si presionas «Enviar solicitud»: tu nombre, tu correo, tu WhatsApp si lo indicas, lo que nos cuentas, la cotización que armaste, el idioma y la página desde donde escribes.', en: 'If you press «Send request»: your name, your email, your WhatsApp if you give it, what you tell us, the quote you built, the language and the page you write from.' },
+          { es: 'Si presionas «Enviar solicitud»: tu nombre, tu correo, lo que nos cuentas, el presupuesto si lo indicas, la cotización que armaste, el idioma y la página desde donde escribes.', en: 'If you press «Send request»: your name, your email, what you tell us, your budget if you give one, the quote you built, the language and the page you write from.' },
           { es: 'Un código creado a partir de tu dirección IP. No permite saber quién eres y sirve para frenar envíos masivos. No guardamos la dirección misma.', en: 'A code created from your IP address. It does not tell us who you are and is used to stop mass submissions. We do not store the address itself.' },
           { es: 'Si pagas con Webpay: el monto, la fecha, el tipo de pago, las cuotas, el código de autorización y los últimos 4 dígitos de tu tarjeta. El número completo lo escribes en el sitio de Transbank y no llega a nosotros.', en: 'If you pay with Webpay: the amount, the date, the payment type, the instalments, the authorization code and the last 4 digits of your card. You enter the full number on Transbank\'s site and it does not reach us.' },
           { es: 'Si nos escribes por WhatsApp o correo: tu número o dirección y lo que nos escribas.', en: 'If you write to us on WhatsApp or by email: your number or address and whatever you write.' }
@@ -132,8 +132,7 @@ IMPULSE.legales = {
           { es: 'Google (Gmail): envía y recibe nuestros correos.', en: 'Google (Gmail): sends and receives our emails.' },
           { es: 'Cloudflare: reenvía los correos que escribes a contacto@impulsestudio.cl.', en: 'Cloudflare: forwards the emails you send to contacto@impulsestudio.cl.' },
           { es: 'GitHub: aloja este sitio y registra las direcciones IP de las visitas por seguridad.', en: 'GitHub: hosts this site and logs visitors\' IP addresses for security.' },
-          { es: 'WhatsApp (Meta): solo si eliges escribirnos por ahí.', en: 'WhatsApp (Meta): only if you choose to write to us there.' },
-          { es: 'TikTok: solo si abres uno de nuestros videos. El reproductor es de ellos y se carga en ese momento.', en: 'TikTok: only if you open one of our videos. The player is theirs and loads at that moment.' }
+          { es: 'WhatsApp (Meta): solo si eliges escribirnos por ahí.', en: 'WhatsApp (Meta): only if you choose to write to us there.' }
         ] },
         { es: 'Las páginas de ejemplo que puedes abrir desde nuestro sitio, como Selvática o Solucar Más, son sitios aparte. Solo se cargan cuando las abres y cada una tiene sus propias reglas.', en: 'The sample websites you can open from our site, such as Selvática or Solucar Más, are separate sites. They only load when you open them and each has its own rules.' }
       ] },

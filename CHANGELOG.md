@@ -1,5 +1,13 @@
 # Registro de cambios
 
+## V9 · 2026-12-30 · Vuelve el diseño anterior, con Webpay
+
+- El sitio recupera la portada, los proyectos, el antes y después, los planes y el formulario de la V7.
+- Se conservan el pago con Webpay (planes, resumen, formulario y `/cotizacion/`), el pago único, las cotizaciones con número y las condiciones al día.
+- La página de cada cotización usa el mismo estilo que las condiciones.
+- Salen la sección de reels y la página propia de Solucar Más: su caso está completo en la portada. Instagram y TikTok siguen en el pie.
+- Las etiquetas «Antes» y «Después» ya no las oculta un bloqueador de publicidad.
+
 ## V8.2 · 2026-12-30 · Pagar con Webpay desde la portada
 
 - Cada plan, el resumen de la cotización y el formulario ofrecen pagar con Webpay. Al enviar los datos se abre Transbank de inmediato y la cotización guarda el comprobante.

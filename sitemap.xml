@@ -1,8 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Generado por herramientas/generar.js -->
+<!-- Generado por herramientas/generar.js · no editar a mano -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://impulsestudio.cl/</loc><lastmod>2026-12-30</lastmod></url>
-  <url><loc>https://impulsestudio.cl/proyectos/solucar-mas/</loc><lastmod>2026-12-30</lastmod></url>
-  <url><loc>https://impulsestudio.cl/condiciones/</loc><lastmod>2026-12-30</lastmod></url>
-  <url><loc>https://impulsestudio.cl/privacidad/</loc><lastmod>2026-12-30</lastmod></url>
+  <url>
+    <loc>https://impulsestudio.cl/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://impulsestudio.cl/condiciones/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://impulsestudio.cl/privacidad/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
 </urlset>
