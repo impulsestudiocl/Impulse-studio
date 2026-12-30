@@ -3,17 +3,17 @@
 ## Cómo funciona
 
 1. La persona arma su cotización en la portada y la envía. El servidor la calcula con su propia lista de precios, le pone un número (`IS-XXXXX`) y se la manda por correo con un enlace.
-2. El enlace abre `https://impulsestudio.cl/cotizacion/#…`, con el detalle, el total y las dos mitades. No muestra datos personales.
-3. Si los pagos están abiertos, ahí mismo está el botón para pagar la primera mitad en la página de Transbank.
+2. El enlace abre `https://impulsestudio.cl/cotizacion/#…`, con el detalle y el total. No muestra datos personales.
+3. Si los pagos están abiertos, ahí mismo está el botón para pagar el total en la página de Transbank.
 4. Al volver, la misma página muestra el comprobante. El equipo y el cliente lo reciben también por correo.
 
 Cada pago queda unido a su cotización y una cotización se paga una sola vez. No se pagan en línea las cotizaciones con precios «desde» ni los trabajos sobre una web que ya existe: esos montos se confirman antes. La mantención mensual va aparte.
 
-| Plan sin extras | Total | Primera mitad | Segunda mitad |
-|---|---:|---:|---:|
-| Landing | $99.990 | $49.995 | $49.995 |
-| Negocio | $179.990 | $89.995 | $89.995 |
-| Prime | $299.990 | $149.995 | $149.995 |
+| Plan sin extras | Pago único |
+|---|---:|
+| Landing | $99.990 |
+| Negocio | $179.990 |
+| Prime | $299.990 |
 
 ## Publicar esta versión
 
@@ -63,7 +63,7 @@ Se cambian en Supabase → *Edge Functions* → *Secrets* → `WEBPAY_MODE`. No 
 2. Abre `https://impulsestudio.cl/cotizacion/?webpay=validar`, escribe el código temporal y paga los $50 con una tarjeta real. Es un cobro de verdad.
 3. Comprueba que aparezca «Pago confirmado» y que la misma orden esté en el portal de Transbank.
 4. Cambia `WEBPAY_MODE` a `live` y borra `WEBPAY_VALIDATION_PASS`.
-5. Abre una cotización sin `?webpay=test` y revisa que el botón muestre la mitad correcta.
+5. Abre una cotización sin `?webpay=test` y revisa que el botón muestre el total correcto.
 
 Cada código temporal sirve para una sola orden. Si la compra se cancela o la rechazan, genera otro. Si queda en proceso, no pagues de nuevo: busca la orden en el portal de Transbank.
 

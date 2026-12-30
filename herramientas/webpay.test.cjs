@@ -27,11 +27,11 @@ test('el servidor calcula la cotización, le da un número y la manda por correo
   assert.equal(r.ok, true); assert.equal(r.confirmacion, true);
   assert.match(r.cotizacion.folio, /^IS-[2-9A-HJ-NP-Z]{5}$/); assert.equal(r.cotizacion.pagable, true);
   const [fila] = m.tablas.impulse_solicitudes, c = fila.cotizacion;
-  assert.deepEqual([c.total, c.anticipo, c.saldo], [219990, 109995, 109995]);
+  assert.equal(c.total, 219990);
   assert.deepEqual(c.lineas.map((l) => [l.es, l.monto]), [['Impulse Negocio', 179990], ['Página adicional × 2', 30000], ['Diseño de logotipo básico', 10000]]);
   const [equipo, cliente] = m.correos;
   assert.equal(cliente.to, 'camila@ejemplo.cl');
-  for (const dato of [fila.folio, '$219.990', '$109.995', 'Mantención Básica, aparte del total: $15.000 al mes', 'https://impulsestudio.cl/cotizacion/#' + fila.id]) assert.ok(cliente.text.includes(dato), dato);
+  for (const dato of [fila.folio, 'Total: $219.990', 'Mantención Básica, aparte del total: $15.000 al mes', 'https://impulsestudio.cl/cotizacion/#' + fila.id]) assert.ok(cliente.text.includes(dato), dato);
   assert.ok(equipo.subject.includes(fila.folio)); assert.ok(equipo.text.includes('Quiero una web.'));
   assert.ok(!cliente.text.includes('Quiero una web.') && !cliente.text.includes('Camila'), 'el correo a la persona no repite lo que se escribió en el formulario');
 });
@@ -39,7 +39,7 @@ test('el servidor calcula la cotización, le da un número y la manda por correo
 test('en inglés, el correo y el enlace van en inglés', async () => {
   const m = mundo(), r = await m.solicitar(NEGOCIO, { idioma: 'en' }), { text, subject } = m.correos[1];
   assert.equal(subject, `Your quote ${r.cotizacion.folio} · Impulse Studio`);
-  for (const dato of ['CLP 219,990', 'To start: CLP 109,995', '/cotizacion/?lang=en#' + r.cotizacion.id]) assert.ok(text.includes(dato), dato);
+  for (const dato of ['Total: CLP 219,990', '/cotizacion/?lang=en#' + r.cotizacion.id]) assert.ok(text.includes(dato), dato);
 });
 
 test('sin número si la cotización no calza con la lista de precios', async () => {
@@ -86,15 +86,15 @@ test('un trabajo sobre una web que ya existe tiene número, pero no se paga en l
   assert.ok(m.correos[1].text.includes('Mejoras o funciones nuevas: por cotizar\nSubtotal: $15.000'));
   assert.equal((await m.webpay({ action: 'pagar', id: r.cotizacion.id })).error, 'por_confirmar');
   const ver = await m.webpay({ action: 'cotizacion', id: r.cotizacion.id });
-  assert.equal(ver.pagar, false); assert.equal(ver.anticipo, null);
+  assert.equal(ver.pagar, false);
 });
 
-test('Webpay cobra la mitad guardada, no lo que diga el navegador', async () => {
+test('Webpay cobra el total guardado, no lo que diga el navegador', async () => {
   const m = mundo(), { cotizacion } = await m.solicitar(NEGOCIO);
   const orden = await m.webpay({ action: 'pagar', id: cotizacion.id, amount: 1, total: 2 });
-  assert.equal(orden.monto, 109995); assert.equal(orden.live, false);
+  assert.equal(orden.monto, 219990); assert.equal(orden.live, false);
   const pedido = m.transbank.pedidos[0];
-  assert.equal(pedido.cuerpo.amount, 109995); assert.equal(pedido.host, 'https://webpay3gint.transbank.cl');
+  assert.equal(pedido.cuerpo.amount, 219990); assert.equal(pedido.host, 'https://webpay3gint.transbank.cl');
   assert.match(pedido.cuerpo.buy_order, new RegExp('^' + cotizacion.folio + '-[0-9a-f]{12}$')); assert.ok(pedido.cuerpo.buy_order.length <= 26);
   const [fila] = m.tablas.impulse_webpay;
   assert.equal(fila.solicitud_id, cotizacion.id); assert.ok(!JSON.stringify(fila).includes(orden.token), 'el token no se guarda');
@@ -105,11 +105,11 @@ test('un pago aprobado queda unido a la cotización y manda los dos comprobantes
   assert.equal(destino, 'https://impulsestudio.cl/cotizacion/?webpay=test#' + cotizacion.id);
   const ver = await m.webpay({ action: 'cotizacion', id: cotizacion.id });
   assert.equal(ver.pagar, false);
-  assert.deepEqual({ ...ver.pago, fecha: undefined }, { estado: 'paid', monto: 109995, saldo: 109995, orden: orden.orden, live: false, autorizacion: '1213', fecha: undefined, tipo: 'SI', cuotas: 3, tarjeta: '6623', validacion: false });
+  assert.deepEqual({ ...ver.pago, fecha: undefined }, { estado: 'paid', monto: 219990, orden: orden.orden, live: false, autorizacion: '1213', fecha: undefined, tipo: 'SI', cuotas: 3, tarjeta: '6623', validacion: false });
   assert.ok(!JSON.stringify(ver).includes('camila') && !JSON.stringify(m.tablas.impulse_webpay).includes(orden.token), 'ni datos personales ni token');
   const [equipo, cliente] = m.correos.slice(2);
   assert.equal(m.correos.length, 4); assert.equal(cliente.to, 'camila@ejemplo.cl');
-  for (const c of [equipo, cliente]) for (const dato of ['[Prueba]', '$109.995', orden.orden, '1213', 'terminada en 6623', 'cuotas sin interés', 'Cuotas: 3', 'no se hizo ningún cobro']) assert.ok((c.subject + c.text).includes(dato), dato);
+  for (const c of [equipo, cliente]) for (const dato of ['[Prueba]', 'Monto pagado: $219.990', orden.orden, '1213', 'terminada en 6623', 'cuotas sin interés', 'Cuotas: 3', 'no se hizo ningún cobro']) assert.ok((c.subject + c.text).includes(dato), dato);
   // Volver a cargar la dirección de retorno no repite nada
   assert.equal(await m.volver({ token_ws: orden.token }), destino); assert.equal(m.correos.length, 4);
   assert.equal((await m.webpay({ action: 'pagar', id: cotizacion.id })).error, 'pagada');
@@ -175,7 +175,7 @@ test('las ventas reales se abren solo en «live» y con la compra de $50 aprobad
   const { cotizacion: c, destino } = await comprar(m);
   assert.equal(destino, 'https://impulsestudio.cl/cotizacion/#' + c.id);
   assert.equal(m.transbank.pedidos[0].host, 'https://webpay3g.transbank.cl'); assert.equal(m.transbank.pedidos[0].comercio, '597012345678');
-  assert.ok(m.correos[1].text.includes('pagar la primera mitad con Webpay')); assert.ok(!m.correos.some((x) => (x.subject + x.text).includes('rueba')));
+  assert.ok(m.correos[1].text.includes('ahí también puedes pagarla con Webpay')); assert.ok(!m.correos.some((x) => (x.subject + x.text).includes('rueba')));
 
   // Otro código de comercio no hereda la validación
   m.entorno.WEBPAY_LIVE_CODE = '597087654321';

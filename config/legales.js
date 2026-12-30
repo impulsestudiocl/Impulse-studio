@@ -20,8 +20,8 @@ IMPULSE.legales = {
     fecha: '2026-12-30',
     titulo: { es: 'Condiciones comerciales', en: 'Terms of service' },
     descripcion: {
-      es: 'Cómo trabajamos en Impulse Studio: pago 50/50, plazos por escrito, rondas de cambios, garantía técnica de 60 días y qué incluye cada servicio.',
-      en: 'How we work at Impulse Studio: 50/50 payment, written deadlines, revision rounds, 60-day technical warranty and what each service includes.'
+      es: 'Cómo trabajamos en Impulse Studio: pago único, plazos por escrito, rondas de cambios, garantía técnica de 60 días y qué incluye cada servicio.',
+      en: 'How we work at Impulse Studio: one single payment, written deadlines, revision rounds, 60-day technical warranty and what each service includes.'
     },
     intro: {
       es: 'Lo que acordamos contigo antes de empezar, explicado en simple. Tu cotización trae el detalle de tu proyecto.',
@@ -34,11 +34,8 @@ IMPULSE.legales = {
       ] },
       { id: 'pago', titulo: { es: 'Precio y forma de pago', en: 'Price and payment' }, texto: [
         { es: 'El precio publicado es el total que pagas, en pesos chilenos. Los valores que dicen «desde» son estimados: te damos el precio final por escrito antes de empezar.', en: 'The published price is the total you pay, in Chilean pesos. Prices that say «from» are estimates: we give you the final price in writing before starting.' },
-        { lista: [
-          { es: '50% para comenzar.', en: '50% to start.' },
-          { es: '50% cuando apruebas el resultado, antes de la entrega definitiva.', en: '50% when you approve the result, before final delivery.' }
-        ] },
-        { es: 'Cuando el pago en línea está disponible, puedes pagar la primera mitad con Webpay desde la página de tu cotización. El cobro lo hace Transbank en su propio sitio y ahí mismo ves el comprobante.', en: 'When online payment is available, you can pay the first half with Webpay from your quote page. Transbank takes the payment on its own site and you see the receipt right after.' }
+        { es: 'El total se paga una sola vez, antes de comenzar el trabajo. La mantención mensual, si la contratas, se paga aparte.', en: 'The full amount is paid just once, before we start the work. Monthly maintenance, if you hire it, is paid separately.' },
+        { es: 'Cuando el pago en línea está disponible, puedes pagar con Webpay desde la página de tu cotización. El cobro lo hace Transbank en su propio sitio y ahí mismo ves el comprobante.', en: 'When online payment is available, you can pay with Webpay from your quote page. Transbank takes the payment on its own site and you see the receipt right after.' }
       ] },
       { id: 'plazos', titulo: { es: 'Plazos', en: 'Deadlines' }, texto: [
         { es: 'La fecha de entrega queda por escrito en tu cotización. Para cumplirla necesitamos recibir a tiempo tus textos, fotos, logo y accesos. Debes tener permiso para usar ese material.', en: 'The delivery date is written in your quote. To meet it, we need to receive your texts, photos, logo and access details on time. You must have permission to use that material.' }
@@ -56,7 +53,7 @@ IMPULSE.legales = {
         { es: 'Después del primer año se renuevan y ese costo lo pagas tú. Te decimos cuánto es antes de contratar.', en: 'After the first year they are renewed and you pay that cost. We tell you how much it is before you sign up.' }
       ] },
       { id: 'entrega', titulo: { es: 'Entrega, propiedad y accesos', en: 'Delivery, ownership and access' }, texto: [
-        { es: 'Cuando completas el pago te entregamos el sitio, el desarrollo hecho especialmente para ti y todos los accesos.', en: 'Once you complete the payment, we hand over the site, the work made especially for you and all the access details.' },
+        { es: 'Cuando apruebas el resultado te entregamos el sitio, el desarrollo hecho especialmente para ti y todos los accesos.', en: 'When you approve the result, we hand over the site, the work made especially for you and all the access details.' },
         { es: 'Impulse Studio conserva sus herramientas y piezas reutilizables, y puede usarlas en otros proyectos. Tu sitio puede seguir usándolas sin pagar más. Las tipografías, programas y servicios de terceros mantienen sus propias licencias.', en: 'Impulse Studio keeps its tools and reusable pieces, and may use them in other projects. Your site can keep using them at no extra cost. Third-party fonts, software and services keep their own licences.' }
       ] },
       { id: 'garantia', titulo: { es: 'Garantía técnica de 60 días', en: '60-day technical warranty' }, texto: [

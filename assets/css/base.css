@@ -113,13 +113,7 @@ summary::-webkit-details-marker{display:none}
 .total{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;margin-top:1rem;padding-top:.9rem;border-top:1px solid var(--line-strong)}
 .total span{font-weight:600}
 .total strong{font:400 clamp(1.7rem,1.4rem + .8vw,2.2rem)/1.1 var(--display);text-align:right}
-.total+.mitades{margin-top:.8rem}
 .cot-nota{margin-top:.8rem;font-size:.92rem;line-height:1.5;color:var(--muted)}
-/* La mitad para comenzar y la mitad al aprobar */
-.mitades{display:grid;grid-template-columns:1fr 1fr;gap:.3rem;font-size:var(--fs-sm);line-height:1.35}
-.mitades>*{padding-top:.55rem;border-top:3px solid currentColor}
-.mitades>:last-child{border-top-color:color-mix(in srgb,currentColor 28%,transparent)}
-.mitades b{display:block;font-size:1.06rem;font-weight:700;font-variant-numeric:tabular-nums}
 
 /* ---------- Encabezado ---------- */
 .site-header{position:fixed;inset:0 0 auto;z-index:100;height:var(--header-h);padding-top:env(safe-area-inset-top);border-bottom:1px solid transparent;color:var(--text);transition:background-color .25s,color .25s,border-color .25s}
