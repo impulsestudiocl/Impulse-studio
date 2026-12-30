@@ -204,8 +204,10 @@
 .rl-video:hover .rl-nombre{color:var(--accent)}
 .rl-redes{display:flex;flex-wrap:wrap;gap:0 1.5rem;margin-top:.9rem}
 .rl-redes a{display:inline-flex;align-items:center;min-height:2.75rem}
-.rl-ventana{width:min(100% - 1.5rem,calc((100dvh - 9rem)*9/16),420px);max-height:none;overflow:hidden}
-.rl-ventana iframe{display:block;width:100%;aspect-ratio:9/16;border:0;background:#000}
+/* En pantallas bajas se achica el video, nunca el título ni los enlaces */
+.rl-ventana{width:min(100% - 1.5rem,max(20rem,calc((100dvh - 9rem)*9/16)),420px);max-height:calc(100dvh - 1.5rem);overflow:hidden}
+.rl-ventana[open]{display:flex;flex-direction:column}
+.rl-ventana iframe{display:block;flex:0 1 auto;min-height:0;width:100%;aspect-ratio:9/16;border:0;background:#000}
 .rl-ventana .modal-bar{padding:.4rem .4rem .4rem 1rem}
 .rl-ventana .modal-bar h2{font-size:.97rem;line-height:1.35}
 .rl-pie{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 1.25rem;padding:.35rem 1rem;font-size:.94rem}
