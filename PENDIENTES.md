@@ -1,10 +1,10 @@
 # Pendientes
 
-Actualizado el 30-12-2026 (V8). El sitio funciona mientras tanto: esto depende de los fundadores.
+Actualizado el 30-12-2026 (V9). El sitio funciona mientras tanto: esto depende de los fundadores.
 
 ## Confirmar
 
-- [ ] **Condiciones y privacidad** (`/condiciones/` y `/privacidad/`): leerlas y aprobarlas. Privacidad suma el pago con Webpay, el WhatsApp opcional y el reproductor de TikTok.
+- [ ] **Condiciones y privacidad** (`/condiciones/` y `/privacidad/`): leerlas y aprobarlas. Privacidad suma el pago con Webpay.
 - [ ] **Límites de cada servicio** (`config/precios.js` → `alcance`). Son una propuesta:
   - Página: hasta 4 secciones. Banner: versión computador y celular, 1 ronda.
   - Logotipo: 1 propuesta y 1 ronda, en SVG y PNG. Animaciones: hasta 3.
@@ -12,7 +12,7 @@ Actualizado el 30-12-2026 (V8). El sitio funciona mientras tanto: esto depende d
   - Despacho: 1 empresa. Reservas: 1 calendario y 5 servicios. Chatbot: 15 preguntas. Correos: 3 tipos.
   - Multidioma: 1 idioma y 1 página de 5 secciones. Inicio de sesión: sin Google. Cotizador: 20 opciones.
   - SEO y auditoría: hasta 5 páginas.
-- [ ] **Solucar Más:** que el cliente esté de acuerdo con su página (`/proyectos/solucar-mas/`). Si hay un resultado medido o un comentario suyo, se puede sumar en `config/proyectos.js`.
+- [ ] **Solucar Más:** que el cliente esté de acuerdo con cómo se cuenta su caso en la portada. Si hay un resultado medido o un comentario suyo, se puede sumar en `config/galeria.js`.
 
 ## Servidor y pagos
 

@@ -1,366 +1,802 @@
 /* =====================================================================
-   COTIZADOR · plan + extras + mantención, o servicios para una web actual
-   Precios en config/precios.js, textos en config/textos.js.
-   Es la única fuente de la cotización: el formulario y WhatsApp la leen
-   desde I.cotizacion, así que piden lo mismo que muestra el resumen.
-   El servidor vuelve a calcular el total con su propia lista de precios.
+   PRECIOS · cotizador interactivo (plan + extras + mantención)
+   Datos en config/precios.js. Es la única fuente de la cotización: el
+   formulario (#cotizar), WhatsApp y el correo la leen en vivo desde
+   I.cotizacion, así que siempre piden lo mismo que se ve en el resumen.
+   Nada se envía sin confirmación.
    ===================================================================== */
 (function () {
   'use strict';
-  var I = window.IMPULSE, P = I.precios, $ = I.util.$, $$ = I.util.$$, esc = I.util.esc, L = I.L, t = I.t, money = I.dinero;
-  var caja = $('#plPlanes'), armar = $('#plArmar');
-  if (!caja) return;
-  var planes = P.planes, extras = P.extras, MAX = 20, KEY = 'impulse-cotizacion';
+  var I = window.IMPULSE || {};
+  var P = I.precios;
+  var app = document.getElementById('preciosApp');
+  if (!app || !P) return;
+  var esc = (I.util && I.util.esc) || function (s) { return String(s); };
+  function L(v) { return I.L ? I.L(v) : (v && v.es) || v; }
+  function en() { return I.lang === 'en'; }
 
-  /* ---------- la selección ----------
-     modo: 'nueva' (plan y extras) o 'actual' (servicios para una web que ya existe).
-     Se guarda solo durante la visita, sin nombre, correo ni mensaje. */
-  var sel = { modo: 'nueva', plan: '', qty: {}, cuidado: '', pedir: false };
-  function buscar(lista, id) { return lista.filter(function (x) { return x.id === id; })[0]; }
-  function nombre(x) { return L(x.nombre); }
-  function propia() { return sel.modo === 'actual'; }
-  function plan(id) { return propia() ? undefined : buscar(planes, id || sel.plan); }
-  function extra(id) { return buscar(extras, id); }
-  function cuidado() { return propia() ? undefined : buscar(P.mantenciones, sel.cuidado); }
-  function sirve(x) { return propia() ? !!x.webActual : x.webActual !== 'solo'; }
-  function tiene(id) { return sel.qty[id] > 0; }
-  function incluido(id, enPlan) { var p = plan(enPlan); return !!p && p.incluyeExtras.indexOf(id) > -1; }
-  /* Un requisito se cumple con el extra básico, con su versión mejorada o si el plan lo trae */
-  function cumple(id) { return incluido(id) || tiene(id) || extras.some(function (x) { return x.mejora === id && tiene(x.id); }); }
-  /* Agrega lo que un extra necesita (carrito → catálogo y Webpay). Devuelve lo agregado. */
-  function completar(id) {
-    var mas = [];
-    (extra(id).requiere || []).forEach(function (r) {
-      if (cumple(r)) return;
-      sel.qty[r] = 1; mas.push(r);
-      mas = mas.concat(completar(r));
-    });
-    return mas;
-  }
-  /* Quita los extras que se quedaron sin lo que necesitan */
-  function podar() {
-    var sobran = extras.filter(function (x) { return tiene(x.id) && !incluido(x.id) && (x.requiere || []).some(function (r) { return !cumple(r); }); });
-    sobran.forEach(function (x) { sel.qty[x.id] = 0; });
-    if (sobran.length) podar();
-  }
-  /* La versión básica y la mejorada no se cobran juntas. Devuelve la que se reemplazó. */
-  function reemplazar(id) {
-    var antes = extras.filter(function (x) { return tiene(x.id) && (x.id === extra(id).mejora || x.mejora === id); });
-    antes.forEach(function (x) { sel.qty[x.id] = 0; });
-    return antes.filter(function (x) { return !incluido(x.id); })[0];
-  }
-  function ponerPlan(id) {
-    sel.modo = 'nueva'; sel.plan = id;
-    extras.forEach(function (x) { if (tiene(x.id) && !incluido(x.id)) completar(x.id); });
-    podar();
-  }
-  function cobrados(enPlan) { return extras.filter(function (x) { return sirve(x) && tiene(x.id) && !incluido(x.id, enPlan); }); }
-  /* Una mejora sobre algo que el plan ya trae cuesta solo la diferencia */
-  function precio(x, enPlan) { return x.mejora && incluido(x.mejora, enPlan) ? x.precio - extra(x.mejora).precio : x.precio; }
-  function total(enPlan) {
-    var p = plan(enPlan);
-    return cobrados(enPlan).reduce(function (s, x) { return s + precio(x, enPlan) * sel.qty[x.id]; }, p ? p.precio : 0);
-  }
-  /* Al cambiarse de plan, las páginas que el nuevo ya trae no se vuelven a cobrar */
-  function paginasDeMas(id) { return Math.min(sel.qty.pagina || 0, Math.max(0, (plan(id).paginasExtra || 0) - (plan().paginasExtra || 0))); }
-  function costoCambio(id) { return total(id) - paginasDeMas(id) * extra('pagina').precio; }
-  function lista() { return propia() ? sel.pedir || cobrados().length > 0 : !!plan(); }
-  function estimado() { return cobrados().some(function (x) { return x.desde; }); }
-
-  function guardar() { try { sessionStorage.setItem(KEY, JSON.stringify({ v: 5, sel: sel })); } catch (e) {} }
-  function recuperar() {
-    var d = null; try { d = JSON.parse(sessionStorage.getItem(KEY)); } catch (e) {}
-    if (!d || d.v !== 5) return;
-    sel.modo = d.sel.modo === 'actual' ? 'actual' : 'nueva';
-    if (buscar(planes, d.sel.plan)) sel.plan = d.sel.plan;
-    if (buscar(P.mantenciones, d.sel.cuidado)) sel.cuidado = d.sel.cuidado;
-    sel.pedir = !!d.sel.pedir;
-    extras.forEach(function (x) { var q = Math.floor(Number(d.sel.qty[x.id])); if (q > 0) sel.qty[x.id] = x.porUnidad ? Math.min(MAX, q) : 1; });
-  }
-
-  /* ---------- lo que se lee en el resumen, el formulario y WhatsApp ----------
-       solo precios fijos          Total               $X, en un solo pago
-       alguno «desde»              Total estimado      desde $X
-       algo por cotizar            Subtotal            $X + lo que falta cotizar
-       solo algo por cotizar       Total               por cotizar */
-  function suma() {
-    var n = total(), est = estimado(), falta = propia() && sel.pedir;
-    return {
-      n: n, fijo: n > 0 && !est && !falta,
-      rotulo: t(!n ? 'cotTotal' : est ? 'cotEstimado' : falta ? 'cotSubtotal' : 'cotTotal'),
-      valor: !n ? t('cotPorCotizar') : est ? t('cotDesde', { x: money(n) }) : money(n),
-      nota: [falta ? t('cotNotaFalta') : '', est ? t('cotNotaDesde') : ''].concat(cobrados().map(function (x) { return x.costoExterno ? L(x.costoExterno) : ''; })).filter(Boolean).join(' ')
-    };
-  }
-  function lineas() {
-    var p = plan(), li = function (n, v, clase) { return '<li' + (clase ? ' class="' + clase + '"' : '') + '><span>' + n + '</span><span>' + esc(v) + '</span></li>'; };
-    return '<ul class="lineas">' + (p ? li(esc(nombre(p)), money(p.precio), 'fuerte') : '') +
-      cobrados().map(function (x) {
-        var q = sel.qty[x.id], v = money(precio(x) * q);
-        return li(esc(nombre(x)) + (q > 1 ? ' <small>× ' + q + '</small>' : ''), x.desde ? t('cotDesde', { x: v }) : v);
-      }).join('') +
-      (propia() && sel.pedir ? li(esc(nombre(P.aCotizar)), t('cotPorCotizar')) : '') + '</ul>';
-  }
-  function cuenta() {
-    var s = suma(), c = cuidado();
-    return lineas() + '<p class="total"><span>' + esc(s.rotulo) + '</span><strong>' + esc(s.valor) + '</strong></p>' +
-      (c ? '<p class="cot-nota">' + esc(t('cotMes', { x: nombre(c), precio: money(c.precio) })) + '</p>' : '') +
-      (s.nota ? '<p class="cot-nota">' + esc(s.nota) + '</p>' : '');
-  }
-  function mensaje() {
-    if (!lista()) return '';
-    var p = plan(), c = cuidado(), s = suma(), items = cobrados().map(function (x) {
-      var q = sel.qty[x.id], v = money(precio(x) * q);
-      return nombre(x) + (q > 1 ? ' ×' + q : '') + ' (' + (x.desde ? t('cotDesde', { x: v }) : v) + ')';
-    });
-    if (propia() && sel.pedir) items.push(nombre(P.aCotizar) + ' (' + t('cotPorCotizar') + ')');
-    return [
-      p ? t('cotMsgPlan', { plan: nombre(p), precio: money(p.precio) }) : t('cotMsgPropia') + ' ' + items.join(', ') + '.',
-      p && items.length ? t('cotMsgExtras') + ' ' + items.join(', ') + '.' : '',
-      c ? t('cotMes', { x: nombre(c), precio: money(c.precio) }) : '',
-      s.rotulo + ': ' + s.valor + '.',
-      s.nota
-    ].filter(Boolean).join('\n');
-  }
-
-  /* ---------- pago en línea ----------
-     Se ofrece solo si el servidor confirma que está habilitado, y solo con un plan y precios fijos */
-  var cobra = false;
-  function pagable() { return cobra && !propia() && lista() && suma().fijo; }
-  var cerca = new IntersectionObserver(function (v) {
-    if (!v.some(function (x) { return x.isIntersecting; })) return;
-    cerca.disconnect();
-    I.webpay.disponible().then(function (si) { if (si) { cobra = true; pintar(); } });
-  }, { rootMargin: '900px 0px' });
-
-  /* ---------- tarjetas ---------- */
-  function pintarTarjetas(todo) {
-    if (todo) caja.innerHTML = planes.map(I.planTarjeta).join('');
-    planes.forEach(function (p) {
-      var c = $('[data-plan="' + p.id + '"]', caja), on = !propia() && sel.plan === p.id, marca = $('.pl-rec', c);
-      c.classList.toggle('elegido', on);
-      marca.hidden = !on && !p.recomendado; marca.textContent = I.planMarca(on);
-      $('.pl-elegir', c).textContent = I.planBoton(p, on);
-      $('.pl-pagar', c).hidden = !cobra;
-    });
-    $('#pxWebpay').hidden = !cobra;
-  }
-
-  /* ---------- opciones ---------- */
-  function guiones(items) { return '<ul class="guiones">' + items.map(function (v) { return '<li>' + esc(L(v)) + '</li>'; }).join('') + '</ul>'; }
-  function precioHTML(x) {
-    var n = precio(x);
-    return (x.desde ? '<small>' + esc(t('cotDesde', { x: '' })) + '</small>' : '') + esc(money(n)) + (x.porUnidad ? ' <small>' + esc(t('cotCadaUno')) + '</small>' : n < x.precio ? ' <small>' + esc(t('cotDiferencia')) + '</small>' : '');
-  }
-  function fila(x) {
-    var id = 'x-' + x.id, inc = incluido(x.id), q = sel.qty[x.id] || 0;
-    return '<li class="pl-x' + (inc ? ' incluido' : '') + '" data-x="' + x.id + '">' +
-      '<input type="checkbox" id="' + id + '" value="' + x.id + '"' + (inc ? ' checked disabled' : q ? ' checked' : '') + '>' +
-      '<label for="' + id + '"><b>' + esc(nombre(x)) + '</b><small>' + esc(L(x.simple)) + '</small></label>' +
-      '<span class="pl-x-precio">' + (inc ? esc(t('cotIncluido')) : precioHTML(x)) + '</span>' +
-      (inc ? '' : '<div class="pl-x-mas"><details><summary>' + esc(t('cotAlcance')) + '<span class="sr-only">: ' + esc(nombre(x)) + '</span></summary>' + guiones(x.alcance) + '</details>' +
-        (x.porUnidad ? '<div class="pl-cant" role="group" aria-label="' + esc(t('cotCantidad', { x: nombre(x) })) + '"' + (q ? '' : ' hidden') + '><button type="button" data-cant="-1" aria-label="' + esc(t('cotMenos')) + '">−</button><output>' + (q || 1) + '</output><button type="button" data-cant="1" aria-label="' + esc(t('cotMas')) + '">+</button></div>' : '') + '</div>') +
-    '</li>';
-  }
-  function filaPedir() {
-    var a = P.aCotizar;
-    return '<li class="pl-x"><input type="checkbox" id="x-pedir" value="pedir"' + (sel.pedir ? ' checked' : '') + '><label for="x-pedir"><b>' + esc(nombre(a)) + '</b><small>' + esc(L(a.simple)) + '</small></label><span class="pl-x-precio">' + esc(t('cotPorCotizar')) + '</span></li>';
-  }
-  function grupo(id, titulo, resumen, cuerpo) {
-    return '<details class="pl-grupo" data-grupo="' + id + '"><summary><span><b>' + esc(titulo) + '</b><small>' + esc(resumen) + '</small></span><em></em></summary>' + cuerpo + '</details>';
-  }
-  function opcionCuidado(c) {
-    var id = c ? c.id : '';
-    return '<label><input type="radio" name="plCuidado" value="' + id + '"' + (sel.cuidado === id ? ' checked' : '') + '><span>' + esc(c ? nombre(c) : t('cotSinCuidado')) + '</span>' + (c ? '<small>' + esc(t('cotAlMes', { x: money(c.precio) })) + '</small>' : '') + '</label>';
-  }
-  /* Se arma al elegir un plan o un servicio, y al cambiar de idioma */
-  function armarTodo() {
-    armar.hidden = !(propia() || plan());
-    if (armar.hidden) { armar.innerHTML = ''; return; }
-    var disponibles = extras.filter(sirve);
-    armar.innerHTML = '<div class="pl-opciones">' +
-      '<h3 class="h3" id="plArmarTitulo" tabindex="-1">' + esc(t(propia() ? 'cotPropiaTitulo' : 'cotExtrasTitulo')) + '</h3>' +
-      '<p class="nota">' + esc(t(propia() ? 'cotPropiaNota' : 'cotExtrasNota')) + '</p>' +
-      '<div class="pl-grupos">' + (propia() ? '<ul class="pl-extras">' + disponibles.map(fila).join('') + filaPedir() + '</ul>' :
-        P.categorias.map(function (c) {
-          return grupo(c.id, nombre(c), L(c.resumen), '<ul class="pl-extras">' + disponibles.filter(function (x) { return x.categoria === c.id; }).map(fila).join('') + '</ul>');
-        }).join('') +
-        grupo('cuidado', t('cotCuidado'), t('cotCuidadoResumen'), '<div class="pl-cuidado"><div class="opciones" role="radiogroup" aria-label="' + esc(t('cotCuidado')) + '">' + opcionCuidado(null) + P.mantenciones.map(opcionCuidado).join('') + '</div><div id="plCuidadoDetalle"></div></div>')) +
-      '</div></div>' +
-      '<section class="pl-resumen" id="plResumen" aria-labelledby="plResumenTitulo">' +
-        '<h3 class="h3" id="plResumenTitulo">' + esc(t('cotTitulo')) + '</h3><div id="plCuenta"></div>' +
-        '<div class="pl-mejor" hidden><p></p><button type="button"></button></div>' +
-        '<button class="btn pl-seguir" type="button">' + esc(t('cotSeguir')) + '</button>' +
-        '<p class="pl-resumen-pie"><button class="btn-texto pl-sin-pagar" type="button" hidden>' + esc(t('cotSinPagar')) + '</button><a class="btn-texto" id="plWa" target="_blank" rel="noopener noreferrer" data-track="whatsapp_click" data-label="cotizador">' + esc(t('cotWa')) + '</a><button class="btn-texto" type="button" id="plReset">' + esc(t('cotReset')) + '</button></p>' +
-      '</section>';
-    armar.setAttribute('data-modo', sel.modo);
-    if (vista) vista.observe($('#plResumen'));
-  }
-
-  /* ---------- actualización, sin perder el foco ni lo que está abierto ---------- */
-  function pintar() {
-    pintarTarjetas();
-    if (armar.hidden === !!(propia() || plan()) || (!armar.hidden && armar.getAttribute('data-modo') !== sel.modo)) armarTodo();
-    if (!armar.hidden) {
-      extras.forEach(function (x) {
-        var li = $('[data-x="' + x.id + '"]', armar);
-        if (!li) return;
-        if (li.classList.contains('incluido') !== incluido(x.id)) { li.outerHTML = fila(x); return; }
-        if (incluido(x.id)) return;
-        var q = sel.qty[x.id] || 0, cant = $('.pl-cant', li);
-        $('input', li).checked = q > 0;
-        $('.pl-x-precio', li).innerHTML = precioHTML(x);
-        if (cant) {
-          cant.hidden = !q; $('output', cant).textContent = q || 1;
-          $('[data-cant="-1"]', cant).disabled = q <= 1; $('[data-cant="1"]', cant).disabled = q >= MAX;
-        }
-      });
-      P.categorias.forEach(function (c) {
-        var em = $('[data-grupo="' + c.id + '"] em', armar), n = cobrados().filter(function (x) { return x.categoria === c.id; }).length;
-        if (em) em.textContent = n ? t(n === 1 ? 'cotUno' : 'cotVarios', { n: n }) : '';
-      });
-      var c = cuidado(), det = $('#plCuidadoDetalle');
-      if (det) {
-        $('[data-grupo="cuidado"] em', armar).textContent = c ? nombre(c) : '';
-        det.innerHTML = c ? guiones(c.incluye) + '<p class="nota">' + esc(L(P.mantencionNota)) + '</p>' : '<p class="nota">' + esc(t('cotCuidadoDespues')) + '</p>';
-      }
-      var ok = lista();
-      $('#plCuenta').innerHTML = ok ? cuenta() : '<p class="cot-nota">' + esc(t('cotPropiaVacia')) + '</p>';
-      $('.pl-seguir', armar).hidden = !ok;
-      $('.pl-seguir', armar).textContent = pagable() ? t('pagarWebpay', { x: money(total()) }) : t('cotSeguir');
-      $('.pl-sin-pagar', armar).hidden = !pagable();
-      $('#plWa').href = I.waUrl([L(I.sitio.whatsapp.saludo), mensaje()].filter(Boolean).join('\n\n'));
-      sugerir();
-    }
-    barra(); guardar();
-    escuchas.forEach(function (fn) { fn(); });
-  }
-
-  /* Un plan superior sale igual o más barato con estos extras */
-  function sugerir() {
-    var m = $('.pl-mejor', armar), p = plan(), ahora = total();
-    var mejor = p && planes.filter(function (q) { return q.precio > p.precio && costoCambio(q.id) <= ahora; })[0];
-    m.hidden = !mejor;
-    if (!mejor) return;
-    var trae = cobrados().filter(function (x) { return incluido(x.id, mejor.id) || (x.id === 'pagina' && paginasDeMas(mejor.id)); }).map(function (x) { var s = nombre(x); return s.charAt(0).toLowerCase() + s.slice(1); }).slice(0, 3);
-    var ahorro = ahora - costoCambio(mejor.id);
-    $('p', m).textContent = t('cotMejor', { plan: nombre(mejor), lista: new Intl.ListFormat(I.lang, { type: 'conjunction' }).format(trae) }) + (ahorro ? ' ' + t('cotAhorro', { x: money(ahorro) }) : '');
-    var b = $('button', m); b.textContent = t('cotCambiar', { plan: nombre(mejor) }); b.setAttribute('data-mejor', mejor.id);
-  }
-
-  /* ---------- barra de abajo en el celular ---------- */
-  var barraEl = document.createElement('div'), enPlanes = false, resumenVisible = false;
-  barraEl.className = 'pl-barra';
-  barraEl.innerHTML = '<p><b></b><small></small></p><button class="btn btn-chico" type="button"></button>';
-  document.body.appendChild(barraEl);
-  $('button', barraEl).addEventListener('click', seguir);
-  function barra() {
-    var ver = lista() && enPlanes && !resumenVisible, s = suma();
-    barraEl.classList.toggle('ver', ver); barraEl.inert = !ver;
-    document.body.classList.toggle('con-barra', ver);
-    if (!ver) return;
-    $('b', barraEl).textContent = s.valor;
-    $('small', barraEl).textContent = s.rotulo;
-    $('button', barraEl).textContent = t('cotBarraSeguir');
-  }
-  new IntersectionObserver(function (v) { enPlanes = v[0].isIntersecting; barra(); }, { rootMargin: '-35% 0px -35% 0px' }).observe($('#precios'));
-  var vista = new IntersectionObserver(function (v) { resumenVisible = v[v.length - 1].isIntersecting; barra(); }, { rootMargin: '-64px 0px -90px' });
-
-  /* ---------- acciones ---------- */
-  function elegir(id) {
-    var nuevo = armar.hidden || propia();
-    if (!propia() && sel.plan === id) { I.irA(armar, $('#plArmarTitulo')); return; }
-    ponerPlan(id); pintar();
-    I.track('servicio_consultado', { plan: id });
-    /* La primera vez lleva a las opciones; después solo avisa, para poder comparar */
-    if (nuevo) I.irA(armar, $('#plArmarTitulo')); else I.toast(t('cotCambiaste', { plan: nombre(plan()) }));
-  }
-  function seguir() { I.irA($('#cotizar'), $('#name')); I.track('cta_click', { ubicacion: 'cotizador', plan: sel.plan }); }
-  function vaciar() { sel = { modo: 'nueva', plan: '', qty: {}, cuidado: '', pedir: false }; resumenVisible = false; pintar(); }
-
-  document.addEventListener('click', function (e) {
-    var b = e.target.closest('[data-elegir]'), pagar = e.target.closest('[data-pagar-plan]'), a = e.target.closest('[data-elegir-enlace]');
-    if (b) { var d = b.closest('dialog'); if (d) d.close(); elegir(b.getAttribute('data-elegir')); }
-    if (pagar) {
-      var id = pagar.getAttribute('data-pagar-plan');
-      if (propia() || sel.plan !== id) { ponerPlan(id); pintar(); }
-      seguir();
-    }
-    if (a && !/\?/.test(a.getAttribute('href'))) { e.preventDefault(); elegir(a.getAttribute('data-elegir-enlace')); }
-  });
-  $('#plTengoWeb').addEventListener('click', function () {
-    sel.modo = 'actual'; pintar(); I.irA(armar, $('#plArmarTitulo'));
-    I.track('servicio_consultado', { plan: 'web_actual' });
-  });
-  armar.addEventListener('change', function (e) {
-    var el = e.target, id = el.value;
-    if (el.name === 'plCuidado') { sel.cuidado = id; pintar(); return; }
-    if (id === 'pedir') { sel.pedir = el.checked; pintar(); return; }
-    sel.qty[id] = el.checked ? 1 : 0;
-    if (el.checked) {
-      var antes = reemplazar(id), mas = completar(id);
-      if (antes) I.toast(t('cotReemplaza', { x: nombre(extra(id)), y: nombre(antes) }));
-      else if (mas.length) I.toast(t('cotNecesita', { x: nombre(extra(id)), lista: mas.map(function (m) { return nombre(extra(m)); }).join(', ') }));
-    }
-    podar(); pintar();
-  });
-  armar.addEventListener('click', function (e) {
-    var cant = e.target.closest('[data-cant]'), mejor = e.target.closest('[data-mejor]');
-    if (cant) {
-      var x = cant.closest('.pl-x').getAttribute('data-x');
-      sel.qty[x] = Math.min(MAX, Math.max(1, sel.qty[x] + Number(cant.getAttribute('data-cant'))));
-      pintar();
-    }
-    if (mejor) {
-      var a = mejor.getAttribute('data-mejor');
-      if (sel.qty.pagina) sel.qty.pagina -= paginasDeMas(a);
-      ponerPlan(a); pintar();
-      I.toast(t('cotCambiaste', { plan: nombre(plan()) }));
-      $('.pl-seguir', armar).focus({ preventScroll: true });
-    }
-    if (e.target.closest('.pl-seguir, .pl-sin-pagar')) seguir();
-    if (e.target.closest('#plReset')) { vaciar(); I.irA($('#precios'), $('.pl-elegir', caja)); I.toast(t('cotVacia')); }
-  });
-
-  /* ---------- comparar planes ---------- */
-  var cmp;
-  function celda(f, p) {
-    var v = f[p.id];
-    if (v === true || (v && v.extra && p.incluyeExtras.indexOf(v.extra) > -1)) return '<span class="si">' + esc(t('cmpSi')) + '</span>';
-    if (!v) return '<span class="no">' + esc(t('cmpNo')) + '</span>';
-    return v.extra ? '<span class="no">' + esc(t('cmpExtra', { x: money(extra(v.extra).precio) })) + '</span>' : esc(L(v));
-  }
-  $('#plComparar').addEventListener('click', function () {
-    if (!cmp) { cmp = document.createElement('dialog'); cmp.className = 'modal pl-cmp'; cmp.setAttribute('aria-labelledby', 'plCmpTitulo'); document.body.appendChild(cmp); }
-    cmp.innerHTML = '<div class="modal-bar"><h2 id="plCmpTitulo">' + esc(t('cmpTitulo')) + '</h2><button class="redondo" type="button" data-close aria-label="' + esc(t('close')) + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>' +
-      '<table><thead><tr><th scope="col">' + esc(t('cmpQue')) + '</th>' + planes.map(function (p) { return '<th scope="col"><b>' + esc(I.planCorto(p)) + '</b><span>' + esc(money(p.precio)) + '</span></th>'; }).join('') + '</tr></thead>' +
-      '<tbody>' + P.comparacion.map(function (f) { return '<tr><th scope="row">' + esc(nombre(f)) + '</th>' + planes.map(function (p) { return '<td>' + celda(f, p) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody>' +
-      '<tfoot><tr><td></td>' + planes.map(function (p) { return '<td><button class="btn btn-chico" type="button" data-elegir="' + p.id + '">' + esc(I.planBoton(p, false)) + '</button></td>'; }).join('') + '</tr></tfoot></table>';
-    I.abrir(cmp);
-    I.track('servicio_consultado', { plan: 'comparar' });
-  });
-
-  /* ---------- lo que leen el formulario y el servidor ---------- */
-  var escuchas = [];
-  I.cotizacion = {
-    activa: lista, texto: mensaje, tipo: function () { return sel.modo; },
-    nombre: function () { return propia() ? t('cotPropia') : nombre(plan()); },
-    html: cuenta, quitar: vaciar, pagable: pagable, total: function () { return money(total()); },
-    alCambiar: function (fn) { escuchas.push(fn); fn(); },
-    datos: function () {
-      var qty = {}, c = cuidado();
-      cobrados().forEach(function (x) { qty[x.id] = sel.qty[x.id]; });
-      return { modo: sel.modo, plan: propia() ? '' : sel.plan, extras: qty, mantencion: c ? c.id : '', porCotizar: propia() && sel.pedir, total: total(), mensual: c ? c.precio : 0 };
+  var T = {
+    es: {
+      choose: 'Elige tu plan', oneOff: 'Pago único', cuotas: 'o hasta {n} cuotas{si} de {x} con Webpay', cuotasSi: ' sin interés', cuotasSum: 'Con tarjeta de crédito puedes pagarlo en hasta {n} cuotas{si} de {x}. Las eliges dentro de Webpay.', payWp: 'Pagar {x} con Webpay', payPlan: 'Pagar con Webpay', ctaSin: 'Solicitar sin pagar', from: 'Total', recommended: 'Recomendado',
+      pick: 'Elegir', picked: 'Elegido', pickSr: 'Elegir {plan}, {price}',
+      allIn: 'Todo lo que incluye {plan}',
+      extras: 'Suma extras', optional: 'Opcional', each: 'c/u', included: 'Incluido en tu plan',
+      less: 'Quitar uno', more: 'Agregar uno', qty: 'Cantidad',
+      care: 'Mantención mensual', noCare: 'Sin mantención', month: '/mes', scope: 'Qué incluye',
+      careNone: 'Puedes sumarla más adelante, cuando tu web ya esté publicada.',
+      summary: 'Tu cotización', totalOnce: 'Pago único total', plusMonth: 'Mantención',
+      cta: 'Solicitar esta cotización', wa: 'Prefiero conversarlo por WhatsApp',
+      terms: 'Condiciones', allTerms: 'Ver todas las condiciones', trust: 'Pagas el total una sola vez, antes de comenzar. Después de la entrega tienes 60 días de garantía técnica.', trustWp: 'Puedes pagar aquí mismo con Webpay, con débito, crédito o prepago.', trustLink: 'Ver condiciones',
+      hint: 'Con estos extras te conviene {plan}: ya incluye {list}.', hintBtn: 'Cambiar a {plan}',
+      bar: '{plan} + {n} extras', barOne: '{plan} + 1 extra', see: 'Ver resumen',
+      goalsQ: '¿No sabes qué elegir? Dinos qué quieres lograr', goalAdd: 'Agregar a mi cotización · +{price}',
+      goalDone: 'Listo: ya está en tu cotización.', goalIncl: 'Tu plan ya incluye todo esto.', goalClose: 'Cerrar sugerencia',
+      goalNeeds: 'Esto suma:',
+      toast: 'Listo. Completa tu nombre y envía la solicitud.',
+      msgPlan: 'Me interesa el plan {plan} ({price}).', msgExtras: 'Extras', msgCare: 'Mantención: {care} ({price}/mes).',
+      msgTotalCare: ' + {care}/mes de mantención', needs: '{x} necesita también: {list}. Ya lo sumamos.', swapped: '{x} reemplaza a {old}: no se cobran los dos.',
+      upgrade: 'por la mejora', saves: 'Ahorras {x}.', reset: 'Empezar de nuevo', resetOk: 'Cotización reiniciada.', moreExtras: 'Ver las {n} opciones',
+      modeLabel: '¿Qué necesitas?', modeNew: 'Necesito una web', modeOwn: 'Ya tengo una web', ownTitle: '¿Qué quieres hacer con tu web?', ownHint: 'Elige uno o más servicios. No necesitas contratar un plan.', toQuote: 'Por cotizar',
+      noPlan: 'Elige un plan para ver tu total.', noOwn: 'Elige un servicio para ver tu total.', goPlans: 'Elegir un plan', goOwn: 'Elegir un servicio', services: '{n} servicios', oneService: '1 servicio',
+      msgOwn: 'Ya tengo una web y necesito:', msgAsk: '{x} (por cotizar)', edit: 'Cambiar', drop: 'Quitar',
+      subtotal: 'Subtotal confirmado', estimated: 'Total estimado', fromX: 'Desde', estNote: 'Los valores «desde» son estimados: te confirmamos el precio final por escrito antes de empezar.', plusPend: '+ servicios pendientes de cotizar', totalWord: 'Total', pend: 'Lo que está por cotizar no viene sumado: te damos su precio antes de empezar.', fromPrice: 'desde {price}',
+      needPlan: 'Primero elige un plan. Después podrás sumar esto.', needHint: 'Elige un plan arriba para poder sumar extras y mantención.', cmpBtn: 'Comparar planes', cmpTitle: 'Comparar planes', cmpClose: 'Cerrar', cmpYes: 'Incluido', cmpNo: 'No incluido', cmpExtra: 'Se puede sumar', cmpFeature: 'Qué incluye', cmpPick: 'Elegir {plan}',
+      promoTitle: 'Lanzamiento: {plan} por {price}', promoText: 'para los primeros {n} clientes, con permiso para mostrar el trabajo en nuestro portafolio.', promoBtn: 'Usar precio de lanzamiento', promoOn: '✓ Precio aplicado', promoSent: '✓ Solicitud enviada',
+      promoTag: '(lanzamiento)', promoNote: 'Precio de lanzamiento sujeto a cupo. Envía tu solicitud y te confirmamos si queda disponible.', waOpen: 'Termina de enviar tu mensaje en WhatsApp.',
+      q_actual: 'Mejoremos tu web', q_landing: 'Cotiza tu Landing', q_negocio: 'Cotiza tu web de negocio', q_tienda: 'Cotiza tu tienda online'
+    },
+    en: {
+      choose: 'Choose your plan', oneOff: 'One-off payment', cuotas: 'or up to {n}{si} instalments of {x} with Webpay', cuotasSi: ' interest-free', cuotasSum: 'With a credit card you can pay in up to {n}{si} instalments of {x}. You choose them inside Webpay.', payWp: 'Pay {x} with Webpay', payPlan: 'Pay with Webpay', ctaSin: 'Request without paying', from: 'Total', recommended: 'Recommended',
+      pick: 'Choose', picked: 'Selected', pickSr: 'Choose {plan}, {price}',
+      allIn: 'Everything in {plan}',
+      extras: 'Add extras', optional: 'Optional', each: 'each', included: 'Included in your plan',
+      less: 'Remove one', more: 'Add one', qty: 'Quantity',
+      care: 'Monthly maintenance', noCare: 'No maintenance', month: '/mo', scope: 'What it includes',
+      careNone: 'You can add it later, once your website is live.',
+      summary: 'Your quote', totalOnce: 'One-off total', plusMonth: 'Maintenance',
+      cta: 'Request this quote', wa: 'I\'d rather talk on WhatsApp',
+      terms: 'Terms', allTerms: 'See all the terms', trust: 'You pay the full amount just once, before we start. After delivery you have a 60-day technical warranty.', trustWp: 'You can pay right here with Webpay, by debit, credit or prepaid card.', trustLink: 'See the terms',
+      hint: 'With these extras, {plan} is the better deal: it already includes {list}.', hintBtn: 'Switch to {plan}',
+      bar: '{plan} + {n} extras', barOne: '{plan} + 1 extra', see: 'See summary',
+      goalsQ: 'Not sure what to pick? Tell us what you want to achieve', goalAdd: 'Add to my quote · +{price}',
+      goalDone: 'Done: it is already in your quote.', goalIncl: 'Your plan already includes all of this.', goalClose: 'Close suggestion',
+      goalNeeds: 'This adds:',
+      toast: 'Done. Add your name and send the request.',
+      msgPlan: 'I am interested in the {plan} plan ({price}).', msgExtras: 'Extras', msgCare: 'Maintenance: {care} ({price}/month).',
+      msgTotalCare: ' + {care}/month for maintenance', needs: '{x} also needs: {list}. We added it.', swapped: '{x} replaces {old}: you only pay for one.',
+      upgrade: 'for the upgrade', saves: 'You save {x}.', reset: 'Start over', resetOk: 'Quote cleared.', moreExtras: 'See all {n} options',
+      modeLabel: 'What do you need?', modeNew: 'I need a website', modeOwn: 'I already have one', ownTitle: 'What do you want to do with your website?', ownHint: 'Choose one or more services. You don\'t need to buy a plan.', toQuote: 'To be quoted',
+      noPlan: 'Choose a plan to see your total.', noOwn: 'Choose a service to see your total.', goPlans: 'Choose a plan', goOwn: 'Choose a service', services: '{n} services', oneService: '1 service',
+      msgOwn: 'I already have a website and I need:', msgAsk: '{x} (to be quoted)', edit: 'Change', drop: 'Remove',
+      subtotal: 'Confirmed subtotal', estimated: 'Estimated total', fromX: 'From', estNote: '«From» prices are estimates: we confirm the final price in writing before starting.', plusPend: '+ services still to be quoted', totalWord: 'Total', pend: 'Anything still to be quoted is not in this sum: we give you its price before starting.', fromPrice: 'from {price}',
+      needPlan: 'Choose a plan first. Then you can add this.', needHint: 'Choose a plan above to add extras and maintenance.', cmpBtn: 'Compare plans', cmpTitle: 'Compare plans', cmpClose: 'Close', cmpYes: 'Included', cmpNo: 'Not included', cmpExtra: 'Can be added', cmpFeature: 'What it includes', cmpPick: 'Choose {plan}',
+      promoTitle: 'Launch offer: {plan} for {price}', promoText: 'for the first {n} clients, with permission to show the work in our portfolio.', promoBtn: 'Use launch price', promoOn: '✓ Price applied', promoSent: '✓ Request sent',
+      promoTag: '(launch offer)', promoNote: 'Launch price subject to availability. Send your request and we will confirm whether it is still available.', waOpen: 'Finish sending your message on WhatsApp.',
+      q_actual: 'Let\'s improve your website', q_landing: 'Quote your Landing', q_negocio: 'Quote your business site', q_tienda: 'Quote your online store'
     }
   };
+  function t(k, vars) {
+    var s = T[en() ? 'en' : 'es'][k] || k;
+    if (vars) Object.keys(vars).forEach(function (v) { s = s.split('{' + v + '}').join(vars[v]); });
+    return s;
+  }
+  var money = I.dinero;
+  /* Webpay Plus: config/precios.js → pago.webpay. Los botones de pago aparecen
+     solo cuando el servidor confirma que las ventas están abiertas. */
+  var WP = (P.pago && P.pago.webpay) || {}, cobra = false;
+  function cuotasN() { var c = WP.cuotas || {}; var n = Math.floor(Number(c.maximo)); return c.activo && cobra && n > 1 ? Math.min(n, 48) : 0; }
+  function cuotasTxt(k, total) { var n = cuotasN(); return n ? t(k, { n: n, si: WP.cuotas.sinInteres ? t('cuotasSi') : '', x: money(Math.ceil(total / n)) }) : ''; }
 
-  recuperar();
-  cerca.observe($('#precios')); cerca.observe($('#cotizar'));
-  var pedido = /[?&]plan=([a-z]+)/.exec(location.search);
-  var directo = pedido && planes.filter(function (p) { return p.nombre.es.replace('Impulse ', '').toLowerCase() === pedido[1]; })[0];
-  if (directo) ponerPlan(directo.id);
-  if (I.lang === 'en') pintarTarjetas(true);
-  pintar();
-  if (directo) { history.replaceState(null, '', location.pathname + '#precios'); I.irA(armar, $('#plArmarTitulo')); }
-  I.onLang(function () { pintarTarjetas(true); if (!armar.hidden) armarTodo(); pintar(); });
+  /* ---------- estado ---------- */
+  var plans = P.planes || [], extras = P.extras || [], cats = P.categorias || [], cares = P.mantenciones || [];
+  var goals = P.objetivos || [];
+  var rec = plans.filter(function (p) { return p.recomendado; })[0] || plans[0];
+  /* mode: 'nueva' (plan + extras) o 'actual' (servicios para una web que ya existe).
+     plan: '' hasta que la persona elige uno. */
+  var state = { mode: 'nueva', plan: '', qty: {}, care: '', ask: false, sent: false, cat: (cats[0] || {}).id, goal: '', promo: false, all: {} };
+  var promo = P.lanzamiento && P.lanzamiento.activo ? P.lanzamiento : null;
+  /* La selección se guarda solo durante la visita (sin nombre, correo ni mensaje) */
+  var KEY = 'impulse-cotizacion';
+  function save() {
+    try { sessionStorage.setItem(KEY, JSON.stringify({ v: 4, mode: state.mode, plan: state.plan, qty: state.qty, care: state.care, promo: state.promo, ask: state.ask })); } catch (e) {}
+  }
+  function restore() {
+    var d; try { d = JSON.parse(sessionStorage.getItem(KEY)); } catch (e) {}
+    if (!d || typeof d !== 'object') return;
+    /* Antes venía un plan marcado de fábrica: si no se tocó nada más, no cuenta como elección */
+    var old = d.v !== 4 && d.plan === rec.id && !d.care && !Object.keys(d.qty || {}).some(function (k) { return d.qty[k] > 0; });
+    state.plan = !old && plans.some(function (p) { return p.id === d.plan; }) ? d.plan : '';
+    state.mode = d.mode === 'actual' ? 'actual' : 'nueva';
+    state.ask = !!d.ask;
+    if (care(d.care)) state.care = d.care;
+    extras.forEach(function (x) {
+      var q = Math.floor(Number((d.qty || {})[x.id]));
+      if (q > 0) state.qty[x.id] = x.porUnidad ? Math.min(20, q) : 1;
+    });
+    if (state.mode === 'nueva' && !state.plan) { state.qty = {}; state.care = ''; }
+    state.promo = !!(d.promo && promo && promo.plan === state.plan);
+    extras.forEach(function (x) { if (x.mejora && has(x.id)) state.qty[x.mejora] = 0; });
+    complete();
+  }
+  function reset() { state.plan = ''; state.qty = {}; state.care = ''; state.promo = state.ask = state.sent = false; }
+  function N(o) { return o ? L(o.nombre) : ''; }
+
+  /* Sin argumento: el plan elegido, o undefined si no hay. Para una web que ya existe nunca hay plan. */
+  function plan(id) { if (state.mode === 'actual') return; id = id || state.plan; return plans.filter(function (p) { return p.id === id; })[0]; }
+  /* ¿Este extra corresponde al recorrido actual? */
+  function fits(x) { return state.mode === 'actual' ? !!x.webActual : x.webActual !== 'solo'; }
+  /* Hay algo que cotizar: un plan, o al menos un servicio para la web actual */
+  function ready() { return state.mode === 'actual' ? state.ask || charged().length > 0 : !!plan(); }
+  function extra(id) { return extras.filter(function (x) { return x.id === id; })[0]; }
+  function care(id) { return cares.filter(function (c) { return c.id === id; })[0]; }
+  function included(xid, pid) { var p = plan(pid); return !!p && (p.incluyeExtras || []).indexOf(xid) > -1; }
+  function has(id) { return state.qty[id] > 0; }
+  /* Un requisito se cumple con el extra básico, con su versión mejorada o si el plan lo trae */
+  function met(id) { return included(id) || has(id) || extras.some(function (x) { return x.mejora === id && has(x.id); }); }
+  /* Agrega un extra junto con lo que necesita (carrito → catálogo y Webpay). Devuelve lo agregado de más. */
+  function need(id) {
+    var more = [];
+    (extra(id).requiere || []).forEach(function (r) {
+      if (met(r)) return;
+      state.qty[r] = 1; more.push(r);
+      more = more.concat(need(r));
+    });
+    return more;
+  }
+  /* Quita los extras que se quedaron sin lo que necesitan */
+  function prune() {
+    var again = extras.filter(function (x) { return has(x.id) && !included(x.id) && (x.requiere || []).some(function (r) { return !met(r); }); });
+    again.forEach(function (x) { state.qty[x.id] = 0; });
+    if (again.length) prune();
+  }
+  /* La versión básica y la mejorada no se cobran juntas. Devuelve la que se reemplazó. */
+  function swap(id) {
+    var old = extras.filter(function (x) { return has(x.id) && (x.id === extra(id).mejora || x.mejora === id); });
+    old.forEach(function (x) { state.qty[x.id] = 0; });
+    return old.filter(function (x) { return !included(x.id); })[0];
+  }
+  /* Al cambiar de plan, completa lo que el plan nuevo ya no trae */
+  function complete() { extras.forEach(function (x) { if (state.qty[x.id] > 0 && !included(x.id)) need(x.id); }); }
+  var wide = matchMedia('(min-width:901px)'), fold = { extras: false, care: false };
+  function foldAttr(k) { return ' data-fold="' + k + '"' + (wide.matches || fold[k] ? ' open' : ''); }
+  function charged(pid) {
+    return extras.filter(function (x) { return fits(x) && state.qty[x.id] > 0 && !included(x.id, pid); });
+  }
+  /* Una mejora sobre algo que el plan ya trae cuesta solo la diferencia */
+  function priceOf(x, pid) { return x.mejora && included(x.mejora, pid) ? x.precio - extra(x.mejora).precio : x.precio; }
+  function planPrice(pid) { var p = plan(pid); if (!p) return 0; return state.promo && promo && promo.plan === p.id && p.id === state.plan ? promo.precio : p.precio; }
+  function totalFor(pid) {
+    return charged(pid).reduce(function (s, x) { return s + priceOf(x, pid) * state.qty[x.id]; }, planPrice(pid));
+  }
+  /* Costo de cambiarse a un plan: las páginas que ya trae no se vuelven a cobrar */
+  function pagesSaved(pid) { return Math.min(state.qty.pagina || 0, Math.max(0, (plan(pid).paginasExtra || 0) - ((plan() || {}).paginasExtra || 0))); }
+  function switchCost(pid) { return totalFor(pid) - pagesSaved(pid) * ((extra('pagina') || {}).precio || 0); }
+  function goal(id) { return goals.filter(function (g) { return g.id === (id || state.goal); })[0]; }
+  function suggested() { var g = goal(); return g ? g.extras : []; }
+  /* extras del objetivo que todavía faltan (ni elegidos ni incluidos en el plan) */
+  function missing() {
+    return suggested().map(extra).filter(function (x) { return x && !included(x.id) && !(state.qty[x.id] > 0); });
+  }
+  function refreshRow(x) {
+    var li = app.querySelector('.px-x[data-x="' + x.id + '"]');
+    if (!li) return;
+    var tmp = document.createElement('ul'); tmp.innerHTML = extraRow(x); li.replaceWith(tmp.firstChild);
+  }
+  function paintGoal() {
+    var card = app.querySelector('.px-goal-card');
+    if (!card) return;
+    app.querySelectorAll('.px-goal').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-goal') === state.goal)); });
+    var g = goal();
+    card.hidden = !g;
+    app.querySelectorAll('.px-x').forEach(function (li) { li.classList.toggle('is-sug', !!g && g.extras.indexOf(li.getAttribute('data-x')) > -1); });
+    if (!g) return;
+    card.querySelector('.px-goal-text').textContent = L(g.texto);
+    var list = g.extras.map(extra).filter(Boolean);
+    card.querySelector('.px-goal-items').innerHTML = '<b>' + esc(t('goalNeeds')) + '</b> ' + list.map(function (x) {
+      var state2 = included(x.id) ? ' is-inc' : state.qty[x.id] > 0 ? ' is-on' : '';
+      return '<span class="px-goal-chip' + state2 + '">' + esc(L(x.nombre)) + '</span>';
+    }).join('');
+    var miss = missing(), act = card.querySelector('.px-goal-act');
+    if (miss.length) {
+      var sum = miss.reduce(function (s, x) { return s + x.precio; }, 0);
+      act.innerHTML = '<button class="btn btn-sm px-goal-add" type="button"><span>' + esc(t('goalAdd', { price: money(sum) })) + '</span></button>';
+    } else {
+      var allInc = list.every(function (x) { return included(x.id); });
+      act.innerHTML = '<p class="px-goal-ok">' + esc(allInc ? t('goalIncl') : t('goalDone')) + '</p>';
+    }
+  }
+
+  /* ---------- plantilla ---------- */
+  function planCard(p) {
+    var on = p.id === state.plan;
+    return '<article class="px-plan tone-' + esc(p.tono || 'medio') + (on ? ' is-on' : '') + (p.recomendado ? ' is-rec' : '') + '" data-plan="' + esc(p.id) + '">' +
+      '<input class="px-plan-radio" type="radio" name="pxPlan" id="pxPlan-' + esc(p.id) + '" value="' + esc(p.id) + '"' + (on ? ' checked' : '') + '>' +
+      '<label class="px-plan-hit" for="pxPlan-' + esc(p.id) + '"><span class="sr-only">' + esc(t('pickSr', { plan: N(p), price: money(p.precio) })) + '</span></label>' +
+      '<div class="px-plan-top"><h4 class="px-plan-name">' + esc(N(p)) + '</h4>' + (p.recomendado ? '<span class="px-badge">' + esc(t('recommended')) + '</span>' : '') + '</div>' +
+      '<p class="px-plan-for">' + esc(L(p.para)) + '</p>' +
+      '<p class="px-plan-price"><small>' + esc(t('from')) + '</small><strong>' + esc(money(p.precio)) + '</strong></p>' +
+      (cuotasN() ? '<p class="px-plan-cuotas">' + esc(cuotasTxt('cuotas', p.precio)) + '</p>' : '') +
+      '<ul class="px-plan-list">' + (p.destacados || []).map(function (d) { return '<li>' + esc(L(d)) + '</li>'; }).join('') + '</ul>' +
+      '<span class="px-plan-pick" aria-hidden="true"><span class="px-radio-dot"></span><span class="px-pick-txt">' + esc(on ? t('picked') : t('pick')) + '</span></span>' +
+      '<button class="px-plan-pay" type="button" data-pagar-plan="' + esc(p.id) + '"' + (cobra ? '' : ' hidden') + '>' + esc(t('payPlan')) + '<span class="sr-only">: ' + esc(N(p)) + '</span></button>' +
+      '</article>';
+  }
+  function bullets(list) { return '<ul>' + list.map(function (v) { return '<li>' + esc(L(v)) + '</li>'; }).join('') + '</ul>'; }
+  /* Forma de pago y garantía, con enlace a las condiciones completas */
+  function trust() { return '<p class="px-trust">' + esc(t('trust')) + (cobra && state.mode === 'nueva' ? ' ' + esc(t('trustWp')) : '') + ' <a href="condiciones/" data-legal>' + esc(t('trustLink')) + '</a></p>'; }
+  function extraRow(x) {
+    var inc = included(x.id), q = state.qty[x.id] || 0, on = q > 0 && !inc;
+    var sug = suggested().indexOf(x.id) > -1 ? ' is-sug' : '';
+    var pr = priceOf(x);
+    var price = '<span class="px-x-price">' + (x.desde ? '<small>' + esc(t('fromX')) + '</small> ' : '') + esc(money(pr)) + (x.porUnidad ? ' <small>' + esc(t('each')) + '</small>' : pr < x.precio ? ' <small>' + esc(t('upgrade')) + '</small>' : '') + '</span>';
+    var txt = '<span class="px-x-txt"><span class="px-x-name">' + esc(L(x.nombre)) + '</span>' +
+      (x.simple ? '<small class="px-x-simple">' + esc(L(x.simple)) + '</small>' : '') + '</span>';
+    if (inc) {
+      return '<li class="px-x is-inc' + sug + '" data-x="' + esc(x.id) + '"><span class="px-x-main"><span class="px-box" aria-hidden="true"></span>' +
+        txt + '<span class="px-x-inc">' + esc(t('included')) + '</span></span></li>';
+    }
+    return '<li class="px-x' + (on ? ' is-on' : '') + sug + '" data-x="' + esc(x.id) + '" data-p="' + pr + '"><div class="px-x-top">' +
+      '<label class="px-x-main"><input class="px-check" type="checkbox" value="' + esc(x.id) + '"' + (on ? ' checked' : '') + '>' +
+      '<span class="px-box" aria-hidden="true"></span>' + txt + price + '</label>' +
+      (x.porUnidad ? '<div class="px-qty"' + (on ? '' : ' hidden') + ' role="group" aria-label="' + esc(t('qty') + ': ' + L(x.nombre)) + '">' +
+        '<button type="button" data-q="-1" aria-label="' + esc(t('less')) + '"' + (q <= 1 ? ' disabled' : '') + '>−</button>' +
+        '<output aria-live="polite">' + Math.max(q, 1) + '</output>' +
+        '<button type="button" data-q="1" aria-label="' + esc(t('more')) + '"' + (q >= 20 ? ' disabled' : '') + '>+</button></div>' : '') + '</div>' +
+      (x.alcance ? '<details class="px-x-more"><summary>' + esc(t('scope')) + '<span class="sr-only">: ' + esc(L(x.nombre)) + '</span></summary>' + bullets(x.alcance) + '</details>' : '') +
+      '</li>';
+  }
+  function careOpt(c) {
+    var id = c ? c.id : '', on = state.care === id;
+    return '<label class="px-care-opt' + (on ? ' is-on' : '') + '"><input type="radio" name="pxCare" value="' + esc(id) + '"' + (on ? ' checked' : '') + '>' +
+      '<span class="px-care-name">' + esc(c ? N(c) : t('noCare')) + '</span>' +
+      (c ? '<span class="px-care-price">' + esc(money(c.precio)) + '<small>' + esc(t('month')) + '</small></span>' : '') + '</label>';
+  }
+
+  function modeBtn(id, label) {
+    return '<label class="px-mode-opt"><input type="radio" name="pxMode" value="' + id + '"' + (state.mode === id ? ' checked' : '') + '><span>' + esc(t(label)) + '</span></label>';
+  }
+  function askRow() {
+    var a = P.aCotizar;
+    return a ? '<li class="px-x' + (state.ask ? ' is-on' : '') + '"><label class="px-x-main"><input class="px-check" type="checkbox" id="pxAsk"' + (state.ask ? ' checked' : '') + '>' +
+      '<span class="px-box" aria-hidden="true"></span><span class="px-x-txt"><span class="px-x-name">' + esc(L(a.nombre)) + '</span><small class="px-x-simple">' + esc(L(a.simple)) + '</small></span>' +
+      '<span class="px-x-price">' + esc(t('toQuote')) + '</span></label></li>' : '';
+  }
+
+  function render() {
+    var own = state.mode === 'actual';
+    app.innerHTML =
+      '<fieldset class="px-mode"><legend class="sr-only">' + esc(t('modeLabel')) + '</legend>' + modeBtn('nueva', 'modeNew') + modeBtn('actual', 'modeOwn') + '</fieldset>' +
+      (own ? '' : '<div class="px-block px-block-plans">' +
+        '<div class="px-block-head"><h3>' + esc(t('choose')) + '</h3><span class="px-opt">' + esc(t('oneOff')) + '</span><button class="px-cmp-btn" type="button" id="pxCompare" aria-haspopup="dialog">' + esc(t('cmpBtn')) + '</button></div>' +
+        (promo ? '<div class="px-promo"><p><b>' + esc(t('promoTitle', { plan: N(plan(promo.plan)), price: money(promo.precio) })) + '</b> ' + esc(t('promoText', { n: promo.cupos })) + '</p>' +
+          '<button class="px-promo-btn" type="button" id="pxPromo" aria-pressed="false"></button></div>' : '') +
+        '<div class="px-plans-wrap">' +
+        '<div class="px-plans" role="radiogroup" aria-label="' + esc(t('choose')) + '">' + plans.map(planCard).join('') + '</div></div>' +
+        '<details class="px-all"><summary></summary><ul class="px-all-list"></ul></details>' + trust() +
+      '</div>') +
+      '<div class="px-config">' +
+        '<div class="px-left">' + (own ?
+          '<div class="px-block"><div class="px-block-head"><h3 id="pxOwnTitle" tabindex="-1">' + esc(t('ownTitle')) + '</h3></div>' +
+            '<p class="px-own">' + esc(t('ownHint')) + '</p>' +
+            '<ul class="px-extras">' + extras.filter(fits).map(extraRow).join('') + askRow() + '</ul>' + trust() + '</div>'
+          :
+          '<p class="px-need" hidden>' + esc(t('needHint')) + '</p>' +
+          '<details class="px-block px-fold"' + foldAttr('extras') + '>' +
+            '<summary class="px-block-head"><h3>' + esc(t('extras')) + '</h3><span class="px-opt" data-sum="extras"></span></summary>' +
+            (goals.length ? '<div class="px-goals">' +
+              '<p class="px-goals-q">' + esc(t('goalsQ')) + '</p>' +
+              '<div class="px-goal-list">' + goals.map(function (g) {
+                return '<button class="px-goal" type="button" aria-pressed="' + (state.goal === g.id) + '" data-goal="' + esc(g.id) + '">' + esc(L(g.nombre)) + '</button>';
+              }).join('') + '</div>' +
+              '<div class="px-goal-card" hidden><button class="px-goal-x" type="button" aria-label="' + esc(t('goalClose')) + '">✕</button>' +
+                '<p class="px-goal-text"></p><p class="px-goal-items"></p><div class="px-goal-act" aria-live="polite"></div></div>' +
+            '</div>' : '') +
+            '<div class="px-cats"' + (cats.length < 2 ? ' hidden' : '') + ' role="tablist" aria-label="' + esc(t('extras')) + '">' + cats.map(function (c, i) {
+              var on = c.id === state.cat;
+              return '<button class="px-cat" type="button" role="tab" id="pxCat-' + esc(c.id) + '" aria-controls="pxPanel-' + esc(c.id) + '" aria-selected="' + on + '"' + (on ? '' : ' tabindex="-1"') + ' data-cat="' + esc(c.id) + '">' +
+                esc(L(c.nombre)) + '<span class="px-count" hidden></span></button>';
+            }).join('') + '</div>' +
+            cats.map(function (c) {
+              var fresh = extras.filter(function (x) { return x.categoria === c.id && fits(x); });
+              return '<div class="px-panel" role="tabpanel" id="pxPanel-' + esc(c.id) + '" aria-labelledby="pxCat-' + esc(c.id) + '"' + (c.id === state.cat ? '' : ' hidden') + '>' +
+                '<ul class="px-extras' + (fresh.length > 5 && !state.all[c.id] ? ' is-short' : '') + '">' + fresh.map(extraRow).join('') + '</ul>' +
+                (fresh.length > 5 && !state.all[c.id] ? '<button class="px-more" type="button" data-more="' + esc(c.id) + '">' + esc(t('moreExtras', { n: fresh.length })) + '</button>' : '') + '</div>';
+            }).join('') +
+          '</details>' +
+          '<details class="px-block px-fold"' + foldAttr('care') + '>' +
+            '<summary class="px-block-head"><h3>' + esc(t('care')) + '</h3><span class="px-opt" data-sum="care"></span></summary>' +
+            '<div class="px-care" role="radiogroup" aria-label="' + esc(t('care')) + '">' + careOpt(null) + cares.map(careOpt).join('') + '</div>' +
+            '<div class="px-care-inc" aria-live="polite"></div>' +
+          '</details>') +
+        '</div>' +
+        '<section class="px-sum" id="pxSum" aria-labelledby="pxSumTitle">' +
+          '<h3 class="px-sum-title" id="pxSumTitle" tabindex="-1">' + esc(t('summary')) + '</h3>' +
+          '<p class="px-none" hidden></p>' +
+          '<ul class="px-lines"></ul>' +
+          '<div class="px-total"><span></span><strong id="pxTotal"></strong></div>' +
+          '<p class="px-pend" hidden>' + esc(t('pend')) + '</p>' +
+          '<div class="px-monthly" hidden><span></span><strong></strong></div>' +
+          '<p class="px-promo-note" hidden>' + esc(t('promoNote')) + '</p>' +
+          '<p class="px-cuotas" hidden></p>' +
+          '<p class="px-ext" hidden></p>' +
+          '<div class="px-hint" hidden><p></p><button type="button" class="px-hint-btn"></button></div>' +
+          '<button class="btn px-cta" type="button" id="pxCta"><span></span></button>' +
+          '<button class="px-wa" type="button" id="pxSin" hidden>' + esc(t('ctaSin')) + '</button>' +
+          '<a class="px-wa" id="pxWa" href="#" target="_blank" rel="noopener noreferrer" data-track="whatsapp_click" data-label="precios">' + esc(t('wa')) + '</a>' +
+          '<details class="px-terms"><summary>' + esc(t('terms')) + '</summary><ul>' + (P.condiciones || []).filter(function (c) { return !own || !c.soloPlan; }).map(function (c) { return '<li>' + esc(L(c)) + '</li>'; }).join('') + '</ul><a href="condiciones/" data-legal>' + esc(t('allTerms')) + '</a></details>' +
+          '<button class="px-reset" type="button" id="pxReset">' + esc(t('reset')) + '</button>' +
+        '</section>' +
+      '</div>';
+    paintBar();
+    update();
+    paintFooterPlans();
+  }
+
+  /* Lista de planes del pie de página (mismos datos que el cotizador) */
+  function paintFooterPlans() {
+    var ul = document.getElementById('ftPlanes');
+    if (!ul) return;
+    ul.innerHTML = plans.map(function (p) {
+      return '<li><a href="#precios" data-plan-link="' + esc(p.id) + '"><span>' + esc(N(p)) + '</span><small>' + esc(t('from') + ' ' + money(p.precio)) + '</small></a></li>';
+    }).join('');
+  }
+  /* Un clic en un plan del pie lo deja elegido en el cotizador */
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('[data-plan-link]');
+    if (!a) return;
+    setMode('nueva');
+    state.plan = a.getAttribute('data-plan-link');
+    if (promo && state.plan !== promo.plan) state.promo = false;
+    touched(); complete(); prune(); update();
+  });
+
+  /* ---------- actualización sin perder el foco ---------- */
+  /* La persona cambió algo: deja de ser la cotización enviada */
+  function touched() { state.sent = false; }
+  /* Lo que se muestra como total en el resumen, el formulario, la barra, WhatsApp y el correo.
+       solo precios fijos            Pago único total        $X
+       alguno «desde»                Total estimado          desde $X
+       fijos + algo por cotizar      Subtotal confirmado     $X        + servicios pendientes de cotizar
+       «desde» + algo por cotizar    Total estimado          desde $X  + servicios pendientes de cotizar
+       solo algo por cotizar         Total                   Por cotizar */
+  function sumUp() {
+    var total = totalFor(state.plan), pend = state.mode === 'actual' && state.ask, est = hasDesde();
+    var value = !total ? t('toQuote') : est ? t('fromPrice', { price: money(total) }) : money(total);
+    return { pend: pend, est: est, more: pend && total ? t('plusPend') : '', value: value, label: !total ? t('totalWord') : est ? t('estimated') : pend ? t('subtotal') : t('totalOnce') };
+  }
+  /* Algún extra con precio «desde» en la cotización */
+  function hasDesde() { return charged(state.plan).some(function (x) { return x.desde; }); }
+  /* Se paga en línea solo un plan con precios fijos; lo demás se confirma antes */
+  function payable() { return cobra && !!plan() && !hasDesde() && !promoOn(); }
+  function noteFor(sum) { return [sum.more ? t('pend') : '', sum.est ? t('estNote') : ''].filter(Boolean).join(' '); }
+  /* El total con su «+ servicios pendientes de cotizar» debajo, si corresponde */
+  function sumHTML(sum) { return esc(sum.value) + (sum.more ? ' <small>' + esc(sum.more) + '</small>' : ''); }
+  function needPlan() { return state.mode === 'nueva' && !plan(); }
+  function update() {
+    var p = plan(), own = state.mode === 'actual', ok = ready();
+    if (!own) paintPlans(p);
+    var ask = app.querySelector('#pxAsk');
+    if (ask && ask.checked !== state.ask) { ask.checked = state.ask; ask.closest('.px-x').classList.toggle('is-on', state.ask); }
+
+    /* extras: filas que cambian de «incluido» a «elegible» al cambiar de plan */
+    extras.forEach(function (x) {
+      var li = app.querySelector('.px-x[data-x="' + x.id + '"]');
+      if (!li) return;
+      var inc = included(x.id), on = !inc && state.qty[x.id] > 0;
+      if (inc !== li.classList.contains('is-inc') || on !== li.classList.contains('is-on') || (!inc && Number(li.getAttribute('data-p')) !== priceOf(x))) {
+        var tmp = document.createElement('ul'); tmp.innerHTML = extraRow(x); li.replaceWith(tmp.firstChild);
+      }
+    });
+    var list = charged(state.plan), cr = activeCare(), total = totalFor(state.plan);
+    if (!own) {
+      cats.forEach(function (c) {
+        var n = list.filter(function (x) { return x.categoria === c.id; }).length;
+        var b = app.querySelector('#pxCat-' + c.id + ' .px-count');
+        if (b) { b.hidden = !n; b.textContent = n; }
+      });
+      paintGoal();
+      app.querySelectorAll('.px-care-opt').forEach(function (o) { var i = o.querySelector('input'); i.checked = i.value === state.care; o.classList.toggle('is-on', i.checked); });
+      app.querySelector('.px-care-inc').innerHTML = cr ? bullets(cr.incluye) + '<p>' + esc(L(P.mantencionNota)) + '</p>' : '<p>' + esc(t('careNone')) + '</p>';
+      app.querySelector('[data-sum="extras"]').textContent = list.length ? list.length + (list.length === 1 ? ' extra · ' : ' extras · ') + money(total - planPrice()) : t('optional');
+      app.querySelector('[data-sum="care"]').textContent = cr ? money(cr.precio) + t('month') : t('optional');
+    }
+
+    /* resumen */
+    app.querySelector('#pxReset').hidden = !ok && !list.length && !cr;
+    var none = app.querySelector('.px-none');
+    none.hidden = ok; none.textContent = t(own ? 'noOwn' : 'noPlan');
+    app.querySelector('.px-lines').innerHTML = linesHTML();
+    var sum = sumUp();
+    app.querySelector('.px-total').hidden = !ok;
+    app.querySelector('.px-total span').textContent = sum.label;
+    app.querySelector('#pxTotal').innerHTML = sumHTML(sum);
+    var pe = app.querySelector('.px-pend'), nt = noteFor(sum); pe.hidden = !ok || !nt; pe.textContent = nt;
+    var nh = app.querySelector('.px-need'); if (nh) nh.hidden = !needPlan();
+    var cq = app.querySelector('.px-cuotas');
+    app.querySelector('#pxSin').hidden = !payable();
+    if (cq) { var ctx = !own && ok && total ? cuotasTxt('cuotasSum', total) : ''; cq.hidden = !ctx; cq.textContent = ctx; }
+    app.querySelector('#pxCta span').textContent = payable() ? t('payWp', { x: money(total) }) : t(ok ? 'cta' : own ? 'goOwn' : 'goPlans');
+    var m = app.querySelector('.px-monthly');
+    m.hidden = !cr || !ok;
+    if (cr) { m.querySelector('span').textContent = t('plusMonth') + ' ' + N(cr); m.querySelector('strong').textContent = money(cr.precio) + t('month'); }
+    var ext = outside(), ex = app.querySelector('.px-ext');
+    ex.hidden = !ext.length; ex.textContent = ext.join(' ');
+    app.querySelector('.px-promo-note').hidden = !promoOn();
+    paintHint(p, list, total);
+
+    /* WhatsApp con el resumen */
+    var saludo = I.sitio && I.sitio.whatsapp ? L(I.sitio.whatsapp.saludo) : '';
+    var wa = app.querySelector('#pxWa');
+    if (I.waUrl) wa.href = I.waUrl([saludo, message()].filter(Boolean).join('\n\n'));
+    var bw = bar.querySelector('a'); if (bw && wa) bw.href = wa.href;
+    save();
+    paintBar();
+    paintTitle();
+    listeners.forEach(function (fn) { fn(); });
+  }
+
+  function paintPlans(p) {
+    app.querySelectorAll('.px-plan').forEach(function (card) {
+      var on = card.getAttribute('data-plan') === state.plan;
+      card.classList.toggle('is-on', on);
+      card.querySelector('.px-plan-radio').checked = on;
+      card.querySelector('.px-pick-txt').textContent = on ? t('picked') : t('pick');
+      var id = card.getAttribute('data-plan'), price = money(planPrice(id));
+      card.querySelector('.px-plan-price strong').textContent = price;
+      card.querySelector('.px-plan-hit span').textContent = t('pickSr', { plan: N(plans.filter(function (q) { return q.id === id; })[0]), price: price });
+    });
+    var pb = app.querySelector('#pxPromo');
+    if (pb) { pb.setAttribute('aria-pressed', String(state.promo)); pb.textContent = t(!state.promo ? 'promoBtn' : state.sent ? 'promoSent' : 'promoOn'); }
+    var all = app.querySelector('.px-all');
+    all.hidden = !p;
+    if (!p) return;
+    all.querySelector('summary').innerHTML = esc(t('allIn', { plan: N(p) })).replace(esc(N(p)), '<b>' + esc(N(p)) + '</b>');
+    all.querySelector('.px-all-list').innerHTML = (p.incluye || []).map(function (d) { return '<li>' + esc(L(d)) + '</li>'; }).join('');
+  }
+
+  /* Sugerencia: un plan superior sale igual o más barato con estos extras */
+  function paintHint(p, list, total) {
+    var hint = app.querySelector('.px-hint'), better = null;
+    if (p) plans.forEach(function (q) {
+      if (q.precio <= p.precio || better) return;
+      if (switchCost(q.id) <= total) better = q;
+    });
+    hint.hidden = !better;
+    if (!better) return;
+    var names = list.filter(function (x) { return included(x.id, better.id) || (x.id === 'pagina' && pagesSaved(better.id)); }).map(function (x) {
+      var s = L(x.nombre); return s.charAt(0).toLowerCase() + s.slice(1);
+    }).slice(0, 3);
+    var shown = names.join(', ');
+    try { shown = new Intl.ListFormat(en() ? 'en' : 'es', { type: 'conjunction' }).format(names); } catch (err) {}
+    var saved = total - switchCost(better.id);
+    hint.querySelector('p').textContent = t('hint', { plan: N(better), list: shown || '…' }) + (saved > 0 ? ' ' + t('saves', { x: money(saved) }) : '');
+    var hb = hint.querySelector('.px-hint-btn');
+    hb.textContent = t('hintBtn', { plan: N(better) });
+    hb.setAttribute('data-plan', better.id);
+  }
+
+  /* ---------- la cotización, en un solo lugar ---------- */
+  function activeCare() { return state.mode === 'actual' ? undefined : care(state.care); }
+  function promoOn() { return !!(state.promo && promo && plan() && promo.plan === plan().id); }
+  function outside() { return charged(state.plan).filter(function (x) { return x.costoExterno; }).map(function (x) { return L(x.costoExterno); }); }
+  function linesHTML() {
+    var p = plan();
+    return (p ? '<li class="px-line-plan"><span>' + esc(N(p)) + (promoOn() ? ' <small>' + esc(t('promoTag')) + '</small>' : '') + '</span><span>' + esc(money(planPrice())) + '</span></li>' : '') +
+      charged(state.plan).map(function (x) {
+        var q = state.qty[x.id];
+        return '<li><span>' + esc(L(x.nombre)) + (q > 1 ? ' <small>× ' + q + '</small>' : '') + '</span><span>' + (x.desde ? '<small>' + esc(t('fromX')) + '</small> ' : '') + esc(money(priceOf(x) * q)) + '</span></li>';
+      }).join('') +
+      (state.mode === 'actual' && state.ask ? '<li><span>' + esc(L(P.aCotizar.nombre)) + '</span><span>' + esc(t('toQuote')) + '</span></li>' : '');
+  }
+  function message() {
+    if (!ready()) return '';
+    var p = plan(), cr = activeCare(), list = charged(state.plan), sum = sumUp(), lines = [];
+    var names = list.map(function (x) {
+      var q = state.qty[x.id];
+      return L(x.nombre) + (q > 1 ? ' ×' + q : '') + ' (' + (x.desde ? t('fromX').toLowerCase() + ' ' : '') + money(priceOf(x) * q) + ')';
+    });
+    if (p) {
+      lines.push(t('msgPlan', { plan: N(p) + (promoOn() ? ' ' + t('promoTag') : ''), price: money(planPrice()) }));
+      if (promoOn()) lines.push(t('promoNote'));
+      if (names.length) lines.push(t('msgExtras') + ': ' + names.join(', ') + '.');
+    } else {
+      if (state.ask) names.push(t('msgAsk', { x: L(P.aCotizar.nombre) }));
+      lines.push(t('msgOwn') + ' ' + names.join(', ') + '.');
+    }
+    if (cr) lines.push(t('msgCare', { care: N(cr), price: money(cr.precio) }));
+    lines.push(sum.label + ': ' + sum.value + (sum.more ? ' ' + sum.more : '') + (cr ? t('msgTotalCare', { care: money(cr.precio) }) : '') + '.');
+    return lines.concat(noteFor(sum), outside()).filter(Boolean).join('\n');
+  }
+  var listeners = [];
+  I.cotizacion = {
+    /* Texto listo para enviar; '' si no hay nada elegido */
+    texto: message,
+    activa: function () { return !!message(); },
+    pagable: payable,
+    total: function () { return money(totalFor(state.plan)); },
+    tipo: function () { return state.mode; },
+    nombre: function () { return state.mode === 'actual' ? t('modeOwn') : N(plan()); },
+    /* La selección en datos. El servidor vuelve a calcular el total con su propia lista de precios. */
+    datos: function () {
+      if (!ready()) return;
+      var sel = {}, cr = activeCare();
+      charged(state.plan).forEach(function (x) { sel[x.id] = state.qty[x.id]; });
+      return { modo: state.mode, plan: state.mode === 'nueva' ? state.plan : '', extras: sel, mantencion: cr ? cr.id : '',
+        porCotizar: state.mode === 'actual' && state.ask, total: totalFor(state.plan), mensual: cr ? cr.precio : 0 };
+    },
+    html: function () {
+      if (!message()) return '';
+      var sum = sumUp(), cr = activeCare(), ext = outside();
+      var body = '<ul class="px-lines">' + linesHTML() + '</ul>' +
+        '<div class="px-total"><span>' + esc(sum.label) + '</span><strong>' + sumHTML(sum) + '</strong></div>' +
+        (noteFor(sum) ? '<p class="px-pend">' + esc(noteFor(sum)) + '</p>' : '') +
+        (cr ? '<div class="px-monthly"><span>' + esc(t('plusMonth') + ' ' + N(cr)) + '</span><strong>' + esc(money(cr.precio) + t('month')) + '</strong></div>' : '') +
+        (ext.length ? '<p class="px-ext">' + esc(ext.join(' ')) + '</p>' : '') +
+        (promoOn() ? '<p class="px-promo-note">' + esc(t('promoNote')) + '</p>' : '');
+      return '<div class="qq-head"><h3>' + esc(t('summary')) + '</h3><span><a href="#precios" data-qq-edit>' + esc(t('edit')) + '</a><button type="button" data-qq-drop>' + esc(t('drop')) + '</button></span></div>' + body;
+    },
+    quitar: function () { reset(); update(); },
+    enviada: function () { state.sent = true; update(); },
+    alCambiar: function (fn) { listeners.push(fn); fn(); }
+  };
+
+  /* ---------- barra inferior en móvil ---------- */
+  var bar = document.createElement('div');
+  bar.className = 'px-bar';
+  bar.setAttribute('inert', '');
+  bar.innerHTML = '<div class="px-bar-txt"><small></small><strong></strong></div><button class="btn btn-sm" type="button"></button><a class="px-bar-wa" target="_blank" rel="noopener noreferrer" data-track="whatsapp_click" data-label="barra_precios"></a>';
+  var waIcon = document.querySelector('#waFloat svg');
+  if (waIcon) bar.querySelector('a').appendChild(waIcon.cloneNode(true));
+  document.body.appendChild(bar);
+  bar.querySelector('a').addEventListener('click', function () { if (I.toast) I.toast(t('waOpen')); });
+  bar.querySelector('button').addEventListener('click', function () {
+    var title = document.getElementById('pxSumTitle');
+    if (title) {
+      title.focus({ preventScroll: true });
+      title.scrollIntoView({ behavior: I.reduce ? 'auto' : 'smooth', block: 'start' });
+    }
+  });
+  function paintBar() {
+    var p = plan(), n = charged(state.plan).length;
+    if (!p) n += state.ask ? 1 : 0;
+    bar.querySelector('small').textContent = !p ? (n === 1 ? t('oneService') : t('services', { n: n })) : n ? t(n === 1 ? 'barOne' : 'bar', { plan: N(p), n: n }) : N(p);
+    var bs = sumUp(); bar.querySelector('strong').textContent = bs.value + (bs.more ? ' +' : '');
+    syncBar();
+    bar.querySelector('button').textContent = t('see');
+    bar.querySelector('a').setAttribute('aria-label', t('wa'));
+  }
+  var appIn = false, sumIn = false;
+  /* Solo aparece cuando hay algo elegido */
+  function syncBar() {
+    var show = appIn && !sumIn && ready();
+    bar.classList.toggle('show', show);
+    if (show) bar.removeAttribute('inert'); else bar.setAttribute('inert', '');
+    document.body.classList.toggle('px-bar-on', show);
+  }
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (e) { appIn = e[0].isIntersecting; syncBar(); }, { rootMargin: '-30% 0px -30% 0px' }).observe(app);
+    var sumObserver = new IntersectionObserver(function (e) {
+      sumIn = e[0].isIntersecting;
+      syncBar();
+    }, { rootMargin: '-64px 0px -80px' });
+    var watchSum = function () {
+      var s = document.getElementById('pxSum');
+      sumObserver.disconnect();
+      if (s) sumObserver.observe(s);
+    };
+    var renderOrig = render;
+    render = function () { renderOrig(); watchSum(); };
+  }
+
+  /* ---------- eventos ---------- */
+  /* Extras y mantención: plegados en celular, siempre abiertos en computador */
+  app.addEventListener('toggle', function (e) {
+    var k = e.target.getAttribute('data-fold');
+    if (k && !wide.matches) fold[k] = e.target.open;
+  }, true);
+  wide.addEventListener('change', function () {
+    app.querySelectorAll('[data-fold]').forEach(function (d) { d.open = wide.matches || fold[d.getAttribute('data-fold')]; });
+  });
+  function setMode(m) {
+    if (state.mode === m) return;
+    state.mode = m; state.goal = ''; touched(); render();
+  }
+  app.addEventListener('change', function (e) {
+    var el = e.target;
+    if (el.name === 'pxMode') {
+      setMode(el.value);
+      app.querySelector('[name="pxMode"]:checked').focus({ preventScroll: true });
+      if (I.track) I.track('servicio_consultado', { ubicacion: 'precios', recorrido: el.value });
+      return;
+    }
+    touched();
+    if (el.id === 'pxAsk') { state.ask = el.checked; el.closest('.px-x').classList.toggle('is-on', el.checked); update(); return; }
+    if (el.name === 'pxPlan') { state.plan = el.value; if (promo && el.value !== promo.plan) state.promo = false; complete(); prune(); update(); if (I.track) I.track('servicio_consultado', { ubicacion: 'precios', plan: el.value }); return; }
+    if (needPlan()) {
+      if (el.classList.contains('px-check')) el.checked = false;
+      update(); if (I.toast) I.toast(t('needPlan'));
+      var nh = app.querySelector('.px-need'); nh.classList.remove('is-ping'); void nh.offsetWidth; nh.classList.add('is-ping');
+      return;
+    }
+    if (el.name === 'pxCare') { state.care = el.value; update(); return; }
+    if (el.classList.contains('px-check')) {
+      var id = el.value, li = el.closest('.px-x');
+      state.qty[id] = el.checked ? Math.max(1, state.qty[id] || 0) : 0;
+      li.classList.toggle('is-on', el.checked);
+      if (el.checked) {
+        var old = swap(id), more = need(id);
+        prune();
+        if (old && I.toast) I.toast(t('swapped', { x: L(extra(id).nombre), old: L(old.nombre) }));
+        else if (more.length && I.toast) I.toast(t('needs', { x: L(extra(id).nombre), list: more.map(function (m) { return L(extra(m).nombre); }).join(', ') }));
+      } else prune();
+      var qb = li.querySelector('.px-qty');
+      if (qb) { qb.hidden = !el.checked; syncQty(li, id); }
+      update();
+    }
+  });
+  function syncQty(li, id) {
+    var q = state.qty[id] || 0, qb = li.querySelector('.px-qty');
+    if (!qb) return;
+    qb.querySelector('output').textContent = Math.max(q, 1);
+    qb.querySelector('[data-q="-1"]').disabled = q <= 1;
+    qb.querySelector('[data-q="1"]').disabled = q >= 20;
+  }
+  app.addEventListener('click', function (e) {
+    var qBtn = e.target.closest('[data-q]');
+    if (qBtn) {
+      var li = qBtn.closest('.px-x'), id = li.getAttribute('data-x');
+      touched();
+      state.qty[id] = Math.min(20, Math.max(1, (state.qty[id] || 1) + Number(qBtn.getAttribute('data-q'))));
+      syncQty(li, id); update(); return;
+    }
+    if (wide.matches && e.target.closest('.px-fold>summary')) { e.preventDefault(); return; }
+    var cat = e.target.closest('.px-cat');
+    if (cat) { selectCat(cat.getAttribute('data-cat')); return; }
+    /* objetivos: «¿Qué quieres lograr?» */
+    var gb = e.target.closest('.px-goal');
+    if (gb) {
+      var gid = gb.getAttribute('data-goal');
+      state.goal = state.goal === gid ? '' : gid;
+      var g = goal();
+      if (g) { var first = extra(g.extras[0]); if (first) selectCat(first.categoria); }
+      paintGoal();
+      if (g && I.track) I.track('servicio_consultado', { ubicacion: 'precios_objetivo', objetivo: gid });
+      return;
+    }
+    if (e.target.closest('.px-goal-x')) {
+      state.goal = ''; paintGoal();
+      var back = app.querySelector('.px-goal'); if (back) back.focus({ preventScroll: true });
+      return;
+    }
+    if (e.target.closest('.px-goal-add')) {
+      touched();
+      if (needPlan()) { if (I.toast) I.toast(t('needPlan')); return; }
+      missing().forEach(function (x) { state.qty[x.id] = 1; refreshRow(x); });
+      update();
+      var ok = app.querySelector('.px-goal-ok'); if (ok) { ok.setAttribute('tabindex', '-1'); ok.focus({ preventScroll: true }); }
+      return;
+    }
+    var hb = e.target.closest('.px-hint-btn');
+    if (hb) {
+      var to = hb.getAttribute('data-plan');
+      if (state.qty.pagina) { state.qty.pagina -= pagesSaved(to); refreshRow(extra('pagina')); }
+      touched(); state.plan = to; state.promo = false; complete(); update();
+      var card = app.querySelector('.px-plan[data-plan="' + state.plan + '"] .px-plan-radio');
+      if (card) card.focus({ preventScroll: true });
+      return;
+    }
+    /* «Pagar con Webpay» en un plan: lo deja elegido y pasa a los datos para pagar */
+    var pay = e.target.closest('[data-pagar-plan]');
+    if (pay) {
+      touched(); state.plan = pay.getAttribute('data-pagar-plan'); state.promo = false; complete(); prune(); update();
+      requestQuote(); return;
+    }
+    if (e.target.closest('#pxSin')) { requestQuote(); return; }
+    var mb = e.target.closest('[data-more]');
+    if (mb) {
+      var list = mb.previousElementSibling, next = list.children[4];
+      state.all[mb.getAttribute('data-more')] = true;
+      list.classList.remove('is-short'); mb.remove();
+      var first4 = next && next.querySelector('input'); if (first4) first4.focus({ preventScroll: true });
+      return;
+    }
+    if (e.target.closest('#pxPromo')) {
+      state.promo = !state.promo; touched();
+      if (state.promo) { state.plan = promo.plan; complete(); if (I.toast) I.toast(t('promoNote')); }
+      update(); return;
+    }
+    if (e.target.closest('#pxReset')) {
+      reset(); update();
+      var r0 = app.querySelector('[name="pxMode"]:checked'); if (r0) r0.focus({ preventScroll: true });
+      if (I.toast) I.toast(t('resetOk'));
+      return;
+    }
+    if (e.target.closest('#pxCta')) {
+      if (ready()) { requestQuote(); return; }
+      var go = app.querySelector(state.mode === 'actual' ? '#pxOwnTitle' : '[name="pxPlan"]');
+      app.scrollIntoView({ behavior: I.reduce ? 'auto' : 'smooth', block: 'start' });
+      go.focus({ preventScroll: true });
+      return;
+    }
+    if (e.target.closest('#pxCompare')) { I.despues(openCompare); return; }
+    if (e.target.closest('#pxWa') && I.toast) I.toast(t('waOpen'));
+    if (e.target.closest('#pxWa') && I.track) I.track('cta_click', { ubicacion: 'precios_whatsapp', plan: state.plan, total: totalFor(state.plan) });
+  });
+  app.addEventListener('keydown', function (e) {
+    var cat = e.target.closest('.px-cat');
+    if (!cat) return;
+    var ids = cats.map(function (c) { return c.id; }), i = ids.indexOf(state.cat), to = null;
+    if (e.key === 'ArrowRight') to = i + 1; else if (e.key === 'ArrowLeft') to = i - 1;
+    else if (e.key === 'Home') to = 0; else if (e.key === 'End') to = ids.length - 1;
+    if (to === null) return;
+    e.preventDefault();
+    selectCat(ids[(to + ids.length) % ids.length]);
+    app.querySelector('#pxCat-' + state.cat).focus();
+  });
+  function selectCat(id) {
+    state.cat = id;
+    app.querySelectorAll('.px-cat').forEach(function (b) {
+      var on = b.getAttribute('data-cat') === id;
+      b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1;
+    });
+    app.querySelectorAll('.px-panel').forEach(function (u) { u.hidden = u.id !== 'pxPanel-' + id; });
+  }
+
+  /* ---------- comparar planes (mismos datos que el cotizador) ---------- */
+  var cmpDlg;
+  function cmpCell(row, p) {
+    var v = row[p.id];
+    if (v && v.extra) v = included(v.extra, p.id) ? true : v;
+    if (v === true) return '<span class="px-yes">' + esc(t('cmpYes')) + '</span>';
+    if (!v) return '<span class="px-no">' + esc(t('cmpNo')) + '</span>';
+    if (v.extra) return '<span class="px-add">' + esc(t('cmpExtra')) + '</span>';
+    return esc(L(v));
+  }
+  function openCompare() {
+    if (!cmpDlg) {
+      cmpDlg = document.createElement('dialog'); cmpDlg.className = 'px-cmp'; cmpDlg.setAttribute('aria-labelledby', 'pxCmpTitle');
+      document.body.appendChild(cmpDlg);
+      cmpDlg.addEventListener('click', function (e) {
+        var b = e.target.closest('[data-cmp-plan]');
+        if (b) { var r = app.querySelector('#pxPlan-' + b.getAttribute('data-cmp-plan')); cmpDlg.close(); r.checked = true; r.dispatchEvent(new Event('change', { bubbles: true })); r.focus({ preventScroll: true }); return; }
+        if (e.target === cmpDlg || e.target.closest('[data-cmp-close]')) I.despues(function () { cmpDlg.close(); });
+      });
+    }
+    cmpDlg.innerHTML = '<div class="px-cmp-in"><div class="px-cmp-head"><h3 id="pxCmpTitle">' + esc(t('cmpTitle')) + '</h3><button type="button" data-cmp-close>' + esc(t('cmpClose')) + '</button></div>' +
+      '<table role="table"><thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col"><span class="sr-only">' + esc(t('cmpFeature')) + '</span></th>' + plans.map(function (p) {
+        return '<th role="columnheader" scope="col"><b>' + esc(N(p)) + '</b><span>' + esc(money(planPrice(p.id))) + '</span></th>'; }).join('') + '</tr></thead><tbody role="rowgroup">' +
+      (P.comparacion || []).map(function (row) {
+        return '<tr role="row"><th role="rowheader" scope="row">' + esc(L(row.nombre)) + '</th>' + plans.map(function (p) { return '<td role="cell">' + cmpCell(row, p) + '</td>'; }).join('') + '</tr>'; }).join('') +
+      '</tbody><tfoot role="rowgroup"><tr role="row"><td role="cell"></td>' + plans.map(function (p) { return '<td role="cell"><button class="btn btn-sm" type="button" data-cmp-plan="' + esc(p.id) + '" aria-label="' + esc(t('cmpPick', { plan: N(p) })) + '"><span>' + esc(t('pick')) + '</span></button></td>'; }).join('') + '</tr></tfoot></table></div>';
+    cmpDlg.showModal();
+  }
+
+  /* Título del formulario: siempre el de la cotización vigente */
+  var shownTitle = '', quoteH = document.getElementById('quoteTitle');
+  function paintTitle(force) {
+    var key = !ready() ? '' : plan() ? state.plan : 'actual';
+    if (!quoteH || (!force && key === shownTitle)) return;
+    shownTitle = key;
+    quoteH.textContent = key ? t('q_' + key) : en() ? I.textos.en.quoteTitle : '¿Tienes un proyecto diferente?';
+  }
+
+  /* Lleva al formulario. La cotización se muestra ahí sola (I.cotizacion); no se copia al mensaje. */
+  function requestQuote() {
+    var sec = document.getElementById('cotizar');
+    if (sec) sec.scrollIntoView({ behavior: I.reduce ? 'auto' : 'smooth', block: 'start' });
+    var name = document.getElementById('name');
+    if (name) setTimeout(function () { name.focus({ preventScroll: true }); }, I.reduce ? 0 : 700);
+    if (I.toast && !payable()) I.toast(t('toast'));
+    if (I.track) I.track('cta_click', { ubicacion: 'precios', plan: state.plan || state.mode, total: totalFor(state.plan), mantencion: (activeCare() || {}).id || 'no' });
+  }
+
+  restore();
+  render();
+  document.dispatchEvent(new Event('cotizacion:lista'));
+  if (I.webpay) I.webpay.disponible().then(function (si) { if (si) { cobra = true; render(); } });
+  /* Navidad: la cinta y el árbol se dibujan al aparecer la sección */
+  var nv = document.querySelector('.px-nv');
+  if (nv && 'IntersectionObserver' in window) new IntersectionObserver(function (e, o) { if (e[0].isIntersecting) { nv.parentNode.classList.add('nv-on'); o.disconnect(); } }, { threshold: .15 }).observe(nv.parentNode);
+  else if (nv) nv.parentNode.classList.add('nv-on');
+  if (I.onLang) I.onLang(function () { render(); if (shownTitle) paintTitle(true); });
 })();

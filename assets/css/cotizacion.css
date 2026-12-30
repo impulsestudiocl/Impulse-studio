@@ -1,0 +1,66 @@
+/* =====================================================================
+   PÁGINA DE UNA COTIZACIÓN · /cotizacion/
+   Se suma a legales.css: usa sus colores, encabezado y pie. Los botones y
+   el resumen se ven como los de la portada (rework.css).
+   ===================================================================== */
+.ct{min-height:70svh;padding-block:clamp(2.25rem,6vw,5rem) clamp(3rem,7vw,6rem)}
+.ct h1{max-width:18ch}
+.ct h1 span{white-space:nowrap}
+.ct .punto{color:var(--accent)}
+.ct .lead{max-width:52ch;margin-top:1.35rem;font-size:clamp(1.05rem,1rem + .35vw,1.25rem);line-height:1.55}
+.ct .lead+.envio{margin-top:1.75rem}
+.ct h2{font:400 clamp(1.5rem,1.3rem + .8vw,2rem)/1.1 var(--display);text-transform:uppercase;text-wrap:balance}
+.ct ul,.ct ol{list-style:none}
+.ct button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+
+.ct .btn{display:inline-flex;align-items:center;justify-content:center;min-height:3.25rem;padding:.9rem 1.5rem;border-radius:999px;background:var(--accent);color:var(--on);font-weight:600;font-size:.95rem;text-align:center;text-decoration:none;transition:background .3s,color .3s}
+.ct .btn:hover{background:var(--text);color:var(--bg)}
+.ct .btn[disabled]{opacity:.65;cursor:progress}
+.ct .btn-texto{display:inline-flex;align-items:center;min-height:2.75rem;font-weight:600;font-size:.95rem;text-decoration:underline;text-underline-offset:.35em}
+.envio{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1.5rem}
+.estado{font-weight:600;font-size:.95rem}
+.estado:empty{display:none}
+.estado.mal{color:#b3301b}
+
+.ct-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(19rem,6fr);gap:clamp(2rem,6vw,5rem);align-items:start;margin-top:clamp(2rem,4.5vw,3.5rem)}
+.lineas{margin-top:1.1rem;border-bottom:1px solid var(--line-strong)}
+.lineas li{display:flex;justify-content:space-between;gap:1rem;padding:.6rem 0;border-top:1px solid var(--line)}
+.lineas li>span:last-child{white-space:nowrap;font-variant-numeric:tabular-nums}
+.ct .total{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:.25rem 1rem;padding-top:1rem}
+.total span{font-size:.9rem;font-weight:600;color:var(--muted)}
+.total strong{font-size:clamp(1.85rem,1.45rem + 1vw,2.35rem);letter-spacing:-.02em;line-height:1.1;font-variant-numeric:tabular-nums}
+.cot-nota{margin-top:.7rem;font-size:.9rem;line-height:1.5;color:var(--muted)}
+.ct-panel{display:grid;justify-items:start;gap:1rem;padding:clamp(1.4rem,2.4vw,2rem);border:1px solid var(--line);border-radius:16px;background:var(--bg-2)}
+.ct-panel .cot-nota{margin-top:0}
+.ct-panel>.btn{width:100%}
+.ct-solo{max-width:40rem;margin-top:clamp(1.75rem,4vw,3rem)}
+.ct-aviso{padding-left:.8rem;border-left:2px solid var(--accent);font-weight:500;line-height:1.5}
+.lead+.ct-aviso{max-width:44rem;margin-top:1.75rem}
+.ct-pasos{display:grid;gap:.8rem;counter-reset:paso}
+.ct-pasos li{display:grid;grid-template-columns:1.6rem minmax(0,1fr);counter-increment:paso;line-height:1.5}
+.ct-pasos li::before{content:counter(paso) ".";font-weight:700}
+.ct-recibo{width:100%;font-size:.97rem;line-height:1.4}
+.ct-recibo div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.1rem 1.25rem;padding:.6rem 0;border-bottom:1px solid var(--line-strong)}
+.ct-recibo dt{color:var(--muted)}
+.ct-recibo dd{font-weight:600;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.ct-validar{display:grid;justify-items:start;gap:1rem;max-width:30rem;margin-top:1.75rem}
+.ct-validar .field{display:grid;gap:.45rem;width:100%}
+.ct-validar label{font-size:.9rem;font-weight:600}
+.ct-validar input{width:100%;padding:.95rem 1rem;border:1px solid var(--line-strong);border-radius:8px;background:var(--bg);color:inherit;font:inherit}
+:root{--bg-2:#f6f6f3;--on:#fff}
+[data-theme="dark"]{--bg-2:#121510;--on:#0b0d0a}
+[data-theme="dark"] .estado.mal{color:#ff8f7a}
+
+@media (max-width:900px){
+  .ct-grid{grid-template-columns:minmax(0,1fr)}
+  /* Al volver de Webpay, lo primero es cómo quedó el pago */
+  .con-pago .ct-panel{order:-1}
+}
+@media (max-width:480px){.envio .btn{width:100%}}
+@media print{
+  .lg-pie,.ct .envio,.ct .btn-texto{display:none}
+  :root[data-theme]{--bg:#fff;--bg-2:#fff;--text:#121410;--muted:#44483f;--line:#c8c7bf;--line-strong:#8a8c82;--accent:#12801a;color-scheme:light}
+  .ct{min-height:0;padding:.75rem 0 0}
+  .ct-grid{grid-template-columns:1fr;gap:1.5rem;margin-top:1.5rem}
+  .ct-panel{padding:0;border:0}
+}

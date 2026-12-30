@@ -151,7 +151,7 @@ IMPULSE.precios = {
     },
     {
       id: "optimizacion",
-      nombre: { es: "Google y tu web actual", en: "Google and your current site" },
+      nombre: { es: "Google y velocidad", en: "Google & speed" },
       resumen: { es: "SEO avanzado y migración de contenido", en: "Advanced SEO and content migration" }
     }
   ],
@@ -516,6 +516,15 @@ IMPULSE.precios = {
   ],
   /* Vale para las tres mantenciones */
   mantencionNota: { es: "Las horas que no uses no se acumulan. Lo nuevo, o lo que pase de ese tiempo, se cotiza aparte. La terminas cuando quieras.", en: "Unused time does not roll over. Anything new, or beyond that time, is quoted separately. You can stop whenever you like." },
+  /* Resumen bajo la cotización. El texto completo está en config/legales.js (página /condiciones/) */
+  condiciones: [
+    { es: "Pagas el total una sola vez, antes de comenzar.", en: "You pay the full amount just once, before we start." },
+    { es: "El precio que ves es el total que pagas, en pesos chilenos.", en: "The price you see is the total you pay, in Chilean pesos." },
+    { es: "Planes y extras son pagos únicos. La mantención es mensual, opcional y sin permanencia.", en: "Plans and add-ons are one-off payments. Maintenance is monthly, optional and has no minimum term." },
+    { es: "El dominio queda a tu nombre. Dominio y hosting vienen por un año, y antes de contratar te decimos cuánto cuesta renovarlos.", en: "The domain is in your name. Domain and hosting come for one year, and we tell you the renewal cost before you sign up.", soloPlan: true },
+    { es: "Las comisiones de Webpay y otros servicios externos los cobra cada proveedor.", en: "Webpay fees and other external services are charged by each provider." },
+    { es: "Después de la entrega tienes 60 días de garantía técnica.", en: "After delivery you have a 60-day technical warranty." }
+  ],
   /* Pago de los planes con Webpay Plus.
      modo: 'apagado' | 'servidor'. En 'servidor', Supabase habilita el botón solo
      con WEBPAY_MODE=live y una validación de $50 aprobada para el comercio.

@@ -13,13 +13,14 @@ Sitio estático en español e inglés (HTML, CSS y JavaScript, sin dependencias)
 |---|---|
 | Precios, planes, extras, qué incluye cada uno y mantenciones | `config/precios.js` |
 | Preguntas frecuentes y fundadores | `config/contenido.js` |
-| Proyectos de la portada y el caso de Solucar Más | `config/proyectos.js` |
-| Reels de «Ideas en movimiento» | `config/reels.js` |
+| Proyectos de la portada y el caso de Solucar Más | `config/galeria.js` |
+| Antes y después | `herramientas/comparador.html` |
 | Condiciones comerciales y privacidad | `config/legales.js` |
-| Correo, WhatsApp, datos de la empresa, redes, agenda y fechas de Navidad | `config/sitio.js` |
+| Correo, WhatsApp, datos de la empresa, redes y agenda | `config/sitio.js` |
+| Fechas de la decoración de Navidad | `config/navidad.js` |
 | Título para Google, textos en inglés y mensajes de la interfaz | `config/textos.js` |
 | Títulos y párrafos en español de la portada | `index.html`, fuera de las marcas «:inicio» y «:fin» |
-| Colores, letras y espacios | `assets/css/base.css`, `inicio.css` y `paginas.css` |
+| Colores, letras y espacios | `assets/css/rework.css` (portada), `legales.css` (condiciones y privacidad) y `cotizacion.css` |
 
 Todo texto visible se escribe como `{ es: '…', en: '…' }`.
 
@@ -42,7 +43,7 @@ Una cotización ya enviada conserva su precio aunque después cambie la lista.
 
 ```
 index.html              Portada (los bloques entre marcas «:inicio» y «:fin» se generan)
-proyectos/solucar-mas/  Caso de Solucar Más (generada)
+proyectos/solucar-mas/  Solo redirige a la portada, que cuenta el caso
 cotizacion/             Donde el cliente ve su cotización y la paga (generada, fuera de Google)
 condiciones/            Condiciones comerciales (generada)
 privacidad/             Política de privacidad (generada)
@@ -53,7 +54,7 @@ herramientas/           Generadores y pruebas; el navegador no los usa
 supabase/               Servidor del formulario, las cotizaciones y los pagos
 ```
 
-`assets/css/sitio.css` e `interior.css` se generan: los cambios van en los otros archivos de esa carpeta.
+`assets/css/sitio.css` se genera: los cambios van en los otros archivos de esa carpeta.
 
 ## Publicar
 

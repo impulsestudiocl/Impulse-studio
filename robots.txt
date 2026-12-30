@@ -4,4 +4,5 @@ Disallow: /*.md$
 Disallow: /herramientas/
 Disallow: /supabase/
 
+# Generado por herramientas/generar.js
 Sitemap: https://impulsestudio.cl/sitemap.xml
