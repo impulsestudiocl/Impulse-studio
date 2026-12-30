@@ -4,11 +4,12 @@ Cuando alguien usa **«Enviar solicitud»**, el sitio llama a la Edge Function `
 
 1. Revisa que la llamada venga del sitio (origen permitido), que los datos sean válidos y que la persona haya marcado la autorización.
 2. Aplica límites anti-abuso: 5 solicitudes por hora por conexión, 3 por hora por correo y 150 por día en total. Rechaza a los robots que llenan un campo oculto o envían en menos de 3 segundos.
-3. Calcula la cotización con su propia lista de precios. Si el total no coincide con el que mostraba la página, lo avisa en el correo del equipo.
+3. Calcula la cotización con su propia lista de precios. Si coincide con la que mostraba la página, le pone un número (`IS-XXXXX`) y la guarda. Si no coincide, lo avisa en el correo del equipo y no entrega número.
 4. Si llega la misma solicitud del mismo correo en 10 minutos, responde que ya la recibió y no envía correos otra vez.
 5. Guarda la solicitud en la tabla `public.impulse_solicitudes` (protegida: nadie puede leerla desde el navegador).
-6. Envía **dos correos**: un aviso al equipo con la solicitud completa (al responderlo, le escribes directo al cliente) y una confirmación al cliente con su cotización y el enlace a las condiciones (al responderla, te escribe a ti). La confirmación no copia el mensaje libre: así nadie puede usar el formulario para enviar textos a terceros.
+6. Envía **dos correos**: un aviso al equipo con la solicitud completa (al responderlo, le escribes directo al cliente) y una confirmación al cliente con su cotización, el enlace para volver a verla y las condiciones (al responderla, te escribe a ti). La confirmación no copia el mensaje libre: así nadie puede usar el formulario para enviar textos a terceros.
 7. Anota en la tabla si cada correo salió (`enviado` / `error`).
+8. Cuando una cotización se paga con Webpay, la función `webpay` le pide enviar el comprobante al equipo y al cliente.
 
 Si el aviso al equipo falla, el sitio muestra un error y ofrece WhatsApp o correo. Solo muestra «Listo» cuando el servidor lo confirma.
 
@@ -23,14 +24,13 @@ Si el aviso al equipo falla, el sitio muestra un error y ofrece WhatsApp o corre
 
 ## Actualizar la función
 
-Hay que volver a desplegarla cuando cambian los precios o su código. La versión del 21-12-2026 todavía no está desplegada.
+Hay que volver a desplegarla cuando cambian los precios o su código.
 
-1. Desde la carpeta del sitio: `node herramientas/catalogo-webpay.cjs`. Copia los precios de `config/precios.js` a `enviar-solicitud` y a `webpay`.
+1. Desde la carpeta del sitio: `node herramientas/catalogo-webpay.cjs`. Copia los precios de `config/precios.js` a `enviar-solicitud`. La función `webpay` no tiene precios: cobra la mitad de la cotización guardada.
 2. Despliega de una de estas dos formas:
    - **Desde el panel:** Supabase → *Edge Functions* → `enviar-solicitud` → *Code*. Reemplaza todo por el contenido de `supabase/functions/enviar-solicitud/index.ts` y presiona *Deploy*.
    - **Desde la terminal,** con la CLI de Supabase: `supabase functions deploy enviar-solicitud --project-ref dgugjibnqyubtoczsgqb --no-verify-jwt`
-3. Repite con `webpay`.
-4. Envía una solicitud de prueba desde el sitio y comprueba que lleguen los dos correos.
+3. Envía una solicitud de prueba desde el sitio y comprueba que lleguen los dos correos.
 
 Los *secrets* no se tocan: siguen guardados en Supabase.
 
@@ -38,9 +38,9 @@ Los *secrets* no se tocan: siguen guardados en Supabase.
 
 ### Opción recomendada: Gmail (gratis, sin dominio)
 
-Envía desde `impulse.studio.cl@gmail.com`, así que los correos llegan con tu dirección real.
+Envía desde la cuenta de Gmail del estudio.
 
-1. Activa la **verificación en 2 pasos** en la cuenta de Google de `impulse.studio.cl@gmail.com`.
+1. Activa la **verificación en 2 pasos** en esa cuenta de Google.
 2. Entra a <https://myaccount.google.com/apppasswords>, crea una contraseña de aplicación llamada «Impulse web» y copia las 16 letras. **No es tu contraseña normal** y puedes revocarla cuando quieras.
 3. En Supabase → *Edge Functions* → *Secrets*, agrega:
    - `CORREO_PROVEEDOR` = `gmail`
@@ -56,8 +56,8 @@ Límite: Gmail personal permite alrededor de 500 destinatarios al día; la funci
 
 ### Otros secrets opcionales
 
-- `CORREO_EQUIPO`: a quién llega el aviso (por defecto `contacto@impulsestudio.cl`). La cuenta que envía sigue siendo `impulse.studio.cl@gmail.com`.
-- `GMAIL_USUARIO`: cuenta que envía (por defecto la misma).
+- `CORREO_EQUIPO`: a quién llega el aviso (por defecto `contacto@impulsestudio.cl`). La cuenta que envía es otra: ver `GMAIL_USUARIO`.
+- `GMAIL_USUARIO`: cuenta de Gmail que envía (por defecto, la del estudio).
 - `ORIGENES_PERMITIDOS`: direcciones que pueden usar la función, separadas por coma. Debe incluir `https://impulsestudio.cl`. Desde cualquier otra dirección el formulario da error.
 
 ## Desactivar

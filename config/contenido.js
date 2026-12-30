@@ -1,5 +1,6 @@
 /* =====================================================================
-   PREGUNTAS FRECUENTES · ESTUDIO · EQUIPO · TESTIMONIOS
+   PREGUNTAS FRECUENTES Y FUNDADORES
+   Después de editar: node herramientas/generar.js
    ===================================================================== */
 window.IMPULSE = window.IMPULSE || {};
 
@@ -49,29 +50,13 @@ IMPULSE.faq = [
                  en: "You pay only for the work done up to that point and any costs you authorised, such as the domain. If you paid more than that, we refund the difference." } },
   { activo: true,
     pregunta: { es: "Ya tengo una web. ¿Me pueden ayudar?", en: "I already have a website. Can you help?" },
-    respuesta: { es: "Sí. En Planes elige «Ya tengo una web» y pide una revisión, más velocidad o funciones nuevas, sin contratar un plan.",
-                 en: "Yes. In Plans choose «I already have one» and ask for a review, more speed or new features, without buying a plan." } }
+    respuesta: { es: "Sí. En Planes presiona «¿Ya tienes una web?» y elige una revisión, más velocidad o funciones nuevas, sin contratar un plan.",
+                 en: "Yes. In Plans press “Already have a website?” and choose a review, more speed or new features, without buying a plan." } }
 ];
 
-/* ---------- El estudio y el equipo ----------
-   Misión, visión y filosofía provienen del sitio original.
-   «historia» queda vacía: complétala con información real.
-   La sección «Dos fundadores. Una visión.» la arma herramientas/generar.js con «equipo»
-   (el primero va a la izquierda, igual que en la foto) y «fotoGrupal». Solo fotos reales. */
+/* ---------- Los fundadores ----------
+   El primero va a la izquierda, igual que en la foto. Solo fotos reales. */
 IMPULSE.estudio = {
-  historia: '', /* COMPLETAR: { es: '…', en: '…' } */
-  mision: {
-    es: 'Crear páginas web y tiendas online con personalidad propia, fáciles de usar y hechas para vender.',
-    en: 'Creating websites and online stores with their own personality, easy to use and made to sell.'
-  },
-  vision: {
-    es: 'Que tu negocio no solo se vea bien: que se sienta propio, conecte con las personas correctas y permanezca en su memoria.',
-    en: 'For your business not just to look good, but to feel like your own, connect with the right people and stay in their memory.'
-  },
-  filosofia: {
-    es: 'Un enfoque flexible y cercano, pensado para negocios que quieren crecer sin perder su esencia.',
-    en: 'A flexible, hands-on approach for businesses that want to grow without losing their essence.'
-  },
   /* Foto real de los dos (3:2): fundadores-800.webp y fundadores-1536.webp, sin retocar.
      Se escribe sin tamaño ni extensión. Vacío = la sección se ve sin foto. */
   fotoGrupal: 'assets/img/equipo/fundadores',
@@ -81,10 +66,3 @@ IMPULSE.estudio = {
     { nombre: 'Alonso Romero', cargo: { es: 'Cofundador', en: 'Co-founder' }, area: { es: 'Estrategia y desarrollo comercial', en: 'Strategy and business development' }, estudios: { es: 'Estudiante de Derecho', en: 'Law student' } }
   ]
 };
-
-/* ---------- Testimonios ----------
-   La sección permanece OCULTA mientras esta lista esté vacía.
-   Agrega solo testimonios reales y con autorización. */
-IMPULSE.testimonios = [
-  /* { nombre: '', empresa: '', texto: { es: '', en: '' }, servicio: 'video', proyecto: '' } */
-];

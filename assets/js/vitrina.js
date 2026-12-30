@@ -1,198 +1,107 @@
 /* =====================================================================
-   VITRINA DE PORTADA
-   Muestra capturas de páginas diseñadas por el estudio y cambia a la
-   siguiente cada 3 segundos, en bucle. No son enlaces: solo muestras.
-   - Se pausa al pasar el cursor, con el foco dentro, fuera de pantalla
-     o con la pestaña oculta. El botón de pausa la detiene del todo.
-   - Se puede cambiar de muestra con las pestañas, las flechas o deslizando la vitrina.
-   Imágenes: assets/img/vitrina/<id>.webp (1440×900) y <id>-movil.webp (390×844).
-   Clips: assets/video/vitrina/ con el mismo nombre, en .mp4 (3 s, sin sonido).
+   VENTANA DE LA PORTADA · config/proyectos.js → vitrina
+   Muestra un trabajo y pasa al siguiente a los pocos segundos.
+   - Se detiene con el cursor encima, con el foco dentro, fuera de la
+     pantalla o con el botón de pausa. Quien elige una pestaña manda.
+   - La grabación de cada página se carga después de la portada, encima de
+     su captura. Con menos movimiento o ahorro de datos queda la captura.
    ===================================================================== */
 (function () {
   'use strict';
-  var I = window.IMPULSE || {};
-  var box = document.getElementById('vitrina');
-  if (!box) return;
+  var I = window.IMPULSE, $$ = I.util.$$;
+  var caja = document.getElementById('muestra');
+  if (!caja) return;
+  var DURA = 5500;
+  var tabs = $$('.mu-tab', caja), fotos = $$('.mu-pantalla .mu-foto', caja), fonos = $$('.mu-fono .mu-foto', caja), notas = $$('.mu-pie p', caja);
+  var pausa = caja.querySelector('.mu-pausa');
+  var n = tabs.length, cual = 0, va = 0, antes = 0;
+  var detenida = I.reduce, encima = false, foco = false, visible = false, videos = false;
 
-  var DURACION = 3000;
-  var slides = [].slice.call(box.querySelectorAll('.vt-slide'));
-  var phones = [].slice.call(box.querySelectorAll('.vt-phone-shot'));
-  var tabs = [].slice.call(box.querySelectorAll('.vt-tab'));
-  var brand = document.getElementById('vtBrand'), rubro = document.getElementById('vtRubro');
-  var pauseBtn = document.getElementById('vtPause');
-  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var touch = window.matchMedia && matchMedia('(pointer: coarse)').matches;
-  var n = slides.length;
-  if (n < 2) return;
-
-  var idx = 0, elapsed = 0, last = 0, raf = 0;
-  var userPaused = reduce, hover = false, focusIn = false, visible = true;
-
-  function setBar(p) { tabs[idx].style.setProperty('--p', p.toFixed(4)); }
-
-  function selectSlide(i, byTouch) {
-    go(i, true);
-    if (byTouch) {
-      userPaused = true;
-      paintPause();
-    }
-  }
-
-  function go(i, fromUser) {
+  function corre() { return !detenida && !encima && !foco && visible && !document.hidden; }
+  function mostrar(i, persona) {
     i = (i + n) % n;
-    if (i === idx) { elapsed = 0; setBar(0); return; }
-    tabs[idx].style.setProperty('--p', 0);
-    slides[idx].classList.remove('is-on'); slides[idx].setAttribute('aria-hidden', 'true');
-    if (phones[idx]) phones[idx].classList.remove('is-on');
-    tabs[idx].setAttribute('aria-selected', 'false'); tabs[idx].tabIndex = -1;
-    idx = i;
-    slides[idx].classList.add('is-on'); slides[idx].removeAttribute('aria-hidden');
-    if (phones[idx]) phones[idx].classList.add('is-on');
-    tabs[idx].setAttribute('aria-selected', 'true'); tabs[idx].tabIndex = 0;
-    paintLabel();
-    elapsed = 0; setBar(0);
-    syncClips(true);
-    if (fromUser && I.track) I.track('portafolio_interaccion', { ubicacion: 'vitrina', pagina: tabs[idx].getAttribute('data-brand') });
-  }
-
-  /* «Recorrer …»: abre en el visor la página completa de la muestra visible */
-  var openLink = document.querySelector('#vitrina .vt-open');
-  function paintOpen() {
-    if (!openLink) return;
-    var demo = tabs[idx].getAttribute('data-demo');
-    openLink.hidden = !demo;
-    if (!demo) return;
-    openLink.setAttribute('href', demo);
-    openLink.setAttribute('data-titulo', tabs[idx].getAttribute('data-brand'));
-    openLink.querySelector('b').textContent = tabs[idx].getAttribute('data-brand');
-  }
-  function paintLabel() {
-    paintOpen();
-    if (brand) brand.textContent = tabs[idx].getAttribute('data-brand') || '';
-    if (rubro) rubro.textContent = tabs[idx].querySelector('.vt-tab-name').textContent;
-  }
-
-  function running() { return !userPaused && !hover && !focusIn && visible && !document.hidden; }
-
-  function tick(t) {
-    raf = requestAnimationFrame(tick);
-    if (!last) last = t;
-    var dt = Math.min(t - last, 1000);
-    last = t;
-    if (!running()) return;
-    elapsed += dt;
-    if (elapsed >= DURACION) { go(idx + 1); return; }
-    setBar(elapsed / DURACION);
-  }
-
-  /* Pestañas: clic y teclado (patrón de pestañas WAI-ARIA) */
-  tabs.forEach(function (tab, i) {
-    tab.addEventListener('click', function (e) {
-      selectSlide(i, e.pointerType === 'touch' || (touch && e.detail > 0));
+    tabs.forEach(function (tab, k) {
+      var on = k === i;
+      tab.setAttribute('aria-selected', String(on)); tab.tabIndex = on ? 0 : -1;
+      tab.style.setProperty('--p', 0);
+      [fotos[k], fonos[k], notas[k]].forEach(function (el) { el.classList.toggle('activa', on); });
     });
-    tab.addEventListener('keydown', function (e) {
-      var k = e.key, to = null;
-      if (k === 'ArrowRight') to = idx + 1;
-      else if (k === 'ArrowLeft') to = idx - 1;
-      else if (k === 'Home') to = 0;
-      else if (k === 'End') to = n - 1;
-      if (to === null) return;
-      e.preventDefault(); go(to, true); tabs[idx].focus();
-    });
-  });
-
-  function paintPause() {
-    if (!pauseBtn) return;
-    pauseBtn.setAttribute('aria-pressed', String(userPaused));
-    box.classList.toggle('is-paused', userPaused);
-    var en = I.lang === 'en';
-    pauseBtn.setAttribute('aria-label', userPaused ? (en ? 'Play the showcase' : 'Reanudar la vitrina') : (en ? 'Pause the showcase' : 'Pausar la vitrina'));
+    cual = i; va = 0;
+    if (persona) { detenida = true; pintarPausa(); I.track('portafolio_interaccion', { proyecto: tabs[i].textContent }); }
+    clips(true);
   }
-  if (pauseBtn) pauseBtn.addEventListener('click', function () {
-    userPaused = !userPaused;
-    paintPause();
-    syncClips(false);
-  });
-
-  var stage = box.querySelector('.vt-stage');
-  var swipe = null;
-  stage.addEventListener('touchstart', function (e) {
-    var finger = e.touches[0];
-    swipe = e.touches.length === 1 ? { x: finger.clientX, y: finger.clientY, index: idx } : null;
-  }, { passive: true });
-  stage.addEventListener('touchend', function (e) {
-    if (!swipe) return;
-    var start = swipe, finger = e.changedTouches[0];
-    swipe = null;
-    if (e.touches.length) return;
-    var dx = finger.clientX - start.x, dy = finger.clientY - start.y;
-    if (Math.abs(dx) >= 40 && Math.abs(dx) > Math.abs(dy) * 1.5) {
-      selectSlide(start.index + (dx < 0 ? 1 : -1), true);
+  function pintarPausa() {
+    pausa.setAttribute('aria-label', I.t(detenida ? 'muSigue' : 'muPausa'));
+    caja.classList.toggle('en-pausa', detenida);
+  }
+  function clips(desdeCero) {
+    if (!videos) return;
+    fotos.forEach(function (f, k) {
+      var v = f.querySelector('video');
+      if (k === cual && !v && f.dataset.video) {
+        v = document.createElement('video');
+        v.muted = v.playsInline = v.loop = true; v.className = 'clip'; v.tabIndex = -1;
+        v.setAttribute('aria-hidden', 'true');
+        v.addEventListener('playing', function () { v.classList.add('listo'); });
+        v.src = f.dataset.video;
+        f.appendChild(v);
+      }
+      if (!v) return;
+      if (k !== cual || !visible || document.hidden) { v.pause(); return; }
+      if (desdeCero) v.currentTime = 0;
+      v.play().catch(function () {});
+    });
+  }
+  function paso(ahora) {
+    var dt = Math.min(ahora - (antes || ahora), 500);
+    antes = ahora;
+    if (corre()) {
+      va += dt;
+      if (va >= DURA) mostrar(cual + 1);
+      else tabs[cual].style.setProperty('--p', (va / DURA).toFixed(3));
     }
-  }, { passive: true });
-  stage.addEventListener('touchcancel', function () { swipe = null; }, { passive: true });
-  stage.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') hover = true; });
-  stage.addEventListener('pointerleave', function () { hover = false; });
-  /* Con teclado se detiene mientras el foco está dentro; un clic con el mouse no la detiene */
-  box.addEventListener('focusin', function (e) {
-    var kb = true; try { kb = e.target.matches(':focus-visible'); } catch (err) {}
-    focusIn = kb && e.target !== pauseBtn;
+    if (visible) requestAnimationFrame(paso); else antes = 0;
+  }
+
+  tabs.forEach(function (tab, i) {
+    tab.addEventListener('click', function () { mostrar(i, true); });
+    tab.addEventListener('keydown', function (e) {
+      var a = { ArrowRight: cual + 1, ArrowLeft: cual - 1, Home: 0, End: n - 1 }[e.key];
+      if (a === undefined) return;
+      e.preventDefault(); mostrar(a, true); tabs[cual].focus();
+    });
   });
-  box.addEventListener('focusout', function () { focusIn = false; });
+  /* La pausa detiene el cambio de pestaña y también la grabación */
+  pausa.addEventListener('click', function () {
+    detenida = !detenida; pintarPausa();
+    var v = fotos[cual].querySelector('video');
+    if (v) { if (detenida) v.pause(); else v.play().catch(function () {}); }
+  });
+  caja.addEventListener('pointerenter', function (e) { encima = e.pointerType === 'mouse'; });
+  caja.addEventListener('pointerleave', function () { encima = false; });
+  caja.addEventListener('focusin', function (e) { foco = e.target !== pausa && e.target.matches(':focus-visible'); });
+  caja.addEventListener('focusout', function () { foco = false; });
 
-  if ('IntersectionObserver' in window) {
-    new IntersectionObserver(function (en) { visible = en[0].isIntersecting; syncClips(false); }, { threshold: 0.2 }).observe(box);
+  /* En el celular también se pasa deslizando */
+  var toque = null, escena = caja.querySelector('.mu-escena');
+  escena.addEventListener('touchstart', function (e) { toque = e.touches.length === 1 ? e.touches[0] : null; }, { passive: true });
+  escena.addEventListener('touchend', function (e) {
+    if (!toque) return;
+    var dx = e.changedTouches[0].clientX - toque.clientX, dy = e.changedTouches[0].clientY - toque.clientY;
+    toque = null;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.5) mostrar(cual + (dx < 0 ? 1 : -1), true);
+  }, { passive: true });
+
+  new IntersectionObserver(function (v) {
+    var estaba = visible;
+    visible = v[0].isIntersecting;
+    if (visible && !estaba) requestAnimationFrame(paso);
+    clips(false);
+  }, { threshold: .2 }).observe(caja);
+  document.addEventListener('visibilitychange', function () { clips(false); });
+  I.onLang(pintarPausa); pintarPausa();
+  if (!I.sinVideo) {
+    var listo = function () { setTimeout(function () { videos = true; clips(true); }, 600); };
+    if (document.readyState === 'complete') listo(); else addEventListener('load', listo);
   }
-
-  if (I.onLang) I.onLang(function () { paintLabel(); paintPause(); });
-
-  /* ---------- Muestras en movimiento ----------
-     Grabaciones cortas de las páginas reales (assets/video/vitrina), encima
-     de su captura. Solo se reproduce la muestra visible y se carga la
-     siguiente; antes había ocho páginas completas funcionando a la vez.
-     Con «reducir movimiento» o ahorro de datos quedan las capturas. */
-  var ahorro = navigator.connection && navigator.connection.saveData;
-  var lite = document.documentElement.classList.contains('lite') || (window.matchMedia && matchMedia('(max-width: 760px)').matches);
-  var clips = !reduce && !ahorro, listo = false;
-
-  function clip(host) {
-    if (!host || host.querySelector('video')) return;
-    var v = document.createElement('video');
-    v.muted = true; v.playsInline = true; v.preload = 'auto'; v.tabIndex = -1;
-    v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('aria-hidden', 'true');
-    v.disablePictureInPicture = true;
-    v.className = 'vt-clip';
-    v.addEventListener('playing', function () { v.classList.add('listo'); });
-    v.src = host.querySelector('img').getAttribute('src').replace('/img/', '/video/').replace('.webp', '.mp4');
-    host.appendChild(v);
-  }
-  /* En celulares y equipos modestos se mueve solo la ventana; el teléfono queda con su captura */
-  function hosts(i) { return lite ? [slides[i]] : [slides[i], phones[i]]; }
-  function syncClips(restart) {
-    if (!clips || !listo) return;
-    hosts(idx).forEach(clip);
-    slides.forEach(function (s, i) {
-      hosts(i).forEach(function (h) {
-        var v = h && h.querySelector('video');
-        if (!v) return;
-        if (i !== idx || !visible || document.hidden || userPaused) { v.pause(); return; }
-        if (restart) v.currentTime = 0;
-        if (!v.ended) { var p = v.play(); if (p) p.catch(function () {}); }
-      });
-    });
-    setTimeout(function () { hosts((idx + 1) % n).forEach(clip); }, 900);
-  }
-  function warm() {
-    slides.concat(lite ? [] : phones).forEach(function (el) {
-      var img = el.querySelector('img');
-      if (img && img.loading === 'lazy') img.loading = 'eager';
-    });
-    setTimeout(function () { listo = true; syncClips(true); }, 400);
-  }
-  if (document.readyState === 'complete') warm(); else window.addEventListener('load', warm);
-  document.addEventListener('visibilitychange', function () { syncClips(false); });
-
-  paintLabel();
-  paintPause();
-  raf = requestAnimationFrame(tick);
 })();

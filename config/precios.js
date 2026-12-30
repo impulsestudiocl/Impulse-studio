@@ -1,6 +1,6 @@
 /* =====================================================================
    IMPULSE STUDIO · PLANES, EXTRAS Y MANTENCIONES
-   Datos del cotizador interactivo de la sección «Precios» (#precios).
+   Datos de la sección «Planes» (#precios), el cotizador y las condiciones.
    Todos los valores son en pesos chilenos (CLP) y son el importe total que paga el cliente.
 
    - planes: planes de desarrollo web (pago único).
@@ -22,11 +22,7 @@
    - aCotizar: lo que se puede pedir para una web que ya existe, sin precio fijo.
    - comparacion: filas de «Comparar planes». true = incluido, false = no incluido,
      { extra: id } = se puede sumar si el plan no lo trae.
-   - lanzamiento: oferta con cupos; se confirma a mano. activo: false la quita.
-   - objetivos: atajos «¿Qué quieres lograr?» que sugieren extras.
    - mantenciones: planes mensuales opcionales.
-   - condiciones: notas que se muestran bajo el resumen.
-     soloPlan: true = no aplica a quien ya tiene una web.
 
    Textos bilingües: { es: '…', en: '…' }.
    ===================================================================== */
@@ -140,19 +136,23 @@ IMPULSE.precios = {
   categorias: [
     {
       id: "diseno",
-      nombre: { es: "Diseño", en: "Design" }
+      nombre: { es: "Diseño", en: "Design" },
+      resumen: { es: "Secciones, páginas, logo, animaciones y banners", en: "Sections, pages, logo, animations and banners" }
     },
     {
       id: "comercio",
-      nombre: { es: "Vender en línea", en: "Sell online" }
+      nombre: { es: "Vender en línea", en: "Sell online" },
+      resumen: { es: "Catálogo, Webpay, carrito, pedidos y despachos", en: "Catalogue, Webpay, cart, orders and deliveries" }
     },
     {
       id: "funciones",
-      nombre: { es: "Funciones", en: "Features" }
+      nombre: { es: "Funciones", en: "Features" },
+      resumen: { es: "Reservas, chatbot, otro idioma, cuentas y paneles", en: "Bookings, chatbot, another language, accounts and panels" }
     },
     {
       id: "optimizacion",
-      nombre: { es: "Google y velocidad", en: "Google & speed" }
+      nombre: { es: "Google y tu web actual", en: "Google and your current site" },
+      resumen: { es: "SEO avanzado y migración de contenido", en: "Advanced SEO and content migration" }
     }
   ],
   extras: [
@@ -481,7 +481,6 @@ IMPULSE.precios = {
     nombre: { es: "Mejoras o funciones nuevas", en: "Improvements or new features" },
     simple: { es: "Rediseño, reservas, Webpay u otra cosa. El precio depende de cómo está hecha tu web: te lo damos por escrito antes de empezar.", en: "Redesign, bookings, Webpay or something else. The price depends on how your site is built: we give it to you in writing before starting." }
   },
-  objetivos: [],
   mantenciones: [
     {
       id: "basica",
@@ -517,31 +516,15 @@ IMPULSE.precios = {
   ],
   /* Vale para las tres mantenciones */
   mantencionNota: { es: "Las horas que no uses no se acumulan. Lo nuevo, o lo que pase de ese tiempo, se cotiza aparte. La terminas cuando quieras.", en: "Unused time does not roll over. Anything new, or beyond that time, is quoted separately. You can stop whenever you like." },
-  /* Resumen bajo la cotización. El texto completo está en config/condiciones.js (página /condiciones/) */
-  condiciones: [
-    { es: "Pagas 50% para comenzar y 50% cuando apruebas el resultado, antes de la entrega.", en: "You pay 50% to start and 50% when you approve the result, before delivery." },
-    { es: "El precio que ves es el total que pagas, en pesos chilenos.", en: "The price you see is the total you pay, in Chilean pesos." },
-    { es: "Planes y extras son pagos únicos. La mantención es mensual, opcional y sin permanencia.", en: "Plans and add-ons are one-off payments. Maintenance is monthly, optional and has no minimum term." },
-    { es: "El dominio queda a tu nombre. Dominio y hosting vienen por un año, y antes de contratar te decimos cuánto cuesta renovarlos.", en: "The domain is in your name. Domain and hosting come for one year, and we tell you the renewal cost before you sign up.", soloPlan: true },
-    { es: "Las comisiones de Webpay y otros servicios externos los cobra cada proveedor.", en: "Webpay fees and other external services are charged by each provider." },
-    { es: "Después de la entrega tienes 60 días de garantía técnica.", en: "After delivery you have a 60-day technical warranty." }
-  ],
   /* Pago de los planes con Webpay Plus.
-     modo: 'apagado' | 'produccion'. En 'produccion' aparece el botón de pago (requiere las
-     credenciales de Transbank cargadas en Supabase con WEBPAY_MODE=live).
+     modo: 'apagado' | 'servidor'. En 'servidor', Supabase habilita el botón solo
+     con WEBPAY_MODE=live y una validación de $50 aprobada para el comercio.
      cuotas: se muestran solo con activo: true y Webpay en producción, y solo si tu contrato
      con Transbank las tiene habilitadas. sinInteres: true solo si Transbank las ofrece así. */
   pago: {
     webpay: {
-      modo: "apagado",
+      modo: "servidor",
       cuotas: { activo: false, maximo: 3, sinInteres: true }
     }
-  },
-  /* El precio normal de Landing ya es $99.990: la oferta de lanzamiento queda apagada. */
-  lanzamiento: {
-    activo: false,
-    plan: "landing",
-    precio: 99990,
-    cupos: 5
   }
 };

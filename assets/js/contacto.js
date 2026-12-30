@@ -1,237 +1,176 @@
 /* =====================================================================
-   CONTACTO · cotización rápida (amplía el «mensaje rápido» original)
-   y solicitud de reunión. Sin envíos simulados: se abre WhatsApp o la
-   aplicación de correo con el mensaje listo. Si está activo el envío
-   directo (assets/js/envio.js), también se puede enviar sin salir del sitio.
+   FORMULARIO Y REUNIÓN
+   - «Enviar solicitud» manda la solicitud a Supabase (config/sitio.js →
+     envioDirecto): se guarda, avisa al equipo y le envía una copia a la
+     persona. Solo se da por enviada si el servidor lo confirma.
+   - WhatsApp siempre está. El correo y «Copiar» aparecen si el envío falla.
+   - La cotización armada en los planes se lee desde I.cotizacion: se
+     muestra arriba del formulario y se envía tal como está.
    ===================================================================== */
 (function () {
   'use strict';
-  var I = window.IMPULSE = window.IMPULSE || {};
-  var esc = I.util.esc, L = I.L, t = I.t, $ = I.util.$, $$ = I.util.$$;
-  var C = I.cotizador || {};
+  var I = window.IMPULSE, $ = I.util.$, $$ = I.util.$$, esc = I.util.esc, t = I.t, L = I.L;
+  var CORREO = /^[^\s@<>"',;]+@[^\s@<>"',;]+\.[a-z]{2,24}$/i;
+  function guardado(clave, valor) {
+    try {
+      if (valor === undefined) return sessionStorage.getItem(clave) || '';
+      if (valor) sessionStorage.setItem(clave, valor); else sessionStorage.removeItem(clave);
+    } catch (e) {}
+    return '';
+  }
+  /* Marca un campo con error o lo limpia. Devuelve si está bien. */
+  function revisar(el, bien) {
+    el.setAttribute('aria-invalid', String(!bien));
+    $('#' + el.getAttribute('aria-describedby')).hidden = bien;
+    return bien;
+  }
 
-  /* ---------- Cotización rápida ---------- */
+  /* ================= Formulario ================= */
   var form = $('#contactForm');
-  var lastSend = 'whatsapp';
-  /* La cotización la arma assets/js/precios.js. Aquí solo se lee, nunca se copia al mensaje:
-     así el formulario pide siempre lo mismo que muestra el resumen. */
-  function quote() { var q = I.cotizacion; return q && q.activa() ? q : null; }
-  function fillSelects() {
-    var bg = $('#qfBudget');
-    if (!bg) return;
-    var curB = bg.value;
-    bg.innerHTML = '<option value="">' + esc(t('noBudget')) + '</option>' + (C.presupuestos || []).map(function (p, i) { return '<option value="' + i + '">' + esc(L(p)) + '</option>'; }).join('');
-    if (curB) bg.value = curB;
-  }
-  function paintQuote() {
-    var q = quote(), box = $('#qfQuote');
-    if (!box) return;
-    box.hidden = !q;
-    box.innerHTML = q ? q.html() : '';
-    $('#qfBudgetField').hidden = !!q;
-    $('#messageLabel').textContent = t(q ? 'qfMore' : 'qfIdeaL');
-    $('#message').placeholder = t(!q ? 'qfIdeaP' : q.tipo() === 'actual' ? 'qfOwnP' : 'qfMoreP');
-    $('#message').required = !q;
-    if (q) { $('#message').removeAttribute('aria-invalid'); $('#messageError').hidden = true; }
-  }
-  function budget() { var bg = $('#qfBudget'); return !quote() && bg.value !== '' ? L(C.presupuestos[+bg.value]) : ''; }
-  function topicName() { var q = quote(); return q ? q.nombre() : t('generalEnquiry'); }
-  function quickText(name, message) {
-    var q = quote(), b = budget();
-    var lines = [t('quickHello', { name: name })];
-    if (q) lines.push('', q.texto());
-    if (message) lines.push('', q ? t('clientNote') + ':\n' + message : message);
-    if (b) lines.push('', t('budgetRef') + ': ' + b);
-    lines.push('', '(' + t('generatedQuick') + ')');
-    return lines.join('\n');
-  }
-  function validQuick() {
-    var name = $('#name').value.trim(), message = $('#message').value.trim();
-    var okN = name.length > 0, okM = message.length > 0 || !!quote();
-    $('#name').setAttribute('aria-invalid', String(!okN)); $('#nameError').hidden = okN;
-    $('#message').setAttribute('aria-invalid', String(!okM)); $('#messageError').hidden = okM;
-    if (!okN || !okM) { (okN ? $('#message') : $('#name')).focus(); return null; }
-    return { name: name, message: message };
-  }
-  /* Envío directo (config/sitio.js → envioDirecto): agrega correo + autorización
-     y el botón «Enviar solicitud». WhatsApp y correo siguen disponibles. */
-  var E = I.envio || {};
-  function directBlock() {
-    if (!E.activo || !form) return;
-    var prev = $('#qf-email'), mail = prev ? prev.value : '', ok = $('#qf-ok') ? $('#qf-ok').checked : false;
-    $$('[data-direct-box],[data-direct-mail]', form).forEach(function (e) { e.remove(); });
-    form.querySelector('.send-row').insertAdjacentHTML('beforebegin', E.bloqueHTML('qf', mail));
-    /* El correo va junto al nombre; la autorización queda justo antes del botón */
-    var mailField = $('#qf-email').closest('.field');
-    mailField.setAttribute('data-direct-mail', '');
-    $('#name').closest('.field').insertAdjacentElement('afterend', mailField);
-    if (ok) $('#qf-ok').checked = true;
-    var row = form.querySelector('.send-row'), direct = row.querySelector('[data-send="direct"]');
-    if (!direct) {
-      row.insertAdjacentHTML('afterbegin', '<button class="btn" type="submit" data-send="direct"><span>' + esc(t('dSend')) + '</span> <span class="arrow" aria-hidden="true">→</span></button>');
-      var wa = row.querySelector('[data-send="whatsapp"]'), em = row.querySelector('[data-send="email"]');
-      /* Una acción principal y WhatsApp como alternativa. Correo y copiar aparecen solo si el envío falla. */
-      if (wa) { wa.className = 'btn-line'; wa.insertAdjacentHTML('beforebegin', '<span class="send-alt"></span>'); }
-      if (em) em.className = 'btn-line';
-      rescue(false);
-    } else direct.firstElementChild.textContent = t('dSend');
-    var alt = row.querySelector('.send-alt'); if (alt) alt.textContent = t('sendAlt');
-    $('#formNote').textContent = t('dNoteQuick');
-    $('#formNote').classList.remove('is-ok', 'is-error');
-    lastSend = 'direct';
-  }
-  /* Correo y copiar: el plan de respaldo cuando el envío no se pudo confirmar */
-  function rescue(on) {
-    var em = form.querySelector('[data-send="email"]');
-    if (em) em.hidden = !on || !I.correo;
-    $('#qfCopy').hidden = !on;
-  }
-  function note(text, ok) {
-    $('#formNote').textContent = text;
-    $('#formNote').classList.toggle('is-ok', ok === true);
-    $('#formNote').classList.toggle('is-error', ok === false);
-  }
-  function sendDirect(v, d, btn) {
-    var sName = topicName(), q = quote();
-    var datos = {
-      tipo: 'rapida', nombre: v.name, correo: d.correo, sitio_web: d.sitio_web,
-      servicio: sName, presupuesto: budget(), seleccion: q ? q.datos() : undefined,
-      resumen: I.plain(quickText(v.name, v.message))
-    };
-    if (E.repetida(datos)) { note(t('dDup'), true); return; }
-    E.ocupado(btn, true);
-    note(t('dSending'));
-    E.enviar(datos).then(function (res) {
-      E.ocupado(btn, false);
-      note(E.mensaje(res, d.correo), res.ok);
-      rescue(!res.ok);
-      I.track('cotizacion_solicitada', { tipo: 'rapida', canal: 'envio_directo', servicio: sName, verificada: res.ok });
-      if (res.ok) { $('#message').value = ''; try { sessionStorage.removeItem('impulse-mensaje'); } catch (e) {} $('#qf-ok').checked = false; if (quote()) I.cotizacion.enviada(); }
-    });
-  }
-
   if (form) {
-    fillSelects();
-    directBlock();
-    var started = false;
-    form.addEventListener('focusin', function () { if (!started) { started = true; I.track('cotizacion_rapida_abierta', { origen: 'formulario' }); } });
-    form.addEventListener('click', function (e) { var b = e.target.closest('[data-send]'); if (b) lastSend = b.getAttribute('data-send'); });
+    var envio = I.sitio.envioDirecto || {}, directo = !!(envio.activo && envio.url);
+    var nombre = $('#name'), correo = $('#email'), telefono = $('#phone'), mensaje = $('#message'), acepto = $('#consent'), web = $('#website');
+    var nota = $('#formNote'), listo = $('#qfListo'), caja = $('#qfQuote'), ultimo = 'direct';
+    var boton = function (canal) { return $('[data-send="' + canal + '"]', form); };
+    var cot = function () { return I.cotizacion && I.cotizacion.activa() ? I.cotizacion : null; };
+
+    /* Sin envío directo quedan WhatsApp y el correo, que no guardan datos */
+    if (!directo) {
+      ultimo = 'whatsapp';
+      boton('direct').hidden = correo.closest('.field').hidden = acepto.closest('.field').hidden = true;
+      boton('whatsapp').className = 'btn'; boton('email').hidden = false;
+    }
+
+    var pintar = function () {
+      var c = cot();
+      caja.hidden = !c;
+      caja.innerHTML = c ? '<div class="co-cot-cabeza"><h3>' + esc(t('cotTitulo')) + '</h3><p><a href="#plArmar">' + esc(t('qfCambiar')) + '</a><button type="button" id="qfQuitar">' + esc(t('qfQuitar')) + '</button></p></div>' + c.html() : '';
+      $('#messageLabel').textContent = t(c ? 'qfMas' : 'qfMsg');
+      $('#messageOpt').hidden = !c;
+      mensaje.placeholder = t(!c ? 'qfMsgPh' : c.tipo() === 'actual' ? 'qfPropiaPh' : 'qfMasPh');
+      if (c) revisar(mensaje, true);
+    };
+    var avisar = function (texto, estado) { nota.textContent = texto; nota.className = 'estado' + (estado ? ' ' + estado : ''); };
+    var texto = function () {
+      var c = cot(), m = mensaje.value.trim();
+      return [t('msgHola', { name: nombre.value.trim() }), c ? c.texto() : '', m ? (c ? t('msgNota') + ' ' : '') + m : ''].filter(Boolean).join('\n\n');
+    };
+    /* Todos los avisos a la vez y el foco en el primero */
+    var valido = function (conCorreo) {
+      var ok = [
+        revisar(nombre, nombre.value.trim().length > 0),
+        !conCorreo || revisar(correo, CORREO.test(correo.value.trim())),
+        revisar(mensaje, !!cot() || mensaje.value.trim().length > 0),
+        !conCorreo || revisar(acepto, acepto.checked)
+      ].every(Boolean);
+      if (!ok) $('[aria-invalid="true"]', form).focus();
+      return ok;
+    };
+    var ocupado = function (si) {
+      var b = boton('direct');
+      b.disabled = si; b.setAttribute('aria-busy', String(si));
+      b.textContent = si ? t('enviando') : I.lang === 'en' ? I.textos.en.sendDirect : 'Enviar solicitud';
+    };
+
+    var mostrarListo = function (r) {
+      var c = r.cotizacion;
+      listo.innerHTML = '<h3 class="h3">' + esc(t('okTitulo')) + '</h3>' +
+        (c ? '<p>' + esc(t('okFolio')) + '</p><p class="co-folio">' + esc(c.folio) + '</p>' : '') +
+        '<p>' + esc(t(r.confirmacion ? 'okCorreo' : 'okSinCorreo', { mail: correo.value.trim() })) + '</p>' +
+        (c ? '<a class="btn" href="cotizacion/#' + esc(c.id) + '">' + esc(t('okVer')) + '</a>' : '') +
+        '<button class="btn-texto" type="button" id="qfOtra">' + esc(t('okOtra')) + '</button>';
+      form.hidden = true; listo.hidden = false;
+      listo.focus({ preventScroll: true });
+      $('#cotizar').scrollIntoView({ behavior: I.reduce ? 'auto' : 'smooth', block: 'start' });
+      /* El pago se ofrece solo si el servidor confirma que está habilitado */
+      if (c && c.pagable) I.webpay.disponible().then(function (si) { if (si) $('.btn', listo).textContent = t('okPagar'); });
+    };
+    var enviar = function () {
+      var c = cot(), trampa = web.value;
+      web.value = ''; /* si la llenó el navegador y no un robot, el segundo intento pasa */
+      ocupado(true); avisar('');
+      return fetch(envio.url, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        signal: AbortSignal.timeout ? AbortSignal.timeout(25000) : undefined,
+        body: JSON.stringify({
+          tipo: 'rapida', nombre: nombre.value.trim(), correo: correo.value.trim(), telefono: telefono.value.trim(), sitio_web: trampa,
+          servicio: c ? c.nombre() : t('consulta'), seleccion: c ? c.datos() : undefined, resumen: texto(),
+          idioma: I.lang, pagina: location.pathname, consentimiento: true, tiempo: Math.round(performance.now())
+        })
+      }).then(function (r) {
+        return r.json().catch(function () { return {}; }).then(function (j) { return r.ok && j.ok === true && typeof j.confirmacion === 'boolean' ? j : { ok: false, error: j.error }; });
+      }, function () { return { ok: false }; }).then(function (r) {
+        ocupado(false);
+        if (r.ok) { mostrarListo(r); guardado('impulse-mensaje', ''); mensaje.value = ''; acepto.checked = false; }
+        else {
+          avisar(t({ limite: 'errLimite', validacion: 'errDatos' }[r.error] || 'errGeneral'), 'mal');
+          boton('email').hidden = $('#qfCopy').hidden = false;
+        }
+        I.track('cotizacion_solicitada', { canal: 'envio_directo', servicio: c ? c.nombre() : t('consulta'), verificada: r.ok });
+      });
+    };
+
+    form.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-send]');
+      if (b) ultimo = b.getAttribute('data-send');
+      if (e.target.closest('#qfQuitar')) { I.cotizacion.quitar(); mensaje.focus({ preventScroll: true }); }
+    });
     form.addEventListener('submit', function (e) {
       e.preventDefault();
-      var send = (e.submitter && e.submitter.getAttribute('data-send')) || lastSend;
-      /* Envío directo: todos los avisos a la vez y el foco en el primero */
-      var d = send === 'direct' ? E.leer('qf') : true, v = validQuick();
-      if (!v || !d) { form.querySelector('[aria-invalid="true"]').focus(); return; }
-      if (send === 'direct') { sendDirect(v, d, e.submitter || form.querySelector('[data-send="direct"]')); return; }
-      var text = quickText(v.name, v.message);
-      if (send === 'email' && I.correo) {
-        location.href = I.mailUrl(t('mailSubjectQuick', { name: v.name }), text);
-        $('#formNote').textContent = t('mailOpened', { mail: I.correo });
-        I.track('email_click', { ubicacion: 'cotizacion_rapida' });
-      } else {
-        window.open(I.waUrl(text), '_blank', 'noopener,noreferrer');
-        $('#formNote').textContent = t('waOpenedShort');
-        I.track('whatsapp_click', { ubicacion: 'cotizacion_rapida' });
-      }
-      I.track('cotizacion_solicitada', { tipo: 'rapida', canal: send === 'email' ? 'correo' : 'whatsapp', servicio: topicName(), verificada: false });
+      var canal = (e.submitter && e.submitter.getAttribute('data-send')) || ultimo;
+      if (!valido(canal === 'direct')) return;
+      if (canal === 'direct') { enviar(); return; }
+      if (canal === 'email') { location.href = I.mailUrl(t('mailAsunto', { name: nombre.value.trim() }), texto()); avisar(t('mailAbierto', { mail: I.correo })); }
+      else { window.open(I.waUrl(texto()), '_blank', 'noopener,noreferrer'); avisar(t('waAbierto')); }
+      I.track('cotizacion_solicitada', { canal: canal, servicio: cot() ? cot().nombre() : t('consulta'), verificada: false });
     });
-    $('#qfCopy').addEventListener('click', function () {
-      var v = validQuick(); if (!v) return;
-      I.copy(quickText(v.name, v.message)).then(function (ok) {
-        $('#formNote').textContent = ok ? t('requestCopied') : t('copyFail');
-        if (ok) I.track('cotizacion_copiada', { tipo: 'rapida' });
-      });
+    $('#qfCopy').addEventListener('click', function () { I.copy(texto()).then(function (ok) { avisar(t(ok ? 'copiada' : 'copyFail')); }); });
+    listo.addEventListener('click', function (e) {
+      if (!e.target.closest('#qfOtra')) return;
+      listo.hidden = true; form.hidden = false; avisar(''); mensaje.focus();
     });
-    I.onLang(function () { fillSelects(); directBlock(); paintQuote(); });
-    /* El mensaje se guarda solo en esta pestaña (sin nombre ni correo), por si la página se recarga. Se borra al enviarlo. */
-    var DRAFT = 'impulse-mensaje', msgEl = $('#message');
-    try { if (!msgEl.value) msgEl.value = sessionStorage.getItem(DRAFT) || ''; } catch (e) {}
-    msgEl.addEventListener('input', function () { try { if (msgEl.value.trim()) sessionStorage.setItem(DRAFT, msgEl.value); else sessionStorage.removeItem(DRAFT); } catch (e) {} });
-    paintQuote();
-    document.addEventListener('cotizacion:lista', function () { I.cotizacion.alCambiar(paintQuote); });
-    form.addEventListener('click', function (e) {
-      if (!e.target.closest('[data-qq-drop]')) return;
-      I.cotizacion.quitar(); $('#message').focus({ preventScroll: true });
+    /* Un campo con error se vuelve a revisar mientras se corrige */
+    form.addEventListener('input', function (e) {
+      var el = e.target;
+      if (el === mensaje) guardado('impulse-mensaje', mensaje.value.trim());
+      if (el.getAttribute('aria-invalid') === 'true') revisar(el, el === correo ? CORREO.test(el.value.trim()) : el === acepto ? el.checked : el.value.trim().length > 0);
     });
-  }
-  /* Enlaces de otras secciones y páginas que llevan al formulario (antes abrían la cotización detallada) */
-  function addNote(text) {
-    var m = $('#message');
-    if (m && text && m.value.indexOf(text) < 0) m.value = text + (m.value.trim() ? '\n' + m.value : '\n');
-  }
-  if (!I.quote) I.quote = {
-    setMode: function () {},
-    preselect: function (o) {
-      addNote((o || {}).nota);
-      var sec = document.getElementById('cotizar');
-      if (sec) sec.scrollIntoView({ behavior: I.reduce ? 'auto' : 'smooth', block: 'start' });
-    }
-  };
-  var from = /[?&]servicios=/.test(location.search) && /[?&]proyecto=([a-z0-9-]+)/.exec(location.search);
-  if (form && /[?&]servicios=/.test(location.search)) {
-    if (from) addNote(t('similarTo', { p: (I.proyecto(from[1]) || {}).titulo || from[1].replace(/-/g, ' ') }));
-    if (history.replaceState) history.replaceState(null, '', location.pathname + '#cotizar');
+    /* El mensaje se guarda solo en esta pestaña, por si la página se recarga */
+    if (!mensaje.value) mensaje.value = guardado('impulse-mensaje');
+    pintar(); I.onLang(pintar);
+    if (I.cotizacion) I.cotizacion.alCambiar(pintar);
   }
 
-  /* ---------- Solicitud de reunión ---------- */
-  var cal = (I.sitio || {}).calendario || {};
-  var dlg = $('#meetDialog'), mf = $('#meetForm'), meetOrigin = '';
-  function meetHTML() {
-    var mods = cal.modalidades || [];
-    return '<p>' + esc(cal.url ? t('meetIntroCal') : t('meetIntro')) + '</p>' +
-      '<fieldset class="field"><legend class="label">' + esc(t('meetMode')) + '</legend><div class="options">' +
-        mods.map(function (m, i) { return '<label class="opt"><input type="radio" name="modalidad" value="' + esc(m.id) + '"' + (i === 0 ? ' checked' : '') + '><span>' + esc(L(m.nombre)) + '</span></label>'; }).join('') +
-      '</div></fieldset>' +
-      '<div class="field"><label for="m-nombre">' + esc(t('yourName')) + '</label><input id="m-nombre" name="nombre" autocomplete="name" required aria-describedby="err-m-nombre"><p class="field-error" id="err-m-nombre" hidden>' + esc(t('nameErr')) + '</p></div>' +
-      '<div class="field"><label for="m-marca">' + esc(t('brand')) + ' <small>' + esc(t('optional')) + '</small></label><input id="m-marca" name="marca" autocomplete="organization"></div>' +
-      '<fieldset class="field"><legend class="label">' + esc(t('meetWhen')) + '</legend><div class="options">' +
-        (cal.franjas || []).map(function (f, i) { return '<label class="opt"><input type="radio" name="franja" value="' + i + '"' + (i === (cal.franjas.length - 1) ? ' checked' : '') + '><span>' + esc(L(f)) + '</span></label>'; }).join('') +
-      '</div></fieldset>' +
-      '<div class="field"><label for="m-tema">' + esc(t('meetTopic')) + ' <small>' + esc(t('optional')) + '</small></label><textarea id="m-tema" name="tema" rows="3" placeholder="' + esc(t('meetTopicPh')) + '"></textarea></div>' +
-      '<div class="send-row">' +
-        (cal.url ? '<a class="btn" href="' + esc(cal.url) + '" target="_blank" rel="noopener noreferrer" data-meet-send="calendario">' + esc(t('meetOpenCal', { p: cal.proveedor || t('calendar') })) + ' <span class="arrow" aria-hidden="true"></span></a>' : '') +
-        '<button class="' + (cal.url ? 'btn-line' : 'btn') + '" type="button" data-meet-send="whatsapp">' + esc(t('sendWa')) + (cal.url ? '' : ' <span class="arrow" aria-hidden="true"></span>') + '</button>' +
-        (I.correo ? '<button class="btn-line" type="button" data-meet-send="correo">' + esc(t('sendMail')) + '</button>' : '') +
-      '</div><p class="form-note" id="meetNote" role="status">' + esc(t('meetNote')) + '</p>';
+  /* ================= Reunión ================= */
+  var ventana = $('#meetDialog'), mf = $('#meetForm'), cal = I.sitio.calendario || {};
+  if (!mf) return;
+  function opciones(grupo, lista, elegida) {
+    return '<div class="opciones">' + lista.map(function (o, i) {
+      return '<label><input type="radio" name="' + grupo + '" value="' + esc(L(o)) + '"' + (i === elegida ? ' checked' : '') + '><span>' + esc(L(o)) + '</span></label>';
+    }).join('') + '</div>';
   }
-  function meetText() {
-    var f = mf, mod = f.querySelector('input[name="modalidad"]:checked'), fr = f.querySelector('input[name="franja"]:checked');
-    var modName = mod ? L(((cal.modalidades || []).filter(function (m) { return m.id === mod.value; })[0] || {}).nombre) : '';
-    var lines = [t('meetHello', { name: f.nombre.value.trim() }), '',
-      t('meetMode') + ': ' + modName,
-      t('meetWhen') + ': ' + (fr ? L(cal.franjas[+fr.value]) : '')];
-    if (f.marca.value.trim()) lines.push(t('brand') + ': ' + f.marca.value.trim());
-    if (f.tema.value.trim()) lines.push(t('meetTopic') + ': ' + f.tema.value.trim());
-    lines.push('', '(' + t('generatedMeet') + ')');
-    return lines.join('\n');
+  function abrirReunion() {
+    mf.innerHTML = '<p>' + esc(t(cal.url ? 'meetIntroCal' : 'meetIntro')) + '</p>' +
+      (cal.url ? '<p><a class="btn" href="' + esc(cal.url) + '" target="_blank" rel="noopener noreferrer">' + esc(t('meetOpenCal')) + '</a></p>' : '') +
+      '<fieldset class="field"><legend class="label">' + esc(t('meetMode')) + '</legend>' + opciones('modo', cal.modalidades.map(function (m) { return m.nombre; }), 0) + '</fieldset>' +
+      '<fieldset class="field"><legend class="label">' + esc(t('meetWhen')) + '</legend>' + opciones('horario', cal.franjas, cal.franjas.length - 1) + '</fieldset>' +
+      '<div class="field"><label for="mNombre">' + esc(t('meetName')) + '</label><input id="mNombre" name="nombre" autocomplete="name" aria-describedby="mNombreError" value="' + esc(form ? $('#name').value : '') + '"><p class="field-error" id="mNombreError" hidden>' + esc(t('meetNameErr')) + '</p></div>' +
+      '<div class="field"><label for="mTema">' + esc(t('meetTopic')) + ' <small>' + esc(t('optional')) + '</small></label><textarea id="mTema" name="tema" rows="3" placeholder="' + esc(t('meetTopicPh')) + '"></textarea></div>' +
+      '<div class="envio"><button class="btn" type="submit" data-canal="whatsapp">' + esc(t('sendWa')) + '</button><button class="btn-texto" type="submit" data-canal="correo">' + esc(t('sendMail')) + '</button></div>' +
+      '<p class="estado" role="status"></p>';
+    I.abrir(ventana);
+    I.track('reunion_abierta');
   }
-  function openMeet(origin) {
-    meetOrigin = origin || '';
-    mf.innerHTML = meetHTML();
-    if (typeof dlg.showModal === 'function') dlg.showModal(); else dlg.setAttribute('open', '');
-    document.body.style.overflow = 'hidden';
-    I.track('reunion_abierta', { origen: meetOrigin });
-    setTimeout(function () { var i = mf.querySelector('input'); if (i) i.focus(); }, 60);
-  }
-  if (dlg && mf) {
-    document.addEventListener('click', function (e) {
-      var b = e.target.closest('[data-meet]');
-      if (b) { e.preventDefault(); if (document.body.classList.contains('menu-open') && I.closeMenu) I.closeMenu(false); openMeet(b.getAttribute('data-label')); }
-    });
-    mf.addEventListener('submit', function (e) { e.preventDefault(); });
-    mf.addEventListener('click', function (e) {
-      var b = e.target.closest('[data-meet-send]');
-      if (!b) return;
-      var canal = b.getAttribute('data-meet-send');
-      if (canal === 'calendario') { I.track('reunion_solicitada', { canal: 'calendario', origen: meetOrigin, verificada: false }); return; }
-      var name = mf.nombre.value.trim(), ok = name.length > 1;
-      mf.nombre.setAttribute('aria-invalid', String(!ok)); $('#err-m-nombre').hidden = ok;
-      if (!ok) { mf.nombre.focus(); return; }
-      if (canal === 'whatsapp') window.open(I.waUrl(meetText()), '_blank', 'noopener,noreferrer');
-      else location.href = I.mailUrl(t('mailSubjectMeet', { name: name }), meetText());
-      $('#meetNote').textContent = canal === 'whatsapp' ? t('waOpenedShort') : t('mailOpened', { mail: I.correo });
-      I.track('reunion_solicitada', { canal: canal, origen: meetOrigin, verificada: false });
-    });
-  }
-  I.openMeet = openMeet;
+  document.addEventListener('click', function (e) { if (e.target.closest('[data-meet]')) abrirReunion(); });
+  mf.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var n = $('#mNombre'), nom = n.value.trim(), tema = $('#mTema').value.trim();
+    if (!revisar(n, nom.length > 0)) { n.focus(); return; }
+    var texto = [t('meetHello', { name: nom }), t('meetMode') + ' ' + mf.modo.value + '.', t('meetWhen') + ': ' + mf.horario.value + '.', tema ? t('meetTopic') + ' ' + tema : ''].filter(Boolean).join('\n');
+    var porCorreo = e.submitter && e.submitter.getAttribute('data-canal') === 'correo';
+    if (porCorreo) location.href = I.mailUrl(t('meetSubject', { name: nom }), texto);
+    else window.open(I.waUrl(texto), '_blank', 'noopener,noreferrer');
+    $('.estado', mf).textContent = porCorreo ? t('mailAbierto', { mail: I.correo }) : t('waAbierto');
+    I.track('reunion_solicitada', { canal: porCorreo ? 'correo' : 'whatsapp', verificada: false });
+  });
 })();

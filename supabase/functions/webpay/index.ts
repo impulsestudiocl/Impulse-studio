@@ -1,266 +1,219 @@
-// Generado con node herramientas/catalogo-webpay.cjs
-const catalog = [
-  {
-    "id": "landing",
-    "name": "Impulse Landing",
-    "price": 99990,
-    "max": 1,
-    "included": []
-  },
-  {
-    "id": "negocio",
-    "name": "Impulse Negocio",
-    "price": 179990,
-    "max": 1,
-    "included": [
-      "catalogo",
-      "webpay"
-    ]
-  },
-  {
-    "id": "tienda",
-    "name": "Impulse Prime",
-    "price": 299990,
-    "max": 1,
-    "included": [
-      "catalogo",
-      "webpay",
-      "carrito",
-      "pedidos",
-      "correos",
-      "panel"
-    ]
-  },
-  {
-    "id": "seccion",
-    "name": "Sección adicional",
-    "price": 10000,
-    "max": 20
-  },
-  {
-    "id": "pagina",
-    "name": "Página adicional",
-    "price": 15000,
-    "max": 20
-  },
-  {
-    "id": "logo",
-    "name": "Diseño de logotipo básico",
-    "price": 10000,
-    "max": 1
-  },
-  {
-    "id": "animaciones",
-    "name": "Animaciones avanzadas",
-    "price": 20000,
-    "max": 1
-  },
-  {
-    "id": "banner",
-    "name": "Banner personalizado",
-    "price": 10000,
-    "max": 20
-  },
-  {
-    "id": "catalogo",
-    "name": "Catálogo digital básico",
-    "price": 30000,
-    "max": 1
-  },
-  {
-    "id": "webpay",
-    "name": "Integración Webpay estándar",
-    "price": 50000,
-    "max": 1
-  },
-  {
-    "id": "carrito",
-    "name": "Carrito de compras",
-    "price": 50000,
-    "max": 1,
-    "requires": [
-      "catalogo",
-      "webpay"
-    ]
-  },
-  {
-    "id": "productos10",
-    "name": "Carga de 10 productos adicionales",
-    "price": 10000,
-    "max": 20,
-    "requires": [
-      "catalogo"
-    ]
-  },
-  {
-    "id": "inventario",
-    "name": "Gestión de inventario",
-    "price": 50000,
-    "max": 1,
-    "requires": [
-      "catalogo"
-    ]
-  },
-  {
-    "id": "pedidos",
-    "name": "Gestión de pedidos",
-    "price": 80000,
-    "max": 1,
-    "requires": [
-      "carrito"
-    ]
-  },
-  {
-    "id": "reservas",
-    "name": "Sistema de reservas",
-    "price": 40000,
-    "max": 1
-  },
-  {
-    "id": "chatbot",
-    "name": "Chatbot básico",
-    "price": 20000,
-    "max": 1
-  },
-  {
-    "id": "correos",
-    "name": "Correos automatizados",
-    "price": 20000,
-    "max": 1
-  },
-  {
-    "id": "multidioma",
-    "name": "Sitio multidioma",
-    "price": 15000,
-    "max": 1
-  },
-  {
-    "id": "login",
-    "name": "Registro e inicio de sesión",
-    "price": 40000,
-    "max": 1
-  },
-  {
-    "id": "cotizador",
-    "name": "Cotizador automático",
-    "price": 50000,
-    "max": 1
-  },
-  {
-    "id": "seo",
-    "name": "SEO avanzado inicial",
-    "price": 40000,
-    "max": 1
-  }
-];
+// =====================================================================
+// IMPULSE STUDIO · Edge Function «webpay»
+// Cobra con Webpay Plus la primera mitad de una cotización guardada.
+//
+// La cotización la calcula y la guarda «enviar-solicitud» con su propia
+// lista de precios. Aquí solo llega su identificador: el monto se lee de la
+// base y nunca del navegador. Cada pago queda unido a su cotización, y una
+// cotización se paga una sola vez (índice impulse_webpay_un_pago).
+//
+// Secretos de la función en Supabase (guía completa en WEBPAY.md):
+//   WEBPAY_MODE             off | test | validacion | live | pausa
+//   WEBPAY_LIVE_CODE        código de comercio productivo, 12 dígitos
+//   WEBPAY_LIVE_KEY         llave secreta productiva
+//   WEBPAY_VALIDATION_PASS  código temporal para la compra de prueba de $50
+// SUPABASE_URL y SUPABASE_SERVICE_ROLE_KEY los entrega Supabase solo.
+//
+// Pedidos del sitio (POST, JSON):
+//   { action: 'availability' }               ¿se puede pagar hoy?
+//   { action: 'cotizacion', id }             detalle y estado del pago (también con los pagos apagados)
+//   { action: 'pagar', id }                  crea la orden y devuelve a dónde ir
+//   { action: 'status', id }                 resultado de una orden sin cotización
+//   { action: 'validate50', pass, confirm }  compra real de $50 que pide Transbank
+// /return recibe a la persona cuando vuelve de Webpay.
+// =====================================================================
+const SITIO = 'https://impulsestudio.cl';
+const HORA = 3600_000, MAX_INTENTOS_HORA = 10; // órdenes por cotización
+const cabeceras = {
+  'Access-Control-Allow-Origin': SITIO, 'Access-Control-Allow-Headers': 'content-type', 'Access-Control-Allow-Methods': 'POST, OPTIONS',
+  'Cache-Control': 'no-store', 'Referrer-Policy': 'no-referrer'
+};
+const responder = (datos, status = 200) => Response.json(datos, { headers: cabeceras, status });
+/* La vuelta de Webpay siempre termina en la página de la cotización */
+const volver = (orden) => new Response(null, { status: 303, headers: { ...cabeceras, Location: SITIO + '/cotizacion/' +
+  (orden && !orden.live ? '?webpay=test' : '') + '#' + (orden?.solicitud_id || 'webpay=' + (orden?.session_id || 'unknown')) } });
 
+const huella = async (t) => Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t))), (x) => x.toString(16).padStart(2, '0')).join('');
+const alAzar = (n) => crypto.randomUUID().replaceAll('-', '').slice(0, n);
+const esToken = (t) => typeof t === 'string' && /^[a-zA-Z0-9_-]{32,128}$/.test(t);
+const esId = (t) => typeof t === 'string' && /^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/.test(t);
 
-function quote({plan, extras, clp}) {
-  const base = catalog.find(x=>x.included && x.id===plan);
-  if (!base || !extras || typeof extras!=='object' || Array.isArray(extras)) return;
-  const lines = [{name:base.name, price:base.price}];
-  for (const [id,n] of Object.entries(extras)) {
-    const x = catalog.find(x=>!x.included && x.id===id);
-    if (!x || base.included.includes(id) || !Number.isInteger(n) || n<1 || n>x.max) return;
-    if (x.requires?.some(r=>!base.included.includes(r) && !Object.hasOwn(extras,r))) return;
-    // Una mejora reemplaza a su versión básica: no se aceptan las dos y, si el plan trae la básica, se descuenta.
-    if (x.upgrade && extras[x.upgrade]) return;
-    const basic = x.upgrade && base.included.includes(x.upgrade) ? catalog.find(y=>y.id===x.upgrade).price : 0;
-    lines.push({name:x.name+' × '+n,price:(x.price-basic)*n});
-  }
-  const total = lines.reduce((s,x)=>s+x.price,0);
-  if (total!==clp || !Number.isSafeInteger(total) || total<=0) return;
-  const amount = Math.floor(total/2);
-  return {total,amount,balance:total-amount};
-}
+/* Lo que se muestra de un pago. Nunca sale el token ni la tarjeta completa. */
+const recibo = (o) => o && {
+  estado: o.state, monto: o.amount, saldo: o.cart?.balance ?? null, orden: o.buy_order, live: o.live,
+  autorizacion: o.authorization ?? null, fecha: o.paid_at ?? null, tipo: o.payment_type ?? null,
+  cuotas: o.installments ?? 0, tarjeta: o.card_last4 ?? null, validacion: o.cart?.kind === 'validation'
+};
 
+async function atender(req) {
+  const env = (k) => Deno.env.get(k)?.trim();
+  const base = env('SUPABASE_URL'), clave = env('SUPABASE_SERVICE_ROLE_KEY');
+  const modo = env('WEBPAY_MODE') || 'off';
+  const live = modo !== 'test';
+  // Las credenciales de prueba son públicas: solo sirven en el simulador de Transbank.
+  const comercio = live ? env('WEBPAY_LIVE_CODE') : '597055555532';
+  const secreto = live ? env('WEBPAY_LIVE_KEY') : '579B532A7440BB0C9079DED94D31EA1615BACEB56610332264630D42D0A36B1C';
+  const host = live ? 'https://webpay3g.transbank.cl' : 'https://webpay3gint.transbank.cl';
+  // «pausa» no crea órdenes, pero recibe a quien ya estaba pagando.
+  const abierto = !live || (['validacion', 'live', 'pausa'].includes(modo) && /^[0-9]{12}$/.test(comercio || '') && comercio !== '597055555532' && !!secreto);
+  const retorno = new URL(req.url).pathname.endsWith('/return');
 
-const site = 'https://impulsestudio.cl';
-const headers = {'Access-Control-Allow-Origin':site,'Access-Control-Allow-Headers':'content-type',
-  'Access-Control-Allow-Methods':'POST, OPTIONS','Cache-Control':'no-store','Referrer-Policy':'no-referrer'};
-const send = (data,status=200)=>Response.json(data,{headers,status});
-const back = (id='unknown')=>new Response(null,{status:303,headers:{...headers,Location:site+'/#webpay='+id}});
-const digest = async t=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t))),x=>x.toString(16).padStart(2,'0')).join('');
-const valid = t=>typeof t==='string' && /^[a-zA-Z0-9_-]{32,128}$/.test(t);
-
-async function handler(req){
-  const env=k=>Deno.env.get(k);
-  const base=env('SUPABASE_URL'), key=env('SUPABASE_SERVICE_ROLE_KEY');
-  const live=env('WEBPAY_MODE')==='live';
-  const prefix=live?'WEBPAY_LIVE_':'WEBPAY_TEST_';
-  // Transbank public simulator only. Never reuse simulator defaults in production.
-  const code=live?env(prefix+'CODE'):'597055555532';
-  const secret=live?env(prefix+'KEY'):'579B532A7440BB0C9079DED94D31EA1615BACEB56610332264630D42D0A36B1C';
-  const host=live?'https://webpay3g.transbank.cl':'https://webpay3gint.transbank.cl';
-  const path=new URL(req.url).pathname;
-  const callback=path.endsWith('/return');
-  async function db(filter,method='GET',data){
-    const r=await fetch(base+'/rest/v1/impulse_webpay?'+filter,{
-      method,headers:{apikey:key,Authorization:'Bearer '+key,'Content-Type':'application/json',Prefer:'return=representation'},
-      body:JSON.stringify(data),signal:AbortSignal.timeout(6000)});
-    if(!r.ok) throw Error('Storage');
-    return (await r.json())[0];
-  }
-  async function tbk(method,token='',data){
-    const r=await fetch(host+'/rswebpaytransaction/api/webpay/v1.2/transactions'+(token?'/'+token:''),{
-      method,headers:{'Tbk-Api-Key-Id':code,'Tbk-Api-Key-Secret':secret,'Content-Type':'application/json'},
-      redirect:'error',body:JSON.stringify(data),signal:AbortSignal.timeout(12000)});
-    if(!r.ok) throw Error('Gateway');
+  /* Base de datos, por la API REST de Supabase */
+  async function tabla(ruta, method = 'GET', datos) {
+    const r = await fetch(base + '/rest/v1/' + ruta, {
+      method, headers: { apikey: clave, Authorization: 'Bearer ' + clave, 'Content-Type': 'application/json', Prefer: 'return=representation' },
+      redirect: 'error', body: JSON.stringify(datos), signal: AbortSignal.timeout(6000)
+    });
+    if (!r.ok) throw Object.assign(Error('base'), { choque: r.status === 409 });
     return r.json();
   }
-  let order;
-  try{
-    if(req.method==='OPTIONS') return new Response(null,{headers});
-    if(!base||!key||!code||!secret) return callback?back():send({},503);
-    if(callback){
-      const form=req.method==='POST'?await req.formData():new URL(req.url).searchParams;
-      const token=form.get('token_ws')||form.get('TBK_TOKEN');
-      if(!valid(token)) return back();
-      const filter='token_hash=eq.'+await digest(token)+'&live=eq.'+live;
-      order=await db(filter);
-      if(!order) return back();
-      if(order.state==='pending' && !form.get('token_ws')){
-        if(form.get('TBK_ORDEN_COMPRA')!==order.buy_order || form.get('TBK_ID_SESION')!==order.session_id) return back();
-        await db(filter+'&state=eq.pending','PATCH',{state:'cancelled'});
-        return back(order.session_id);
+  const ordenes = (filtro, method, datos) => tabla('impulse_webpay?' + filtro, method, datos);
+  async function transbank(method, token = '', datos) {
+    const r = await fetch(host + '/rswebpaytransaction/api/webpay/v1.2/transactions' + (token && '/' + token), {
+      method, headers: { 'Tbk-Api-Key-Id': comercio, 'Tbk-Api-Key-Secret': secreto, 'Content-Type': 'application/json' },
+      redirect: 'error', body: JSON.stringify(datos), signal: AbortSignal.timeout(12000)
+    });
+    if (!r.ok) throw Error('transbank');
+    return r.json();
+  }
+
+  /* Pide la transacción a Transbank y guarda la orden con la huella del token */
+  async function crear(nueva) {
+    const session_id = crypto.randomUUID();
+    const { token, url } = await transbank('POST', '', { buy_order: nueva.buy_order, session_id, amount: nueva.amount, return_url: base + '/functions/v1/webpay/return' });
+    if (!esToken(token) || new URL(url).origin !== host) throw Error('transbank');
+    await ordenes('', 'POST', { ...nueva, session_id, live, token_hash: await huella(token) });
+    return responder({ url, token, live, monto: nueva.amount, orden: nueva.buy_order });
+  }
+  /* Confirma con Transbank una orden en proceso y guarda cómo quedó.
+     Si ya estaba confirmada, PUT falla y GET dice el resultado: se puede repetir sin cobrar dos veces. */
+  async function confirmar(o, token) {
+    let tx;
+    try { tx = await transbank('PUT', token); } catch { tx = await transbank('GET', token); }
+    if (tx.buy_order !== o.buy_order || tx.session_id !== o.session_id || tx.amount !== o.amount) return o;
+    let cambio;
+    if (tx.status === 'AUTHORIZED' && tx.response_code === 0 && tx.authorization_code) {
+      const tarjeta = String(tx.card_detail?.card_number ?? '').slice(-4);
+      cambio = {
+        state: 'paid', authorization: tx.authorization_code, paid_at: tx.transaction_date || new Date().toISOString(),
+        installments: Number.isInteger(tx.installments_number) ? tx.installments_number : 0,
+        payment_type: typeof tx.payment_type_code === 'string' ? tx.payment_type_code.slice(0, 4) : null,
+        card_last4: /^\d{4}$/.test(tarjeta) ? tarjeta : null
+      };
+    } else if (['FAILED', 'REVERSED', 'NULLIFIED'].includes(tx.status)) cambio = { state: 'failed' };
+    else if (tx.status === 'INITIALIZED' && Date.now() - Date.parse(o.created_at) > HORA) cambio = { state: 'cancelled' }; // nunca se confirmó: no hay cobro
+    if (!cambio) return o;
+    const { token: _, ...cart } = o.cart;
+    const [fila] = await ordenes('buy_order=eq.' + o.buy_order + '&state=eq.processing', 'PATCH', { ...cambio, cart });
+    if (fila?.state === 'paid' && fila.solicitud_id) await avisar(base, clave, fila.buy_order);
+    return fila || o;
+  }
+  /* Una orden que quedó en proceso (se cortó la conexión con Transbank) se vuelve a consultar al mirarla */
+  const alDia = async (o) => o?.state === 'processing' && abierto && esToken(o.cart?.token) ? await confirmar(o, o.cart.token).catch(() => o) : o;
+
+  let orden;
+  try {
+    if (req.method === 'OPTIONS') return new Response(null, { headers: cabeceras });
+    if (!base || !clave || (retorno && !abierto)) return retorno ? volver() : responder({ error: 'apagado' }, 503);
+    const marca = abierto ? await huella(comercio) : '';
+    /* Las ventas se abren solo si este mismo comercio ya aprobó la compra de $50 */
+    const validado = async () => abierto && (await ordenes('select=buy_order&live=eq.true&state=eq.paid&amount=eq.50&cart->>kind=eq.validation&cart->>merchant=eq.' + marca + '&limit=1')).length > 0;
+    const vende = async () => modo === 'live' && await validado();
+
+    /* ---------- vuelta desde Webpay ---------- */
+    if (retorno) {
+      const datos = req.method === 'POST' ? await req.formData() : new URL(req.url).searchParams;
+      const token = datos.get('token_ws') || datos.get('TBK_TOKEN'), sesion = datos.get('TBK_ID_SESION');
+      if (!esToken(token) && !esId(sesion)) return volver();
+      const filtro = (esToken(token) ? 'token_hash=eq.' + await huella(token) : 'session_id=eq.' + sesion) + '&live=eq.' + live, pendiente = filtro + '&state=eq.pending';
+      const [fila] = await ordenes(filtro);
+      if (!fila || fila.cart?.merchant !== marca) return volver();
+      orden = fila;
+      // Solo un pago normal vuelve con token_ws y nada más. Con los datos TBK_ la persona anuló, se le acabó el tiempo o falló el formulario.
+      if (!datos.get('token_ws') || datos.get('TBK_TOKEN')) {
+        if (datos.get('TBK_ORDEN_COMPRA') === orden.buy_order && sesion === orden.session_id) await ordenes(pendiente, 'PATCH', { state: 'cancelled' });
+        return volver(orden);
       }
-      const claim=order.state==='pending' && await db(filter+'&state=eq.pending','PATCH',{state:'processing'});
-      if(claim || order.state==='processing'){
-        let tx;
-        try{tx=await tbk(claim?'PUT':'GET',token);}
-        catch{tx=await tbk('GET',token);}
-        if(tx.buy_order===order.buy_order && tx.session_id===order.session_id && tx.amount===order.amount){
-          if(tx.status==='AUTHORIZED' && tx.response_code===0 && tx.authorization_code){
-            await db(filter+'&state=eq.processing','PATCH',{state:'paid',authorization:tx.authorization_code,paid_at:tx.transaction_date||new Date().toISOString(),
-              installments:Number.isInteger(tx.installments_number)?tx.installments_number:0,payment_type:typeof tx.payment_type_code==='string'?tx.payment_type_code.slice(0,4):null});
-          }else if(tx.status==='FAILED'){
-            await db(filter+'&state=eq.processing','PATCH',{state:'failed'});
-          }
+      if (orden.state === 'pending') {
+        try {
+          // Solo una vuelta toma la orden. El token queda en la fila mientras se confirma.
+          const [tomada] = await ordenes(pendiente, 'PATCH', { state: 'processing', cart: { ...orden.cart, token } });
+          orden = tomada || orden;
+        } catch (e) {
+          if (!e.choque) throw e;
+          // Otra orden de la misma cotización ya se pagó: esta no se confirma, así que no se cobra
+          await ordenes(pendiente, 'PATCH', { state: 'cancelled' });
+          return volver(orden);
         }
       }
-      return back(order.session_id);
+      if (orden.state === 'processing') orden = await confirmar(orden, token);
+      return volver(orden);
     }
-    if(req.method!=='POST'||req.headers.get('origin')!==site) return send({},403);
-    const input=await req.json().catch(()=>null);
-    if(input?.action==='status' && /^[0-9a-f-]{36}$/.test(input.id)){
-      const row=await db('session_id=eq.'+input.id);
-      if(!row) return send({},404);
-      const {state,amount,buy_order,authorization,paid_at,live,installments}=row;
-      const balance=row.cart?.kind==='deposit' ? row.cart.balance : null;
-      return send({state,amount,buy_order,authorization,paid_at,live,installments,balance});
+
+    /* ---------- pedidos del sitio ---------- */
+    if (req.method !== 'POST' || req.headers.get('origin') !== SITIO) return responder({ error: 'origen' }, 403);
+    const pedido = await req.json().catch(() => null);
+    const accion = pedido?.action;
+    if (accion === 'availability') {
+      const listo = await validado();
+      return responder({ sales: modo === 'live' && listo, validation: modo === 'validacion' && abierto && !listo && /^[a-f0-9]{32}$/i.test(env('WEBPAY_VALIDATION_PASS') || '') });
     }
-    const pricing=input && quote(input);
-    if(!pricing) return send({},400);
-    const {plan,extras}=input, {amount,total,balance}=pricing;
-    if(input.action==='quote') return send({...pricing,live});
-    if(input.action!=='create'||input.live!==live||input.deposit!==amount) return send({},400);
-    const session_id=crypto.randomUUID(), buy_order='IS'+crypto.randomUUID().replaceAll('-','').slice(0,22);
-    const {token,url}=await tbk('POST','',{buy_order,session_id,amount,return_url:base+'/functions/v1/webpay/return'});
-    if(!valid(token)||new URL(url).origin!==host) return send({},502);
-    const cart={plan,extras,kind:'deposit',total,balance};
-    if(!await db('','POST',{buy_order,session_id,amount,cart,token_hash:await digest(token),live})) throw Error();
-    return send({url,token,buy_order,amount,live});
-  }catch{return callback?back(order?.session_id):send({},502);}
+
+    if (accion === 'cotizacion' || accion === 'pagar') {
+      if (!esId(pedido.id)) return responder({ error: 'formato' }, 400);
+      const [solicitud] = await tabla('impulse_solicitudes?select=id,folio,creado_en,cotizacion&cotizacion=not.is.null&id=eq.' + pedido.id);
+      if (!solicitud) return responder({ error: 'no_existe' }, 404);
+      const c = solicitud.cotizacion;
+      const intentos = await ordenes('solicitud_id=eq.' + solicitud.id + '&live=eq.' + live + '&order=created_at.desc');
+      const vigente = await alDia(intentos.find((o) => o.state === 'paid') || intentos.find((o) => o.state === 'processing'));
+      const pago = ['paid', 'processing'].includes(vigente?.state) ? vigente : undefined;
+      const bien = Number.isSafeInteger(c.total) && c.total > 0 && c.anticipo === Math.floor(c.total / 2) && c.saldo === c.total - c.anticipo;
+      const pagable = c.pagable === true && bien && !pago;
+      if (accion === 'cotizacion') {
+        const ultimo = vigente || intentos.find((o) => o.state !== 'pending');
+        return responder({
+          folio: solicitud.folio, fecha: solicitud.creado_en, lineas: c.lineas, total: c.total, anticipo: c.anticipo, saldo: c.saldo,
+          desde: c.desde, pendiente: c.pendiente, mensual: c.mensual, pagable: c.pagable === true,
+          pago: ultimo ? recibo(ultimo) : null, pagar: pagable && (!live || await vende()), live
+        });
+      }
+      if (pago) return responder({ error: 'pagada' }, 409);
+      if (!pagable) return responder({ error: 'por_confirmar' }, 400);
+      if (live && !await vende()) return responder({ error: 'cerrado' }, 403);
+      if (intentos.filter((o) => Date.now() - Date.parse(o.created_at) < HORA).length >= MAX_INTENTOS_HORA) return responder({ error: 'limite' }, 429);
+      return await crear({
+        buy_order: solicitud.folio + '-' + alAzar(12), amount: c.anticipo, solicitud_id: solicitud.id,
+        cart: { kind: 'deposit', merchant: marca, total: c.total, balance: c.saldo }
+      });
+    }
+
+    if (accion === 'status') {
+      if (!esId(pedido.id)) return responder({ error: 'formato' }, 400);
+      const [fila] = await ordenes('session_id=eq.' + pedido.id);
+      return fila ? responder(recibo(await alDia(fila))) : responder({ error: 'no_existe' }, 404);
+    }
+
+    if (accion === 'validate50') {
+      // Una orden por código temporal. El monto es fijo y no viene del navegador.
+      const codigo = env('WEBPAY_VALIDATION_PASS');
+      if (modo !== 'validacion' || !abierto || !/^[a-f0-9]{32}$/i.test(codigo || '') || typeof pedido.pass !== 'string' || await huella(pedido.pass) !== await huella(codigo)) return responder({ error: 'codigo' }, 403);
+      if (pedido.confirm !== 50 || Object.keys(pedido).length !== 3) return responder({ error: 'formato' }, 400);
+      const buy_order = 'IV' + (await huella('validation:' + marca + ':' + codigo)).slice(0, 22);
+      if (await validado() || (await ordenes('select=buy_order&buy_order=eq.' + buy_order)).length) return responder({ error: 'usado' }, 409);
+      return await crear({ buy_order, amount: 50, cart: { kind: 'validation', merchant: marca, total: 50 } });
+    }
+    return responder({ error: 'formato' }, 400);
+  } catch { return retorno ? volver(orden) : responder({ error: 'servidor' }, 502); }
 }
 
-Deno.serve(handler);
+/* «enviar-solicitud» manda el comprobante a la persona y el aviso al equipo.
+   Si falla, el pago ya quedó guardado: la vuelta al sitio no se detiene. */
+async function avisar(base, clave, orden) {
+  const envio = fetch(base + '/functions/v1/enviar-solicitud', {
+    method: 'POST', headers: { Authorization: 'Bearer ' + clave, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ pago: orden }), signal: AbortSignal.timeout(20000)
+  }).then((r) => { if (!r.ok) console.error('aviso de pago', orden, r.status); }, (e) => console.error('aviso de pago', orden, String(e)));
+  if (globalThis.EdgeRuntime?.waitUntil) globalThis.EdgeRuntime.waitUntil(envio); else await envio;
+}
+
+Deno.serve(atender);

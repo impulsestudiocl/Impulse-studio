@@ -1,9 +1,22 @@
 # Registro de cambios
 
+## V8 · 2026-12-30 · Más clara, más liviana y con pago por cotización
+
+- **Portada:** el titular ocupa el ancho, abajo dice qué hacemos, para quién, desde cuánto y con cuánto se comienza. Sin pantalla de carga, barra de avance, cursor propio ni títulos que aparecen al bajar.
+- **Solucar Más:** caso destacado en la portada y página propia, con capturas nuevas de la tienda publicada.
+- **Planes:** cada uno muestra su precio y las dos mitades. El detalle y la comparación se abren aparte.
+- **Cotizador:** plan, extras y mantención en un solo recorrido, con el total y la primera mitad siempre a la vista.
+- **Cotización con número:** al enviarla, el cliente recibe un número y un enlace para volver a verla en `/cotizacion/`.
+- **Webpay por cotización:** el pago de la primera mitad se hace desde esa página y queda unido a ella. El monto sale de la base de datos, no se paga dos veces y el comprobante llega por correo.
+- **Reels:** «Ideas en movimiento» muestra cinco videos con el reproductor oficial de TikTok, que se carga solo al abrir uno. Instagram y TikTok quedan enlazados en el pie y en los datos para Google.
+- **Google:** título, descripción e imagen para compartir nuevos, datos estructurados de la empresa, los planes y el caso.
+- **Navidad:** gorro, cinta y árbol se cargan solo en diciembre.
+- **Limpieza:** se retiran la versión experimental, las tres páginas conceptuales antiguas y los videos, imágenes, estilos y código que ya nadie usaba. Todo sigue en el historial de Git.
+
 ## V7 · 2026-12-21 · Oferta definitiva, condiciones y fundadores
 
 - El gorro del logotipo ahora es verde y el titular de la portada queda sin estrella.
-- **Experiencia 360° retirada:** página, plan, demo y textos. Su dirección antigua lleva a los planes. Queda completa en la etiqueta `v6-respaldo`.
+- **Experiencia 360° retirada:** página, plan, demo y textos. Su dirección antigua lleva a los planes. Queda completa en el historial de Git.
 - **Servicios:** cada uno dice qué incluye y hasta dónde llega. Mantenciones con 30 minutos, 1 hora y 2 horas de cambios al mes.
 - **Condiciones comerciales y privacidad:** dos páginas nuevas en español e inglés, enlazadas desde el pie, los planes y el formulario. Garantía técnica de 60 días.
 - **Fundadores:** sección con su foto, cargos y estudios. Datos de Impulse Studio SpA en el pie y en las páginas legales.

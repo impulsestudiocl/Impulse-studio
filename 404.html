@@ -4,29 +4,43 @@
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Página no encontrada · Impulse Studio</title>
 <meta name="robots" content="noindex">
-<link rel="icon" href="favicon.svg?v=20261221" type="image/svg+xml">
+<link rel="icon" href="/favicon.svg?v=20261221" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png?v=20261221" sizes="32x32" type="image/png">
+<!-- GitHub Pages muestra este archivo en cualquier dirección que no existe: por eso las rutas parten con «/». -->
 <style>
-@font-face{font-family:'Anton';src:url('assets/fonts/anton-latin.woff2') format('woff2');font-display:swap}
-@font-face{font-family:'Inter';src:url('assets/fonts/inter-latin-var.woff2') format('woff2');font-weight:400 700;font-display:swap}
-body{margin:0;min-height:100svh;display:grid;place-items:center;background:#0b0d0a;color:#efede5;font-family:Inter,system-ui,sans-serif;text-align:center;padding:2rem}
-h1{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(4rem,18vw,12rem);line-height:.85;margin:0}
-h1 span{color:#3fcf47}
-p{color:#a3a799;margin:1.5rem 0 2rem}
-a{display:inline-block;padding:1rem 1.5rem;border-radius:999px;background:#3fcf47;color:#0b0d0a;font-weight:600;text-decoration:none}
-a:focus-visible{outline:2px solid #efede5;outline-offset:3px}
+@font-face{font-family:'Anton';src:url('/assets/fonts/anton-latin.woff2') format('woff2');font-display:swap}
+@font-face{font-family:'Inter';src:url('/assets/fonts/inter-latin-var.woff2') format('woff2');font-weight:400 700;font-display:swap}
+:root{--bg:#fff;--text:#121410;--muted:#575b52;--accent:#12801a;--on:#fff}
+:root[data-theme=dark]{--bg:#121410;--text:#f3f1ea;--muted:#a9ad9f;--accent:#3fcf47;--on:#121410;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+body{min-height:100svh;display:flex;flex-direction:column;padding:28px clamp(20px,4vw,56px) clamp(40px,8vw,96px);background:var(--bg);color:var(--text);font:400 1.125rem/1.6 Inter,system-ui,sans-serif}
+.logo{width:190px}.logo img{display:block;width:100%;height:auto}
+:root:not([data-theme=dark]) .oscuro,:root[data-theme=dark] .claro{display:none!important}
+main{margin-top:auto}
+h1{max-width:14ch;font:400 clamp(3rem,9vw,7.5rem)/1 Anton,Impact,sans-serif;text-transform:uppercase;text-wrap:balance}
+h1 b{font-weight:400;color:var(--accent)}
+p{max-width:40ch;margin:1.25rem 0 2rem;color:var(--muted)}
+.acciones{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 1.75rem}
+a{color:inherit;font-weight:600;text-underline-offset:.35em;text-decoration-color:var(--accent);text-decoration-thickness:2px}
+.btn{padding:.9rem 1.6rem;border-radius:999px;background:var(--accent);color:var(--on);text-decoration:none}
+a:focus-visible{outline:3px solid var(--accent);outline-offset:4px;border-radius:4px}.btn:focus-visible{border-radius:999px}
 </style>
+<script>
+(function(r){var t,l;try{t=localStorage.getItem('impulse-theme');l=localStorage.getItem('impulse-lang')}catch(e){}
+if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+r.dataset.theme=t;if(l==='en')r.lang='en'})(document.documentElement);
+</script>
 </head>
 <body>
-<main><h1>Error <span>404</span></h1><p id="m">Esta página no se hizo notar. Volvamos al inicio.</p><a id="home" href="./">Ir a Impulse Studio</a></main>
+<a class="logo" href="/"><img class="claro" src="/assets/img/marca/logo-claro.webp" alt="Impulse Studio" width="480" height="86"><img class="oscuro" src="/assets/img/marca/logo-oscuro.webp" alt="Impulse Studio" width="480" height="86"></a>
+<main>
+  <h1 data-en="This page didn’t get noticed">Esta página no se hizo notar</h1>
+  <p data-en="The address changed or no longer exists. From here you can keep browsing.">La dirección cambió o ya no existe. Desde aquí puedes seguir.</p>
+  <div class="acciones"><a class="btn" href="/" data-en="Go to the home page">Ir al inicio</a><a href="/#precios" data-en="See plans and prices">Ver planes y precios</a></div>
+</main>
 <script>
-/* GitHub Pages sirve este archivo en cualquier ruta inexistente: se calcula la raíz del sitio
-   (en *.github.io la primera carpeta es el nombre del repositorio) para que el enlace funcione. */
-(function(){var base='/';if(/\.github\.io$/.test(location.hostname)){var seg=location.pathname.split('/')[1];if(seg)base='/'+seg+'/';}
-document.getElementById('home').href=base;
-var en=false;try{en=localStorage.getItem('impulse-lang')==='en'}catch(e){}
-if(en){document.documentElement.lang='en';document.title='Page not found · Impulse Studio';
-document.getElementById('m').textContent="This page didn't make itself noticed. Let's go back home.";
-document.getElementById('home').textContent='Go to Impulse Studio';}})();
+if(document.documentElement.lang==='en'){document.title='Page not found · Impulse Studio';document.querySelectorAll('[data-en]').forEach(function(e){e.textContent=e.dataset.en})}
+document.querySelector('h1').insertAdjacentHTML('beforeend','<b>.</b>');
 </script>
 </body>
 </html>
