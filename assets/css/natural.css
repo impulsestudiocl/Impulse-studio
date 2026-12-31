@@ -1,20 +1,18 @@
 /* Aspecto más natural: menos adornos repetidos (brillos, insignias, íconos, numeraciones, píldoras). */
 /* Fondos sin brillos ni puntos */
 .hero::before{background:none!important}
-.hero-glow,.hero-media::before{display:none!important}
-.xmas-campaign::before,.xmas-campaign::after{display:none!important}
+.hero-glow,.hero-media::before{display:none!important}
 .hero-media .hero-frame{box-shadow:0 18px 40px -28px rgba(0,0,0,.45)!important}
 /* Showreel: texto simple en vez de la insignia giratoria */
 .reel-badge{position:static!important;width:auto!important;aspect-ratio:auto!important;border-radius:0!important;background:none!important;color:var(--text)!important;box-shadow:none!important;margin-top:.9rem;padding:0;font-size:.9rem;font-weight:600;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
 .reel-badge svg{display:none}
-.reel-badge:hover{color:var(--accent)!important}
-.xmas-date{border:0!important;padding:0!important;color:#dbe9d2!important;font-weight:500!important}
+.reel-badge:hover{color:var(--accent)!important}
 /* Tarjetas: listas sin ticks */
 .offer-top span:first-child{display:none}
 .offer-card li{padding-left:0!important}
 .offer-card li:before{content:none!important}
 .offer-card li+li{border-top:1px solid var(--line);padding-top:.6rem}
-.xmas-quote,.offer-card a{border-top:0!important;justify-content:flex-start!important;text-decoration:underline;text-underline-offset:4px}
+.offer-card a{border-top:0!important;justify-content:flex-start!important;text-decoration:underline;text-underline-offset:4px}
 /* Pasos: sin íconos, líneas ni números en verde */
 .steps li{border-top:0!important;padding-top:0!important}
 .steps li::before{display:none!important}

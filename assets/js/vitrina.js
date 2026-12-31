@@ -66,8 +66,12 @@
     openLink.setAttribute('data-titulo', tabs[idx].getAttribute('data-brand'));
     openLink.querySelector('b').textContent = tabs[idx].getAttribute('data-brand');
   }
+  /* Cada muestra dice qué es: un cliente o un proyecto conceptual */
+  var NOTA = { cliente: { es: 'Cliente real.', en: 'Real client.' }, conceptual: { es: 'Proyecto conceptual del estudio.', en: 'Concept project by our studio.' } };
+  var note = document.getElementById('vtNote');
   function paintLabel() {
     paintOpen();
+    if (note) note.textContent = NOTA[tabs[idx].getAttribute('data-tipo')][I.lang === 'en' ? 'en' : 'es'];
     if (brand) brand.textContent = tabs[idx].getAttribute('data-brand') || '';
     if (rubro) rubro.textContent = tabs[idx].querySelector('.vt-tab-name').textContent;
   }

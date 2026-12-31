@@ -1,9 +1,14 @@
 # Pendientes
 
-Actualizado el 30-12-2026 (V9). El sitio funciona mientras tanto: esto depende de los fundadores.
+Actualizado el 30-12-2026 (V10). El sitio funciona mientras tanto: esto depende de los fundadores.
 
 ## Confirmar
 
+- [ ] **Publicar la V10:** primero el sitio y enseguida las funciones `enviar-solicitud` y `webpay`. Pasos en `WEBPAY.md`.
+- [ ] **Segunda mitad:** tener listos los datos de transferencia para mandarlos al cliente cuando apruebe. El sitio no los muestra.
+- [ ] **Logo gratis:** contar a mano los 5 cupos. Al llenarse, `activo: false` en `config/precios.js` → `logoGratis`, ejecutar `generar.js` y `catalogo-webpay.cjs`, y desplegar `enviar-solicitud`.
+- [ ] **Mantención Media:** incluye renovar dominio y hosting. Revisar que $30.000 al mes cubra ese costo.
+- [ ] **Condiciones de la V10:** revisar el pago en dos mitades, los plazos de 3, 5 y 7 días y el logo gratis antes de publicar.
 - [ ] **Condiciones y privacidad** (`/condiciones/` y `/privacidad/`): leerlas y aprobarlas. Privacidad suma el pago con Webpay.
 - [ ] **Límites de cada servicio** (`config/precios.js` → `alcance`). Son una propuesta:
   - Página: hasta 4 secciones. Banner: versión computador y celular, 1 ronda.

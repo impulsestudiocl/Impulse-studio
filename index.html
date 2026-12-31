@@ -35,7 +35,7 @@
 
 <link rel="preload" href="assets/fonts/anton-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/img/vitrina/selvatica.webp?v=1ab9de8f" imagesrcset="assets/img/vitrina/selvatica-780.webp 780w, assets/img/vitrina/selvatica.webp 1440w" imagesizes="(max-width:760px) 88vw, (max-width:1100px) 80vw, 720px" as="image" type="image/webp" fetchpriority="high">
+<link rel="preload" href="assets/img/vitrina/solucar.webp?v=4459d88a" imagesrcset="assets/img/vitrina/solucar-780.webp 780w, assets/img/vitrina/solucar.webp 1440w" imagesizes="(max-width:760px) 88vw, (max-width:1100px) 80vw, 720px" as="image" type="image/webp" fetchpriority="high">
 
 <script>
 /* Tema, idioma y pantalla de carga: se resuelven antes de pintar. */
@@ -49,9 +49,7 @@ var seen=false;try{seen=sessionStorage.getItem('impulse-intro')==='1';sessionSto
 if(seen||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))r.classList.add('no-intro');})(document);
 </script>
 <!-- assets/css/sitio.css lo arma herramientas/generar.js uniendo los estilos de assets/css. Editar los originales y volver a generar. -->
-<link rel="stylesheet" href="assets/css/sitio.css?v=e19fa1ae">
-<!-- Navidad: fechas en config/navidad.js (se lee antes de pintar) -->
-<script src="config/navidad.js?v=3f802ab3"></script>
+<link rel="stylesheet" href="assets/css/sitio.css?v=bb765034">
 
 <script type="application/ld+json" id="ldOrg">
 {
@@ -101,7 +99,6 @@ if(seen||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matc
   <div class="wrap header-inner">
     <a class="logo" href="#inicio" aria-label="Impulse Studio, ir al inicio" data-i18n-attr="aria-label:logoHome">
       <img class="logo-l" src="assets/img/marca/logo-claro.webp?v=8c4eef06" alt="Impulse Studio" width="480" height="86"><img class="logo-d" src="assets/img/marca/logo-oscuro.webp?v=8dcbcb24" alt="" width="480" height="86">
-      <span class="logo-hat" data-navidad aria-hidden="true"></span>
     </a>
     <nav class="nav" aria-label="Navegación principal" data-i18n-attr="aria-label:navMain">
       <ul class="nav-list" id="navList">
@@ -155,7 +152,7 @@ if(seen||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matc
         <p class="hv-kicker" data-i18n="heroKicker"><span>Páginas web a medida</span> <span class="hv-k2">· Estudio chileno</span></p>
         <h1 class="hv-title" id="heroTitle"><span class="hv-mask"><span class="hv-in" data-i18n="heroTitle">Ideas que se<br>hacen notar.</span></span></h1>
         <p class="hv-lead" data-i18n="heroLead">Creamos páginas web y tiendas online a medida para que tus clientes te conozcan, te escriban y te compren.</p>
-        <p class="hv-cta"><a class="btn" href="#precios" data-track="cta_click" data-label="portada_planes"><span data-i18n="heroPlans">Ver planes desde $99.990</span></a> <a class="hv-more" href="#proyectos" data-track="cta_click" data-label="portada_proyectos"><span data-i18n="heroWork">Ver trabajo para clientes</span> <span aria-hidden="true">→</span></a></p>
+        <p class="hv-cta"><a class="btn" href="#precios" data-track="cta_click" data-label="portada_planes"><span data-i18n="heroPlans">Ver planes desde $99.990</span></a> <a class="hv-more" href="#" data-wa data-track="whatsapp_click" data-label="portada"><span data-i18n="heroWa">Escríbenos por WhatsApp</span> <span aria-hidden="true">→</span></a></p>
       </div>
 
       <!-- Vitrina: muestras de páginas diseñadas por el estudio. No son enlaces. -->
@@ -164,20 +161,22 @@ if(seen||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matc
           <div class="vt-browser">
             <div class="vt-bar" aria-hidden="true">
               <span class="vt-dots"><i></i><i></i><i></i></span>
-              <span class="vt-addr"><span class="vt-addr-brand" id="vtBrand">Selvática</span><span class="vt-addr-sep">·</span><span id="vtRubro">Perfumería</span></span>
+              <span class="vt-addr"><span class="vt-addr-brand" id="vtBrand">Solucar Más</span><span class="vt-addr-sep">·</span><span id="vtRubro">Comercio electrónico</span></span>
               <span class="vt-bar-end"></span>
             </div>
             <div class="vt-screen">
               <!-- VTSLIDES:inicio -->
-              <figure class="vt-slide is-on" id="vtSlide0" role="group" aria-roledescription="diapositiva" aria-label="1 / 2"><img src="assets/img/vitrina/selvatica.webp?v=1ab9de8f" srcset="assets/img/vitrina/selvatica-780.webp 780w, assets/img/vitrina/selvatica.webp 1440w" sizes="(max-width:760px) 88vw, (max-width:1100px) 80vw, 720px" alt="Página de inicio de Selvática, una perfumería: el nombre en letras finas y un frasco verde al centro" data-alt-es="Página de inicio de Selvática, una perfumería: el nombre en letras finas y un frasco verde al centro" data-alt-en="Selvática home page, a perfume brand: the name in thin letters and a green bottle in the centre" width="1440" height="900" decoding="async" fetchpriority="high"></figure>
-              <figure class="vt-slide" id="vtSlide1" role="group" aria-roledescription="diapositiva" aria-label="2 / 2" aria-hidden="true"><img src="assets/img/vitrina/ramces.webp?v=b31dfb0e" srcset="assets/img/vitrina/ramces-780.webp 780w, assets/img/vitrina/ramces.webp 1440w" sizes="(max-width:760px) 88vw, (max-width:1100px) 80vw, 720px" alt="Página de inicio de Orión, una joyería: fondo azul noche y unos aros de oro con perla" data-alt-es="Página de inicio de Orión, una joyería: fondo azul noche y unos aros de oro con perla" data-alt-en="Orión home page, a jewellery shop: midnight blue background and gold pearl earrings" width="1440" height="900" decoding="async" loading="lazy"></figure>
+              <figure class="vt-slide is-on" id="vtSlide0" role="group" aria-roledescription="diapositiva" aria-label="1 / 3"><img src="assets/img/vitrina/solucar.webp?v=4459d88a" srcset="assets/img/vitrina/solucar-780.webp 780w, assets/img/vitrina/solucar.webp 1440w" sizes="(max-width:760px) 88vw, (max-width:1100px) 80vw, 720px" alt="Página de inicio de Solucar Más, una tienda de repuestos: buscador por patente y productos del catálogo" data-alt-es="Página de inicio de Solucar Más, una tienda de repuestos: buscador por patente y productos del catálogo" data-alt-en="Solucar Más home page, a car parts store: search by licence plate and catalogue products" width="1440" height="900" decoding="async" fetchpriority="high"></figure>
+              <figure class="vt-slide" id="vtSlide1" role="group" aria-roledescription="diapositiva" aria-label="2 / 3" aria-hidden="true"><img src="assets/img/vitrina/selvatica.webp?v=1ab9de8f" srcset="assets/img/vitrina/selvatica-780.webp 780w, assets/img/vitrina/selvatica.webp 1440w" sizes="(max-width:760px) 88vw, (max-width:1100px) 80vw, 720px" alt="Página de inicio de Selvática, una perfumería: el nombre en letras finas y un frasco verde al centro" data-alt-es="Página de inicio de Selvática, una perfumería: el nombre en letras finas y un frasco verde al centro" data-alt-en="Selvática home page, a perfume brand: the name in thin letters and a green bottle in the centre" width="1440" height="900" decoding="async" loading="lazy"></figure>
+              <figure class="vt-slide" id="vtSlide2" role="group" aria-roledescription="diapositiva" aria-label="3 / 3" aria-hidden="true"><img src="assets/img/vitrina/ramces.webp?v=b31dfb0e" srcset="assets/img/vitrina/ramces-780.webp 780w, assets/img/vitrina/ramces.webp 1440w" sizes="(max-width:760px) 88vw, (max-width:1100px) 80vw, 720px" alt="Página de inicio de Orión, una joyería: fondo azul noche y unos aros de oro con perla" data-alt-es="Página de inicio de Orión, una joyería: fondo azul noche y unos aros de oro con perla" data-alt-en="Orión home page, a jewellery shop: midnight blue background and gold pearl earrings" width="1440" height="900" decoding="async" loading="lazy"></figure>
               <!-- VTSLIDES:fin -->
             </div>
           </div>
           <div class="vt-phone" aria-hidden="true">
             <div class="vt-phone-screen">
               <!-- VTPHONES:inicio -->
-              <div class="vt-phone-shot is-on"><img src="assets/img/vitrina/selvatica-movil.webp?v=723d0d88" alt="" width="390" height="844" decoding="async" loading="lazy"></div>
+              <div class="vt-phone-shot is-on"><img src="assets/img/vitrina/solucar-movil.webp?v=c180bb0a" alt="" width="390" height="844" decoding="async" loading="lazy"></div>
+              <div class="vt-phone-shot"><img src="assets/img/vitrina/selvatica-movil.webp?v=723d0d88" alt="" width="390" height="844" decoding="async" loading="lazy"></div>
               <div class="vt-phone-shot"><img src="assets/img/vitrina/ramces-movil.webp?v=c81c1ac5" alt="" width="390" height="844" decoding="async" loading="lazy"></div>
               <!-- VTPHONES:fin -->
             </div>
@@ -186,8 +185,9 @@ if(seen||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matc
         <div class="vt-nav">
           <div class="vt-tabs" role="tablist" aria-label="Elegir página" data-i18n-attr="aria-label:vtPick">
             <!-- VTTABS:inicio -->
-            <button class="vt-tab" type="button" role="tab" id="vtTab0" aria-controls="vtSlide0" aria-selected="true" data-vt="0" data-brand="Selvática" data-demo="https://impulsestudiocl.github.io/Selvatica/"><span class="vt-tab-name" data-es="Perfumería" data-en="Perfume">Perfumería</span><span class="vt-tab-bar" aria-hidden="true"><i></i></span></button>
-            <button class="vt-tab" type="button" role="tab" id="vtTab1" aria-controls="vtSlide1" aria-selected="false" tabindex="-1" data-vt="1" data-brand="Orión"><span class="vt-tab-name" data-es="Joyería" data-en="Jewellery">Joyería</span><span class="vt-tab-bar" aria-hidden="true"><i></i></span></button>
+            <button class="vt-tab" type="button" role="tab" id="vtTab0" aria-controls="vtSlide0" aria-selected="true" data-vt="0" data-tipo="cliente" data-brand="Solucar Más" data-demo="https://solucarmas.cl/"><span class="vt-tab-name" data-es="Comercio electrónico" data-en="E-commerce">Comercio electrónico</span><span class="vt-tab-bar" aria-hidden="true"><i></i></span></button>
+            <button class="vt-tab" type="button" role="tab" id="vtTab1" aria-controls="vtSlide1" aria-selected="false" tabindex="-1" data-vt="1" data-tipo="conceptual" data-brand="Selvática" data-demo="selvatica/"><span class="vt-tab-name" data-es="Perfumería" data-en="Perfume">Perfumería</span><span class="vt-tab-bar" aria-hidden="true"><i></i></span></button>
+            <button class="vt-tab" type="button" role="tab" id="vtTab2" aria-controls="vtSlide2" aria-selected="false" tabindex="-1" data-vt="2" data-tipo="conceptual" data-brand="Orión"><span class="vt-tab-name" data-es="Joyería" data-en="Jewellery">Joyería</span><span class="vt-tab-bar" aria-hidden="true"><i></i></span></button>
             <!-- VTTABS:fin -->
           </div>
           <button class="vt-pause" id="vtPause" type="button" aria-pressed="false" aria-label="Pausar la vitrina" data-i18n-attr="aria-label:vtPause">
@@ -195,7 +195,7 @@ if(seen||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matc
             <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
           </button>
         </div>
-        <p class="vt-note"><span data-i18n="vtNote">Proyectos conceptuales del estudio.</span> <!-- VTABRIR:inicio --><a class="vt-open" href="https://impulsestudiocl.github.io/Selvatica/" data-interfaz data-sin-enlace data-titulo="Selvática" data-track="cta_click" data-label="vitrina_recorrer"><span class="vt-open-es">Recorrer </span><span class="vt-open-en" hidden>Browse </span><b>Selvática</b> <span aria-hidden="true">→</span></a><!-- VTABRIR:fin --></p>
+        <p class="vt-note"><span id="vtNote">Cliente real.</span> <!-- VTABRIR:inicio --><a class="vt-open" href="https://solucarmas.cl/" data-interfaz data-sin-enlace data-titulo="Solucar Más" data-track="cta_click" data-label="vitrina_recorrer"><span class="vt-open-es">Recorrer </span><span class="vt-open-en" hidden>Browse </span><b>Solucar Más</b> <span aria-hidden="true">→</span></a><!-- VTABRIR:fin --></p>
       </div>
     </div>
   </section>
@@ -214,13 +214,12 @@ if(seen||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matc
           <div class="gl-item is-on" role="tabpanel" id="gl-solucar" aria-labelledby="glTab-solucar">
             <div class="gl-media" data-clip="assets/video/galeria/solucar.mp4" data-clip-movil="assets/video/galeria/solucar-movil.mp4">
               <div class="gl-main"><picture><source media="(max-width:700px)" srcset="assets/img/galeria/solucar-movil.webp" width="600" height="750"><img src="assets/img/galeria/solucar.webp?v=3167b3ab" alt="Página de Solucar Más: buscador de repuestos por patente y productos del catálogo" data-alt-es="Página de Solucar Más: buscador de repuestos por patente y productos del catálogo" data-alt-en="Solucar Más page: car parts search by licence plate and catalogue products" width="1280" height="800" decoding="async" loading="lazy"></picture></div>
-              <div class="gl-alt" hidden><picture><source media="(max-width:700px)" data-srcset="assets/img/galeria/solucar-2-movil.webp" width="600" height="750"><img data-src="assets/img/galeria/solucar-2.webp?v=3b0c077a" alt="Tienda de Solucar Más con categorías, buscador y repuestos con su precio" data-alt-es="Tienda de Solucar Más con categorías, buscador y repuestos con su precio" data-alt-en="Solucar Más store with categories, search and parts with their prices" width="1280" height="800" decoding="async"></picture></div>
             </div>
             <div class="gl-info">
               <h3>Solucar Más</h3>
               <p class="gl-type"><span data-es="Comercio electrónico" data-en="E-commerce">Comercio electrónico</span> <span class="gl-kind" data-es="Cliente real" data-en="Real client">Cliente real</span></p>
               <p class="gl-text" data-es="Una plataforma para encontrar repuestos por patente, explorar productos y gestionar compras en línea." data-en="A platform to find car parts by licence plate, browse products and manage purchases online.">Una plataforma para encontrar repuestos por patente, explorar productos y gestionar compras en línea.</p>
-              <div class="gl-links"><a href="https://solucarmas.cl/" data-interfaz data-track="cta_click" data-label="proyecto_solucar"><span data-es="Recorrer el sitio aquí" data-en="Browse the site here">Recorrer el sitio aquí</span></a><a href="https://solucarmas.cl/" target="_blank" rel="noopener" data-track="cta_click" data-label="proyecto_solucar"><span data-es="Abrir solucarmas.cl" data-en="Open solucarmas.cl">Abrir solucarmas.cl</span> <span aria-hidden="true">↗</span></a><button type="button" class="gl-ver" aria-pressed="false" aria-controls="gl-solucar"><span class="gl-ver-a" data-es="Ver la tienda" data-en="See the store">Ver la tienda</span><span class="gl-ver-b" hidden data-es="Volver" data-en="Back">Volver</span></button></div>
+              <div class="gl-links"><a href="https://solucarmas.cl/" data-interfaz data-track="cta_click" data-label="proyecto_solucar"><span data-es="Recorrer el sitio" data-en="Browse the site">Recorrer el sitio</span></a></div>
             </div>
             <div class="gl-case">
               <div><h4 data-es="El desafío" data-en="The challenge">El desafío</h4><p data-es="Vender repuestos por internet a personas que saben qué auto tienen, pero no el código de la pieza que buscan." data-en="Selling car parts online to people who know what car they drive, but not the code of the part they need.">Vender repuestos por internet a personas que saben qué auto tienen, pero no el código de la pieza que buscan.</p></div>
@@ -275,20 +274,17 @@ if(seen||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matc
 
   <!-- ============ 3. PRECIOS (config/precios.js) ============ -->
   <section class="px" id="precios" aria-labelledby="pricingTitle">
-    <!-- Navidad (solo en temporada, config/navidad.js): cinta, árbol de líneas y destellos detrás de los precios -->
-    <div class="px-nv" data-navidad aria-hidden="true"><div class="px-nv-top"><svg class="px-nv-cinta" viewBox="0 0 1440 150" preserveAspectRatio="none" fill="none"><defs><linearGradient id="pxCintaLarga" x1="0" y1="0" x2="1440" y2="0" gradientUnits="userSpaceOnUse"><stop style="stop-color:var(--nv-c1)"/><stop offset=".3" stop-color="#3fcf47"/><stop offset=".62" style="stop-color:var(--nv-c3)"/><stop offset="1" stop-color="#12801a"/></linearGradient></defs><path d="M-30 62C120 18 230 118 380 92S610 20 760 58 980 128 1110 86 1290 30 1470 74" stroke="url(#pxCintaLarga)" stroke-width="5" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg><i class="px-nv-bola px-nv-r" style="left:15%;top:58%"></i><i class="px-nv-bola px-nv-o" style="left:33%;top:49%"></i><i class="px-nv-bola px-nv-r" style="left:55%;top:40%"></i><i class="px-nv-bola px-nv-o" style="left:71%;top:52%"></i></div><i class="px-nv-chispa" style="left:3%;top:28%;--d:0.0s"></i><i class="px-nv-chispa" style="left:96.5%;top:34%;--d:0.7s"></i><i class="px-nv-chispa" style="left:2%;top:52%;--d:1.4s"></i><i class="px-nv-chispa" style="left:97%;top:63%;--d:2.1s"></i><i class="px-nv-chispa" style="left:3.5%;top:78%;--d:2.8s"></i><i class="px-nv-chispa" style="left:96%;top:88%;--d:3.5s"></i><i class="px-nv-chispa" style="left:48%;top:4%;--d:4.2s"></i><i class="px-nv-chispa" style="left:22%;top:6%;--d:4.9s"></i><i class="px-nv-chispa" style="left:70%;top:3%;--d:5.6s"></i></div>
     <div class="wrap">
       <header class="px-head">
-        <h2 class="px-title display" id="pricingTitle" data-i18n="pxTitle">Regálale a tu marca un nuevo comienzo.</h2>
+        <h2 class="px-title display" id="pricingTitle" data-i18n="pxTitle">Planes con el precio a la vista.</h2>
         <p class="px-intro" data-i18n="pxIntro">El precio que ves es el total que pagas. Cada plan trae dominio y hosting por un año; los extras los eliges tú.</p>
-        <div class="px-nv-arbolbox" data-navidad aria-hidden="true"><svg class="px-nv-arbol" viewBox="40 0 480 470" fill="none" focusable="false"><defs><linearGradient id="pxOro" x1="260" y1="27" x2="300" y2="90" gradientUnits="userSpaceOnUse"><stop stop-color="#fbe7a1"/><stop offset="1" stop-color="#e8a93a"/></linearGradient><linearGradient id="pxCinta" x1="100" y1="60" x2="440" y2="440" gradientUnits="userSpaceOnUse"><stop style="stop-color:var(--nv-c1)"/><stop offset=".38" stop-color="#3fcf47"/><stop offset=".7" style="stop-color:var(--nv-c3)"/><stop offset="1" stop-color="#12801a"/></linearGradient><radialGradient id="pxHalo"><stop stop-color="#3fcf47" stop-opacity=".22"/><stop offset="1" stop-color="#3fcf47" stop-opacity="0"/></radialGradient><radialGradient id="pxBrillo"><stop stop-color="#ffe7a3" stop-opacity=".9"/><stop offset="1" stop-color="#ffe7a3" stop-opacity="0"/></radialGradient></defs><ellipse class="t-halo" cx="280" cy="230" rx="220" ry="205" fill="url(#pxHalo)"/><ellipse cx="280" cy="427" rx="150" ry="16" fill="#000" opacity=".28"/><circle class="t-star-glow" cx="280" cy="57" r="46" fill="url(#pxBrillo)"/><path class="t-star" d="M280 27l8 22 23 8-23 8-8 22-8-22-23-8 23-8z" fill="url(#pxOro)"/><path class="t-spiral" pathLength="1" d="M280 91C258 124 234 151 202 166c44 7 96-6 130-31-6 33-71 74-160 93 65 13 151-5 195-47-14 48-99 93-228 116 95 15 193-11 244-53-12 50-107 99-244 120 105 15 204-4 282-57" stroke="url(#pxCinta)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><g class="t-balls"><circle cx="228" cy="164" r="6" fill="#d7263d"/><circle cx="305" cy="193" r="6" fill="#f4c95d"/><circle cx="168" cy="232" r="5" fill="#f4c95d"/><circle cx="318" cy="228" r="5" fill="#d7263d"/><circle cx="211" cy="270" r="7" fill="#d7263d"/><circle cx="344" cy="273" r="6" fill="#f4c95d"/><circle cx="275" cy="320" r="7" fill="#d7263d"/><circle cx="262" cy="118" r="3.5" fill="#f3f1ea"/></g><g class="t-sparks" stroke="#cfe6c6" stroke-width="1.6" stroke-linecap="round"><path d="M104 174v18m-9-9h18"/><path d="M443 87v20m-10-10h20"/><path d="M475 202v14m-7-7h14"/><path d="M80 340v18m-9-9h18"/><path d="M363 72v12m-6-6h12"/></g><g class="t-gift"><g transform="translate(170 348)"><rect y="14" width="100" height="65" rx="3" fill="#d7263d"/><rect x="-4" width="108" height="19" rx="3" fill="#b81e32"/><path d="M50 0v79" stroke="#f3f1ea" stroke-width="11"/><path d="M50 1C12-1 12-33 30-23c12 7 20 24 20 24Zm0 0c37-1 38-34 20-24C58-16 50 1 50 1Z" stroke="#f3f1ea" stroke-width="3"/></g></g><g class="t-gift t-gift-b"><g transform="translate(278 372)"><rect y="11" width="83" height="43" rx="3" fill="#efede5"/><rect x="-3" width="89" height="15" rx="3" fill="#f3f1ea"/><path d="M42 0v54" stroke="#12801a" stroke-width="9"/><path d="M42 1C14-1 14-24 28-17c8 4 14 18 14 18Zm0 0c28-1 28-24 14-17C48-13 42 1 42 1Z" stroke="#12801a" stroke-width="3"/></g></g></svg></div>
       </header>
       <div class="px-app" id="preciosApp">
         <!-- PLANES:inicio -->
         <div class="px-static">
-          <section><h3>Impulse Landing</h3><p>Tu negocio en una sola página, clara y bonita, para que te encuentren y te escriban.</p><p><strong>$99.990</strong> pago único</p><ul><li>Una página con hasta 5 secciones, por ejemplo: inicio, servicios, nosotros, opiniones y contacto</li><li>Diseño hecho para tu marca, no una plantilla genérica</li><li>Se ve bien en celular, tablet y computador</li><li>Dominio (tu dirección web) y hosting (donde vive tu web) por un año</li><li>Botón de WhatsApp y formulario de contacto para recibir consultas</li><li>Mapa de Google para que lleguen a tu local y enlaces a tus redes sociales</li><li>Candado de seguridad (HTTPS) y SEO básico para que Google entienda tu web</li><li>2 rondas de modificaciones para dejarla a tu gusto</li></ul></section>
-          <section><h3>Impulse Negocio</h3><p>Un sitio completo para mostrar tus productos y cobrar con tarjeta, sin complicarte.</p><p><strong>$179.990</strong> pago único</p><ul><li>Todo lo que trae Impulse Landing</li><li>Hasta 5 páginas independientes, cada una con su propio enlace</li><li>Catálogo con hasta 20 productos, con foto, descripción y precio</li><li>Webpay: tus clientes pagan cada producto o servicio con débito o crédito</li><li>Google Analytics para saber cuántas personas te visitan y desde dónde</li><li>Animaciones y transiciones suaves que hacen tu web más agradable</li><li>3 rondas de modificaciones</li></ul></section>
-          <section><h3>Impulse Prime</h3><p>Una tienda online completa: carrito, pagos, pedidos y correos de compra.</p><p><strong>$299.990</strong> pago único</p><ul><li>Todo lo que trae Impulse Negocio</li><li>Catálogo con hasta 30 productos</li><li>Carrito de compras: tus clientes juntan varios productos y pagan todo de una vez</li><li>Webpay conectado al carrito, para pagar con débito o crédito</li><li>Panel administrativo con base de datos: agregas, editas y ordenas tus productos tú mismo</li><li>Gestión de pedidos: ves cada compra, su estado y los datos del cliente</li><li>Correos automáticos de compra para ti y para tu cliente</li><li>Buscador y filtros para que encuentren rápido lo que buscan</li><li>Configuración básica de entregas: retiro, zonas y costos de envío</li><li>Capacitación para que manejes tu tienda sin depender de nadie</li><li>4 rondas de modificaciones</li></ul></section>
+          <section><h3>Impulse Landing</h3><p>Tu negocio en una sola página, clara y bonita, para que te encuentren y te escriban.</p><p><strong>$99.990</strong>, la mitad para comenzar y la mitad al aprobar. Lista en 3 días hábiles.</p><ul><li>Una página con hasta 5 secciones, por ejemplo: inicio, servicios, nosotros, opiniones y contacto</li><li>Diseño hecho para tu marca, no una plantilla genérica</li><li>Se ve bien en celular, tablet y computador</li><li>Dominio (tu dirección web) y hosting (donde vive tu web) por un año</li><li>Botón de WhatsApp y formulario de contacto para recibir consultas</li><li>Mapa de Google para que lleguen a tu local y enlaces a tus redes sociales</li><li>Candado de seguridad (HTTPS) y SEO básico para que Google entienda tu web</li><li>2 rondas de modificaciones para dejarla a tu gusto</li></ul></section>
+          <section><h3>Impulse Negocio</h3><p>Un sitio completo para mostrar tus productos y cobrar con tarjeta, sin complicarte.</p><p><strong>$179.990</strong>, la mitad para comenzar y la mitad al aprobar. Lista en 5 días hábiles.</p><ul><li>Todo lo que trae Impulse Landing</li><li>Hasta 5 páginas independientes, cada una con su propio enlace</li><li>Catálogo con hasta 20 productos, con foto, descripción y precio</li><li>Webpay: tus clientes pagan cada producto o servicio con débito o crédito</li><li>Google Analytics para saber cuántas personas te visitan y desde dónde</li><li>Animaciones y transiciones suaves que hacen tu web más agradable</li><li>3 rondas de modificaciones</li></ul></section>
+          <section><h3>Impulse Prime</h3><p>Una tienda online completa: carrito, pagos, pedidos y correos de compra.</p><p><strong>$299.990</strong>, la mitad para comenzar y la mitad al aprobar. Lista en 7 días hábiles.</p><ul><li>Todo lo que trae Impulse Negocio</li><li>Catálogo con hasta 500 productos: nosotros cargamos los primeros 30 y tú sumas el resto desde tu panel</li><li>Carrito de compras: tus clientes juntan varios productos y pagan todo de una vez</li><li>Webpay conectado al carrito, para pagar con débito o crédito</li><li>Panel administrativo con base de datos: agregas, editas y ordenas tus productos tú mismo</li><li>Control de stock: baja solo con cada compra y te avisa cuando algo se agota</li><li>Gestión de pedidos: ves cada compra, su estado y los datos del cliente</li><li>Correos automáticos de compra para ti y para tu cliente</li><li>Buscador y filtros para que encuentren rápido lo que buscan</li><li>Configuración básica de entregas: retiro, zonas y costos de envío</li><li>Capacitación para que manejes tu tienda sin depender de nadie</li><li>4 rondas de modificaciones</li></ul></section>
           <section><h3>Si ya tienes una web</h3><ul><li>SEO avanzado inicial: $40.000</li><li>Auditoría web: $15.000</li><li>Optimización de velocidad: desde $30.000</li><li>Migración de sitio web: desde $30.000</li></ul></section>
         </div>
         <!-- PLANES:fin -->
@@ -342,13 +338,13 @@ if(seen||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matc
       </div>
       <div class="accordion" id="faqList"><!-- FAQ:inicio -->
 <h3>¿El precio publicado es el total?</h3><p>Sí. El precio que ves es lo que pagas por todo lo que aparece en el plan. Los valores que dicen «desde» son estimados: te damos el precio final por escrito antes de empezar.</p>
-<h3>¿Cómo se paga?</h3><p>Pagas el total una sola vez, antes de comenzar. No hay cobros sorpresa: cualquier cosa que no esté en tu cotización se conversa y se cotiza primero.</p>
+<h3>¿Cómo se paga?</h3><p>Pagas la mitad para comenzar y la otra mitad cuando apruebas el resultado. La primera la puedes pagar con Webpay y la segunda es por transferencia. No hay cobros sorpresa: cualquier cosa que no esté en tu cotización se conversa y se cotiza primero.</p>
 <h3>¿Qué garantía tengo?</h3><p>Durante 60 días desde la entrega corregimos gratis los errores de nuestro desarrollo, como un botón o un formulario que falla o una parte que no se ve bien. Las funciones nuevas y los cambios de diseño se cotizan aparte.</p>
-<h3>¿Cuánto demora mi página?</h3><p>Depende del plan y de cuándo tengamos tus textos y fotos. La fecha de entrega queda por escrito en tu cotización, antes de empezar.</p>
-<h3>¿Qué necesitan de mí?</h3><p>Tu logo, fotos, textos y los datos de tu negocio. Si todavía no tienes logo, puedes sumarlo como extra.</p>
+<h3>¿Cuánto demora mi página?</h3><p>Impulse Landing, 3 días hábiles; Impulse Negocio, 5; Impulse Prime, 7. El plazo corre desde que pagas la primera mitad y nos mandas todo tu material: textos, fotos, logo y accesos. La fecha queda por escrito en tu cotización.</p>
+<h3>¿Qué necesitan de mí?</h3><p>Tu logo, fotos, textos y los datos de tu negocio. Si todavía no tienes logo, puedes sumarlo como extra: es gratis para los primeros 5 clientes de Negocio y Prime, a cambio de tu permiso para mostrar la página y un video con tu opinión real.</p>
 <h3>¿Puedo pedir cambios?</h3><p>Sí. Cada plan trae rondas de modificaciones: 2 en Impulse Landing, 3 en Impulse Negocio y 4 en Impulse Prime. En cada ronda nos mandas todos tus ajustes juntos.</p>
-<h3>¿Qué pasa con el dominio y el hosting?</h3><p>El dominio es tu dirección, como tunegocio.cl, y el hosting es el lugar donde vive tu web. Los dos vienen incluidos el primer año y el dominio queda a tu nombre. Antes de contratar te decimos cuánto cuesta renovarlos.</p>
-<h3>¿La página queda siendo mía?</h3><p>Sí. Cuando apruebas el resultado te entregamos el sitio hecho para ti y todos los accesos.</p>
+<h3>¿Qué pasa con el dominio y el hosting?</h3><p>El dominio es tu dirección, como tunegocio.cl, y el hosting es el lugar donde vive tu web. Los dos vienen incluidos el primer año y el dominio queda a tu nombre. Antes de contratar te decimos cuánto cuesta renovarlos; con mantención Media o Completa, la renovación va incluida.</p>
+<h3>¿La página queda siendo mía?</h3><p>Sí. Cuando apruebas el resultado y pagas la segunda mitad, te entregamos el sitio hecho para ti y todos los accesos.</p>
 <h3>¿La mantención es obligatoria?</h3><p>No. Es mensual, opcional y sin permanencia: la sumas cuando quieras y la terminas cuando quieras.</p>
 <h3>¿Y si decido cancelar?</h3><p>Pagas solo el trabajo hecho hasta ese momento y los gastos que hayas autorizado, como el dominio. Si pagaste más que eso, te devolvemos la diferencia.</p>
 <h3>Ya tengo una web. ¿Me pueden ayudar?</h3><p>Sí. En Planes elige «Ya tengo una web» y pide una revisión, más velocidad o funciones nuevas, sin contratar un plan.</p>
@@ -417,7 +413,6 @@ if(seen||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matc
         <img class="ft-half ft-bot" src="assets/img/marca/logo-pie.webp?v=78db092c" alt="" width="1219" height="195" loading="lazy" decoding="async" aria-hidden="true">
         <span class="ft-scan" aria-hidden="true"></span>
         <span class="ft-shine" aria-hidden="true"></span>
-        <img class="ft-hat" data-navidad src="assets/img/marca/gorro.webp?v=f9d899ba" alt="" width="420" height="291" loading="lazy" decoding="async" aria-hidden="true">
       </div>
     </div>
 
@@ -438,6 +433,10 @@ if(seen||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matc
           <li><a href="#proceso" data-i18n="navProcess">Cómo trabajamos</a></li>
           <li><a href="#nosotros" data-i18n="navAbout">Nosotros</a></li>
           <li><a href="#faq" data-i18n="navFaq">Preguntas</a></li>
+          <!-- RUBROS:inicio -->
+          <li><a href="paginas-web-para-joyerias/" data-es="Webs para joyerías" data-en="Websites for jewellers">Webs para joyerías</a></li>
+          <li><a href="paginas-web-para-barberias/" data-es="Webs para barberías" data-en="Websites for barbershops">Webs para barberías</a></li>
+          <!-- RUBROS:fin -->
         </ul>
       </nav>
       <div>
@@ -477,7 +476,7 @@ if(seen||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matc
   <div class="modal-bar"><h2 id="privacyTitle" data-i18n="privacy">Privacidad</h2><button class="round-btn" type="button" data-close aria-label="Cerrar" data-i18n-attr="aria-label:close">✕</button></div>
   <div class="modal-text">
     <p data-i18n="privacy1">Este sitio no usa cookies publicitarias ni mide tu visita. Lo que escribes en el formulario y tu cotización quedan en tu navegador hasta que decides enviarlos.</p>
-    <p id="privacyDirect" data-i18n="privacyDirect">Al presionar «Enviar solicitud» guardamos tu nombre, tu correo y tu solicitud para poder responderte. No vendemos tus datos ni los usamos para publicidad, y puedes pedirnos que los borremos escribiendo a contacto@impulsestudio.cl.</p>
+    <p id="privacyDirect" data-i18n="privacyDirect">Al presionar «Enviar solicitud» guardamos tu nombre, tu correo, tu WhatsApp y tu solicitud para poder responderte. No vendemos tus datos ni los usamos para publicidad, y puedes pedirnos que los borremos escribiendo a contacto@impulsestudio.cl.</p>
     <p id="privacyAnalytics" hidden data-i18n="privacy2">Si aceptas la medición, usamos Google Analytics 4 para conocer de forma agregada cómo se usa la página. Puedes cambiar tu decisión en cualquier momento.</p>
     <button class="btn-line" type="button" id="resetConsent" hidden data-i18n="privacyReset">Cambiar mi decisión sobre la medición</button>
     <p><a class="link" href="privacidad/" target="_blank" rel="noopener" data-legal data-i18n="privacyFull">Leer la política completa</a></p>
@@ -487,24 +486,24 @@ if(seen||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matc
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <!-- Configuración editable -->
-<script src="config/sitio.js?v=5783efbd" defer></script>
-<script src="config/textos.js?v=19cec295" defer></script>
-<script src="config/cotizador.js?v=0b129ee8" defer></script>
-<script src="config/contenido.js?v=a1c9fcc4" defer></script>
-<script src="config/precios.js?v=1bb63b70" defer></script>
+<script src="config/sitio.js?v=d482e873" defer></script>
+<script src="config/textos.js?v=d00d7c18" defer></script>
+<script src="config/cotizador.js?v=cf882f3f" defer></script>
+<script src="config/contenido.js?v=dec3ca32" defer></script>
+<script src="config/precios.js?v=2b54c774" defer></script>
 <!-- Lógica -->
-<script src="assets/js/nucleo.js?v=55ef4803" defer></script>
-<script src="assets/js/analitica.js?v=109ee455" defer></script>
-<script src="assets/js/render.js?v=1339855e" defer></script>
-<script src="assets/js/webpay.js?v=0a5071aa" defer></script>
-<script src="assets/js/envio.js?v=7e1d11ac" defer></script>
-<script src="assets/js/contacto.js?v=1ca1295b" defer></script>
-<script src="assets/js/main.js?v=c2145a9b" defer></script>
-<script src="assets/js/vivo.js?v=18322a70" defer></script>
-<script src="assets/js/galeria.js?v=5aa7031e" defer></script>
-<script src="assets/js/vitrina.js?v=40e097b7" defer></script>
-<script src="assets/js/precios.js?v=a4d6b624" defer></script>
-<script src="assets/js/pie.js?v=698fbf9f" defer></script>
-<script src="assets/js/interfaz.js?v=c86358ee" defer></script>
+<script src="assets/js/nucleo.js?v=fff35079" defer></script>
+<script src="assets/js/analitica.js?v=47a1ef91" defer></script>
+<script src="assets/js/render.js?v=59928cdd" defer></script>
+<script src="assets/js/webpay.js?v=35e903e1" defer></script>
+<script src="assets/js/envio.js?v=7d4e6a42" defer></script>
+<script src="assets/js/contacto.js?v=46ba6fef" defer></script>
+<script src="assets/js/main.js?v=84337c2b" defer></script>
+<script src="assets/js/vivo.js?v=a5069019" defer></script>
+<script src="assets/js/galeria.js?v=4112f3ca" defer></script>
+<script src="assets/js/vitrina.js?v=de90d634" defer></script>
+<script src="assets/js/precios.js?v=4ffc4612" defer></script>
+<script src="assets/js/pie.js?v=acc01005" defer></script>
+<script src="assets/js/interfaz.js?v=0cd44e40" defer></script>
 </body>
 </html>

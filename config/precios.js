@@ -3,11 +3,12 @@
    Datos de la sección «Planes» (#precios), el cotizador y las condiciones.
    Todos los valores son en pesos chilenos (CLP) y son el importe total que paga el cliente.
 
-   - planes: planes de desarrollo web (pago único).
+   - planes: planes de desarrollo web. Se pagan en dos mitades: al comenzar y al aprobar.
+     plazo: días hábiles de entrega. Corren desde que se paga la primera mitad y llega todo el material.
      tono: color de la tarjeta ('claro', 'medio' u 'oscuro').
      incluyeExtras: ids de extras que el plan ya trae; en el cotizador
      aparecen como «Incluido» y no se cobran de nuevo.
-   - extras: servicios adicionales (pago único), agrupados por categoría.
+   - extras: servicios adicionales, agrupados por categoría.
      simple: explicación en palabras simples, para quien no sabe de webs.
      alcance: qué incluye, qué entrega el cliente y qué queda fuera («Qué incluye» y /condiciones/).
      desde: true = precio estimado: se muestra «Desde» y se confirma antes de empezar.
@@ -19,6 +20,9 @@
      webActual: servicio para quien ya tiene una web. 'solo' = solo en ese recorrido;
      'tambien' = en los dos (web nueva y web actual).
      costoExterno: gasto que no cobra el estudio; se avisa en todos los resúmenes.
+     aLaVista (más abajo): los extras que se ven de entrada; el resto queda en «Ver más».
+   - logoGratis: logo sin costo para los primeros clientes. Cuando se llenen los cupos, activo: false,
+     ejecutar herramientas/generar.js y catalogo-webpay.cjs, y volver a desplegar enviar-solicitud.
    - aCotizar: lo que se puede pedir para una web que ya existe, sin precio fijo.
    - comparacion: filas de «Comparar planes». true = incluido, false = no incluido,
      { extra: id } = se puede sumar si el plan no lo trae.
@@ -35,6 +39,7 @@ IMPULSE.precios = {
       id: "landing",
       nombre: { es: "Impulse Landing", en: "Impulse Landing" },
       precio: 99990,
+      plazo: 3,
       tono: "claro",
       para: { es: "Tu negocio en una sola página, clara y bonita, para que te encuentren y te escriban.", en: "Your business on one clear, good-looking page, so people find you and get in touch." },
       destacados: [
@@ -60,6 +65,7 @@ IMPULSE.precios = {
       paginasExtra: 4,
       nombre: { es: "Impulse Negocio", en: "Impulse Business" },
       precio: 179990,
+      plazo: 5,
       tono: "medio",
       recomendado: true,
       para: { es: "Un sitio completo para mostrar tus productos y cobrar con tarjeta, sin complicarte.", en: "A complete site to show your products and take card payments, without the hassle." },
@@ -88,20 +94,23 @@ IMPULSE.precios = {
       paginasExtra: 4,
       nombre: { es: "Impulse Prime", en: "Impulse Prime" },
       precio: 299990,
+      plazo: 7,
       tono: "oscuro",
       para: { es: "Una tienda online completa: carrito, pagos, pedidos y correos de compra.", en: "A complete online store: cart, payments, orders and purchase emails." },
       destacados: [
         { es: "Todo lo de Negocio", en: "Everything in Business" },
-        { es: "Carrito con Webpay y 30 productos", en: "Cart with Webpay and 30 products" },
+        { es: "Hasta 500 productos: cargamos los primeros 30", en: "Up to 500 products: we upload the first 30" },
+        { es: "Carrito con Webpay y control de stock", en: "Cart with Webpay and stock control" },
         { es: "Panel para tus productos y pedidos", en: "Panel for your products and orders" },
         { es: "Capacitación y 4 rondas de modificaciones", en: "Training and 4 rounds of revisions" }
       ],
       incluye: [
         { es: "Todo lo que trae Impulse Negocio", en: "Everything in Impulse Business" },
-        { es: "Catálogo con hasta 30 productos", en: "Catalogue with up to 30 products" },
+        { es: "Catálogo con hasta 500 productos: nosotros cargamos los primeros 30 y tú sumas el resto desde tu panel", en: "Catalogue with up to 500 products: we upload the first 30 and you add the rest from your panel" },
         { es: "Carrito de compras: tus clientes juntan varios productos y pagan todo de una vez", en: "Shopping cart: customers gather several products and pay for everything at once" },
         { es: "Webpay conectado al carrito, para pagar con débito o crédito", en: "Webpay connected to the cart, for debit or credit card payments" },
         { es: "Panel administrativo con base de datos: agregas, editas y ordenas tus productos tú mismo", en: "Admin panel with a database: you add, edit and organise your products yourself" },
+        { es: "Control de stock: baja solo con cada compra y te avisa cuando algo se agota", en: "Stock control: it goes down by itself with each purchase and warns you when something sells out" },
         { es: "Gestión de pedidos: ves cada compra, su estado y los datos del cliente", en: "Order management: see every purchase, its status and the customer's details" },
         { es: "Correos automáticos de compra para ti y para tu cliente", en: "Automatic purchase emails for you and your customer" },
         { es: "Buscador y filtros para que encuentren rápido lo que buscan", en: "Search and filters so customers quickly find what they want" },
@@ -113,6 +122,7 @@ IMPULSE.precios = {
         "catalogo",
         "webpay",
         "carrito",
+        "inventario",
         "pedidos",
         "correos",
         "panel"
@@ -120,15 +130,18 @@ IMPULSE.precios = {
     }
   ],
   comparacion: [
+    { nombre: { es: "Plazo de entrega", en: "Delivery time" }, landing: { es: "3 días hábiles", en: "3 business days" }, negocio: { es: "5 días hábiles", en: "5 business days" }, tienda: { es: "7 días hábiles", en: "7 business days" } },
     { nombre: { es: "Páginas", en: "Pages" }, landing: { es: "1, con hasta 5 secciones", en: "1, with up to 5 sections" }, negocio: { es: "Hasta 5", en: "Up to 5" }, tienda: { es: "Hasta 5", en: "Up to 5" } },
-    { nombre: { es: "Productos", en: "Products" }, landing: { extra: "catalogo" }, negocio: { es: "Catálogo de hasta 20", en: "Catalogue of up to 20" }, tienda: { es: "Catálogo de hasta 30", en: "Catalogue of up to 30" } },
+    { nombre: { es: "Productos", en: "Products" }, landing: { extra: "catalogo" }, negocio: { es: "Catálogo de hasta 20", en: "Catalogue of up to 20" }, tienda: { es: "Hasta 500; cargamos los primeros 30", en: "Up to 500; we upload the first 30" } },
     { nombre: { es: "Dominio y hosting, primer año", en: "Domain and hosting, first year" }, landing: true, negocio: true, tienda: true },
     { nombre: { es: "WhatsApp, formulario y Google Maps", en: "WhatsApp, form and Google Maps" }, landing: true, negocio: true, tienda: true },
     { nombre: { es: "Cobro con tarjeta por Webpay", en: "Card payments through Webpay" }, landing: { extra: "webpay" }, negocio: true, tienda: true },
     { nombre: { es: "Cómo compra tu cliente", en: "How your customer buys" }, landing: { es: "Te escribe o te llama", en: "Messages or calls you" }, negocio: { es: "Paga un producto o servicio a la vez", en: "Pays for one product or service at a time" }, tienda: { es: "Junta varios productos y paga todo junto", en: "Adds several products and pays once" } },
     { nombre: { es: "Carrito de compras", en: "Shopping cart" }, landing: { extra: "carrito" }, negocio: { extra: "carrito" }, tienda: true },
+    { nombre: { es: "Control de stock", en: "Stock control" }, landing: { extra: "inventario" }, negocio: { extra: "inventario" }, tienda: true },
     { nombre: { es: "Panel de productos y pedidos", en: "Product and order panel" }, landing: { extra: "pedidos" }, negocio: { extra: "pedidos" }, tienda: true },
     { nombre: { es: "Correos automáticos de compra", en: "Automatic purchase emails" }, landing: { extra: "correos" }, negocio: { extra: "correos" }, tienda: true },
+    { nombre: { es: "Logotipo básico", en: "Basic logo" }, landing: { extra: "logo" }, negocio: { extra: "logo" }, tienda: { extra: "logo" } },
     { nombre: { es: "Google Analytics", en: "Google Analytics" }, landing: false, negocio: true, tienda: true },
     { nombre: { es: "Capacitación de uso", en: "Training" }, landing: false, negocio: false, tienda: true },
     { nombre: { es: "Rondas de cambios", en: "Rounds of revisions" }, landing: "2", negocio: "3", tienda: "4" }
@@ -155,6 +168,11 @@ IMPULSE.precios = {
       resumen: { es: "SEO avanzado y migración de contenido", en: "Advanced SEO and content migration" }
     }
   ],
+  aLaVista: ["pagina", "logo", "catalogo", "webpay", "productos10", "reservas", "chatbot", "multidioma", "seo", "animaciones"],
+  logoGratis: {
+    activo: true, extra: "logo", cupos: 5, planes: ["negocio", "tienda"],
+    nota: { es: "Logo gratis para los primeros 5 clientes de Negocio y Prime, a cambio de tu permiso para mostrar tu página y un video con tu opinión real.", en: "Free logo for the first 5 Business and Prime clients, in exchange for your permission to show your website and a video with your honest opinion." }
+  },
   extras: [
     {
       id: "seccion",
@@ -500,7 +518,9 @@ IMPULSE.precios = {
       incluye: [
         { es: "Todo lo de Básica", en: "Everything in Basic" },
         { es: "Revisión de velocidad y rendimiento", en: "Speed and performance check" },
-        { es: "Hasta 1 hora de cambios al mes", en: "Up to 1 hour of changes a month" }
+        { es: "Hasta 1 hora de cambios al mes por WhatsApp", en: "Up to 1 hour of changes a month, by WhatsApp" },
+        { es: "Renovación de dominio y hosting incluida", en: "Domain and hosting renewal included" },
+        { es: "Resumen mensual de visitas", en: "Monthly summary of visits" }
       ]
     },
     {
@@ -518,14 +538,15 @@ IMPULSE.precios = {
   mantencionNota: { es: "Las horas que no uses no se acumulan. Lo nuevo, o lo que pase de ese tiempo, se cotiza aparte. La terminas cuando quieras.", en: "Unused time does not roll over. Anything new, or beyond that time, is quoted separately. You can stop whenever you like." },
   /* Resumen bajo la cotización. El texto completo está en config/legales.js (página /condiciones/) */
   condiciones: [
-    { es: "Pagas el total una sola vez, antes de comenzar.", en: "You pay the full amount just once, before we start." },
+    { es: "Pagas la mitad para comenzar y la otra mitad, por transferencia, cuando apruebas el resultado.", en: "You pay half to start and the other half, by bank transfer, when you approve the result." },
+    { es: "El plazo de tu plan corre desde que pagas la primera mitad y nos mandas todo tu material.", en: "Your plan's delivery time runs from when you pay the first half and send us all your material.", soloPlan: true },
     { es: "El precio que ves es el total que pagas, en pesos chilenos.", en: "The price you see is the total you pay, in Chilean pesos." },
-    { es: "Planes y extras son pagos únicos. La mantención es mensual, opcional y sin permanencia.", en: "Plans and add-ons are one-off payments. Maintenance is monthly, optional and has no minimum term." },
-    { es: "El dominio queda a tu nombre. Dominio y hosting vienen por un año, y antes de contratar te decimos cuánto cuesta renovarlos.", en: "The domain is in your name. Domain and hosting come for one year, and we tell you the renewal cost before you sign up.", soloPlan: true },
+    { es: "Los planes y extras se pagan una vez. La mantención es mensual, opcional y sin permanencia.", en: "Plans and add-ons are paid for once. Maintenance is monthly, optional and has no minimum term." },
+    { es: "El dominio queda a tu nombre. Dominio y hosting vienen por un año, y antes de contratar te decimos cuánto cuesta renovarlos. Con mantención Media o Completa, la renovación va incluida.", en: "The domain is in your name. Domain and hosting come for one year, and we tell you the renewal cost before you sign up. With Standard or Full maintenance, renewal is included.", soloPlan: true },
     { es: "Las comisiones de Webpay y otros servicios externos los cobra cada proveedor.", en: "Webpay fees and other external services are charged by each provider." },
     { es: "Después de la entrega tienes 60 días de garantía técnica.", en: "After delivery you have a 60-day technical warranty." }
   ],
-  /* Pago de los planes con Webpay Plus.
+  /* Pago de la primera mitad con Webpay Plus. La segunda se paga por transferencia.
      modo: 'apagado' | 'servidor'. En 'servidor', Supabase habilita el botón solo
      con WEBPAY_MODE=live y una validación de $50 aprobada para el comercio.
      cuotas: se muestran solo con activo: true y Webpay en producción, y solo si tu contrato

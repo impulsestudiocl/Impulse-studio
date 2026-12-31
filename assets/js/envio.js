@@ -19,13 +19,16 @@
   I.envio = { activo: activo };
   if (!activo) return;
 
-  /* Bloque reutilizable: correo + autorización + campo trampa. p = prefijo de ids */
-  I.envio.bloqueHTML = function (p, correo, intro) {
+  /* Bloque reutilizable: correo + WhatsApp + autorización + campo trampa. p = prefijo de ids */
+  I.envio.bloqueHTML = function (p, correo, tel, intro) {
     return '<div class="direct-box" data-direct-box>' +
       (intro ? '<p class="direct-intro">' + esc(intro) + '</p>' : '') +
       '<div class="field"><label for="' + p + '-email">' + esc(t('dEmail')) + ' <small>' + esc(t('dEmailHint')) + '</small></label>' +
         '<input id="' + p + '-email" name="d_email" type="email" autocomplete="email" inputmode="email" placeholder="' + esc(t('dEmailPh')) + '" value="' + esc(correo || '') + '" aria-describedby="' + p + '-email-err">' +
         '<p class="field-error" id="' + p + '-email-err" hidden>' + esc(t('emailErr')) + '</p></div>' +
+      '<div class="field"><label for="' + p + '-tel">' + esc(t('dTel')) + '</label>' +
+        '<input id="' + p + '-tel" name="d_tel" type="tel" autocomplete="tel" inputmode="tel" maxlength="40" required placeholder="' + esc(t('dTelPh')) + '" value="' + esc(tel || '') + '" aria-describedby="' + p + '-tel-err">' +
+        '<p class="field-error" id="' + p + '-tel-err" hidden>' + esc(t('dTelErr')) + '</p></div>' +
       '<label class="direct-check"><input type="checkbox" id="' + p + '-ok" name="d_ok" aria-describedby="' + p + '-ok-err"> <span>' + esc(t('dConsent')) +
         ' <button class="link-btn" type="button" data-open-privacy>' + esc(t('dConsentLink')) + '</button></span></label>' +
       '<p class="field-error" id="' + p + '-ok-err" hidden>' + esc(t('dConsentErr')) + '</p>' +
@@ -33,18 +36,22 @@
     '</div>';
   };
 
-  /* Lee y valida el bloque. Devuelve { correo, sitio_web } o null (y enfoca el error). */
+  I.envio.telefono = function (v) { var n = v.replace(/\D/g, '').length; return /^\+?[\d\s().-]+$/.test(v.trim()) && n >= 8 && n <= 15; };
+
+  /* Lee y valida el bloque. Devuelve { correo, telefono, sitio_web } o null (y enfoca el error). */
   I.envio.leer = function (p) {
-    var mail = document.getElementById(p + '-email'), ok = document.getElementById(p + '-ok');
+    var mail = document.getElementById(p + '-email'), ok = document.getElementById(p + '-ok'), tel = document.getElementById(p + '-tel');
     var web = document.getElementById(p + '-web');
-    var vMail = CORREO_RE.test(mail.value.trim()), vOk = ok.checked;
+    var vMail = CORREO_RE.test(mail.value.trim()), vTel = I.envio.telefono(tel.value), vOk = ok.checked;
     mail.setAttribute('aria-invalid', String(!vMail)); document.getElementById(p + '-email-err').hidden = vMail;
+    tel.setAttribute('aria-invalid', String(!vTel)); document.getElementById(p + '-tel-err').hidden = vTel;
     ok.setAttribute('aria-invalid', String(!vOk)); document.getElementById(p + '-ok-err').hidden = vOk;
     if (!vMail) { mail.focus(); return null; }
+    if (!vTel) { tel.focus(); return null; }
     if (!vOk) { ok.focus(); return null; }
     var trampa = web ? web.value : '';
     if (web) web.value = ''; /* si la llenó el navegador y no un robot, el segundo intento pasa */
-    return { correo: mail.value.trim(), sitio_web: trampa };
+    return { correo: mail.value.trim(), telefono: tel.value.trim(), sitio_web: trampa };
   };
 
   /* Envía. Resuelve con { ok, confirmacion, repetida, cotizacion, error } — nunca rechaza.

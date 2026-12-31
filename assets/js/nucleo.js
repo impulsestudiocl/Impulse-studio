@@ -46,6 +46,8 @@
 
   /* Pesos chilenos, igual en todas las páginas */
   I.dinero = function (n) { return I.lang === 'en' ? 'CLP ' + n.toLocaleString('en-US') : '$' + n.toLocaleString('es-CL'); };
+  /* La primera mitad, sin decimales. La función «webpay» de Supabase hace la misma cuenta. */
+  I.anticipo = function (total) { return Math.floor(total / 2); };
 
   var originals = new Map(), attrOriginals = new Map(), listeners = [];
   function applyStatic() {

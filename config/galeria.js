@@ -38,10 +38,10 @@ IMPULSE.galeria = [
     /* Sin enlace: la demo publicada (joyer-a-ramces) muestra teléfono y dirección de una joyería real.
        Una Orión ficticia más llamativa quedó guardada en la rama respaldo-orion-nueva (demos/orion). */
     enlaces: [],
-    vitrina: { orden: 2, imagen: 'ramces', alt: { es: 'Página de inicio de Orión, una joyería: fondo azul noche y unos aros de oro con perla', en: 'Orión home page, a jewellery shop: midnight blue background and gold pearl earrings' } }
+    vitrina: { orden: 3, imagen: 'ramces', alt: { es: 'Página de inicio de Orión, una joyería: fondo azul noche y unos aros de oro con perla', en: 'Orión home page, a jewellery shop: midnight blue background and gold pearl earrings' } }
   },
   {
-    id: 'selvatica', activo: true, galeria: false, tipo: 'conceptual', demo: 'https://impulsestudiocl.github.io/Selvatica/',
+    id: 'selvatica', activo: true, galeria: false, tipo: 'conceptual', demo: 'selvatica/', /* carpeta de este sitio; ver README.md */
     nombre: 'Selvática', rubro: { es: 'Perfumería', en: 'Perfume' },
     texto: { es: 'Una página para descubrir la fragancia: el frasco gira y se abre al bajar.', en: 'A page to discover the fragrance: the bottle turns and opens as you scroll.' },
     imagen: 'assets/img/galeria/selvatica.webp', movil: 'assets/img/galeria/selvatica-movil.webp',
@@ -49,22 +49,17 @@ IMPULSE.galeria = [
     alt: { es: 'Página de Selvática: el frasco verde gira y se abre mientras aparecen las notas de la fragancia', en: 'Selvática page: the green bottle turns and opens while the fragrance notes appear' },
     vista: { comparador: true, ver: { es: 'Ver transformación', en: 'See the transformation' } },
     enlaces: [
-      { texto: { es: 'Recorrer el sitio', en: 'Browse the site' }, url: 'https://impulsestudiocl.github.io/Selvatica/', visor: true }
+      { texto: { es: 'Recorrer el sitio', en: 'Browse the site' }, url: 'selvatica/', visor: true }
     ],
-    vitrina: { orden: 1, imagen: 'selvatica', alt: { es: 'Página de inicio de Selvática, una perfumería: el nombre en letras finas y un frasco verde al centro', en: 'Selvática home page, a perfume brand: the name in thin letters and a green bottle in the centre' } }
+    vitrina: { orden: 2, imagen: 'selvatica', alt: { es: 'Página de inicio de Selvática, una perfumería: el nombre en letras finas y un frasco verde al centro', en: 'Selvática home page, a perfume brand: the name in thin letters and a green bottle in the centre' } }
   },
   {
-    id: 'solucar', activo: true, tipo: 'cliente',
+    id: 'solucar', activo: true, tipo: 'cliente', demo: 'https://solucarmas.cl/',
     nombre: 'Solucar Más', rubro: { es: 'Comercio electrónico', en: 'E-commerce' },
     texto: { es: 'Una plataforma para encontrar repuestos por patente, explorar productos y gestionar compras en línea.', en: 'A platform to find car parts by licence plate, browse products and manage purchases online.' },
     imagen: 'assets/img/galeria/solucar.webp', movil: 'assets/img/galeria/solucar-movil.webp',
     clip: 'assets/video/galeria/solucar.mp4', clipMovil: 'assets/video/galeria/solucar-movil.mp4',
     alt: { es: 'Página de Solucar Más: buscador de repuestos por patente y productos del catálogo', en: 'Solucar Más page: car parts search by licence plate and catalogue products' },
-    vista: {
-      ver: { es: 'Ver la tienda', en: 'See the store' },
-      imagen: 'assets/img/galeria/solucar-2.webp', movil: 'assets/img/galeria/solucar-2-movil.webp',
-      alt: { es: 'Tienda de Solucar Más con categorías, buscador y repuestos con su precio', en: 'Solucar Más store with categories, search and parts with their prices' }
-    },
     /* Solo funciones comprobadas en solucarmas.cl el 21-12-2026. El panel interno y los correos no se
        pueden ver desde afuera, por eso no se nombran. Sin resultados ni cifras hasta tenerlos medidos. */
     caso: {
@@ -80,9 +75,9 @@ IMPULSE.galeria = [
       ]
     },
     enlaces: [
-      { texto: { es: 'Recorrer el sitio aquí', en: 'Browse the site here' }, url: 'https://solucarmas.cl/', visor: true },
-      { texto: { es: 'Abrir solucarmas.cl', en: 'Open solucarmas.cl' }, url: 'https://solucarmas.cl/' }
-    ]
+      { texto: { es: 'Recorrer el sitio', en: 'Browse the site' }, url: 'https://solucarmas.cl/', visor: true }
+    ],
+    vitrina: { orden: 1, imagen: 'solucar', alt: { es: 'Página de inicio de Solucar Más, una tienda de repuestos: buscador por patente y productos del catálogo', en: 'Solucar Más home page, a car parts store: search by licence plate and catalogue products' } }
   },
 
   /* ---------- Retirados por ahora. Sus archivos se conservan. ---------- */
@@ -93,7 +88,7 @@ IMPULSE.galeria = [
     imagen: 'assets/img/proyectos-v5/madriguera.webp',
     alt: { es: 'Carta de La Madriguera con una lámina de las capas de un cappuccino', en: 'La Madriguera menu with the layers of a cappuccino' },
     enlaces: [{ texto: { es: 'Recorrer el sitio', en: 'Browse the site' }, url: 'https://impulsestudiocl.github.io/Madriguera-Premium/', visor: true }],
-    vitrina: { orden: 3, imagen: 'madriguera', alt: { es: 'Página de inicio de La Madriguera, un café de especialidad', en: 'La Madriguera home page, a speciality coffee shop' } }
+    vitrina: { orden: 4, imagen: 'madriguera', alt: { es: 'Página de inicio de La Madriguera, un café de especialidad', en: 'La Madriguera home page, a speciality coffee shop' } }
   },
   {
     id: 'dejavu', activo: false, tipo: 'conceptual',
@@ -102,6 +97,6 @@ IMPULSE.galeria = [
     imagen: 'assets/img/proyectos-v5/dejavu.webp',
     alt: { es: 'Formulario de Déjà vu para armar una torta', en: 'Déjà vu form to build a cake' },
     enlaces: [],
-    vitrina: { orden: 4, imagen: 'dejavu', alt: { es: 'Página de inicio de Déjà vu, una pastelería', en: 'Déjà vu home page, a bakery' } }
+    vitrina: { orden: 5, imagen: 'dejavu', alt: { es: 'Página de inicio de Déjà vu, una pastelería', en: 'Déjà vu home page, a bakery' } }
   }
 ];

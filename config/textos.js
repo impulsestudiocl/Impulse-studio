@@ -63,7 +63,7 @@ IMPULSE.textos = {
     requestSimilar: 'Request something similar', viewProject: 'View project', prevReel: 'Previous reel', nextReel: 'Next reel', reelsKeys: 'Use ↑ ↓ or swipe',
     gallery: 'Gallery', zoomIn: 'Zoom in', closeGallery: 'Close gallery', prevImage: 'Previous image', nextImage: 'Next image', close: 'Close',
     privacy1: 'This site doesn\'t use advertising cookies or measure your visit. What you write in the form and your quote stay in your browser until you decide to send them.',
-    privacyDirect: 'When you press “Send request” we store your name, email and request so we can reply. We don\'t sell your data or use it for advertising, and you can ask us to delete it by writing to contacto@impulsestudio.cl.',
+    privacyDirect: 'When you press “Send request” we store your name, email, WhatsApp number and request so we can reply. We don\'t sell your data or use it for advertising, and you can ask us to delete it by writing to contacto@impulsestudio.cl.',
     privacy2: 'If you accept measurement, we use Google Analytics 4 to understand, in aggregate, how the page is used. You can change your decision at any time.',
     privacyReset: 'Change my measurement choice', privacy3: 'Your theme and language preferences are stored in your browser.',
     /* páginas de proyectos */
@@ -219,7 +219,7 @@ IMPULSE.textos = {
     /* Webpay (assets/js/contacto.js y webpay.js) */
     qfSinPagar: { es: 'Enviar sin pagar', en: 'Send without paying' },
     pagarWebpay: { es: 'Pagar {x} con Webpay', en: 'Pay {x} with Webpay' },
-    qfPago: { es: 'El pago se hace en la página de Transbank. Al pagar aceptas nuestras {a} y tienes 10 días para {b}, mientras no hayamos empezado el trabajo.', en: 'You pay on Transbank’s own page. By paying you accept our {a} and have 10 days to {b}, as long as we have not started the work.' },
+    qfPago: { es: 'El pago se hace en la página de Transbank. Pagas la primera mitad; la segunda es por transferencia, cuando apruebas el resultado. Al pagar aceptas nuestras {a} y tienes 10 días para {b}, mientras no hayamos empezado el trabajo.', en: 'You pay on Transbank’s own page. You pay the first half; the second is by bank transfer, when you approve the result. By paying you accept our {a} and have 10 days to {b}, as long as we have not started the work.' },
     qfPagoA: { es: 'condiciones', en: 'terms' }, qfPagoB: { es: 'arrepentirte', en: 'change your mind' },
     abriendoWebpay: { es: 'Abriendo Webpay…', en: 'Opening Webpay…' },
     errWebpay: { es: 'No pudimos abrir Webpay y no se hizo ningún cobro. Puedes pagar desde tu cotización.', en: 'We couldn’t open Webpay and you were not charged. You can pay from your quote.' },
@@ -233,6 +233,8 @@ IMPULSE.textos = {
     dEmail: { es: 'Tu correo', en: 'Your email' },
     dEmailHint: { es: '(te confirmamos ahí)', en: '(we\'ll confirm there)' },
     dEmailPh: { es: 'nombre@correo.com', en: 'name@email.com' },
+    dTel: { es: 'Tu WhatsApp', en: 'Your WhatsApp' }, dTelPh: { es: '+56 9 1234 5678', en: '+56 9 1234 5678' },
+    dTelErr: { es: 'Escribe tu número de WhatsApp, con al menos 8 dígitos.', en: 'Enter your WhatsApp number, with at least 8 digits.' },
     dConsent: { es: 'Acepto que Impulse Studio guarde estos datos para responder mi solicitud.', en: 'I agree that Impulse Studio may store this information to answer my request.' },
     dConsentLink: { es: 'Ver privacidad', en: 'See privacy' },
     dConsentErr: { es: 'Marca la casilla para poder enviar la solicitud.', en: 'Tick the box so we can send your request.' },
@@ -242,7 +244,7 @@ IMPULSE.textos = {
     dOk: { es: 'Listo. Recibimos tu solicitud y te enviamos una confirmación a {mail}. Si no la ves, revisa la carpeta de spam.', en: 'Done. We received your request and sent a confirmation to {mail}. If you can\'t see it, check your spam folder.' },
     dOkNoCopy: { es: 'Recibimos tu solicitud, pero no pudimos enviarte la confirmación por correo. Te responderemos igual.', en: 'We received your request, but couldn\'t email you a confirmation. We\'ll still get back to you.' },
     dErrLimit: { es: 'Recibimos varias solicitudes seguidas desde aquí. Espera un rato o escríbenos por WhatsApp.', en: 'We received several requests in a row from here. Please wait a while or write to us on WhatsApp.' },
-    dErrData: { es: 'Revisa tu nombre, tu correo y el mensaje, y vuelve a intentarlo.', en: 'Check your name, email and message, and try again.' },
+    dErrData: { es: 'Revisa tu nombre, tu correo, tu WhatsApp y el mensaje, y vuelve a intentarlo.', en: 'Check your name, email, WhatsApp and message, and try again.' },
     dErrGeneric: { es: 'No pudimos enviar la solicitud. Tus datos siguen aquí: vuelve a intentarlo o mándala por WhatsApp ({wa}) o por correo.', en: 'We couldn\'t send the request. Your details are still here: try again, or send it via WhatsApp ({wa}) or email.' }
   }
 };
@@ -299,10 +301,6 @@ Object.assign(IMPULSE.textos.en, {
   "careCta": "Ask about maintenance"
 });
 
-/* Holiday campaign */
-Object.assign(IMPULSE.textos.en, {
-});
-
 /* Small-business campaign and design comparisons */
 Object.assign(IMPULSE.textos.en, {
   "microTitle": "Only need one reel?",
@@ -321,8 +319,6 @@ Object.assign(IMPULSE.textos.en, {
   "selvaticaDemo": "Explore interface",
   "dejavuDemo": "Explore interface",
 });
-Object.assign(IMPULSE.textos.en, { "xmasBrowse": "See our projects" });
-
 Object.assign(IMPULSE.textos.en, { "reelPlain": "Watch the showreel with sound (0:40)" });
 
 /* =====================================================================
@@ -335,7 +331,7 @@ Object.assign(IMPULSE.textos.en, {
   heroTitle: 'Ideas that get<br>noticed.',
   vtLabel: 'Websites designed by Impulse Studio', vtPick: 'Choose a website', vtPause: 'Pause the showcase',
   vtPerfume: 'Perfumery', vtJewel: 'Jewellery', vtCoffee: 'Coffee shop', vtBakery: 'Bakery',
-  pxTitle: 'Give your brand a fresh start.',
+  pxTitle: 'Plans with clear prices.',
   cmpTitle: 'Before and after<span class="accent">.</span>',
   cmpIntro: 'A perfume brand: a page made from a generic template and the one we designed from scratch. Drag to compare.',
   cmpList: '<li><span><b>The product takes centre stage.</b> A bottle that turns and opens as you scroll, instead of a photo with text on top.</span></li>' +
@@ -350,10 +346,9 @@ Object.assign(IMPULSE.textos.en, {
     '<li><div><h3>We design</h3><p>Before writing any code we show you how your site will look, and we fine-tune it with you until it feels like your brand.</p><figure class="pr-fig pr-logos"><img src="assets/img/proceso/logo-antes.webp" width="480" height="77" loading="lazy" alt="Previous Impulse Studio logo"><img src="assets/img/marca/logo-claro.webp" width="480" height="86" loading="lazy" alt="Current Impulse Studio logo"><figcaption>Our own logo, before and after we fixed it.</figcaption></figure></div><span class="pr-tag">Revision rounds based on your plan</span></li>' +
     '<li><div><h3>We build</h3><p>We bring the design to life: fast, easy to use on a phone and ready to be found on Google.</p><figure class="pr-fig"><img src="assets/img/proceso/giro.webp" width="1200" height="284" loading="lazy" alt="The Selvática bottle at eight angles"><figcaption>Eight of the 48 images that make the Selvática bottle spin.</figcaption></figure></div><span class="pr-tag">Phone, tablet and computer</span></li>' +
     '<li><div><h3>We launch</h3><p>We put your website online, ready for customers. If you like, we look after it every month with a maintenance plan.</p></div><span class="pr-tag">Optional maintenance</span></li>',
-  navWork: 'Projects', heroWork: 'See client work',
+  navWork: 'Projects', heroWa: 'Message us on WhatsApp',
   wkTitle: 'Made for clients.',
   cmpIntro2: 'Selvática is a concept project by the studio. It is the same perfume brand, first with a common template and then with a custom design. Drag the line to compare.',
-  vtNote: 'Concept projects by our studio.',
   tmTitle: 'Two founders. One vision.', tmText: 'We are Cristóbal and Alonso, the founders of Impulse Studio. We combine design, technology and strategy to help businesses grow online. You work directly with us, from the first conversation until your website is live.',
   quoteTitle: 'Have a different project?'
 });

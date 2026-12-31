@@ -18,9 +18,9 @@
   .ft-wa,footer a[href="#top"],footer .ft-bottom a,footer .ft-bottom button{display:inline-flex;align-items:center;min-height:44px}
 
   /* Filtros de extras y objetivos: una fila que se desliza */
-  .px-cats,.px-goal-list{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;margin-inline:calc(-1*var(--gutter));padding:0 var(--gutter) .2rem;scroll-padding-inline:var(--gutter)}
-  .px-cats::-webkit-scrollbar,.px-goal-list::-webkit-scrollbar{display:none}
-  .px-cat,.px-goal{flex:none}
+  .px-goal-list{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;margin-inline:calc(-1*var(--gutter));padding:0 var(--gutter) .2rem;scroll-padding-inline:var(--gutter)}
+  .px-goal-list::-webkit-scrollbar{display:none}
+  .px-goal{flex:none}
 
   .hv-title {
     font-size: clamp(2.65rem, 15vw, 5.5rem);
@@ -102,7 +102,6 @@
   .px-fold[open]>summary::after{content:'−'}
   .px-fold[open]{padding-bottom:1rem}
   .px-fold[open]>summary{margin-bottom:.75rem}
-  .px-app .px-cats{gap:.4rem;margin-bottom:.35rem}
   /* Filas en vez de tarjetas */
   .px-extras{gap:0}
   .px-extras .px-x{border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;min-height:0}

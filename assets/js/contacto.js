@@ -45,7 +45,7 @@
     direct.className = on ? 'btn-line' : 'btn';
     direct.firstElementChild.textContent = t(on ? 'qfSinPagar' : 'dSend');
     if (!on) return;
-    pay.firstElementChild.textContent = t('pagarWebpay', { x: quote().total() });
+    pay.firstElementChild.textContent = t('pagarWebpay', { x: quote().primera() });
     $('#qfPago').innerHTML = esc(t('qfPago')).replace('{a}', '<a class="link" href="condiciones/" data-legal>' + esc(t('qfPagoA')) + '</a>').replace('{b}', '<a class="link" href="condiciones/#retracto" data-legal>' + esc(t('qfPagoB')) + '</a>');
   }
   function budget() { var bg = $('#qfBudget'); return !quote() && bg.value !== '' ? L(C.presupuestos[+bg.value]) : ''; }
@@ -67,18 +67,21 @@
     if (!okN || !okM) { (okN ? $('#message') : $('#name')).focus(); return null; }
     return { name: name, message: message };
   }
-  /* Envío directo (config/sitio.js → envioDirecto): agrega correo + autorización
+  /* Envío directo (config/sitio.js → envioDirecto): agrega correo, WhatsApp, autorización
      y el botón «Enviar solicitud». WhatsApp y correo siguen disponibles. */
   var E = I.envio || {};
   function directBlock() {
     if (!E.activo || !form) return;
-    var prev = $('#qf-email'), mail = prev ? prev.value : '', ok = $('#qf-ok') ? $('#qf-ok').checked : false;
-    $$('[data-direct-box],[data-direct-mail]', form).forEach(function (e) { e.remove(); });
-    form.querySelector('.send-row').insertAdjacentHTML('beforebegin', E.bloqueHTML('qf', mail));
-    /* El correo va junto al nombre; la autorización queda justo antes del botón */
+    var prev = $('#qf-email'), mail = prev ? prev.value : '', tel = prev ? $('#qf-tel').value : '', ok = $('#qf-ok') ? $('#qf-ok').checked : false;
+    $$('[data-direct-box],[data-direct-mail],[data-direct-tel]', form).forEach(function (e) { e.remove(); });
+    form.querySelector('.send-row').insertAdjacentHTML('beforebegin', E.bloqueHTML('qf', mail, tel));
+    /* El correo y el WhatsApp van junto al nombre; la autorización queda justo antes del botón */
     var mailField = $('#qf-email').closest('.field');
     mailField.setAttribute('data-direct-mail', '');
     $('#name').closest('.field').insertAdjacentElement('afterend', mailField);
+    var telField = $('#qf-tel').closest('.field');
+    telField.setAttribute('data-direct-tel', '');
+    mailField.insertAdjacentElement('afterend', telField);
     if (ok) $('#qf-ok').checked = true;
     var row = form.querySelector('.send-row'), direct = row.querySelector('[data-send="direct"]');
     if (!direct) {
@@ -127,7 +130,7 @@
   function sendDirect(v, d, btn, pay) {
     var sName = topicName(), q = quote();
     var datos = {
-      tipo: 'rapida', nombre: v.name, correo: d.correo, sitio_web: d.sitio_web,
+      tipo: 'rapida', nombre: v.name, correo: d.correo, telefono: d.telefono, sitio_web: d.sitio_web,
       servicio: sName, presupuesto: budget(), seleccion: q ? q.datos() : undefined,
       resumen: I.plain(quickText(v.name, v.message))
     };
@@ -153,7 +156,7 @@
     form.addEventListener('input', function (e) {
       var el = e.target, err = document.getElementById(el.getAttribute('aria-describedby') || '');
       if (!err || el.getAttribute('aria-invalid') !== 'true') return;
-      if (el.type === 'checkbox' ? el.checked : el.type === 'email' ? /^\S+@\S+\.\S{2,}$/.test(el.value.trim()) : el.value.trim()) { el.setAttribute('aria-invalid', 'false'); err.hidden = true; }
+      if (el.type === 'checkbox' ? el.checked : el.type === 'email' ? /^\S+@\S+\.\S{2,}$/.test(el.value.trim()) : el.type === 'tel' ? E.telefono(el.value) : el.value.trim()) { el.setAttribute('aria-invalid', 'false'); err.hidden = true; }
     });
     form.addEventListener('submit', function (e) {
       e.preventDefault();

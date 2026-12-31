@@ -21,10 +21,12 @@
         });
       });
     },
-    /* ¿Se puede pagar en línea? Se pregunta una sola vez y lo decide el servidor */
+    /* ¿Se puede pagar en línea? Se pregunta una sola vez y lo decide el servidor.
+       «mitad» confirma que la función publicada cobra la primera mitad: una versión anterior cobraría el
+       total, así que con ella no se ofrece pagar. */
     disponible: function () {
       if (W.modo !== 'servidor') return Promise.resolve(false);
-      if (!consulta) consulta = I.webpay.llamar({ action: 'availability' }).then(function (r) { return r.sales === true; }, function () { consulta = null; return false; });
+      if (!consulta) consulta = I.webpay.llamar({ action: 'availability' }).then(function (r) { return r.sales === true && r.mitad === true; }, function () { consulta = null; return false; });
       return consulta;
     },
     /* Cuotas: solo si están habilitadas en config/precios.js */

@@ -1,13 +1,13 @@
 /* Planes que crecen al pasar el cursor + visor ampliado de interfaces */
 @media (hover:hover) and (pointer:fine){
-  .offer-card,.xmas-card{position:relative;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,background .2s;will-change:transform}
-  .offer-card:hover,.offer-card:focus-within,.xmas-card:hover,.xmas-card:focus-within{transform:scale(1.07);z-index:3;box-shadow:0 28px 60px -28px rgba(0,0,0,.55)}
-  .offer-grid:hover .offer-card:not(:hover),.xmas-offers:hover .xmas-card:not(:hover){transform:scale(.97)}
+  .offer-card{position:relative;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,background .2s;will-change:transform}
+  .offer-card:hover,.offer-card:focus-within{transform:scale(1.07);z-index:3;box-shadow:0 28px 60px -28px rgba(0,0,0,.55)}
+  .offer-grid:hover .offer-card:not(:hover){transform:scale(.97)}
   .imp-visual,.collection-visual{cursor:zoom-in}
 }
 @media (prefers-reduced-motion:reduce){
-  .offer-card,.xmas-card{transition:box-shadow .2s,background .2s}
-  .offer-card:hover,.xmas-card:hover,.offer-grid:hover .offer-card:not(:hover),.xmas-offers:hover .xmas-card:not(:hover){transform:none}
+  .offer-card{transition:box-shadow .2s,background .2s}
+  .offer-card:hover,.offer-grid:hover .offer-card:not(:hover){transform:none}
 }
 .ivw{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:clamp(.5rem,2vw,1.5rem);border:0;background:transparent;color:#f3f1ea}
 .ivw::backdrop{background:rgba(8,10,8,.82);backdrop-filter:blur(4px)}

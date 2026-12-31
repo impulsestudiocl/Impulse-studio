@@ -26,7 +26,7 @@ Si el aviso al equipo falla, el sitio muestra un error y ofrece WhatsApp o corre
 
 Hay que volver a desplegarla cuando cambian los precios o su código.
 
-1. Desde la carpeta del sitio: `node herramientas/catalogo-webpay.cjs`. Copia los precios de `config/precios.js` a `enviar-solicitud`. La función `webpay` no tiene precios: cobra el total de la cotización guardada.
+1. Desde la carpeta del sitio: `node herramientas/catalogo-webpay.cjs`. Copia los precios de `config/precios.js` a `enviar-solicitud`. La función `webpay` no tiene precios: cobra la primera mitad del total de la cotización guardada.
 2. Despliega de una de estas dos formas:
    - **Desde el panel:** Supabase → *Edge Functions* → `enviar-solicitud` → *Code*. Reemplaza todo por el contenido de `supabase/functions/enviar-solicitud/index.ts` y presiona *Deploy*.
    - **Desde la terminal,** con la CLI de Supabase: `supabase functions deploy enviar-solicitud --project-ref dgugjibnqyubtoczsgqb --no-verify-jwt`

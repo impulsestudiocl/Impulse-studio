@@ -24,7 +24,8 @@
       mes: 'Mantención {x}: {precio} al mes, aparte del total.',
       notaDesde: 'Los valores «desde» son estimados. Antes de empezar te damos el precio final por escrito.',
       notaFalta: 'Lo que está por cotizar no viene sumado: te damos su precio antes de empezar.',
-      pagarTitulo: 'Contrata con un solo pago', pagarTexto: 'Pagas el total de tu cotización con Webpay, en la página de Transbank. Apenas lo recibimos, coordinamos contigo el comienzo.',
+      pagarTitulo: 'Comienza con {x}', pagarTexto: 'Pagas la primera mitad con Webpay, en la página de Transbank. La otra mitad la pagas por transferencia cuando apruebas el resultado.',
+      mitades: '{a} para comenzar y {b} por transferencia cuando apruebas el resultado.', gratis: 'Gratis', pagadoMitad: 'El plazo de tu plan empieza a correr cuando tengamos también todo tu material.',
       pagar: 'Pagar {x} con Webpay', abriendo: 'Abriendo Webpay…',
       legal: 'Al pagar aceptas nuestras {a}. Tienes 10 días para {b}, mientras no hayamos empezado el trabajo.', legalA: 'condiciones', legalB: 'arrepentirte',
       prueba: 'Modo de prueba. Usa las tarjetas de prueba de Transbank: no se hace ningún cobro.',
@@ -35,13 +36,13 @@
       pagado: 'Pago recibido', pagadoTexto: 'Te escribiremos para dejar por escrito la fecha de entrega y pedirte tus textos, fotos y accesos. Guarda este comprobante.',
       pagadoSolo: 'Guarda este comprobante.', imprimir: 'Imprimir el comprobante',
       proceso: 'Estamos confirmando tu pago', procesoTexto: 'Suele tardar unos segundos. No vuelvas a pagar: si el cobro se hizo, aparecerá aquí. Si en unos minutos sigue igual, escríbenos con la orden {orden}.', revisar: 'Revisar de nuevo',
-      sigue: 'Qué sigue', pasos: ['Te respondemos por correo o WhatsApp y resolvemos tus dudas.', 'Dejamos por escrito qué incluye, el precio final y la fecha de entrega.', 'Pagas el total, una sola vez, y comenzamos.'],
+      sigue: 'Qué sigue', pasos: ['Te respondemos por correo o WhatsApp y resolvemos tus dudas.', 'Dejamos por escrito qué incluye, el precio final y la fecha de entrega.', 'Pagas la primera mitad y comenzamos.'],
       wa: 'Escribir por WhatsApp', waMsg: 'Tengo una pregunta sobre mi cotización {folio}.',
       nada: 'No encontramos esta cotización', nadaTexto: 'Revisa que el enlace esté completo: es el que te enviamos por correo. Si sigue sin aparecer, escríbenos y la buscamos por su número.',
       nadaPrueba: 'Para probar un pago, pide una cotización en la portada, abre su enlace y agrega ?webpay=test antes del signo #.',
       error: 'No pudimos cargar tu cotización', errorTexto: 'Puede ser tu conexión. No se perdió nada: vuelve a intentarlo en un momento.', reintentar: 'Volver a intentar', inicio: 'Ir al inicio',
       orden: 'Tu pago', sinOrden: 'No pudimos identificar el pago', sinOrdenTexto: 'Abre el enlace de tu cotización, que te enviamos por correo, para ver si el pago quedó registrado. No pagues de nuevo sin revisarlo.',
-      filas: { comercio: 'Comercio', monto: 'Monto pagado', tipo: 'Tipo de pago', cuotas: 'Cuotas', tarjeta: 'Tarjeta', fecha: 'Fecha', autorizacion: 'Código de autorización', orden: 'Orden de compra' },
+      filas: { comercio: 'Comercio', monto: 'Monto pagado', saldo: 'Queda por pagar al aprobar, por transferencia', tipo: 'Tipo de pago', cuotas: 'Cuotas', tarjeta: 'Tarjeta', fecha: 'Fecha', autorizacion: 'Código de autorización', orden: 'Orden de compra' },
       termina: 'terminada en {x}',
       tipos: { VD: 'Débito', VP: 'Prepago', VN: 'Crédito, sin cuotas', VC: 'Crédito, en cuotas', SI: 'Crédito, cuotas sin interés', S2: 'Crédito, cuotas sin interés', NC: 'Crédito, cuotas sin interés' }
     },
@@ -53,7 +54,8 @@
       mes: '{x} maintenance: {precio} a month, separate from the total.',
       notaDesde: '“From” prices are estimates. We give you the final price in writing before starting.',
       notaFalta: 'What is still to be quoted is not in this sum: we give you its price before starting.',
-      pagarTitulo: 'Hire us with one payment', pagarTexto: 'You pay the full amount of your quote with Webpay, on Transbank’s own page. As soon as we receive it, we arrange the start with you.',
+      pagarTitulo: 'Start with {x}', pagarTexto: 'You pay the first half with Webpay, on Transbank’s own page. You pay the other half by bank transfer when you approve the result.',
+      mitades: '{a} to start and {b} by bank transfer when you approve the result.', gratis: 'Free', pagadoMitad: 'Your plan’s delivery time starts running once we also have all your material.',
       pagar: 'Pay {x} with Webpay', abriendo: 'Opening Webpay…',
       legal: 'By paying you accept our {a}. You have 10 days to {b}, as long as we have not started the work.', legalA: 'terms', legalB: 'change your mind',
       prueba: 'Test mode. Use Transbank’s test cards: no charge is made.',
@@ -64,13 +66,13 @@
       pagado: 'Payment received', pagadoTexto: 'We will write to you to agree on the delivery date in writing and ask for your texts, photos and access details. Keep this receipt.',
       pagadoSolo: 'Keep this receipt.', imprimir: 'Print the receipt',
       proceso: 'We are confirming your payment', procesoTexto: 'It usually takes a few seconds. Don’t pay again: if you were charged, it will show here. If nothing changes in a few minutes, write to us with order {orden}.', revisar: 'Check again',
-      sigue: 'What happens next', pasos: ['We reply by email or WhatsApp and answer your questions.', 'We put in writing what is included, the final price and the delivery date.', 'You pay the full amount, just once, and we start.'],
+      sigue: 'What happens next', pasos: ['We reply by email or WhatsApp and answer your questions.', 'We put in writing what is included, the final price and the delivery date.', 'You pay the first half and we start.'],
       wa: 'Write on WhatsApp', waMsg: 'I have a question about my quote {folio}.',
       nada: 'We couldn’t find this quote', nadaTexto: 'Check that the link is complete: it is the one we emailed you. If it still doesn’t show, write to us and we will look it up by its number.',
       nadaPrueba: 'To test a payment, request a quote on the home page, open its link and add ?webpay=test before the # sign.',
       error: 'We couldn’t load your quote', errorTexto: 'It may be your connection. Nothing was lost: try again in a moment.', reintentar: 'Try again', inicio: 'Go to the home page',
       orden: 'Your payment', sinOrden: 'We couldn’t identify the payment', sinOrdenTexto: 'Open the link to your quote, which we emailed you, to see whether the payment was recorded. Don’t pay again without checking.',
-      filas: { comercio: 'Merchant', monto: 'Amount paid', tipo: 'Payment type', cuotas: 'Instalments', tarjeta: 'Card', fecha: 'Date', autorizacion: 'Authorization code', orden: 'Order number' },
+      filas: { comercio: 'Merchant', monto: 'Amount paid', saldo: 'Due when you approve the result, by bank transfer', tipo: 'Payment type', cuotas: 'Instalments', tarjeta: 'Card', fecha: 'Date', autorizacion: 'Authorization code', orden: 'Order number' },
       termina: 'ending in {x}',
       tipos: { VD: 'Debit', VP: 'Prepaid', VN: 'Credit, no instalments', VC: 'Credit, in instalments', SI: 'Credit, interest-free instalments', S2: 'Credit, interest-free instalments', NC: 'Credit, interest-free instalments' }
     }
@@ -89,17 +91,19 @@
 
   /* ---------- el detalle ---------- */
   function detalle(c) {
-    var extras = I.precios.extras, notas = [];
+    var extras = I.precios.extras, notas = [], logo = I.precios.logoGratis;
     if (c.mensual) notas.push(t('mes', { x: I.L(c.mensual), precio: money(c.mensual.precio) }));
     if (c.pendiente) notas.push(t('notaFalta'));
     if (c.desde) notas.push(t('notaDesde'));
+    if (logo && c.lineas.some(function (l) { return l.id === logo.extra && l.monto === 0; })) notas.push(I.L(logo.nota));
     c.lineas.forEach(function (l) { var x = extras.filter(function (e) { return e.id === l.id; })[0]; if (x && x.costoExterno) notas.push(I.L(x.costoExterno)); });
     return '<section class="ct-detalle" aria-labelledby="ctDetalle"><h2 class="h3" id="ctDetalle">' + esc(t('detalle')) + '</h2>' +
       '<ul class="lineas">' + c.lineas.map(function (l) {
-        var v = l.monto == null ? t('porCotizar') : l.desde ? t('desde', { x: money(l.monto) }) : money(l.monto);
+        var v = l.monto == null ? t('porCotizar') : l.monto === 0 ? t('gratis') : l.desde ? t('desde', { x: money(l.monto) }) : money(l.monto);
         return '<li><span>' + esc(I.L(l)) + '</span><span>' + esc(v) + '</span></li>';
       }).join('') + '</ul>' +
       '<p class="total"><span>' + esc(t(c.desde ? 'estimado' : c.total && c.pendiente ? 'subtotal' : 'total')) + '</span><strong>' + esc(!c.total ? t('porCotizar') : c.desde ? t('desde', { x: money(c.total) }) : money(c.total)) + '</strong></p>' +
+      (c.anticipo ? '<p class="cot-nota">' + esc(t('mitades', { a: money(c.anticipo), b: money(c.saldo) })) + '</p>' : '') +
       notas.map(function (n) { return '<p class="cot-nota">' + esc(n) + '</p>'; }).join('') +
       '<p><a class="btn-texto" href="../condiciones/#planes">' + esc(t('incluye')) + '</a></p></section>';
   }
@@ -108,11 +112,11 @@
   function comprobante(p, folio) {
     var f = T[I.lang].filas, tipo = T[I.lang].tipos[p.tipo];
     var filas = [
-      [f.comercio, I.sitio.empresa.razonSocial], [f.monto, money(p.monto)],
+      [f.comercio, I.sitio.empresa.razonSocial], [f.monto, money(p.monto)], [f.saldo, p.saldo ? money(p.saldo) : ''],
       [f.tipo, tipo], [f.cuotas, p.cuotas > 1 ? p.cuotas : ''], [f.tarjeta, p.tarjeta ? t('termina', { x: p.tarjeta }) : ''],
       [f.fecha, p.fecha ? dia(p.fecha, true) : ''], [f.autorizacion, p.autorizacion], [f.orden, p.orden]
     ].filter(function (v) { return v[1]; });
-    return '<h2 class="h3">' + esc(t('pagado')) + '</h2><p>' + esc(t(folio ? 'pagadoTexto' : 'pagadoSolo')) + '</p>' +
+    return '<h2 class="h3">' + esc(t('pagado')) + '</h2><p>' + esc(t(folio ? 'pagadoTexto' : 'pagadoSolo')) + (p.saldo ? ' ' + esc(t('pagadoMitad')) : '') + '</p>' +
       '<dl class="ct-recibo">' + filas.map(function (v) { return '<div><dt>' + esc(v[0]) + '</dt><dd>' + esc(v[1]) + '</dd></div>'; }).join('') + '</dl>' +
       '<div class="envio"><button class="btn" type="button" data-imprimir>' + esc(t('imprimir')) + '</button>' + whatsapp('btn-texto', folio) + '</div>';
   }
@@ -125,9 +129,10 @@
     var p = c.pago, aviso = p && (p.estado === 'failed' || p.estado === 'cancelled') ? '<p class="ct-aviso">' + esc(noCobrado(p)) + '</p>' : '';
     if (p && p.estado === 'paid') return comprobante(p, c.folio);
     if (p && p.estado === 'processing') return enProceso(p, c.folio);
-    if (c.pagar) {
-      var x = money(c.total), cuotas = I.webpay.cuotas(c.total);
-      return aviso + '<h2 class="h3">' + esc(t('pagarTitulo')) + '</h2><p>' + esc(t('pagarTexto')) + (cuotas ? ' ' + esc(cuotas) : '') + '</p>' +
+    /* Sin «anticipo», la función publicada es anterior y cobraría el total: no se ofrece pagar */
+    if (c.pagar && c.anticipo) {
+      var x = money(c.anticipo), cuotas = I.webpay.cuotas(c.anticipo);
+      return aviso + '<h2 class="h3">' + esc(t('pagarTitulo', { x: x })) + '</h2><p>' + esc(t('pagarTexto')) + (cuotas ? ' ' + esc(cuotas) : '') + '</p>' +
         '<button class="btn" type="button" data-pagar>' + esc(t('pagar', { x: x })) + '</button><p class="estado" id="ctEstado" role="status"></p>' +
         '<p class="cot-nota">' + esc(t('legal')).replace('{a}', '<a class="enlace" href="../condiciones/">' + esc(t('legalA')) + '</a>').replace('{b}', '<a class="enlace" href="../condiciones/#retracto">' + esc(t('legalB')) + '</a>') + '</p>' + whatsapp('btn-texto', c.folio);
     }

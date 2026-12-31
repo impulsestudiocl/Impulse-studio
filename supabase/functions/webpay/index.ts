@@ -1,6 +1,6 @@
 // =====================================================================
 // IMPULSE STUDIO · Edge Function «webpay»
-// Cobra con Webpay Plus el total de una cotización guardada.
+// Cobra con Webpay Plus la primera mitad de una cotización guardada. La segunda se paga por transferencia.
 //
 // La cotización la calcula y la guarda «enviar-solicitud» con su propia
 // lista de precios. Aquí solo llega su identificador: el monto se lee de la
@@ -15,7 +15,7 @@
 // SUPABASE_URL y SUPABASE_SERVICE_ROLE_KEY los entrega Supabase solo.
 //
 // Pedidos del sitio (POST, JSON):
-//   { action: 'availability' }               ¿se puede pagar hoy?
+//   { action: 'availability' }               ¿se puede pagar hoy? «mitad» le dice al sitio cuánto cobra esta versión
 //   { action: 'cotizacion', id }             detalle y estado del pago (también con los pagos apagados)
 //   { action: 'pagar', id }                  crea la orden y devuelve a dónde ir
 //   { action: 'status', id }                 resultado de una orden sin cotización
@@ -40,7 +40,7 @@ const esId = (t) => typeof t === 'string' && /^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0
 
 /* Lo que se muestra de un pago. Nunca sale el token ni la tarjeta completa. */
 const recibo = (o) => o && {
-  estado: o.state, monto: o.amount, orden: o.buy_order, live: o.live,
+  estado: o.state, monto: o.amount, saldo: o.cart?.balance ?? null, orden: o.buy_order, live: o.live,
   autorizacion: o.authorization ?? null, fecha: o.paid_at ?? null, tipo: o.payment_type ?? null,
   cuotas: o.installments ?? 0, tarjeta: o.card_last4 ?? null, validacion: o.cart?.kind === 'validation'
 };
@@ -156,7 +156,7 @@ async function atender(req) {
     const accion = pedido?.action;
     if (accion === 'availability') {
       const listo = await validado();
-      return responder({ sales: modo === 'live' && listo, validation: modo === 'validacion' && abierto && !listo && /^[a-f0-9]{32}$/i.test(env('WEBPAY_VALIDATION_PASS') || '') });
+      return responder({ mitad: true, sales: modo === 'live' && listo, validation: modo === 'validacion' && abierto && !listo && /^[a-f0-9]{32}$/i.test(env('WEBPAY_VALIDATION_PASS') || '') });
     }
 
     if (accion === 'cotizacion' || accion === 'pagar') {
@@ -167,11 +167,14 @@ async function atender(req) {
       const intentos = await ordenes('solicitud_id=eq.' + solicitud.id + '&live=eq.' + live + '&order=created_at.desc');
       const vigente = await alDia(intentos.find((o) => o.state === 'paid') || intentos.find((o) => o.state === 'processing'));
       const pago = ['paid', 'processing'].includes(vigente?.state) ? vigente : undefined;
-      const pagable = c.pagable === true && Number.isSafeInteger(c.total) && c.total > 0 && !pago;
+      // Las mitades salen siempre del total guardado: así también sirven las cotizaciones de cuando se pagaba todo junto.
+      const anticipo = Math.floor(c.total / 2), saldo = c.total - anticipo;
+      const enMitades = !c.desde && !c.pendiente && anticipo > 0 && !(pago && pago.cart?.balance === undefined);
+      const pagable = c.pagable === true && Number.isSafeInteger(c.total) && anticipo > 0 && !pago;
       if (accion === 'cotizacion') {
         const ultimo = vigente || intentos.find((o) => o.state !== 'pending');
         return responder({
-          folio: solicitud.folio, fecha: solicitud.creado_en, lineas: c.lineas, total: c.total,
+          folio: solicitud.folio, fecha: solicitud.creado_en, lineas: c.lineas, total: c.total, anticipo: enMitades ? anticipo : null, saldo: enMitades ? saldo : null,
           desde: c.desde, pendiente: c.pendiente, mensual: c.mensual, pagable: c.pagable === true,
           pago: ultimo ? recibo(ultimo) : null, pagar: pagable && (!live || await vende()), live
         });
@@ -181,8 +184,8 @@ async function atender(req) {
       if (live && !await vende()) return responder({ error: 'cerrado' }, 403);
       if (intentos.filter((o) => Date.now() - Date.parse(o.created_at) < HORA).length >= MAX_INTENTOS_HORA) return responder({ error: 'limite' }, 429);
       return await crear({
-        buy_order: solicitud.folio + '-' + alAzar(12), amount: c.total, solicitud_id: solicitud.id,
-        cart: { kind: 'total', merchant: marca, total: c.total }
+        buy_order: solicitud.folio + '-' + alAzar(12), amount: anticipo, solicitud_id: solicitud.id,
+        cart: { kind: 'deposit', merchant: marca, total: c.total, balance: saldo }
       });
     }
 

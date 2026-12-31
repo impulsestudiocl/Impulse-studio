@@ -1,5 +1,16 @@
 # Registro de cambios
 
+## V10 · 2026-12-30 · Pago en dos mitades y plazos a la vista
+
+- El total se paga mitad para comenzar, con Webpay, y mitad al aprobar, por transferencia. Cambia en planes, preguntas, condiciones, cotización, correos, Webpay y comprobantes.
+- Plazos: Landing 3 días hábiles, Negocio 5 y Prime 7, desde la primera mitad y todo el material.
+- Prime: hasta 500 productos, los primeros 30 cargados por el estudio, con control de stock.
+- Logo básico gratis en Negocio y Prime para los primeros 5 clientes. Mantención Media suma renovaciones y resumen de visitas.
+- Extras: 10 a la vista y el resto en «Ver más».
+- Portada: WhatsApp bajo el botón principal y Solucar Más primero en el carrusel. El formulario pide el WhatsApp.
+- Selvática se abre dentro del sitio. Páginas nuevas para joyerías y barberías.
+- Sale toda la decoración de Navidad.
+
 ## V9 · 2026-12-30 · Vuelve el diseño anterior, con Webpay
 
 - El sitio recupera la portada, los proyectos, el antes y después, los planes y el formulario de la V7.

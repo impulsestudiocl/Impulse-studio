@@ -178,11 +178,6 @@ body::after{display:none}
 
 /* Extras y mantención + resumen */
 .px-config{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,370px);gap:clamp(1.75rem,4.5vw,4.5rem);align-items:start;margin-top:clamp(2.5rem,5vw,3.75rem)}
-.px-cats{display:flex;flex-wrap:wrap;gap:.45rem;margin-bottom:.6rem}
-.px-cat{display:inline-flex;align-items:center;gap:.45rem;padding:.55rem 1rem;border:1px solid var(--line-strong);border-radius:var(--r-pill);font-size:.85rem;font-weight:600;color:var(--muted);transition:color .2s,border-color .2s,background .2s}
-.px-cat:hover{color:var(--text);border-color:var(--text)}
-.px-cat[aria-selected="true"]{background:var(--text);border-color:var(--text);color:var(--bg)}
-.px-count{display:inline-grid;place-items:center;min-width:1.2rem;height:1.2rem;padding:0 .3rem;border-radius:var(--r-pill);background:var(--accent);color:var(--on-accent);font-size:.7rem;font-weight:700}
 .px-extras{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:1.75rem}
 .px-x{display:flex;align-items:center;gap:.75rem;min-height:3.4rem;border-bottom:1px solid var(--line)}
 .px-x-main{flex:1;min-width:0;display:flex;align-items:center;gap:.75rem;padding:.8rem 0;cursor:pointer}
@@ -292,10 +287,6 @@ body::after{display:none}
   .px-config{grid-template-columns:minmax(0,1fr)}
   .px-sum{position:static}
   .px-bar{display:flex}
-  /* Categorías en una fila que se desliza */
-  .px-cats{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:calc(-1*var(--gutter));padding:0 var(--gutter) .15rem;scroll-padding-inline:var(--gutter)}
-  .px-cats::-webkit-scrollbar{display:none}
-  .px-cat{flex:none}
 }
 @media (max-width:480px){
   .px-plan-top{flex-wrap:wrap}
@@ -426,7 +417,7 @@ body::after{display:none}
 .px-goal-ok{font-size:.88rem;font-weight:700;color:var(--accent);outline:none}
 @keyframes pxIn{from{opacity:0;transform:translateY(-6px)}}
 @media (max-width:900px){
-  .px-cat,.px-goal,.px-hint-btn,.px-terms summary,.px-all summary,.px-wa{min-height:2.75rem}
+  .px-goal,.px-hint-btn,.px-terms summary,.px-all summary,.px-wa{min-height:2.75rem}
   .px-terms summary,.px-wa{align-items:center}
   .px-wa{display:flex;justify-content:center}
   .px-qty button,.px-goal-x{width:2.75rem;height:2.75rem}
@@ -579,7 +570,6 @@ body::after{display:none}
 }
 
 /* Suma extras: tarjetas seleccionables y categorías visibles en móvil. */
-.px-cats{margin-bottom:1rem}
 .px-extras{gap:.75rem}
 .px-extras .px-x{
   position:relative;align-items:stretch;flex-direction:column;gap:0;
@@ -608,8 +598,8 @@ body::after{display:none}
   .px-extras .px-x:not(.is-inc):hover{border-color:var(--accent)}
 }
 @media(max-width:760px){
-  .px-app :is(.px-cats,.px-goal-list){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-inline:0;padding:0;overflow:visible}
-  .px-app :is(.px-cat,.px-goal){min-height:44px;justify-content:center;white-space:normal;font-size:.8rem;padding:.4rem;line-height:1.25;border-radius:12px}
+  .px-app .px-goal-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-inline:0;padding:0;overflow:visible}
+  .px-app .px-goal{min-height:44px;justify-content:center;white-space:normal;font-size:.8rem;padding:.4rem;line-height:1.25;border-radius:12px}
   .px-extras .px-x-main{padding:.85rem}
 }
 .px-extras .px-x{container-type:inline-size}
@@ -646,7 +636,7 @@ body::after{display:none}
 .px-promo-btn{min-height:44px;padding:.5rem 1.1rem;border:1.5px solid var(--accent);border-radius:var(--r-pill);color:var(--accent);font-size:.88rem;font-weight:700}
 .px-promo-btn[aria-pressed="true"]{background:var(--accent);color:var(--on-accent)}
 .px-promo-note{margin-top:.6rem;font-size:.82rem;line-height:1.45;color:var(--muted)}
-.px-extras.is-short .px-x:nth-child(n+5):not(.is-on):not(.is-inc){display:none}
+.px-extras.is-short .px-x:nth-child(n+11):not(.is-on){display:none}
 .px-more{display:block;min-height:44px;margin-top:.5rem;color:var(--accent);font-size:.9rem;font-weight:700;text-decoration:underline;text-underline-offset:4px}
 .px-own{margin:0 0 .6rem;font-size:.85rem;font-weight:700;color:var(--muted)}
 .px-reset{display:block;min-height:44px;margin:.25rem auto 0;font-size:.85rem;color:var(--muted);text-decoration:underline;text-underline-offset:4px}
@@ -781,7 +771,7 @@ html:not(.js) .gl-step{display:none}
 /* Planes: mismo renglón para nombre, precio, lista y botón */
 @media (min-width:901px){
   .px-plans{grid-template-rows:auto auto auto 1fr auto;row-gap:0}
-  .px-plan{display:grid;grid-template-rows:subgrid;grid-row:span 5;row-gap:.8rem}
+  .px-plan{display:grid;grid-template-rows:subgrid;grid-row:span 7;row-gap:.8rem}
   /* «Recomendado» va sobre el borde de la tarjeta, así el nombre del plan cabe en una línea */
   .px-plan .px-badge{position:absolute;top:0;right:clamp(1.25rem,2.2vw,1.85rem);translate:0 -50%;background:var(--text);color:var(--bg)}
 }
@@ -867,7 +857,7 @@ html:not(.js) .gl-step{display:none}
 .pr-logos img{padding:1.1rem 1rem;background:#fff;box-shadow:inset 0 0 0 1px var(--line);object-fit:contain;height:100%}
 .pr-logos figcaption{grid-column:1/-1}
 
-/* Formulario: nombre, correo y presupuesto en una fila, la idea debajo y la autorización antes del botón */
+/* Formulario: nombre, correo, WhatsApp y presupuesto; con una cotización armada, los tres primeros en una fila. La idea debajo y la autorización antes del botón */
 .field label,.field .label{font-size:.92rem;font-weight:600;letter-spacing:0;text-transform:none;color:var(--text)}
 .field label small{color:var(--muted)}
 #panelRapida .field.full{grid-column:1/-1}
@@ -877,11 +867,11 @@ html:not(.js) .gl-step{display:none}
 #panelRapida .direct-box{padding:0;border:0;border-radius:0;background:none}
 @media (min-width:641px) and (max-width:1023px){
   #panelRapida .qf-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  #qfBudgetField{grid-column:1/-1}
+  #panelRapida .qf-grid:has(#qfBudgetField[hidden]) [data-direct-tel]{grid-column:1/-1}
 }
 @media (min-width:1024px){
-  #panelRapida .qf-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
-  #panelRapida .qf-grid:has(#qfBudgetField[hidden]){grid-template-columns:repeat(2,minmax(0,1fr))}
+  #panelRapida .qf-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #panelRapida .qf-grid:has(#qfBudgetField[hidden]){grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 /* Enlaces y desplegables de texto: al menos 24 px de alto */
 .link-btn,.px-all summary,.px-terms summary,.direct-check{min-height:1.5rem}
@@ -903,8 +893,10 @@ html:not(.js) .gl-step{display:none}
 .quote-card{box-shadow:none}
 /* Cuotas de Webpay: solo cuando están habilitadas en config/precios.js */
 .px-plan-cuotas{margin:-.35rem 0 0;font-size:.82rem;line-height:1.4;color:inherit;opacity:.85}
+.px-plan-plazo{margin:-.35rem 0 0;font-size:.9rem;font-weight:700;line-height:1.4;color:inherit}
+.px-mitades{margin:.5rem 0 0;font-size:.88rem;line-height:1.45;color:var(--text)}
 .px-cuotas{margin:.6rem 0 0;font-size:.82rem;line-height:1.45;color:var(--muted)}
-@media(max-width:620px){.px-plan-cuotas{grid-column:1/-1}}
+@media(max-width:760px){.px-plan-cuotas,.px-plan-plazo{grid-column:1/-1;margin:0}}
 
 /* Webpay: pagar desde la tarjeta de un plan, desde el resumen y desde el formulario */
 .px-plan-pay{position:relative;z-index:3;min-height:2.75rem;padding:.6rem 1rem;border:1.5px solid currentColor;border-radius:999px;color:inherit;font-size:.92rem;font-weight:700;transition:background .2s,color .2s}
@@ -920,8 +912,8 @@ button.px-wa{width:100%}
 .qf-listo p{max-width:58ch}
 .qf-listo .form-note:empty{display:none}
 @media (min-width:901px){
-  .px-plans{grid-template-rows:auto auto auto 1fr auto auto}
-  .px-plan{grid-row:span 6}
+  .px-plans{grid-template-rows:auto auto auto auto auto 1fr auto auto}
+  .px-plan{grid-row:span 8}
 }
 @media (max-width:900px){.px-plan-pay{grid-column:1/-1;margin-top:.35rem}}
 

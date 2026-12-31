@@ -20,8 +20,8 @@ IMPULSE.legales = {
     fecha: '2026-12-30',
     titulo: { es: 'Condiciones comerciales', en: 'Terms of service' },
     descripcion: {
-      es: 'Cómo trabajamos en Impulse Studio: pago único, plazos por escrito, rondas de cambios, garantía técnica de 60 días y qué incluye cada servicio.',
-      en: 'How we work at Impulse Studio: one single payment, written deadlines, revision rounds, 60-day technical warranty and what each service includes.'
+      es: 'Cómo trabajamos en Impulse Studio: pago en dos mitades, plazos por escrito, rondas de cambios, garantía técnica de 60 días y qué incluye cada servicio.',
+      en: 'How we work at Impulse Studio: payment in two halves, written deadlines, revision rounds, 60-day technical warranty and what each service includes.'
     },
     intro: {
       es: 'Lo que acordamos contigo antes de empezar, explicado en simple. Tu cotización trae el detalle de tu proyecto.',
@@ -34,11 +34,21 @@ IMPULSE.legales = {
       ] },
       { id: 'pago', titulo: { es: 'Precio y forma de pago', en: 'Price and payment' }, texto: [
         { es: 'El precio publicado es el total que pagas, en pesos chilenos. Los valores que dicen «desde» son estimados: te damos el precio final por escrito antes de empezar.', en: 'The published price is the total you pay, in Chilean pesos. Prices that say «from» are estimates: we give you the final price in writing before starting.' },
-        { es: 'El total se paga una sola vez, antes de comenzar el trabajo. La mantención mensual, si la contratas, se paga aparte.', en: 'The full amount is paid just once, before we start the work. Monthly maintenance, if you hire it, is paid separately.' },
-        { es: 'Cuando el pago en línea está disponible, puedes pagar con Webpay desde la página de tu cotización. El cobro lo hace Transbank en su propio sitio y ahí mismo ves el comprobante.', en: 'When online payment is available, you can pay with Webpay from your quote page. Transbank takes the payment on its own site and you see the receipt right after.' }
+        { es: 'El total se paga en dos mitades:', en: 'The total is paid in two halves:' },
+        { lista: [
+          { es: 'la primera, para comenzar;', en: 'the first, to start;' },
+          { es: 'la segunda, por transferencia, cuando apruebas el resultado y antes de la entrega definitiva.', en: 'the second, by bank transfer, when you approve the result and before final delivery.' }
+        ] },
+        { es: 'La mantención mensual, si la contratas, se paga aparte.', en: 'Monthly maintenance, if you hire it, is paid separately.' },
+        { es: 'Cuando el pago en línea está disponible, puedes pagar la primera mitad con Webpay desde la página de tu cotización. El cobro lo hace Transbank en su propio sitio y ahí mismo ves el comprobante.', en: 'When online payment is available, you can pay the first half with Webpay from your quote page. Transbank takes the payment on its own site and you see the receipt right after.' }
       ] },
       { id: 'plazos', titulo: { es: 'Plazos', en: 'Deadlines' }, texto: [
-        { es: 'La fecha de entrega queda por escrito en tu cotización. Para cumplirla necesitamos recibir a tiempo tus textos, fotos, logo y accesos. Debes tener permiso para usar ese material.', en: 'The delivery date is written in your quote. To meet it, we need to receive your texts, photos, logo and access details on time. You must have permission to use that material.' }
+        { lista: [
+          { es: 'Impulse Landing: 3 días hábiles.', en: 'Impulse Landing: 3 business days.' },
+          { es: 'Impulse Negocio: 5 días hábiles.', en: 'Impulse Business: 5 business days.' },
+          { es: 'Impulse Prime: 7 días hábiles.', en: 'Impulse Prime: 7 business days.' }
+        ] },
+        { es: 'El plazo corre desde que pagas la primera mitad y nos mandas todo tu material: textos, fotos, logo y accesos. La fecha queda por escrito en tu cotización, también cuando sumas extras. Debes tener permiso para usar ese material.', en: 'The time runs from when you pay the first half and send us all your material: texts, photos, logo and access details. The date is written in your quote, also when you add extras. You must have permission to use that material.' }
       ] },
       { id: 'cambios', titulo: { es: 'Rondas de cambios', en: 'Revision rounds' }, texto: [
         { lista: [
@@ -50,11 +60,15 @@ IMPULSE.legales = {
       ] },
       { id: 'dominio', titulo: { es: 'Dominio y hosting', en: 'Domain and hosting' }, texto: [
         { es: 'Los planes incluyen el dominio y el hosting del primer año, según el alcance que contrates. El dominio queda registrado a tu nombre.', en: 'Plans include the domain and hosting for the first year, according to the scope you hire. The domain is registered in your name.' },
-        { es: 'Después del primer año se renuevan y ese costo lo pagas tú. Te decimos cuánto es antes de contratar.', en: 'After the first year they are renewed and you pay that cost. We tell you how much it is before you sign up.' }
+        { es: 'Después del primer año se renuevan y ese costo lo pagas tú. Te decimos cuánto es antes de contratar. Si en ese momento tienes la mantención Media o Completa, la renovación va incluida.', en: 'After the first year they are renewed and you pay that cost. We tell you how much it is before you sign up. If you have Standard or Full maintenance at that time, renewal is included.' }
       ] },
       { id: 'entrega', titulo: { es: 'Entrega, propiedad y accesos', en: 'Delivery, ownership and access' }, texto: [
-        { es: 'Cuando apruebas el resultado te entregamos el sitio, el desarrollo hecho especialmente para ti y todos los accesos.', en: 'When you approve the result, we hand over the site, the work made especially for you and all the access details.' },
+        { es: 'Cuando apruebas el resultado y pagas la segunda mitad, te entregamos el sitio, el desarrollo hecho especialmente para ti y todos los accesos.', en: 'When you approve the result and pay the second half, we hand over the site, the work made especially for you and all the access details.' },
         { es: 'Impulse Studio conserva sus herramientas y piezas reutilizables, y puede usarlas en otros proyectos. Tu sitio puede seguir usándolas sin pagar más. Las tipografías, programas y servicios de terceros mantienen sus propias licencias.', en: 'Impulse Studio keeps its tools and reusable pieces, and may use them in other projects. Your site can keep using them at no extra cost. Third-party fonts, software and services keep their own licences.' }
+      ] },
+      { id: 'logo-gratis', titulo: { es: 'Logo gratis de lanzamiento', en: 'Free launch logo' }, texto: [
+        { es: 'El logo básico es gratis para los primeros 5 clientes que contraten Impulse Negocio o Impulse Prime. A cambio nos das permiso para mostrar tu página como parte de nuestro trabajo y grabas un video corto con tu opinión real, sea cual sea. En Impulse Landing el logo básico cuesta $10.000.', en: 'The basic logo is free for the first 5 clients who hire Impulse Business or Impulse Prime. In exchange, you give us permission to show your website as part of our work and record a short video with your honest opinion, whatever it is. With Impulse Landing the basic logo costs CLP 10,000.' },
+        { es: 'Al confirmar tu cotización te decimos si todavía quedan cupos.', en: 'When we confirm your quote, we tell you whether there are places left.' }
       ] },
       { id: 'garantia', titulo: { es: 'Garantía técnica de 60 días', en: '60-day technical warranty' }, texto: [
         { es: 'Durante 60 días corridos desde la entrega corregimos sin costo los errores de nuestro desarrollo:', en: 'For 60 calendar days after delivery we fix, at no cost, the errors in our development:' },
@@ -108,7 +122,7 @@ IMPULSE.legales = {
       { id: 'que-guardamos', titulo: { es: 'Qué datos recibimos', en: 'What data we receive' }, texto: [
         { es: 'Al navegar por el sitio no te pedimos datos, no usamos cookies publicitarias y no medimos tu visita. Solo recibimos lo que tú nos mandas:', en: 'When you browse the site we do not ask for data, we do not use advertising cookies and we do not measure your visit. We only receive what you send us:' },
         { lista: [
-          { es: 'Si presionas «Enviar solicitud»: tu nombre, tu correo, lo que nos cuentas, el presupuesto si lo indicas, la cotización que armaste, el idioma y la página desde donde escribes.', en: 'If you press «Send request»: your name, your email, what you tell us, your budget if you give one, the quote you built, the language and the page you write from.' },
+          { es: 'Si presionas «Enviar solicitud»: tu nombre, tu correo, tu número de WhatsApp, lo que nos cuentas, el presupuesto si lo indicas, la cotización que armaste, el idioma y la página desde donde escribes.', en: 'If you press «Send request»: your name, your email, your WhatsApp number, what you tell us, your budget if you give one, the quote you built, the language and the page you write from.' },
           { es: 'Un código creado a partir de tu dirección IP. No permite saber quién eres y sirve para frenar envíos masivos. No guardamos la dirección misma.', en: 'A code created from your IP address. It does not tell us who you are and is used to stop mass submissions. We do not store the address itself.' },
           { es: 'Si pagas con Webpay: el monto, la fecha, el tipo de pago, las cuotas, el código de autorización y los últimos 4 dígitos de tu tarjeta. El número completo lo escribes en el sitio de Transbank y no llega a nosotros.', en: 'If you pay with Webpay: the amount, the date, the payment type, the instalments, the authorization code and the last 4 digits of your card. You enter the full number on Transbank\'s site and it does not reach us.' },
           { es: 'Si nos escribes por WhatsApp o correo: tu número o dirección y lo que nos escribas.', en: 'If you write to us on WhatsApp or by email: your number or address and whatever you write.' }
@@ -134,7 +148,7 @@ IMPULSE.legales = {
           { es: 'GitHub: aloja este sitio y registra las direcciones IP de las visitas por seguridad.', en: 'GitHub: hosts this site and logs visitors\' IP addresses for security.' },
           { es: 'WhatsApp (Meta): solo si eliges escribirnos por ahí.', en: 'WhatsApp (Meta): only if you choose to write to us there.' }
         ] },
-        { es: 'Las páginas de ejemplo que puedes abrir desde nuestro sitio, como Selvática o Solucar Más, son sitios aparte. Solo se cargan cuando las abres y cada una tiene sus propias reglas.', en: 'The sample websites you can open from our site, such as Selvática or Solucar Más, are separate sites. They only load when you open them and each has its own rules.' }
+        { es: 'Las páginas de clientes que puedes abrir desde nuestro sitio, como Solucar Más, son sitios aparte. Solo se cargan cuando las abres y cada una tiene sus propias reglas.', en: 'The client websites you can open from our site, such as Solucar Más, are separate sites. They only load when you open them and each has its own rules.' }
       ] },
       { id: 'cuanto', titulo: { es: 'Cuánto tiempo los guardamos', en: 'How long we keep it' }, texto: [
         { es: 'Mientras los necesitemos para responderte y hacer seguimiento a tu solicitud, o por el tiempo que exija la ley si nos contratas. Puedes pedirnos que los borremos antes.', en: 'For as long as we need it to reply and follow up on your request, or for the time the law requires if you hire us. You can ask us to delete it earlier.' }

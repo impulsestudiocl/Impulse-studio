@@ -90,3 +90,15 @@ h1{max-width:14ch;font:400 clamp(2.6rem,1.4rem + 5.4vw,5.6rem)/.95 var(--display
 @media (max-width:480px){.lg-volver{font-size:.85rem;margin-right:.1rem}.lg-top .lg-wrap{gap:.4rem}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media print{.lg-top,.lg-indice,.lg-pie a{display:none}.lg-item{break-inside:avoid}}
+
+/* Páginas por rubro (config/rubros.js) */
+.ru-acciones{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem 1.5rem;margin-top:1.75rem;font-weight:600}
+.ru-acciones a:not(.ru-btn){display:inline-flex;align-items:center;min-height:2.75rem}
+.ru-btn{display:inline-flex;align-items:center;min-height:3.25rem;padding:.8rem 1.6rem;border-radius:99px;background:var(--text);color:var(--bg);text-decoration:none}
+.ru-btn:hover{background:var(--accent);color:var(--bg)}
+.ru-muestra{margin-bottom:clamp(2rem,5vw,3.5rem)}
+.ru-muestra img{width:100%;height:auto;border:1px solid var(--line);border-radius:12px}
+.ru-muestra figcaption{margin-top:.7rem;font-size:.88rem;color:var(--muted)}
+.ru .lg-texto{padding-bottom:clamp(2rem,5vw,4rem)}
+.ru .lg-items+p{margin-top:.8rem}
+html:not([lang="en"]) .ru-acciones a[data-l="en"],html[lang="en"] .ru-acciones a[data-l="es"]{display:none}

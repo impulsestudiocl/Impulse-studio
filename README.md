@@ -16,8 +16,9 @@ Sitio estático en español e inglés (HTML, CSS y JavaScript, sin dependencias)
 | Proyectos de la portada y el caso de Solucar Más | `config/galeria.js` |
 | Antes y después | `herramientas/comparador.html` |
 | Condiciones comerciales y privacidad | `config/legales.js` |
+| Páginas por rubro (joyerías y barberías) | `config/rubros.js` |
+| Logo gratis para los primeros 5 clientes | `config/precios.js` → `logoGratis` |
 | Correo, WhatsApp, datos de la empresa, redes y agenda | `config/sitio.js` |
-| Fechas de la decoración de Navidad | `config/navidad.js` |
 | Título para Google, textos en inglés y mensajes de la interfaz | `config/textos.js` |
 | Títulos y párrafos en español de la portada | `index.html`, fuera de las marcas «:inicio» y «:fin» |
 | Colores, letras y espacios | `assets/css/rework.css` (portada), `legales.css` (condiciones y privacidad) y `cotizacion.css` |
@@ -51,6 +52,8 @@ experiencia-360/        Solo redirige a los planes
 config/                 Contenido editable
 assets/                 Estilos, lógica, imágenes y videos
 herramientas/           Generadores y pruebas; el navegador no los usa
+selvatica/              Página conceptual que se abre en el visor. Se compila desde el repositorio Selvatica
+                        con `npx vite build --base=/selvatica/`; no se edita aquí
 supabase/               Servidor del formulario, las cotizaciones y los pagos
 ```
 

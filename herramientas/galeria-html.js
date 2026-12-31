@@ -78,9 +78,9 @@ module.exports = function (lista, leer) {
   }).join('') + '\n              ';
   const phones = vt.map((p, i) => '\n              <div class="vt-phone-shot' + (i ? '' : ' is-on') + '"><img src="assets/img/vitrina/' + p.vitrina.imagen + '-movil.webp" alt="" width="390" height="844" decoding="async" loading="lazy"></div>').join('') + '\n              ';
   const tabs = vt.map((p, i) => '\n            <button class="vt-tab" type="button" role="tab" id="vtTab' + i + '" aria-controls="vtSlide' + i + '" aria-selected="' + !i + '"' + (i ? ' tabindex="-1"' : '') +
-    ' data-vt="' + i + '" data-brand="' + esc(p.nombre) + '"' + (p.demo ? ' data-demo="' + esc(p.demo) + '"' : '') + '><span class="vt-tab-name"' + duo(p.rubro) + '</span><span class="vt-tab-bar" aria-hidden="true"><i></i></span></button>').join('') + '\n            ';
+    ' data-vt="' + i + '" data-tipo="' + p.tipo + '" data-brand="' + esc(p.nombre) + '"' + (p.demo ? ' data-demo="' + esc(p.demo) + '"' : '') + '><span class="vt-tab-name"' + duo(p.rubro) + '</span><span class="vt-tab-bar" aria-hidden="true"><i></i></span></button>').join('') + '\n            ';
 
-  const primero = vt.find((p) => p.demo);
+  const primero = vt[0].demo ? vt[0] : null;
   const abrir = primero ? '<a class="vt-open" href="' + esc(primero.demo) + '" data-interfaz data-sin-enlace data-titulo="' + esc(primero.nombre) + '" data-track="cta_click" data-label="vitrina_recorrer"><span class="vt-open-es">Recorrer </span><span class="vt-open-en" hidden>Browse </span><b>' + esc(primero.nombre) + '</b> <span aria-hidden="true">→</span></a>' : '';
   return { galeria, slides, phones, tabs, abrir, total: vt.length };
 };

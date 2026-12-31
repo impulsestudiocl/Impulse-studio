@@ -8,6 +8,7 @@
      datos para Google, planes, preguntas, fundadores, galería y vitrina
    - condiciones/ y privacidad/ (config/legales.js y config/precios.js)
    - assets/css/sitio.css: los estilos que usa la portada en un archivo
+   - una página por rubro (config/rubros.js), como paginas-web-para-joyerias/
    - cotizacion/index.html: donde el cliente ve y paga su cotización
    - sitemap.xml y robots.txt
    No modifica nada más.
@@ -27,7 +28,7 @@ sandbox.window.IMPULSE = {};
 sandbox.IMPULSE = sandbox.window.IMPULSE;
 sandbox.global = sandbox;
 vm.createContext(sandbox);
-['config/sitio.js', 'config/textos.js', 'config/precios.js', 'config/contenido.js', 'config/galeria.js', 'config/legales.js'].forEach((f) => vm.runInContext(read(f), sandbox, { filename: f }));
+['config/sitio.js', 'config/textos.js', 'config/precios.js', 'config/contenido.js', 'config/galeria.js', 'config/legales.js', 'config/rubros.js'].forEach((f) => vm.runInContext(read(f), sandbox, { filename: f }));
 const I = sandbox.IMPULSE;
 const TX = I.textos;
 I.lang = 'es';
@@ -58,16 +59,18 @@ if (S.correo) index = index.replace(/("email": ")[^"]*(")/, '$1' + S.correo + '$
 const META = TX.meta.es;
 index = index.replace(/<title>[^<]*<\/title>/, () => '<title>' + esc(META.title) + '</title>')
   .replace(/(<meta (?:name="description"|property="og:description"|name="twitter:description") content=")[^"]*(")/g, (m, a, b) => a + esc(META.description) + b);
+const duo = (v) => ' data-es="' + esc(v.es) + '" data-en="' + esc(v.en) + '">' + esc(v.es);
 /* Planes y preguntas dentro del HTML: se leen sin JavaScript y coinciden siempre con config/ */
 const P = I.precios, peso = (n) => '$' + String(n).replace(/\B(?=(\d{3})+$)/g, '.');
-const planes = '\n        <div class="px-static">' + P.planes.map((p) => '\n          <section><h3>' + esc(p.nombre.es) + '</h3><p>' + esc(p.para.es) + '</p><p><strong>' + peso(p.precio) + '</strong> pago único</p><ul>' +
+const planes = '\n        <div class="px-static">' + P.planes.map((p) => '\n          <section><h3>' + esc(p.nombre.es) + '</h3><p>' + esc(p.para.es) + '</p><p><strong>' + peso(p.precio) + '</strong>, la mitad para comenzar y la mitad al aprobar. Lista en ' + p.plazo + ' días hábiles.</p><ul>' +
   p.incluye.map((d) => '<li>' + esc(d.es) + '</li>').join('') + '</ul></section>').join('') +
   '\n          <section><h3>Si ya tienes una web</h3><ul>' + P.extras.filter((e) => e.webActual).map((e) => '<li>' + esc(e.nombre.es) + ': ' + (e.desde ? 'desde ' : '') + peso(e.precio) + '</li>').join('') + '</ul></section>\n        </div>\n        ';
 const put = (k, v) => { const re = new RegExp('<!-- ' + k + ':inicio -->[\\s\\S]*?<!-- ' + k + ':fin -->'); if (!re.test(index)) throw new Error('Falta la marca ' + k); index = index.replace(re, () => '<!-- ' + k + ':inicio -->' + v + '<!-- ' + k + ':fin -->'); };
 put('PLANES', planes);
+put('RUBROS', I.rubros.map((r) => '\n          <li><a href="' + r.ruta + '/"' + duo({ es: 'Webs para ' + r.enlace.es.toLowerCase(), en: 'Websites for ' + r.enlace.en.toLowerCase() }) + '</a></li>').join('') + '\n          ');
 put('FAQ', I.faq.filter((f) => f.activo).map((f) => '\n<h3>' + esc(f.pregunta.es) + '</h3><p>' + esc(f.respuesta.es) + '</p>').join('') + '\n');
 /* Fundadores (config/contenido.js → estudio). El primero va a la izquierda, igual que en la foto */
-const EST = I.estudio, foto = EST.fotoGrupal, duo = (v) => ' data-es="' + esc(v.es) + '" data-en="' + esc(v.en) + '">' + esc(v.es);
+const EST = I.estudio, foto = EST.fotoGrupal;
 put('FUNDADORES', '\n      <div class="fu-who">' +
   (foto ? '\n        <img class="fu-foto" src="' + foto + '-1536.webp" srcset="' + foto + '-800.webp 800w, ' + foto + '-1536.webp 1536w" sizes="(max-width:900px) 92vw, (max-width:1700px) 56vw, 950px" alt="' + esc(EST.fotoAlt.es) + '" data-alt-es="' + esc(EST.fotoAlt.es) + '" data-alt-en="' + esc(EST.fotoAlt.en) + '" width="1536" height="1024" loading="lazy" decoding="async">' : '') +
   '\n        <ul class="fu-names">' + EST.equipo.map((p) => '\n          <li><h3>' + p.nombre.split(' ').map((x) => '<span>' + esc(x) + '</span>').join(' ') + '</h3><p><b' + duo(p.cargo) + '</b> <span' + duo(p.area) + '</span></p>' + (p.estudios ? '<small' + duo(p.estudios) + '</small>' : '') + '</li>').join('') + '\n        </ul>\n      </div>\n      ');
@@ -87,7 +90,7 @@ if (!reOfertas.test(index)) throw new Error('No se encontró la lista de ofertas
 index = index.replace(reOfertas, (m, a, b) => a + ofertas.join(',\n') + b);
 
 /* Estilos unidos en un archivo: menos esperas antes de mostrar la portada */
-const hojas = ['styles', 'interfaz', 'natural', 'pulido', 'rework', 'navidad', 'movil-herramientas', 'movil-mejoras'];
+const hojas = ['styles', 'interfaz', 'natural', 'pulido', 'rework', 'movil-herramientas', 'movil-mejoras'];
 const unido = hojas.map((h) => read('assets/css/' + h + '.css').replace(/\r/g, '').replace(/\/\*[\s\S]*?\*\//g, '').replace(/\n\s*/g, '\n').replace(/\n+/g, '\n').trim()).join('\n');
 /* Versión de cada archivo según su contenido: si cambia, el navegador lo vuelve a bajar */
 const huella = (rel) => require('crypto').createHash('md5').update(fs.readFileSync(path.join(ROOT, rel))).digest('hex').slice(0, 8);
@@ -107,6 +110,11 @@ console.log('Páginas legales');
 const legales = require('./legales-html.js')(I, { esc, peso, DOM, plantilla: read('herramientas/plantilla-legal.html') });
 legales.forEach((g) => write(g.ruta + '/index.html', versionar(g.html, g.ruta)));
 
+/* ---------- páginas por rubro ---------- */
+console.log('Rubros');
+const rubros = require('./rubros-html.js')(I, { esc, peso, DOM, plantilla: read('herramientas/plantilla-legal.html') });
+rubros.forEach((g) => write(g.ruta + '/index.html', versionar(g.html, g.ruta)));
+
 /* ---------- 3 · página de cada cotización ---------- */
 console.log('Cotización');
 const cotizacion = require('./cotizacion-html.js')(I, { esc, DOM, plantilla: read('herramientas/plantilla-legal.html') });
@@ -116,7 +124,7 @@ write(cotizacion.ruta + '/index.html', versionar(cotizacion.html, cotizacion.rut
 console.log('Sitemap y robots');
 const today = new Date().toLocaleDateString('sv-SE'); /* AAAA-MM-DD, hora local */
 write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<!-- Generado por herramientas/generar.js · no editar a mano -->\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-  [{ ruta: '', fecha: today }].concat(legales.map((g) => ({ ruta: g.ruta + '/', fecha: g.fecha }))).map((u) => '  <url>\n    <loc>' + DOM + u.ruta + '</loc>\n    <lastmod>' + u.fecha + '</lastmod>\n  </url>').join('\n') + '\n</urlset>\n');
+  [{ ruta: '', fecha: today }].concat(rubros.map((g) => ({ ruta: g.ruta + '/', fecha: today })), legales.map((g) => ({ ruta: g.ruta + '/', fecha: g.fecha }))).map((u) => '  <url>\n    <loc>' + DOM + u.ruta + '</loc>\n    <lastmod>' + u.fecha + '</lastmod>\n  </url>').join('\n') + '\n</urlset>\n');
 /* Los documentos internos del repositorio quedan fuera de los buscadores.
    /cotizacion/ no va aquí: lleva noindex, y para leerlo el buscador tiene que poder entrar. */
 write('robots.txt', 'User-agent: *\nAllow: /\nDisallow: /*.md$\nDisallow: /herramientas/\nDisallow: /supabase/\n\n# Generado por herramientas/generar.js\nSitemap: ' + DOM + 'sitemap.xml\n');

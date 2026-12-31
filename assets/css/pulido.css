@@ -9,7 +9,7 @@
 /* ---------- Superficies del navegador con la paleta ---------- */
 html{scrollbar-color:var(--line-strong) var(--bg)}
 input,textarea,select{caret-color:var(--accent);accent-color:var(--accent)}
-.xmas-rate strong,.offer-price strong,.micro-action strong{font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.offer-price strong,.micro-action strong{font-variant-numeric:tabular-nums;letter-spacing:-.01em}
 
 /* ---------- Portada ---------- */
 /* La oferta de temporada acompaña al texto en vez de ir como rótulo sobre el título */
@@ -22,13 +22,8 @@ input,textarea,select{caret-color:var(--accent);accent-color:var(--accent)}
   .hero-title{font-size:clamp(4.8rem,10.2vw,10.5rem)}
 }
 
-/* ---------- Navidad: una sola forma de leer cada precio ---------- */
 /* Sin rubro sobre cada tarjeta ni la nota «precio especial» repetida seis veces:
-   el título de la sección ya dice que son precios de campaña. */
-.xmas-rate{display:flex;flex-wrap:wrap;align-items:baseline;gap:.15rem .55rem;margin-top:.2rem}
-.xmas-rate small{display:inline;font-size:.75rem}
-.xmas-date{font-size:.8125rem}
-.xmas-featured .xmas-desc,.xmas-featured .xmas-rate small{color:#fff}
+   el título de la sección ya dice que son precios de campaña. */
 
 /* ---------- Proyectos: las páginas grandes y sin caja alrededor ---------- */
 .imp-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(2.75rem,5vw,4.5rem) clamp(1.5rem,3vw,3rem)}
@@ -43,8 +38,7 @@ input,textarea,select{caret-color:var(--accent);accent-color:var(--accent)}
 .imp-sum{max-width:46ch}
 
 /* ---------- Planes ---------- */
-/* Aviso de diciembre con borde completo, no con una barra a un costado */
-.xmas-pricing-note{border:1px solid color-mix(in srgb,var(--accent) 40%,var(--line));border-radius:var(--r-md)}
+/* Aviso de diciembre con borde completo, no con una barra a un costado */
 .offer-price small{font-size:.75rem}
 
 /* ---------- Cotizar ---------- */
@@ -60,13 +54,7 @@ input,textarea,select{caret-color:var(--accent);accent-color:var(--accent)}
   .imp-grid{grid-template-columns:1fr}
 }
 @media (max-width:620px){
-  /* Ofertas como lista: nombre y precio en una línea, detalle debajo */
-  .xmas-card{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;column-gap:1rem;row-gap:.4rem;padding:1.1rem 1rem}
-  .xmas-card h3{font-size:1.55rem;line-height:1.05}
-  .xmas-rate{margin:0;flex-direction:column;align-items:flex-end;gap:0;text-align:right}
-  .xmas-rate strong{font-size:1.55rem}
-  .xmas-desc,.xmas-quote{grid-column:1/-1}
-  .xmas-quote{margin-top:0;padding-top:.25rem}
+  /* Ofertas como lista: nombre y precio en una línea, detalle debajo */
   /* Los dos botones de la portada caben en una fila; si no, el subrayado queda pegado a su texto */
   .hero .actions{column-gap:1.25rem}
   .hero .btn-line{padding:.6rem 0}
